@@ -14,8 +14,14 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
+// Nomi univoci: ":core:engine" e ":games:scopa:engine" produrrebbero due "engine.jar".
+val uniqueName = path.removePrefix(":").replace(':', '-')
+
+base.archivesName.set(uniqueName)
+
 kotlin {
     compilerOptions {
+        moduleName.set(uniqueName)
         jvmTarget.set(JvmTarget.JVM_17)
         allWarningsAsErrors.set(true)
     }
