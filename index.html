@@ -1,85 +1,86 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5eddb">
-  <meta name="description" content="Circolo 40 è un progetto Android open source dedicato ai giochi di carte della tradizione italiana, da giocare offline e senza account.">
+  <meta name="description" content="Circolo 40 is an open-source Android project for traditional Italian card games, designed for offline play without an account.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="it_IT">
-  <meta property="og:title" content="Circolo 40 · Le carte di casa">
-  <meta property="og:description" content="Sei giochi di carte, sedici mazzi regionali e il piacere di una partita senza fretta.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Circolo 40 · Traditional Italian Card Games">
+  <meta property="og:description" content="Six card games, sixteen regional decks, and time for one more hand.">
   <meta property="og:image" content="https://lwb89dev.github.io/circolo/assets/tavolo.webp">
+  <meta property="og:image:alt" content="Illustration of Italian playing cards and an espresso cup on green felt">
   <meta property="og:url" content="https://lwb89dev.github.io/circolo/">
   <link rel="canonical" href="https://lwb89dev.github.io/circolo/">
   <link rel="icon" type="image/png" href="assets/icona.png">
   <link rel="stylesheet" href="stile.css">
-  <title>Circolo 40 · Le carte di casa</title>
+  <title>Circolo 40 · Traditional Italian Card Games</title>
 </head>
 <body>
-  <a class="salta" href="#contenuto">Vai al contenuto</a>
-  <header class="testata" id="inizio">
+  <a class="salta" href="#main-content">Skip to content</a>
+  <header class="testata" id="top">
     <div class="pagina barra">
-      <a class="marchio" href="#inizio">
+      <a class="marchio" href="#top">
         <img src="assets/icona.png" width="42" height="42" alt="">
         <span>Circolo 40</span>
       </a>
-      <nav aria-label="Menu principale">
-        <a href="#giochi">I giochi</a>
-        <a href="#progetto">Il progetto</a>
+      <nav aria-label="Main navigation">
+        <a href="#games">The games</a>
+        <a href="#project">The project</a>
         <a href="https://github.com/Lwb89dev/circolo">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="contenuto">
-    <section class="apertura" aria-labelledby="titolo">
+  <main id="main-content">
+    <section class="apertura" aria-labelledby="title">
       <div class="introduzione">
-        <p class="occhiello">Un circolo di carte per Android</p>
-        <h1 id="titolo">Le carte<br><em>di casa.</em></h1>
-        <p class="sommario">Un panno verde, un mazzo conosciuto a memoria e il piacere di una partita senza fretta. I giochi di carte della tradizione italiana, sul tuo Android.</p>
-        <a class="pulsante" href="#giochi">Scopri i giochi <span aria-hidden="true">↓</span></a>
-        <p class="stato">Progetto in sviluppo</p>
+        <p class="occhiello">Traditional Italian card games</p>
+        <h1 id="title">Pull up<br><em>a chair.</em></h1>
+        <p class="sommario">Green felt, a familiar deck, and time for one more hand. Circolo 40 brings the card games of Italy’s village clubs to Android.</p>
+        <a class="pulsante" href="#games">Explore the games <span aria-hidden="true">↓</span></a>
+        <p class="stato">In development</p>
       </div>
       <figure class="foto">
-        <img src="assets/tavolo.webp" width="960" height="1440" fetchpriority="high" alt="Illustrazione di carte italiane e una tazzina da caffè su un tavolo di panno verde, nella luce del pomeriggio">
+        <img src="assets/tavolo.webp" width="960" height="1440" fetchpriority="high" alt="Illustration of Italian playing cards and an espresso cup on a green felt table in afternoon light">
       </figure>
     </section>
 
-    <section class="pagina giochi" id="giochi" aria-labelledby="titolo-giochi">
+    <section class="pagina giochi" id="games" aria-labelledby="games-title">
       <div class="intestazione">
-        <h2 id="titolo-giochi">Sei modi di<br><em>stare al tavolo.</em></h2>
-        <p>Dalle prese della Scopa alle sequenze del Burraco. Il progetto prevede sei giochi, ciascuno con le sue regole, un tutorial interattivo e avversari che giocano offline.</p>
+        <h2 id="games-title">Six games,<br><em>one table.</em></h2>
+        <p>From capturing cards in Scopa to building runs in Burraco, each planned game will have its own rules, an interactive tutorial, and computer opponents you can play offline.</p>
       </div>
       <ul class="elenco-giochi">
-        <li><p class="occhiello">Prese a somma</p><h3>Scopa</h3><p>Raccogli le carte sul tavolo, cerca il settebello e gioca per la primiera.</p></li>
-        <li><p class="occhiello">Prese con briscola</p><h3>Briscola</h3><p>Metti al sicuro assi e tre. Anche una briscola piccola può cambiare una presa.</p></li>
-        <li><p class="occhiello">Combinazioni</p><h3>Scala Quaranta</h3><p>Componi scale e gruppi di carte, apri a quaranta punti e prova a chiudere per primo.</p></li>
-        <li><p class="occhiello">Prese a coppie</p><h3>Tressette</h3><p>Rispondi al seme e impara a giocare con il tuo compagno. Il tre è la carta più alta.</p></li>
-        <li><p class="occhiello">Pesca e rischio</p><h3>Sette e Mezzo</h3><p>Chiedi carta o stai. Avvicinati a sette e mezzo senza superarlo, anche quando sei di banco.</p></li>
-        <li><p class="occhiello">Combinazioni a coppie</p><h3>Burraco</h3><p>Allunga le sequenze, gestisci le pinelle e gioca per conquistare il pozzetto.</p></li>
+        <li><p class="occhiello">Capture by matching sums</p><h3>Scopa</h3><p>Sweep the table, claim the seven of coins, and collect the strongest cards across all four suits for the primiera.</p></li>
+        <li><p class="occhiello">Tricks with a trump suit</p><h3>Briscola</h3><p>Protect your aces and threes. Even a low trump card can turn a trick around.</p></li>
+        <li><p class="occhiello">Sets and runs</p><h3>Scala Quaranta</h3><p>Build sets and runs, lay down forty points to open, and try to go out first.</p></li>
+        <li><p class="occhiello">Partnership tricks</p><h3>Tressette</h3><p>Follow suit and work with your partner. In this game, the three outranks the ace.</p></li>
+        <li><p class="occhiello">Draw or stand</p><h3>Sette e Mezzo</h3><p>Get as close to seven and a half as you can without going over. Then try your hand as the dealer.</p></li>
+        <li><p class="occhiello">Partnership melding</p><h3>Burraco</h3><p>Extend your runs, make the most of wild twos, and work together to pick up the reserve hand.</p></li>
       </ul>
     </section>
 
-    <section class="progetto" id="progetto" aria-labelledby="titolo-progetto">
+    <section class="progetto" id="project" aria-labelledby="project-title">
       <div class="pagina principi">
-        <h2 id="titolo-progetto">Il progetto</h2>
+        <h2 id="project-title">The project</h2>
         <dl>
-          <div><dt>Una collezione regionale</dt><dd>Sedici mazzi da scoprire, dalle Piacentine alle Salisburghesi, con una galleria dedicata a semi, figure e provenienza.</dd></div>
-          <div><dt>Partite anche senza rete</dt><dd>Il gioco in solitaria è pensato per funzionare senza account, pubblicità o telemetria.</dd></div>
-          <div><dt>Tavoli privati su Nostr</dt><dd>Il multiplayer è previsto su relay configurabili, con inviti privati e un’identità Nostr opzionale.</dd></div>
+          <div><dt>Regional decks</dt><dd>Explore sixteen decks, from Piacentine to Salisburghesi, in a gallery of their suits, court cards, and origins.</dd></div>
+          <div><dt>Offline by design</dt><dd>Solo play is being built to work offline, with no account, ads, or analytics.</dd></div>
+          <div><dt>Private tables on Nostr</dt><dd>Planned multiplayer will use configurable relays and private invitations. A Nostr identity is optional for offline play.</dd></div>
         </dl>
-        <a class="collegamento" href="https://github.com/Lwb89dev/circolo">Segui Circolo 40 su GitHub <span aria-hidden="true">↗</span></a>
+        <a class="collegamento" href="https://github.com/Lwb89dev/circolo">Follow Circolo 40 on GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
   <footer class="pagina piede">
-    <a class="marchio" href="#inizio">
+    <a class="marchio" href="#top">
       <img src="assets/icona.png" width="32" height="32" alt="">
       <span>Circolo 40</span>
     </a>
-    <small>Un progetto Android open source.</small>
+    <small>An open-source Android project.</small>
   </footer>
 </body>
 </html>
