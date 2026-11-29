@@ -1,0 +1,124 @@
+{
+  "id": "napoletane",
+  "name": "Napoletane",
+  "family": "spanish",
+  "order": 14,
+  "regions": [
+    "Campania",
+    "Abruzzo",
+    "Molise",
+    "Puglia",
+    "Basilicata",
+    "Calabria",
+    "Lazio meridionale",
+    "Corsica"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 51,
+    "height": 82
+  },
+  "history": {
+    "it": "Gli asset di questa app riproducono un mazzo stampato a Napoli da Luigi Pignalosa nella seconda metà dell'Ottocento, litografia colorata a mano. Secondo la scheda del British Museum fu prodotto in Italia per il mercato spagnolo.",
+    "en": "The art in this app reproduces a pack printed in Naples by Luigi Pignalosa in the second half of the 19th century, a hand-coloured lithograph. The British Museum record says it was made in Italy for the Spanish market."
+  },
+  "curiosities": [
+    {
+      "it": "L'asso di denari porta un'aquila a due teste, il bollo del Regno d'Italia da 30 centesimi e l'indirizzo del fabbricante: Strada Mercanti al Cerriglio 7.",
+      "en": "The ace of coins shows a double-headed eagle, the 30-centesimi duty stamp of the Kingdom of Italy and the maker's address: Strada Mercanti al Cerriglio 7."
+    },
+    {
+      "it": "Il mascherone del tre di bastoni è comunemente chiamato «gatto mammone».",
+      "en": "The grotesque mask on the three of clubs is commonly called the “gatto mammone”."
+    },
+    {
+      "it": "Il quattro di denari ha al centro lo stemma sabaudo; il quattro di coppe un cavallo al galoppo.",
+      "en": "The four of coins has the Savoy arms in the middle; the four of cups a galloping horse."
+    }
+  ],
+  "openQuestions": [
+    "Le dimensioni indicate sono quelle dell'esemplare riprodotto."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "British Museum 1875,1211.172-211 (via Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1875,1211.172-211).jpg"
+    }
+  ],
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "it": "Luigi Pignalosa, Napoli",
+      "en": "Luigi Pignalosa, Naples"
+    },
+    "date": "seconda metà del XIX secolo",
+    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "licenseNote": {
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0.",
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images."
+    },
+    "widthPx": 510,
+    "heightPx": 820,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ],
+    "back": "back"
+  }
+}

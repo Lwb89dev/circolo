@@ -1,0 +1,48 @@
+{
+  "id": "salisburghesi",
+  "name": "Salisburghesi",
+  "family": "german",
+  "order": 5,
+  "regions": [
+    "Alto Adige"
+  ],
+  "cardCounts": [
+    36,
+    40
+  ],
+  "courtNames": [
+    "Unter",
+    "Ober",
+    "König"
+  ],
+  "sizeMm": {
+    "width": 57,
+    "height": 101
+  },
+  "history": {
+    "it": "Il formato da 40 carte è oggi quello in uso in Alto Adige; il mazzo da 36 resta diffuso in Austria.",
+    "en": "The 40-card format is the one used in South Tyrol today; the 36-card pack remains common in Austria."
+  },
+  "curiosities": [
+    {
+      "it": "Il sei di campanelli, detto Weli, porta anche i segni degli altri semi ed è usato come matta.",
+      "en": "The six of bells, called the Weli, also bears the other suit signs and is used as a wild card."
+    }
+  ],
+  "openQuestions": [
+    "Composizione del mazzo da 40: le fonti sono in conflitto (con o senza asso).",
+    "Corrispondenza fra campanelli, cuori, foglie, ghiande e i semi italiani.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

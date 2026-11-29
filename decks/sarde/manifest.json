@@ -1,0 +1,37 @@
+{
+  "id": "sarde",
+  "name": "Sarde",
+  "family": "spanish",
+  "order": 16,
+  "regions": [
+    "Sardegna"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "suta",
+    "cuaddu",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 56,
+    "height": 88
+  },
+  "openQuestions": [
+    "Rapporto storico con il mazzo spagnolo.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

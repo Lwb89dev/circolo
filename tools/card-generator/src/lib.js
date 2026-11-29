@@ -1,0 +1,131 @@
+// Funzioni condivise. Tutto è deterministico: stessi file e stessa versione di
+// sharp/libvips producono gli stessi byte.
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+export const TOOL_DIR = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+export const REPO_DIR = resolve(TOOL_DIR, "..", "..");
+
+export const readJson = async (path) => JSON.parse(await readFile(path, "utf8"));
+export const digest = (algorithm, data) => createHash(algorithm).update(data).digest("hex");
+
+export function argument(name, fallback) {
+  const prefix = `--${name}=`;
+  const found = process.argv.find((a) => a.startsWith(prefix));
+  return found ? found.slice(prefix.length) : fallback;
+}
+
+export async function loadRecipe(deck) {
+  const recipe = await readJson(join(TOOL_DIR, "recipes", `${deck}.json`));
+  const sources = await readJson(join(TOOL_DIR, "references", "sources.json"));
+  const source = sources[recipe.source];
+  if (!source) throw new Error(`Fonte sconosciuta: ${recipe.source}`);
+  return { recipe, source };
+}
+
+/** Carica una scansione verificandone l'impronta. */
+export async function loadSheet(source, name) {
+  const entry = source.files[name];
+  const bytes = await readFile(join(TOOL_DIR, "references", "files", entry.file));
+  const actual = digest("sha1", bytes);
+  if (actual !== entry.sha1) throw new Error(`${entry.file}: sha1 ${actual}, atteso ${entry.sha1}`);
+  const { data, info } = await sharp(bytes).removeAlpha().toColourspace("srgb").raw().toBuffer({ resolveWithObject: true });
+  return { data, width: info.width, height: info.height };
+}
+
+// Campionamento bicubico (Catmull-Rom), per non impastare i tratti d'inchiostro.
+const weight = (t) => {
+  const x = Math.abs(t);
+  if (x <= 1) return 1.5 * x * x * x - 2.5 * x * x + 1;
+  if (x < 2) return -0.5 * x * x * x + 2.5 * x * x - 4 * x + 2;
+  return 0;
+};
+
+function sample(sheet, x, y, out, offset) {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const sum = [0, 0, 0];
+  for (let dy = -1; dy <= 2; dy++) {
+    const wy = weight(y - (iy + dy));
+    const row = Math.min(sheet.height - 1, Math.max(0, iy + dy));
+    for (let dx = -1; dx <= 2; dx++) {
+      const w = wy * weight(x - (ix + dx));
+      const column = Math.min(sheet.width - 1, Math.max(0, ix + dx));
+      const p = (row * sheet.width + column) * 3;
+      for (let c = 0; c < 3; c++) sum[c] += sheet.data[p + c] * w;
+    }
+  }
+  for (let c = 0; c < 3; c++) out[offset + c] = Math.min(255, Math.max(0, Math.round(sum[c])));
+}
+
+/**
+ * Raddrizza il quadrilatero `quad` della scansione in un rettangolo, scartando
+ * `insetPx` pixel di margine (fondo dello scanner e ombre).
+ */
+export function warp(sheet, quad, width, height, insetPx) {
+  const [tl, tr, br, bl] = quad;
+  const out = Buffer.alloc(width * height * 3);
+  const sourceWidth = Math.hypot(tr[0] - tl[0], tr[1] - tl[1]);
+  const sourceHeight = Math.hypot(bl[0] - tl[0], bl[1] - tl[1]);
+  const mu = insetPx / sourceWidth;
+  const mv = insetPx / sourceHeight;
+  for (let j = 0; j < height; j++) {
+    const v = mv + ((j + 0.5) / height) * (1 - 2 * mv);
+    for (let i = 0; i < width; i++) {
+      const u = mu + ((i + 0.5) / width) * (1 - 2 * mu);
+      const a = (1 - u) * (1 - v);
+      const b = u * (1 - v);
+      const c = u * v;
+      const d = (1 - u) * v;
+      const x = a * tl[0] + b * tr[0] + c * br[0] + d * bl[0];
+      const y = a * tl[1] + b * tr[1] + c * br[1] + d * bl[1];
+      sample(sheet, x - 0.5, y - 0.5, out, (j * width + i) * 3);
+    }
+  }
+  return out;
+}
+
+/**
+ * Ricostruisce una fascia di cornice coperta da una carta vicina, specchiando
+ * quella opposta della stessa carta. Interviene solo sulla cornice, mai sulla figura.
+ */
+export function repairBand(pixels, width, height, side, band) {
+  const source = Buffer.from(pixels);
+  const feather = 8;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const depth = { top: y, bottom: height - 1 - y, left: x, right: width - 1 - x }[side];
+      if (depth >= band) continue;
+      const mx = side === "left" || side === "right" ? width - 1 - x : x;
+      const my = side === "top" || side === "bottom" ? height - 1 - y : y;
+      const mix = Math.min(1, (band - depth) / feather);
+      const to = (y * width + x) * 3;
+      const from = (my * width + mx) * 3;
+      for (let c = 0; c < 3; c++) pixels[to + c] = Math.round(source[from + c] * mix + source[to + c] * (1 - mix));
+    }
+  }
+}
+
+/** Sostituisce un'ellisse con la porzione simmetrica per rotazione di 180°. */
+export function restoreBySymmetry(pixels, width, height, region) {
+  const source = Buffer.from(pixels);
+  const cx = region.cx * width;
+  const cy = region.cy * height;
+  const rx = region.rx * width;
+  const ry = region.ry * height;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const distance = Math.hypot((x - cx) / rx, (y - cy) / ry);
+      if (distance >= 1.12) continue;
+      const mix = Math.min(1, (1.12 - distance) / 0.12);
+      const to = (y * width + x) * 3;
+      const from = ((height - 1 - y) * width + (width - 1 - x)) * 3;
+      for (let c = 0; c < 3; c++) pixels[to + c] = Math.round(source[from + c] * mix + source[to + c] * (1 - mix));
+    }
+  }
+}
+
+export const image = (pixels, width, height) => sharp(pixels, { raw: { width, height, channels: 3 } });

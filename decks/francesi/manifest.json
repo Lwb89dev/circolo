@@ -1,0 +1,26 @@
+{
+  "id": "francesi",
+  "name": "Francesi",
+  "family": "french",
+  "order": 17,
+  "regions": [],
+  "composition": "french-52",
+  "cardCounts": [
+    54
+  ],
+  "courtNames": [
+    "fante",
+    "donna",
+    "re"
+  ],
+  "openQuestions": [
+    "Serve a Scala Quaranta e Burraco, non ancora implementati.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

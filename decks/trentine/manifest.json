@@ -1,0 +1,38 @@
+{
+  "id": "trentine",
+  "name": "Trentine",
+  "family": "italian",
+  "order": 8,
+  "regions": [
+    "Provincia di Trento"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40,
+    52
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 50,
+    "height": 94
+  },
+  "openQuestions": [
+    "Quali carte si tolgono per il formato da 40.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

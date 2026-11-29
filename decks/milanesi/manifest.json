@@ -1,0 +1,47 @@
+{
+  "id": "milanesi",
+  "name": "Milanesi",
+  "alternativeNames": [
+    "Lombarde"
+  ],
+  "family": "french",
+  "order": 2,
+  "regions": [
+    "Lombardia occidentale",
+    "Canton Ticino"
+  ],
+  "composition": "french-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "donna",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 50,
+    "height": 94
+  },
+  "openQuestions": [
+    "Nomi locali delle figure.",
+    "Zone di diffusione da confermare.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "John McLeod (pagat.com), «Scopa»",
+      "url": "https://www.pagat.com/fishing/scopa.html",
+      "note": "Composizione da 40 carte e valore delle figure."
+    }
+  ]
+}

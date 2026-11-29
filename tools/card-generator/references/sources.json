@@ -1,0 +1,38 @@
+{
+  "bm-1875-1211-172": {
+    "title": "Mazzo di 40 carte, litografia colorata a mano, fine Ottocento",
+    "object": "British Museum 1875,1211.172-211",
+    "maker": "Luigi Pignalosa, Strada Mercanti al Cerriglio 7, Napoli (iscrizione sull'asso di denari)",
+    "date": "seconda metà del XIX secolo (bollo del Regno d'Italia)",
+    "repository": "Wikimedia Commons",
+    "commonsLicense": "Public domain (PD-scan | PD-old-100-expired)",
+    "institutionClaim": "Il British Museum dichiara le proprie riproduzioni CC BY-NC-SA 4.0",
+    "projectDecision": "Usate come pubblico dominio per decisione del titolare del progetto (2026-11-29); vedi docs/CARD_SOURCES.md",
+    "files": {
+      "coins": {
+        "file": "bm-1875-1211-172-coins.jpg",
+        "sha1": "835e58579be3499076eee7f66cef7150e448701f",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1875,1211.172-211).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Print%2C_playing-card_%28BM_1875%2C1211.172-211%29.jpg"
+      },
+      "cups": {
+        "file": "bm-1875-1211-172-cups.jpg",
+        "sha1": "873dd0c0102f177f839590a1c0c9062e7c36ee00",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1875,1211.172-211_1).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Print%2C_playing-card_%28BM_1875%2C1211.172-211_1%29.jpg"
+      },
+      "swords": {
+        "file": "bm-1875-1211-172-swords.jpg",
+        "sha1": "f0767775bed1eeb2b82990398d3e9f457a8985b1",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1875,1211.172-211_2).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Print%2C_playing-card_%28BM_1875%2C1211.172-211_2%29.jpg"
+      },
+      "clubs": {
+        "file": "bm-1875-1211-172-clubs.jpg",
+        "sha1": "0aa49952f128bfdc078eb7b38f1fc8cd194be772",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1875,1211.172-211_3).jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Print%2C_playing-card_%28BM_1875%2C1211.172-211_3%29.jpg"
+      }
+    }
+  }
+}

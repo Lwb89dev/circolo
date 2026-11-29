@@ -1,0 +1,70 @@
+package io.github.lwb89dev.circolo.cards
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+private val decksDir = File(requireNotNull(System.getProperty("circolo.repoRoot")), "decks")
+
+private val manifests: List<DeckManifest> = decksDir.listFiles()!!
+    .filter { it.isDirectory }
+    .map { DeckManifest.parse(File(it, "manifest.json").readText()) }
+    .sortedBy { it.order }
+
+class DeckManifestTest {
+
+    @Test
+    fun `ci sono i sedici mazzi regionali e il mazzo francese`() {
+        assertEquals(
+            listOf(
+                "piemontesi", "milanesi", "genovesi", "toscane", "salisburghesi", "bergamasche", "bresciane",
+                "trentine", "trevisane", "triestine", "bolognesi", "piacentine", "romagnole", "napoletane",
+                "siciliane", "sarde", "francesi",
+            ),
+            manifests.map { it.id },
+        )
+    }
+
+    @Test
+    fun `ogni manifest e coerente`() {
+        manifests.forEach { assertEquals(it.id, emptyList<String>(), it.validate()) }
+    }
+
+    @Test
+    fun `i file dichiarati esistono`() {
+        manifests.forEach { manifest ->
+            val assets = manifest.assets ?: return@forEach
+            (assets.faces + listOfNotNull(assets.back)).forEach { name ->
+                listOf("cards", "thumbs").forEach { folder ->
+                    val file = File(decksDir, "${manifest.id}/$folder/$name.webp")
+                    assertTrue("manca $file", file.isFile && file.length() > 0)
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `matrice di compatibilita`() {
+        val byId = manifests.associateBy { it.id }
+        fun level(game: GameId, deck: String) = Compatibility.of(game, byId.getValue(deck)).level
+        assertEquals(CompatibilityLevel.AUTHENTIC, level(GameId.SCOPA, "napoletane"))
+        assertEquals(CompatibilityLevel.AUTHENTIC, level(GameId.BRISCOLA, "piemontesi"))
+        assertEquals(CompatibilityLevel.ADAPTED, level(GameId.SCOPA, "bresciane"))
+        assertEquals(CompatibilityLevel.ADAPTED, level(GameId.SCOPA, "francesi"))
+        assertEquals(CompatibilityLevel.UNVERIFIED, level(GameId.SCOPA, "salisburghesi"))
+        assertEquals(CompatibilityLevel.INCOMPATIBLE, level(GameId.BURRACO, "napoletane"))
+        assertEquals(CompatibilityLevel.AUTHENTIC, level(GameId.SCALA_QUARANTA, "francesi"))
+    }
+
+    @Test
+    fun `le composizioni hanno carte distinte dove previsto`() {
+        DeckCompositions.all.forEach { composition ->
+            val cards = composition.instantiate()
+            assertEquals(cards.size, cards.map { it.id }.toSet().size)
+        }
+        assertEquals(40, DeckCompositions.LATIN_40.faces.toSet().size)
+        assertEquals(108, DeckCompositions.FRENCH_DOUBLE_108.size)
+        assertEquals(4, DeckCompositions.FRENCH_DOUBLE_108.faces.count { it is CardFace.Joker })
+    }
+}

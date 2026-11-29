@@ -1,0 +1,61 @@
+{
+  "deck": "napoletane",
+  "source": "bm-1875-1211-172",
+  "size": { "width": 510, "height": 820 },
+  "thumbHeight": 256,
+  "insetPx": 3,
+  "repairBandPx": 56,
+  "quadOrder": "alto-sinistra, alto-destra, basso-destra, basso-sinistra, in pixel della scansione",
+  "cards": [
+    { "face": "coins_ace", "sheet": "coins", "quad": [[116,46],[624,63],[605,864],[96,853]] },
+    { "face": "coins_2", "sheet": "coins", "quad": [[653,0],[1158,12],[1110,815],[607,790]] },
+    { "face": "coins_3", "sheet": "coins", "quad": [[1113,5],[1618,8],[1612,812],[1108,810]], "repair": ["left"] },
+    { "face": "coins_4", "sheet": "coins", "quad": [[1628,8],[2142,17],[2125,826],[1615,810]] },
+    { "face": "coins_5", "sheet": "coins", "quad": [[320,797],[828,797],[835,1605],[322,1600]], "repair": ["top"], "repairBandPx": 82 },
+    { "face": "coins_6", "sheet": "coins", "quad": [[838,801],[1346,810],[1346,1610],[835,1610]] },
+    { "face": "coins_7", "sheet": "coins", "quad": [[1350,812],[1855,818],[1845,1615],[1340,1612]] },
+    { "face": "coins_jack", "sheet": "coins", "quad": [[109,1589],[619,1615],[577,2419],[65,2391]] },
+    { "face": "coins_knight", "sheet": "coins", "quad": [[619,1602],[1122,1619],[1093,2424],[583,2410]] },
+    { "face": "coins_king", "sheet": "coins", "quad": [[1122,1617],[1631,1615],[1610,2413],[1101,2428]], "repair": ["right"] },
+
+    { "face": "cups_ace", "sheet": "cups", "quad": [[119,35],[632,37],[632,840],[128,838]] },
+    { "face": "cups_2", "sheet": "cups", "quad": [[636,37],[1145,40],[1128,845],[630,842]] },
+    { "face": "cups_3", "sheet": "cups", "quad": [[1150,40],[1657,47],[1640,858],[1128,845]] },
+    { "face": "cups_4", "sheet": "cups", "quad": [[1660,52],[2173,68],[2150,870],[1638,858]] },
+    { "face": "cups_5", "sheet": "cups", "quad": [[376,835],[888,846],[855,1652],[343,1638]] },
+    { "face": "cups_6", "sheet": "cups", "quad": [[888,832],[1390,852],[1366,1648],[857,1648]] },
+    { "face": "cups_7", "sheet": "cups", "quad": [[1392,852],[1895,860],[1885,1668],[1368,1648]] },
+    { "face": "cups_jack", "sheet": "cups", "quad": [[354,1641],[863,1652],[852,2452],[343,2447]] },
+    { "face": "cups_knight", "sheet": "cups", "quad": [[863,1650],[1372,1652],[1365,2450],[854,2455]] },
+    { "face": "cups_king", "sheet": "cups", "quad": [[1378,1661],[1890,1675],[1872,2475],[1361,2466]] },
+
+    { "face": "swords_ace", "sheet": "swords", "quad": [[50,50],[552,55],[558,842],[52,843]] },
+    { "face": "swords_2", "sheet": "swords", "quad": [[556,42],[1060,40],[1070,832],[567,835]] },
+    { "face": "swords_3", "sheet": "swords", "quad": [[1064,46],[1570,52],[1572,845],[1070,842]] },
+    { "face": "swords_4", "sheet": "swords", "quad": [[1572,52],[2075,54],[2078,848],[1572,846]] },
+    { "face": "swords_5", "sheet": "swords", "quad": [[278,837],[780,832],[780,1628],[276,1625]] },
+    { "face": "swords_6", "sheet": "swords", "quad": [[782,832],[1285,848],[1268,1640],[775,1628]] },
+    { "face": "swords_7", "sheet": "swords", "quad": [[1288,848],[1795,850],[1785,1643],[1272,1640]] },
+    { "face": "swords_jack", "sheet": "swords", "quad": [[243,1637],[750,1635],[748,2429],[261,2433]] },
+    { "face": "swords_knight", "sheet": "swords", "quad": [[753,1632],[1256,1640],[1247,2433],[750,2427]] },
+    { "face": "swords_king", "sheet": "swords", "quad": [[1253,1643],[1760,1647],[1760,2438],[1253,2436]] },
+
+    { "face": "clubs_ace", "sheet": "clubs", "quad": [[52,72],[556,68],[560,858],[58,862]] },
+    { "face": "clubs_2", "sheet": "clubs", "quad": [[562,52],[1064,52],[1068,848],[562,848]] },
+    { "face": "clubs_3", "sheet": "clubs", "quad": [[1078,66],[1578,66],[1574,862],[1074,860]] },
+    { "face": "clubs_4", "sheet": "clubs", "quad": [[1585,56],[2082,72],[2064,868],[1562,856]] },
+    { "face": "clubs_5", "sheet": "clubs", "quad": [[388,858],[888,855],[866,1648],[364,1635]] },
+    { "face": "clubs_6", "sheet": "clubs", "quad": [[888,855],[1375,862],[1372,1648],[866,1650]] },
+    { "face": "clubs_7", "sheet": "clubs", "quad": [[1377,852],[1880,858],[1876,1648],[1374,1645]] },
+    { "face": "clubs_jack", "sheet": "clubs", "quad": [[381,1643],[883,1649],[868,2450],[363,2433]] },
+    { "face": "clubs_knight", "sheet": "clubs", "quad": [[886,1649],[1369,1649],[1366,2450],[868,2447]] },
+    { "face": "clubs_king", "sheet": "clubs", "quad": [[1372,1652],[1877,1652],[1872,2450],[1369,2447]] }
+  ],
+  "back": {
+    "sheet": "coins",
+    "quad": [[1595,1617],[2109,1608],[2117,2410],[1610,2413]],
+    "restore": [
+      { "note": "timbro d'inventario del British Museum, coperto con la porzione simmetrica (rotazione di 180 gradi)", "cx": 0.505, "cy": 0.905, "rx": 0.215, "ry": 0.105 }
+    ]
+  }
+}

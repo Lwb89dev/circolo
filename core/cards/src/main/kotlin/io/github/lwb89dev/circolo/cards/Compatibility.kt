@@ -52,6 +52,8 @@ object Compatibility {
             DeckCompatibility(CompatibilityLevel.AUTHENTIC, CompatibilityReason.NATIVE_FORTY, DeckCompositions.LATIN_40)
         DeckCompositions.FRENCH_40.id ->
             DeckCompatibility(CompatibilityLevel.AUTHENTIC, CompatibilityReason.NATIVE_FORTY, DeckCompositions.FRENCH_40)
+        DeckCompositions.LATIN_52.id ->
+            DeckCompatibility(CompatibilityLevel.ADAPTED, CompatibilityReason.SUBSET_OF_FIFTY_TWO, DeckCompositions.LATIN_40)
         // Si tolgono 8, 9 e 10: pagat lo indica come ripiego per la Scopa.
         DeckCompositions.FRENCH_52.id ->
             DeckCompatibility(CompatibilityLevel.ADAPTED, CompatibilityReason.SUBSET_OF_FIFTY_TWO, DeckCompositions.FRENCH_40)

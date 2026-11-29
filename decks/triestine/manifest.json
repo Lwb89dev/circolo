@@ -1,0 +1,40 @@
+{
+  "id": "triestine",
+  "name": "Triestine",
+  "family": "italian",
+  "order": 10,
+  "regions": [
+    "Venezia Giulia",
+    "Istria",
+    "Dalmazia"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 53,
+    "height": 98
+  },
+  "openQuestions": [
+    "Composizione da 40: le fonti riportano figure indicizzate 11, 12, 13; da confermare sugli originali.",
+    "Zone di diffusione da confermare.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

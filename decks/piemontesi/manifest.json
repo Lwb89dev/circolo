@@ -1,0 +1,46 @@
+{
+  "id": "piemontesi",
+  "name": "Piemontesi",
+  "family": "french",
+  "order": 1,
+  "regions": [
+    "Piemonte occidentale",
+    "Valle d'Aosta"
+  ],
+  "composition": "french-40",
+  "cardCounts": [
+    40,
+    36,
+    52
+  ],
+  "courtNames": [
+    "fante",
+    "donna",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 50,
+    "height": 83
+  },
+  "openQuestions": [
+    "Quali carte si tolgono nel mazzo da 40 piemontese (qui si assume asso–7 e tre figure).",
+    "Zone di diffusione da confermare.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "John McLeod (pagat.com), «Scopa»",
+      "url": "https://www.pagat.com/fishing/scopa.html",
+      "note": "Composizione da 40 carte e valore delle figure."
+    }
+  ]
+}

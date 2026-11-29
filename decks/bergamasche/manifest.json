@@ -1,0 +1,46 @@
+{
+  "id": "bergamasche",
+  "name": "Bergamasche",
+  "family": "italian",
+  "order": 6,
+  "regions": [
+    "Provincia di Bergamo"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 50,
+    "height": 94
+  },
+  "curiosities": [
+    {
+      "it": "Sull'asso di bastoni compare la parola «VINCERAI».",
+      "en": "The ace of clubs carries the word “VINCERAI” (“you will win”)."
+    },
+    {
+      "it": "Il quattro di spade, con una figura al centro, è chiamato «margì».",
+      "en": "The four of swords, with a figure in the middle, is called “margì”."
+    }
+  ],
+  "openQuestions": [
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "bresciane",
+  "name": "Bresciane",
+  "family": "italian",
+  "order": 7,
+  "regions": [
+    "Provincia di Brescia"
+  ],
+  "composition": "latin-52",
+  "cardCounts": [
+    52
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 43,
+    "height": 88
+  },
+  "history": {
+    "it": "Il mazzo esiste solo nella versione da 52 carte ed è usato per la cicera bigia.",
+    "en": "The pack only exists with 52 cards and is used to play cicera bigia."
+  },
+  "openQuestions": [
+    "Per i giochi da 40 carte si tolgono 8, 9 e 10: è un adattamento del progetto, non una prassi documentata.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

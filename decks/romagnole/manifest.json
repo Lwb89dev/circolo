@@ -1,0 +1,39 @@
+{
+  "id": "romagnole",
+  "name": "Romagnole",
+  "family": "spanish",
+  "order": 13,
+  "regions": [
+    "Romagna",
+    "San Marino",
+    "Ferrara"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 58,
+    "height": 88
+  },
+  "openQuestions": [
+    "Esiste un mazzo storico completo candidato (G. Murari, Bari, 1889; British Museum 1901,0110.5): da elaborare.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

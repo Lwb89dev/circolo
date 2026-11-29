@@ -1,0 +1,44 @@
+{
+  "id": "bolognesi",
+  "name": "Primiera bolognese",
+  "alternativeNames": [
+    "Bolognesi"
+  ],
+  "family": "italian",
+  "order": 11,
+  "regions": [
+    "Bologna e dintorni",
+    "Cento"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 49,
+    "height": 104
+  },
+  "history": {
+    "it": "Il nome «primiera» distingue questo mazzo da quello del tarocchino bolognese.",
+    "en": "The name “primiera” sets this pack apart from the Bolognese tarocchino."
+  },
+  "openQuestions": [
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}

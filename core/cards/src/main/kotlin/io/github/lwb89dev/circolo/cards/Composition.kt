@@ -25,6 +25,9 @@ object DeckCompositions {
     /** 40 carte a semi francesi: asso–7, fante, donna, re. */
     val FRENCH_40 = DeckComposition("french-40", suited(PIPS_TO_SEVEN + listOf(Rank.JACK, Rank.QUEEN, Rank.KING)))
 
+    /** 52 carte italiane (per esempio le Bresciane): asso–10, fante, cavallo, re. */
+    val LATIN_52 = DeckComposition("latin-52", suited(PIPS_TO_TEN + listOf(Rank.JACK, Rank.KNIGHT, Rank.KING)))
+
     /** 52 carte a semi francesi, senza matte. */
     val FRENCH_52 = DeckComposition("french-52", suited(PIPS_TO_TEN + listOf(Rank.JACK, Rank.QUEEN, Rank.KING)))
 
@@ -35,7 +38,7 @@ object DeckCompositions {
             listOf(CardFace.Joker(0), CardFace.Joker(1), CardFace.Joker(0), CardFace.Joker(1)),
     )
 
-    val all: List<DeckComposition> = listOf(LATIN_40, FRENCH_40, FRENCH_52, FRENCH_DOUBLE_108)
+    val all: List<DeckComposition> = listOf(LATIN_40, FRENCH_40, LATIN_52, FRENCH_52, FRENCH_DOUBLE_108)
 
     fun byId(id: String): DeckComposition =
         all.firstOrNull { it.id == id } ?: error("Composizione sconosciuta: $id")

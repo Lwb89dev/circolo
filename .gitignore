@@ -26,9 +26,5 @@ node_modules/
 tools/card-generator/output/
 tools/card-generator/.cache/
 
-# Immagini di riferimento scaricate per la ricerca: si rigenerano dallo script,
-# non si ridistribuiscono finché i diritti non sono confermati.
-tools/card-generator/references/files/
-
 # Sistema
 .DS_Store

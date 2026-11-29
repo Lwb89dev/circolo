@@ -1,0 +1,45 @@
+{
+  "id": "piacentine",
+  "name": "Piacentine",
+  "family": "spanish",
+  "order": 12,
+  "regions": [
+    "Emilia",
+    "Lombardia sud-orientale",
+    "Marche",
+    "Umbria",
+    "Lazio"
+  ],
+  "composition": "latin-40",
+  "cardCounts": [
+    40
+  ],
+  "courtNames": [
+    "fante",
+    "cavallo",
+    "re"
+  ],
+  "sizeMm": {
+    "width": 50,
+    "height": 94
+  },
+  "history": {
+    "it": "L'uso del disegno a Bologna comincia probabilmente a fine Seicento con il gioco spagnolo dell'ombre.",
+    "en": "In Bologna the pattern probably came into use in the late 17th century with the Spanish game of ombre."
+  },
+  "openQuestions": [
+    "Le scansioni su Wikimedia Commons riproducono mazzi commerciali moderni e non sono utilizzabili.",
+    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia, «Carte da gioco italiane»",
+      "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
+      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+    },
+    {
+      "title": "John McLeod (pagat.com), «Card games in Italy»",
+      "url": "https://www.pagat.com/national/italy.html"
+    }
+  ]
+}
