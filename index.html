@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eddb">
+  <meta name="description" content="Circolo 40 è un progetto Android open source dedicato ai giochi di carte della tradizione italiana, da giocare offline e senza account.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Circolo 40 · Le carte di casa">
+  <meta property="og:description" content="Sei giochi di carte, sedici mazzi regionali e il piacere di una partita senza fretta.">
+  <meta property="og:image" content="https://lwb89dev.github.io/circolo/assets/tavolo.webp">
+  <meta property="og:url" content="https://lwb89dev.github.io/circolo/">
+  <link rel="canonical" href="https://lwb89dev.github.io/circolo/">
+  <link rel="icon" type="image/png" href="assets/icona.png">
+  <link rel="stylesheet" href="stile.css">
+  <title>Circolo 40 · Le carte di casa</title>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+  <header class="testata" id="inizio">
+    <div class="pagina barra">
+      <a class="marchio" href="#inizio">
+        <img src="assets/icona.png" width="42" height="42" alt="">
+        <span>Circolo 40</span>
+      </a>
+      <nav aria-label="Menu principale">
+        <a href="#giochi">I giochi</a>
+        <a href="#progetto">Il progetto</a>
+        <a href="https://github.com/Lwb89dev/circolo">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <section class="apertura" aria-labelledby="titolo">
+      <div class="introduzione">
+        <p class="occhiello">Un circolo di carte per Android</p>
+        <h1 id="titolo">Le carte<br><em>di casa.</em></h1>
+        <p class="sommario">Un panno verde, un mazzo conosciuto a memoria e il piacere di una partita senza fretta. I giochi di carte della tradizione italiana, sul tuo Android.</p>
+        <a class="pulsante" href="#giochi">Scopri i giochi <span aria-hidden="true">↓</span></a>
+        <p class="stato">Progetto in sviluppo</p>
+      </div>
+      <figure class="foto">
+        <img src="assets/tavolo.webp" width="960" height="1440" fetchpriority="high" alt="Illustrazione di carte italiane e una tazzina da caffè su un tavolo di panno verde, nella luce del pomeriggio">
+      </figure>
+    </section>
+
+    <section class="pagina giochi" id="giochi" aria-labelledby="titolo-giochi">
+      <div class="intestazione">
+        <h2 id="titolo-giochi">Sei modi di<br><em>stare al tavolo.</em></h2>
+        <p>Dalle prese della Scopa alle sequenze del Burraco. Il progetto prevede sei giochi, ciascuno con le sue regole, un tutorial interattivo e avversari che giocano offline.</p>
+      </div>
+      <ul class="elenco-giochi">
+        <li><p class="occhiello">Prese a somma</p><h3>Scopa</h3><p>Raccogli le carte sul tavolo, cerca il settebello e gioca per la primiera.</p></li>
+        <li><p class="occhiello">Prese con briscola</p><h3>Briscola</h3><p>Metti al sicuro assi e tre. Anche una briscola piccola può cambiare una presa.</p></li>
+        <li><p class="occhiello">Combinazioni</p><h3>Scala Quaranta</h3><p>Componi scale e gruppi di carte, apri a quaranta punti e prova a chiudere per primo.</p></li>
+        <li><p class="occhiello">Prese a coppie</p><h3>Tressette</h3><p>Rispondi al seme e impara a giocare con il tuo compagno. Il tre è la carta più alta.</p></li>
+        <li><p class="occhiello">Pesca e rischio</p><h3>Sette e Mezzo</h3><p>Chiedi carta o stai. Avvicinati a sette e mezzo senza superarlo, anche quando sei di banco.</p></li>
+        <li><p class="occhiello">Combinazioni a coppie</p><h3>Burraco</h3><p>Allunga le sequenze, gestisci le pinelle e gioca per conquistare il pozzetto.</p></li>
+      </ul>
+    </section>
+
+    <section class="progetto" id="progetto" aria-labelledby="titolo-progetto">
+      <div class="pagina principi">
+        <h2 id="titolo-progetto">Il progetto</h2>
+        <dl>
+          <div><dt>Una collezione regionale</dt><dd>Sedici mazzi da scoprire, dalle Piacentine alle Salisburghesi, con una galleria dedicata a semi, figure e provenienza.</dd></div>
+          <div><dt>Partite anche senza rete</dt><dd>Il gioco in solitaria è pensato per funzionare senza account, pubblicità o telemetria.</dd></div>
+          <div><dt>Tavoli privati su Nostr</dt><dd>Il multiplayer è previsto su relay configurabili, con inviti privati e un’identità Nostr opzionale.</dd></div>
+        </dl>
+        <a class="collegamento" href="https://github.com/Lwb89dev/circolo">Segui Circolo 40 su GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pagina piede">
+    <a class="marchio" href="#inizio">
+      <img src="assets/icona.png" width="32" height="32" alt="">
+      <span>Circolo 40</span>
+    </a>
+    <small>Un progetto Android open source.</small>
+  </footer>
+</body>
+</html>
