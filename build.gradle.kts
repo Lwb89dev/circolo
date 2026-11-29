@@ -1,0 +1,12 @@
+// La configurazione condivisa vive in build-logic/ (convention plugin "circolo.*").
+tasks.register("engineTest") {
+    group = "verification"
+    description = "Esegue i test dei moduli Kotlin puri (motore, regole, IA), senza Android."
+    dependsOn(
+        ":core:cards:test",
+        ":core:engine:test",
+        ":core:ai:test",
+        ":games:scopa:engine:test",
+        ":games:scopa:ai:test",
+    )
+}

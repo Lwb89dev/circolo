@@ -1,0 +1,34 @@
+# Build
+.gradle/
+build/
+*.apk
+*.aab
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Configurazione locale e segreti (mai nel repository)
+local.properties
+*.jks
+*.keystore
+keystore.properties
+*.nsec
+.env
+
+# Node (tools/card-generator)
+node_modules/
+tools/card-generator/output/
+tools/card-generator/.cache/
+
+# Immagini di riferimento scaricate per la ricerca: si rigenerano dallo script,
+# non si ridistribuiscono finché i diritti non sono confermati.
+tools/card-generator/references/files/
+
+# Sistema
+.DS_Store
