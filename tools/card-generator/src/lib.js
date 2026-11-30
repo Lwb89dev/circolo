@@ -226,4 +226,15 @@ export function removeStamp(pixels, width, height, region) {
   }
 }
 
+/** Dipinge di bianco ciò che sta fuori da un rettangolo con angoli di raggio [radius]. */
+export function whiteCorners(pixels, width, height, radius) {
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const dx = Math.max(radius - (x + 0.5), x + 0.5 - (width - radius), 0);
+      const dy = Math.max(radius - (y + 0.5), y + 0.5 - (height - radius), 0);
+      if (dx > 0 && dy > 0 && Math.hypot(dx, dy) > radius) pixels.fill(255, (y * width + x) * 3, (y * width + x) * 3 + 3);
+    }
+  }
+}
+
 export const image = (pixels, width, height) => sharp(pixels, { raw: { width, height, channels: 3 } });

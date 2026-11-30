@@ -1,0 +1,563 @@
+{
+ "deck": "francesi",
+ "source": "commons-fomin-english-cc0",
+ "kind": "svg",
+ "size": {
+  "width": 520,
+  "height": 781
+ },
+ "thumbHeight": 256,
+ "cards": [
+  {
+   "face": "swords_ace",
+   "file": "sheet",
+   "rect": [
+    40.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_2",
+   "file": "sheet",
+   "rect": [
+    430.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_3",
+   "file": "sheet",
+   "rect": [
+    820.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_4",
+   "file": "sheet",
+   "rect": [
+    1210.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_5",
+   "file": "sheet",
+   "rect": [
+    1600.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_6",
+   "file": "sheet",
+   "rect": [
+    1990.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_7",
+   "file": "sheet",
+   "rect": [
+    2380.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_8",
+   "file": "sheet",
+   "rect": [
+    2770.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_9",
+   "file": "sheet",
+   "rect": [
+    3160.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_10",
+   "file": "sheet",
+   "rect": [
+    3550.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_jack",
+   "file": "sheet",
+   "rect": [
+    3940.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_queen",
+   "file": "sheet",
+   "rect": [
+    4330.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "swords_king",
+   "file": "sheet",
+   "rect": [
+    4720.0,
+    30.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_ace",
+   "file": "sheet",
+   "rect": [
+    40.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_2",
+   "file": "sheet",
+   "rect": [
+    430.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_3",
+   "file": "sheet",
+   "rect": [
+    820.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_4",
+   "file": "sheet",
+   "rect": [
+    1210.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_5",
+   "file": "sheet",
+   "rect": [
+    1600.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_6",
+   "file": "sheet",
+   "rect": [
+    1990.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_7",
+   "file": "sheet",
+   "rect": [
+    2380.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_8",
+   "file": "sheet",
+   "rect": [
+    2770.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_9",
+   "file": "sheet",
+   "rect": [
+    3160.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_10",
+   "file": "sheet",
+   "rect": [
+    3550.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_jack",
+   "file": "sheet",
+   "rect": [
+    3940.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_queen",
+   "file": "sheet",
+   "rect": [
+    4330.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "cups_king",
+   "file": "sheet",
+   "rect": [
+    4720.0,
+    600.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_ace",
+   "file": "sheet",
+   "rect": [
+    40.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_2",
+   "file": "sheet",
+   "rect": [
+    430.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_3",
+   "file": "sheet",
+   "rect": [
+    820.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_4",
+   "file": "sheet",
+   "rect": [
+    1210.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_5",
+   "file": "sheet",
+   "rect": [
+    1600.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_6",
+   "file": "sheet",
+   "rect": [
+    1990.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_7",
+   "file": "sheet",
+   "rect": [
+    2380.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_8",
+   "file": "sheet",
+   "rect": [
+    2770.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_9",
+   "file": "sheet",
+   "rect": [
+    3160.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_10",
+   "file": "sheet",
+   "rect": [
+    3550.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_jack",
+   "file": "sheet",
+   "rect": [
+    3940.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_queen",
+   "file": "sheet",
+   "rect": [
+    4330.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "coins_king",
+   "file": "sheet",
+   "rect": [
+    4720.0,
+    1170.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_ace",
+   "file": "sheet",
+   "rect": [
+    40.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_2",
+   "file": "sheet",
+   "rect": [
+    430.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_3",
+   "file": "sheet",
+   "rect": [
+    820.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_4",
+   "file": "sheet",
+   "rect": [
+    1210.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_5",
+   "file": "sheet",
+   "rect": [
+    1600.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_6",
+   "file": "sheet",
+   "rect": [
+    1990.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_7",
+   "file": "sheet",
+   "rect": [
+    2380.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_8",
+   "file": "sheet",
+   "rect": [
+    2770.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_9",
+   "file": "sheet",
+   "rect": [
+    3160.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_10",
+   "file": "sheet",
+   "rect": [
+    3550.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_jack",
+   "file": "sheet",
+   "rect": [
+    3940.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_queen",
+   "file": "sheet",
+   "rect": [
+    4330.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "clubs_king",
+   "file": "sheet",
+   "rect": [
+    4720.0,
+    1740.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "joker_0",
+   "file": "sheet",
+   "rect": [
+    430.0,
+    2310.0,
+    359,
+    539
+   ]
+  },
+  {
+   "face": "joker_1",
+   "file": "sheet",
+   "rect": [
+    820.0,
+    2310.0,
+    359,
+    539
+   ]
+  }
+ ],
+ "back": {
+  "face": "back",
+  "file": "sheet",
+  "rect": [
+   1990.0,
+   2310.0,
+   359,
+   539
+  ]
+ },
+ "cornerRadius": 31
+}

@@ -14,13 +14,93 @@
     "re"
   ],
   "openQuestions": [
-    "Serve a Scala Quaranta e Burraco, non ancora implementati.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    "Nel mazzo ci sono due jolly, uno in bianco e nero e uno a colori."
   ],
   "sources": [
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "«English pattern playing cards deck PLUS CC0» (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:English_pattern_playing_cards_deck_PLUS_CC0.svg"
     }
-  ]
+  ],
+  "history": {
+    "it": "Il disegno «inglese», il più diffuso al mondo per le carte a semi francesi, con le figure a due teste. È quello con cui in Italia si giocano comunemente Scala Quaranta e Burraco.",
+    "en": "The “English” pattern, the most widespread French-suited design in the world, with double-headed court cards. It is the one commonly used in Italy for Scala Quaranta and Burraco."
+  },
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "it": "Dmitry Fomin; composizione e jolly di Loren Osborn",
+      "en": "Dmitry Fomin; sheet and jokers by Loren Osborn"
+    },
+    "date": "2024",
+    "license": "CC0 1.0 (pubblico dominio)",
+    "licenseNote": {
+      "it": "Dedicato al pubblico dominio dagli autori.",
+      "en": "Dedicated to the public domain by its authors."
+    },
+    "widthPx": 520,
+    "heightPx": 781,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_8",
+      "coins_9",
+      "coins_10",
+      "coins_jack",
+      "coins_queen",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_8",
+      "cups_9",
+      "cups_10",
+      "cups_jack",
+      "cups_queen",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_8",
+      "swords_9",
+      "swords_10",
+      "swords_jack",
+      "swords_queen",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_8",
+      "clubs_9",
+      "clubs_10",
+      "clubs_jack",
+      "clubs_queen",
+      "clubs_king",
+      "joker_0",
+      "joker_1"
+    ],
+    "back": "back"
+  }
 }

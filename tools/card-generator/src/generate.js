@@ -9,7 +9,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   REPO_DIR, TOOL_DIR, argument, digest, image, loadRecipe, loadSheet, readJson, removeStamp, renderSvg, repairBand,
-  restoreBySymmetry, svgSize, warp,
+  restoreBySymmetry, svgSize, warp, whiteCorners,
 } from "./lib.js";
 import sharp from "sharp";
 
@@ -49,7 +49,7 @@ async function fromSvg(spec) {
   const full = rendered.get(key);
   const left = Math.round(x * scale);
   const top = Math.round(y * scale);
-  return sharp(full.data, { raw: { width: full.width, height: full.height, channels: full.channels }, limitInputPixels: false })
+  const pixels = await sharp(full.data, { raw: { width: full.width, height: full.height, channels: full.channels }, limitInputPixels: false })
     .extract({
       left,
       top,
@@ -60,6 +60,9 @@ async function fromSvg(spec) {
     .removeAlpha()
     .raw()
     .toBuffer();
+  // Fuori dagli angoli arrotondati si vedrebbe il fondo del foglio.
+  if (spec.cornerRadius ?? recipe.cornerRadius) whiteCorners(pixels, width, height, (spec.cornerRadius ?? recipe.cornerRadius) * scale);
+  return pixels;
 }
 
 async function fromScan(spec) {
