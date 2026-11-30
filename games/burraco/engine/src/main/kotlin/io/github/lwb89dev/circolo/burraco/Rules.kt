@@ -155,16 +155,18 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
 
     private fun attach(state: BurracoState, action: BurracoAction.Attach): Outcome<BurracoState, BurracoEvent> {
         val seat = action.seat
-        val card = state.hands[seat].firstOrNull { it.id == action.card }
-            ?: return reject(BurracoViolations.CARD_NOT_IN_HAND)
+        val hand = state.hands[seat].associateBy { it.id }
+        if (action.cards.toSet().size != action.cards.size) return reject(BurracoViolations.CANNOT_ATTACH)
+        if (action.cards.any { it !in hand }) return reject(BurracoViolations.CARD_NOT_IN_HAND)
         val meld = state.melds.firstOrNull { it.id == action.meld && it.side == state.config.side(seat) }
             ?: return reject(BurracoViolations.CANNOT_ATTACH)
-        val extended = Melds.attach(meld, card) ?: return reject(BurracoViolations.CANNOT_ATTACH)
-        val next = remove(state, seat, listOf(card.id)).copy(
+        val cards = action.cards.map { hand.getValue(it) }
+        val extended = Melds.attachAll(meld, cards) ?: return reject(BurracoViolations.CANNOT_ATTACH)
+        val next = remove(state, seat, action.cards).copy(
             melds = state.melds.map { if (it.id == meld.id) extended else it },
             meldedThisTurn = true,
         )
-        return afterMeld(next, seat, listOf(BurracoEvent.Attached(seat, extended, card)))
+        return afterMeld(next, seat, listOf(BurracoEvent.Attached(seat, extended, cards)))
     }
 
     /**
@@ -290,7 +292,7 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
         val actions = ArrayList<BurracoAction>()
         MeldFinder.candidates(hand).forEach { meld -> actions.add(BurracoAction.Lay(seat, meld.cards.map { it.id })) }
         for (meld in state.melds.filter { it.side == state.config.side(seat) }) {
-            distinct.forEach { actions.add(BurracoAction.Attach(seat, meld.id, it.id)) }
+            distinct.forEach { actions.add(BurracoAction.Attach(seat, meld.id, listOf(it.id))) }
         }
         distinct.forEach { actions.add(BurracoAction.Discard(seat, it.id)) }
         return actions

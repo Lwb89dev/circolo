@@ -132,6 +132,17 @@ class BurracoMeldTest {
     }
 
     @Test
+    fun `più carte insieme, anche con la matta che copre un buco`() {
+        val low = meld(*run(3, 5).toTypedArray())
+        assertEquals("3 4 5 *J 7", Melds.attachAll(low, listOf(c(Rank.SEVEN, S), joker())).show())
+        assertEquals("3 4 5 6 7", Melds.attachAll(low, listOf(c(Rank.SEVEN, S), c(Rank.SIX, S))).show())
+        assertNull(Melds.attachAll(low, listOf(c(Rank.EIGHT, S), joker())))
+        assertNull(Melds.attachAll(low, listOf(joker(), joker(1))))
+        val high = meld(*run(9, 11).toTypedArray())
+        assertEquals("9 10 jack *J king ace", Melds.attachAll(high, listOf(c(Rank.KING, S), joker(), c(Rank.ACE, S))).show())
+    }
+
+    @Test
     fun `esempio dell'articolo 10, la pinella naturale diventa matta e poi torna`() {
         val start = meld(*run(2, 6).toTypedArray())
         val moved = Melds.attach(start, c(Rank.EIGHT, S))
@@ -278,9 +289,9 @@ class BurracoRulesTest {
             melds = listOf(burraco),
             turn = 2,
         )
-        val after = state.act(BurracoAction.Attach(2, 1, ten.id))
+        val after = state.act(BurracoAction.Attach(2, 1, listOf(ten.id)))
         assertEquals(8, after.melds.single().cards.size)
-        assertEquals(BurracoViolations.CANNOT_ATTACH, after.copy(turn = 3).rejected(BurracoAction.Attach(3, 1, c(Rank.ACE, H).id)))
+        assertEquals(BurracoViolations.CANNOT_ATTACH, after.copy(turn = 3).rejected(BurracoAction.Attach(3, 1, listOf(c(Rank.ACE, H).id))))
     }
 
     @Test

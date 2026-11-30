@@ -25,6 +25,7 @@ Se il monte è di una sola carta, **quella carta** non si può riscartare subito
 
 - **Combinazioni:** almeno 3 carte dello stesso valore (non il 2), al massimo 8 naturali più una matta.
 - **Sequenze:** almeno 3 carte dello stesso seme in ordine, al massimo 13 naturali più una matta. L'asso sta sotto il 2 o sopra il re.
+- Si possono legare più carte insieme: una matta calata con la carta oltre un buco lo riempie (es. jolly e 7 sopra 3‑4‑5).
 - **Matte:** jolly e 2 (pinelle). **Una sola** per gioco. La pinella dello stesso seme, al posto del 2, vale come naturale e lascia posto a un'altra matta.
 - In una sequenza la matta riempie il buco; se non c'è buco va in basso, o in alto se in basso c'è l'asso.
 - La matta collocata resta lì: si sposta solo quando arriva la carta che sostituisce (e allora va in basso, o in alto). La pinella naturale può diventare matta se serve a legare una carta oltre un buco (es. 2‑3‑4‑5‑6 più 8).

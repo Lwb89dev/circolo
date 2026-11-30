@@ -144,14 +144,14 @@ internal class Player(
         val actions = ArrayList<BurracoAction>()
         MeldFinder.candidates(hand).forEach { meld -> actions.add(BurracoAction.Lay(seat, meld.cards.map { it.id })) }
         for (meld in own) {
-            hand.distinctBy { it.face }.forEach { actions.add(BurracoAction.Attach(seat, meld.id, it.id)) }
+            hand.distinctBy { it.face }.forEach { actions.add(BurracoAction.Attach(seat, meld.id, listOf(it.id))) }
         }
         return actions.filter(::legal)
     }
 
     private fun used(action: BurracoAction): List<Card> = when (action) {
         is BurracoAction.Lay -> hand.filter { it.id in action.cards }
-        is BurracoAction.Attach -> hand.filter { it.id == action.card }
+        is BurracoAction.Attach -> hand.filter { it.id in action.cards }
         else -> emptyList()
     }
 

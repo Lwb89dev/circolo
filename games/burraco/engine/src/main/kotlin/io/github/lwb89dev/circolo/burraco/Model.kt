@@ -175,9 +175,10 @@ sealed interface BurracoAction {
     @SerialName("lay")
     data class Lay(val seat: Int, val cards: List<CardId>) : BurracoAction
 
+    /** Lega una o più carte insieme a un gioco della propria coppia. */
     @Serializable
     @SerialName("attach")
-    data class Attach(val seat: Int, val meld: Int, val card: CardId) : BurracoAction
+    data class Attach(val seat: Int, val meld: Int, val cards: List<CardId>) : BurracoAction
 
     @Serializable
     @SerialName("discard")
@@ -193,7 +194,7 @@ sealed interface BurracoEvent {
 
     data class Laid(val seat: Int, val meld: Meld) : BurracoEvent
 
-    data class Attached(val seat: Int, val meld: Meld, val card: Card) : BurracoEvent
+    data class Attached(val seat: Int, val meld: Meld, val cards: List<Card>) : BurracoEvent
 
     data class TookPozzetto(val seat: Int, val direct: Boolean) : BurracoEvent
 

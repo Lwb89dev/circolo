@@ -128,6 +128,48 @@ object Melds {
         MeldKind.SEQUENCE -> attachToSequence(meld, card)
     }
 
+    /**
+     * Il gioco con tutte le [cards] legate insieme, o `null`. Una matta calata
+     * insieme a una carta oltre un buco lo riempie (es. jolly e 7 sopra 3-4-5).
+     */
+    fun attachAll(meld: Meld, cards: List<Card>): Meld? {
+        if (cards.isEmpty()) return null
+        // Una alla volta, in qualsiasi ordine riesca: prima le naturali.
+        var grown = meld
+        val pending = cards.sortedBy(::isWild).toMutableList()
+        while (pending.isNotEmpty()) {
+            val next = pending.firstOrNull { attach(grown, it) != null } ?: break
+            grown = attach(grown, next)!!
+            pending.remove(next)
+        }
+        return if (pending.isEmpty()) grown else bridge(meld, cards)
+    }
+
+    /** La matta nuova copre l'unico buco tra il gioco e le nuove naturali. */
+    private fun bridge(meld: Meld, cards: List<Card>): Meld? {
+        if (meld.kind != MeldKind.SEQUENCE || meld.wild != null) return null
+        val suit = meld.suit!!
+        val naturals = meld.cards.indices.associate { (meld.low + it) to meld.cards[it] }
+        for (wild in cards.filter(::isWild)) {
+            val placed = HashMap(naturals)
+            val fits = (cards - wild).all { card ->
+                if (card.suit != suit) return@all false
+                val at = when {
+                    card.rank != Rank.ACE -> position(card.rank!!)
+                    placed.values.any { it.rank == Rank.ACE } -> return@all false
+                    ACE_HIGH - 2 in placed || ACE_HIGH - 1 in placed -> ACE_HIGH
+                    else -> ACE_LOW
+                }
+                placed.put(at, card) == null
+            }
+            if (!fits) continue
+            val low = placed.keys.min()
+            val gap = (low..placed.keys.max()).filter { it !in placed }
+            if (gap.size == 1) return build(placed, gap.single() to wild, suit, meld.id, meld.side)
+        }
+        return null
+    }
+
     private fun attachToSet(meld: Meld, card: Card): Meld? {
         val naturals = meld.cards.filterIndexed { i, _ -> i != meld.wild }
         val wild = meld.wild?.let { meld.cards[it] }
