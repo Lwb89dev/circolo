@@ -43,18 +43,55 @@ Nessun ritocco di colore. La risoluzione è quella nativa della scansione (510 �
 
 Tavole per la revisione: [`art/napoletane-tavola.jpg`](art/napoletane-tavola.jpg) (tutte le carte) e [`art/napoletane-confronto.jpg`](art/napoletane-confronto.jpg) (sopra la scansione, sotto il risultato).
 
-## Piacentine — mancanti
+## Piacentine — incluse (in attesa di approvazione)
 
-Non è stata trovata una scansione storica completa con provenienza verificabile. Su Commons ci sono scansioni e ricalchi di mazzi **Modiano e Armanino** moderni: esclusi. Opzioni, in ordine di preferenza:
+| | |
+|---|---|
+| Oggetto | «Jeu de cartes italien», legno colorato a mano, 91 × 49 mm — Bibliothèque nationale de France, btv1b10509171v |
+| Fabbricante | Giovanni Capelli, Piacenza (iscrizioni su re di coppe e re di bastoni) |
+| Datazione | circa 1800 secondo il catalogo |
+| File | Wikimedia Commons (da Gallica), miniature a 960 px |
+| Diritti | opera in pubblico dominio; Commons: pubblico dominio. **Gallica** permette il riuso non commerciale gratuito e chiede un compenso per quello commerciale |
+| Interventi | raddrizzamento; i **timbri rossi della biblioteca sono stati rimossi** ricostruendo il disegno dalla parte speculare della stessa riga |
 
-1. scansione propria di un mazzo d'epoca (disegno anteriore al 1950, a figure intere);
-2. ricerca nelle collezioni digitali (collezione Cary della Beinecke Library, musei italiani, Gallica — controllando le condizioni di riuso);
-3. produzione con ImageGen a partire da un riferimento storico: brief in [`art/BRIEF_PIACENTINE.md`](art/BRIEF_PIACENTINE.md).
+Il dorso fotografato col mazzo riporta «Milano» e potrebbe non essere nato insieme alle facce. Tavole: [`art/piacentine-tavola.jpg`](art/piacentine-tavola.jpg), [`art/piacentine-confronto.jpg`](art/piacentine-confronto.jpg).
 
-## Candidati trovati ma non ancora elaborati
+## Romagnole — incluse (in attesa di approvazione)
 
-- **Romagnole:** British Museum 1901,0110.5 (1-40), mazzo completo con l'astuccio originale «Guglielmo Murari, Bari — N. 32 Romagnolo» (1889). Stesso regime di diritti delle napoletane.
-- British Museum 1901,0110.6 (39 carte su 40, «Antica fab. ex Canali»): modello da identificare; manca il re di coppe.
+| | |
+|---|---|
+| Oggetto | «N° 32 Romagnolo», litografia colorata a mano — British Museum 1901,0110.5 |
+| Fabbricante | Guglielmo Murari, Bari, 1889 |
+| File | Wikimedia Commons, due tavole |
+| Diritti | stesso regime delle napoletane (Commons: pubblico dominio; il British Museum rivendica CC BY-NC-SA 4.0) |
+
+Carte piccole (360 × 594 px, la risoluzione della scansione), nessun dorso; l'esemplare ha proporzioni diverse dalla taglia comunemente indicata. Tavole: [`art/romagnole-tavola.jpg`](art/romagnole-tavola.jpg), [`art/romagnole-confronto.jpg`](art/romagnole-confronto.jpg).
+
+## Bresciane — incluse (in attesa di approvazione)
+
+| | |
+|---|---|
+| Oggetto | Ridisegno vettoriale del mazzo bresciano da 52 carte |
+| Autore | ZZandro, 2020 |
+| File | Wikimedia Commons, 52 SVG |
+| Diritti | **CC BY-SA 4.0**: attribuzione obbligatoria (è nella scheda del mazzo nell'app e in `THIRD_PARTY_NOTICES.md`); le immagini, anche convertite, restano CC BY-SA 4.0 |
+
+È un disegno moderno su schema tradizionale, non una riproduzione storica. Alcune carte portano la firma del ridisegnatore. Tavola: [`art/bresciane-tavola.jpg`](art/bresciane-tavola.jpg).
+
+## Francesi — incluse (in attesa di approvazione)
+
+| | |
+|---|---|
+| Oggetto | Disegno inglese: 52 carte, 2 jolly, dorso |
+| Autori | Dmitry Fomin (carte), Loren Osborn (foglio, jolly e dorso), 2024 |
+| File | Wikimedia Commons, «English pattern playing cards deck PLUS CC0.svg» |
+| Diritti | CC0 1.0 |
+
+Servono a Scala Quaranta e Burraco (due mazzi, 108 carte). Tavola: [`art/francesi-tavola.jpg`](art/francesi-tavola.jpg).
+
+## Cercati e non trovati
+
+Per Bergamasche, Bolognesi, Trevisane, Genovesi, Milanesi, Piemontesi, Toscane, Siciliane, Sarde, Trentine, Triestine e Salisburghesi non c'è ancora una fonte completa con riuso consentito: i materiali trovati sono mazzi commerciali moderni, serie incomplete (le bolognesi, 38 carte su 40) o immagini troppo piccole. La scheda c'è, le immagini no.
 
 ## Esclusi, con motivo
 

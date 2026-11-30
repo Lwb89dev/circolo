@@ -6,12 +6,13 @@
 app                      navigazione, dipendenze, schermate di raccordo
 core/cards      (JVM)    carte logiche, composizioni, manifest, compatibilità
 core/engine     (JVM)    regole come macchina a stati, partita, mazziere, invarianti
-core/ai         (JVM)    difficoltà, budget, IS-MCTS generico
+core/ai         (JVM)    difficoltà, budget, IS-MCTS e Monte Carlo determinizzato generici
 core/design     (And.)   tema, font, tavoli, carta, immagini dei mazzi (asset)
 core/persistence(And.)   Room, DataStore, esportazione
-games/scopa/engine (JVM) regole della Scopa
-games/scopa/ai     (JVM) cinque avversari
-games/scopa/ui     (And.) tavolo, tutorial, impostazioni di partita
+core/table      (And.)   tavolo comune: ViewModel di partita, cornice, mano, impostazioni
+games/<gioco>/engine (JVM) regole: scopa, briscola, tressette, setteemezzo, scala40, burraco
+games/<gioco>/ai     (JVM) avversari
+games/<gioco>/ui     (And.) tavolo, impostazioni di partita, regole (la Scopa anche il tutorial)
 features/{home,onboarding,collection,statistics,settings}
 tools/ai-benchmark (JVM) simulazioni senza interfaccia
 tools/card-generator     Node: asset delle carte (solo in sviluppo)
@@ -24,14 +25,14 @@ Dipendenze, in una direzione sola:
 ```
 cards ← engine ← ai
           ↑       ↑
-     scopa/engine ← scopa/ai ← scopa/ui ← app
-                                  ↑
-                       design, persistence
+   <gioco>/engine ← <gioco>/ai ← <gioco>/ui ← app
+                                    ↑
+                 core/table ← design, persistence
 ```
 
 I moduli `(JVM)` non dipendono da Android: il motore, le regole e l'IA si possono portare su desktop.
 
-I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr`, `core/multiplayer`, `core/testing`, gli altri giochi, `multiplayer-lobby`, `profile`) verranno creati quando avranno un contenuto: nel repository non ci sono moduli vuoti.
+I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr`, `core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) verranno creati quando avranno un contenuto: nel repository non ci sono moduli vuoti.
 
 ## Motore
 
@@ -59,7 +60,8 @@ I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr
 ## Interfaccia
 
 - Compose; navigazione con rotte tipizzate; dipendenze costruite a mano in `AppContainer`.
-- `ScopaTableViewModel` esegue le mosse in una sola coroutine alla volta; l'IA gira su `Dispatchers.Default`, si annulla con la coroutine e ha un tetto di tempo.
+- `core/table` conduce le partite di tutti i giochi tranne la Scopa (che ha ancora il proprio ViewModel: da migrare). Un gioco fornisce un `TableGame` (regole, salvataggio, avversari, esito) e la propria schermata; `app/GameCatalog.kt` li elenca con un `GameEntry` ciascuno.
+- `TableViewModel` (e `ScopaTableViewModel`) esegue le mosse in una sola coroutine alla volta; l'IA gira su `Dispatchers.Default`, si annulla con la coroutine e ha un tetto di tempo.
 - Disposizione verticale e orizzontale distinte; le carte non sono mai tagliate né deformate.
 - Immagini caricate fuori dal thread principale, in una cache LRU limitata (al massimo 80 MB).
 
@@ -71,8 +73,8 @@ Il manifest Android **non dichiara il permesso `INTERNET`**. L'unico permesso pr
 
 1. `games/<gioco>/engine`: stato, azioni, osservazione, `GameRules`, test (anche property-based) e documento in `docs/rules/`.
 2. `games/<gioco>/ai`: agenti che ricevono solo l'osservazione; confronto nel benchmark.
-3. `games/<gioco>/ui`: tavolo e tutorial specifici.
-4. `app`: rotte e scheda in home. `core/*` non va modificato.
+3. `games/<gioco>/ui`: `TableGame`, sottoclasse di `TableViewModel`, schermate e testi (ogni modulo ha il suo `resourcePrefix`).
+4. `app`: un `GameEntry` nel catalogo. `core/*` di norma non va modificato.
 
 ## Scelte di versione
 

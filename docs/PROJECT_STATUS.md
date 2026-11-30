@@ -6,57 +6,62 @@ Legenda: ✅ fatto e verificato · ◐ parziale · ✗ non iniziato.
 
 ## Giochi
 
-| Gioco | Motore | IA | Tavolo | Tutorial |
+| Gioco | Motore | IA | Tavolo | Tutorial guidato |
 |---|---|---|---|---|
-| Scopa | ✅ | ✅ 5 livelli | ✅ | ✅ |
-| Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco | ✗ | ✗ | ✗ | ✗ |
+| Scopa (2 o 4 a coppie) | ✅ | ✅ 5 livelli | ✅ | ✅ |
+| Briscola (2 o 4 a coppie) | ✅ | ✅ 5 livelli | ✅ | ✗ (regole scritte) |
+| Tressette (2 o 4 a coppie) | ✅ | ✅ 5 livelli | ✅ | ✗ (regole scritte) |
+| Sette e Mezzo (2–6, senza puntate) | ✅ | ◐ 5 livelli; il Campione non si distingue dal Maestro | ✅ | ✗ (regole scritte) |
+| Scala Quaranta (2–4) | ✅ | ◐ 3 livelli | ✅ | ✗ (regole scritte) |
+| Burraco (2 o 4 a coppie) | ✅ | ◐ 4 livelli | ✅ | ✗ (regole scritte) |
+
+Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradini sono piccoli (intorno al 52–55%): è scritto lì.
 
 ## Funzioni
 
 | Funzione | Stato | Note |
 |---|---|---|
-| Motore universale, replay, invarianti | ✅ | provato con un solo gioco: alcune astrazioni (prese, combinazioni, matte) nasceranno con i giochi che le usano |
-| Salvataggio e ripristino | ✅ | verificato chiudendo il processo anche sulla build di release |
-| Statistiche | ✅ per la Scopa | solo contro il computer |
+| Motore universale, replay, invarianti | ✅ | provato con sei giochi |
+| Salvataggio e ripristino | ✅ | una partita in sospeso per gioco |
+| Statistiche | ✅ | per ogni gioco, solo contro il computer |
 | Esportazione/importazione JSON | ✅ | provata nei test, non a mano sul dispositivo |
 | Onboarding | ✅ | |
-| Tutorial a scenari e partita a carte scoperte | ✅ | niente scenario sul conteggio finale di una smazzata intera |
-| Consiglio spiegato | ✅ | |
-| Collezione dei mazzi | ◐ | 17 schede, immagini per 1; niente astucci |
+| Tutorial | ◐ | scenari e carte scoperte per la Scopa; negli altri giochi solo la partita a carte scoperte e le regole |
+| Consiglio | ✅ | |
+| Collezione dei mazzi | ◐ | 17 schede, immagini per 5; niente astucci |
 | Impostazioni | ◐ | mancano audio e vibrazione |
 | Ambientazioni del tavolo | ✅ 4 | il Caffè andrebbe migliorato |
-| Italiano e inglese | ✅ | alcune note nei manifest sono solo in italiano |
+| Italiano e inglese | ✅ | alcune note nei manifest sono solo in italiano; qualche plurale da sistemare |
 | Accessibilità | ◐ | descrizioni per TalkBack, alto contrasto, etichette, animazioni ridotte; **non provata con TalkBack** né con caratteri molto grandi |
-| Orizzontale e tablet | ◐ | disposizione orizzontale verificata su schermo da telefono; tablet non verificato |
+| Orizzontale e tablet | ◐ | disposizioni orizzontali presenti; dei giochi nuovi non verificate a schermo |
 | Animazioni | ◐ | comparsa e selezione; **mancano** voli di distribuzione, presa e raccolta |
-| Trascinamento delle carte | ✗ | si gioca a tocco |
-| Riordino della mano | ✗ | utile soprattutto per Scala Quaranta e Burraco |
+| Mano: ordinamento, riordino, trascinamento | ✅ in Scala Quaranta e Burraco | ordine per seme o valore, trascinamento o frecce |
 | Audio | ✗ | |
 | Multiplayer Nostr | ✗ | vedi PROTOCOL.md |
-| Distribuzione (firma, riproducibilità, SBOM, F-Droid, Fastlane) | ✗ | |
+| Distribuzione (firma, riproducibilità, SBOM, Zapstore) | ✗ | |
 
 ## Carte
 
-| | |
+| Mazzo | Stato |
 |---|---|
-| Napoletane | ◐ complete e nell'app; **qualità in attesa di approvazione umana**; punto di licenza aperto |
-| Piacentine | ✗ nessuna fonte utilizzabile; brief preparato |
-| Romagnole | ✗ mazzo storico individuato, non elaborato |
-| Altri 13 mazzi e francese | ✗ solo scheda |
-| Risoluzione | 510 × 820 px, nativa della scansione (sotto i 1024 px indicati) |
+| Napoletane, Piacentine, Romagnole, Bresciane, Francesi | ◐ complete e nell'app, **in attesa di approvazione umana** |
+| Altri 12 mazzi regionali | ✗ solo scheda: nessuna fonte utilizzabile trovata |
+
+Le risoluzioni sono quelle delle fonti (da 360 a 520 px di larghezza), sotto i 1024 px indicati come obiettivo. Diritti: vedi [CARD_SOURCES.md](CARD_SOURCES.md).
 
 ## Limiti noti
 
+- I giochi diversi dalla Scopa **non sono stati provati a mano** su un dispositivo né in emulatore dall'inizio alla fine: sono coperti da test e da alcune schermate generate nei test.
 - Compose BOM fermo a 2026.09.00 (il successivo richiede la piattaforma Android 37.1).
-- `applicationId` e nome sono provvisori.
-- Le statistiche per «miglior punteggio» considerano il totale di partita.
-- Le prestazioni sono misurate in emulatore su PC: mancano misure su dispositivi veri e sui fotogrammi.
+- Il nome è provvisorio; `applicationId` è `app.circolo40.apk`.
+- La Scopa non usa ancora il tavolo comune.
+- Le prestazioni sono misurate in emulatore su PC e solo per la Scopa.
 - Nessun test automatico di screenshot.
 - La rotazione conserva la partita; l'ingrandimento di una carta aperto si chiude.
 
 ## Decisioni che spettano al titolare
 
-1. Approvazione delle immagini napoletane.
-2. Licenza delle immagini del British Museum: scelto di usarle il 2026-11-29; da riconsiderare prima di uno store.
-3. Nome definitivo e `applicationId`.
+1. Approvazione delle immagini dei cinque mazzi.
+2. Diritti: British Museum (napoletane, romagnole) e Gallica (piacentine) hanno pretese sulle riproduzioni; scelta attuale: usarle, app gratuita su Zapstore.
+3. Nome definitivo.
 4. Pubblicazione di release (nessuna è stata pubblicata).

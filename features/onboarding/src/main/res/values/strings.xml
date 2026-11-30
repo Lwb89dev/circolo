@@ -9,11 +9,11 @@
     <string name="onboarding_welcome_title">Benvenuto al circolo</string>
     <string name="onboarding_welcome_body">Il pomeriggio al circolo del paese: un caffè, un tavolo di legno, le carte consumate e una partita senza fretta.</string>
     <string name="onboarding_traditions_title">Ogni terra le sue carte</string>
-    <string name="onboarding_traditions_body">In Italia i mazzi cambiano di regione in regione: semi, figure e proporzioni. Il primo mazzo completo è un napoletano dell\'Ottocento; gli altri arriveranno quando ci saranno immagini fedeli e libere da usare.</string>
+    <string name="onboarding_traditions_body">In Italia i mazzi cambiano di regione in regione: semi, figure e proporzioni. Ci sono già napoletane, piacentine, romagnole, bresciane e francesi; gli altri arriveranno quando ci saranno immagini fedeli e libere da usare.</string>
     <string name="onboarding_table_title">Il tuo tavolo</string>
     <string name="onboarding_table_body">Si gioca senza connessione e senza account. Niente pubblicità, acquisti o raccolta di dati.</string>
     <string name="onboarding_together_title">Giocare insieme</string>
     <string name="onboarding_together_body">È previsto il gioco fra persone tramite Nostr, una rete aperta senza un server del gioco. Non è ancora disponibile; quando lo sarà, resterà facoltativo.</string>
     <string name="onboarding_first_title">La prima partita</string>
-    <string name="onboarding_first_body">Si comincia dalla Scopa, con una partita guidata a carte scoperte. Briscola, Tressette, Sette e Mezzo, Scala Quaranta e Burraco sono in preparazione.</string>
+    <string name="onboarding_first_body">Si comincia dalla Scopa, con una partita guidata a carte scoperte. Dalla schermata iniziale ci sono anche Briscola, Tressette, Sette e Mezzo, Scala Quaranta e Burraco.</string>
 </resources>

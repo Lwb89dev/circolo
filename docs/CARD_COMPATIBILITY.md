@@ -12,19 +12,19 @@ La matrice è calcolata da `core/cards/…/Compatibility.kt` a partire dalla com
 | Toscane | francesi | 40 | Sì | Sì | Sì | Sì | — | — | no |
 | Salisburghesi | tedeschi | 36 o 40 | ? | ? | ? | ? | — | — | no |
 | Bergamasche | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Bresciane | italiani | 52 | Adatt. | Adatt. | Adatt. | Adatt. | — | — | no |
+| Bresciane | italiani | 52 | Adatt. | Adatt. | Adatt. | Adatt. | — | — | **sì** |
 | Trentine | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | no |
 | Trevisane | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | no |
 | Triestine | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
 | Primiera bolognese | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Piacentine | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Romagnole | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
+| Piacentine | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
+| Romagnole | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
 | **Napoletane** | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
 | Siciliane | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
 | Sarde | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Francesi | francesi | 52 + 2 jolly | Adatt. | Adatt. | Adatt. | Adatt. | Sì (doppio) | Sì (doppio) | no |
+| Francesi | francesi | 52 + 2 jolly | Adatt. | Adatt. | Adatt. | Adatt. | Sì (doppio) | Sì (doppio) | **sì** |
 
-Oggi è implementata solo la Scopa. Un mazzo si può usare al tavolo quando è compatibile **e** ha le immagini.
+Tutti e sei i giochi sono implementati. Un mazzo si può usare al tavolo quando è compatibile **e** ha le immagini: oggi Napoletane, Piacentine, Romagnole, Bresciane e Francesi. Scala Quaranta e Burraco usano le Francesi.
 
 ## Punti aperti
 

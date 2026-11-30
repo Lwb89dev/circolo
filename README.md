@@ -2,7 +2,7 @@
 
 Giochi di carte della tradizione italiana per Android: nativi, offline, senza account, senza pubblicità e senza denaro in gioco. Nome provvisorio.
 
-*A native, offline-first Android app for traditional Italian card games. Scopa is playable today; five more games and Nostr multiplayer are planned. Site: <https://lwb89dev.github.io/circolo/>.*
+*A native, offline-first Android app for traditional Italian card games: Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco, against the computer. Nostr multiplayer is planned. Site: <https://lwb89dev.github.io/circolo/>.*
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Schermata iniziale">
@@ -17,19 +17,20 @@ In sviluppo. **Non è una versione da distribuire.** Il quadro completo, compres
 
 | | |
 |---|---|
-| Giocabile | Scopa, in 2 o in 4 a coppie |
-| Avversari | 5 livelli, che non vedono le tue carte |
-| Mazzi con immagini | Napoletane (stampa dell'Ottocento) — in attesa di approvazione |
-| Altri giochi, multiplayer, audio | non ancora |
+| Giocabili | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco |
+| Avversari | da 3 a 5 livelli secondo il gioco; non vedono le tue carte |
+| Mazzi con immagini | Napoletane, Piacentine, Romagnole, Bresciane, Francesi — in attesa di approvazione |
+| Multiplayer, audio, tutorial dei giochi diversi dalla Scopa | non ancora |
 
 ## Cosa c'è
 
 - Motore deterministico e indipendente da Android, con replay e salvataggio dopo ogni mossa.
-- Regole documentate ([`docs/rules/scopa.md`](docs/rules/scopa.md)) e provate con test, anche su migliaia di partite casuali.
-- Partita guidata a carte scoperte, consigli spiegati, statistiche locali, esportazione dei dati.
+- Regole scritte con le fonti ([`docs/rules/`](docs/rules/)) e provate con test, anche su centinaia o migliaia di partite casuali.
+- Livelli degli avversari misurati con partite simulate ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
+- Partita a carte scoperte, consigli, statistiche locali, esportazione dei dati; partita guidata per la Scopa.
 - Collezione dei 16 mazzi regionali più il francese, con schede basate su fonti.
 - Italiano e inglese.
-- Nessun permesso Internet.
+- Nessun permesso Internet; nessun denaro né puntate.
 
 ## Compilare
 
@@ -46,7 +47,7 @@ Servono JDK 17 o più recente (usato: 21) e l'Android SDK con la piattaforma 37.
 ./gradlew test testDebugUnitTest        # tutti i test (anche UI, con Robolectric)
 ./gradlew engineTest                    # solo motore, regole e IA
 ./gradlew :app:lintDebug
-./gradlew :tools:ai-benchmark:run --args="--games=1000 --pairs=2:1,3:2,4:3,5:4"
+./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --pairs=2:1,3:2,4:3,5:4"
 ```
 
 ## Asset delle carte

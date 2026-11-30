@@ -1,5 +1,7 @@
 # Brief: mazzo Piacentine (per Codex + ImageGen)
 
+> **Superato (2026-11-30):** le Piacentine sono state ricavate da un mazzo storico (BnF, circa 1800), vedi `docs/CARD_SOURCES.md`. Il brief resta per la storia.
+
 **Stato:** il quality gate non è superato perché mancano immagini utilizzabili. Questo brief non basta da solo: **serve prima un riferimento storico** (vedi sotto). Senza, il risultato non può essere giudicato fedele e non va incluso.
 
 ## Riferimento obbligatorio
