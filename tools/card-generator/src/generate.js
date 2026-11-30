@@ -8,8 +8,10 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
-  REPO_DIR, TOOL_DIR, argument, digest, image, loadRecipe, loadSheet, readJson, repairBand, restoreBySymmetry, warp,
+  REPO_DIR, TOOL_DIR, argument, digest, image, loadRecipe, loadSheet, readJson, removeStamp, renderSvg, repairBand,
+  restoreBySymmetry, svgSize, warp,
 } from "./lib.js";
+import sharp from "sharp";
 
 const deck = argument("deck", "napoletane");
 const only = argument("card", null);
@@ -35,10 +37,41 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 
-async function emit(name, spec) {
-  const pixels = warp(await sheet(spec.sheet), spec.quad, width, height, recipe.insetPx);
+const rendered = new Map();
+
+/** Carta da un SVG: tutto il file, oppure il ritaglio [x, y, larghezza, altezza]. */
+async function fromSvg(spec) {
+  const { width: svgWidth, height: svgHeight } = await svgSize(source, spec.file);
+  const [x, y, w, h] = spec.rect ?? [0, 0, svgWidth, svgHeight];
+  const scale = width / w;
+  const key = `${spec.file}@${scale.toFixed(6)}`;
+  if (!rendered.has(key)) rendered.set(key, await renderSvg(source, spec.file, scale));
+  const full = rendered.get(key);
+  const left = Math.round(x * scale);
+  const top = Math.round(y * scale);
+  return sharp(full.data, { raw: { width: full.width, height: full.height, channels: full.channels }, limitInputPixels: false })
+    .extract({
+      left,
+      top,
+      width: Math.min(full.width - left, Math.round(w * scale)),
+      height: Math.min(full.height - top, Math.round(h * scale)),
+    })
+    .resize(width, height, { fit: "fill" })
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+}
+
+async function fromScan(spec) {
+  const pixels = warp(await sheet(spec.sheet), spec.quad, width, height, spec.insetPx ?? recipe.insetPx);
   for (const side of spec.repair ?? []) repairBand(pixels, width, height, side, spec.repairBandPx ?? recipe.repairBandPx);
   for (const region of spec.restore ?? []) restoreBySymmetry(pixels, width, height, region);
+  for (const region of spec.stamp ?? []) removeStamp(pixels, width, height, region);
+  return pixels;
+}
+
+async function emit(name, spec) {
+  const pixels = recipe.kind === "svg" ? await fromSvg(spec) : await fromScan(spec);
 
   await image(pixels, width, height).png({ compressionLevel: 9 }).toFile(join(masterDir, `${name}.png`));
   const outputs = {

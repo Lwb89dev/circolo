@@ -46,7 +46,7 @@ for (const deck of (await readdir(decksDir)).sort()) {
       const { width, height } = await sharp(bytes).metadata();
       if (folder === "cards") {
         if (width !== assets.widthPx || height !== assets.heightPx) fail(`${path}: ${width}x${height}`);
-        if (manifest.sizeMm) {
+        if (manifest.sizeMm && !assets.exemplarRatioDiffers) {
           const expected = manifest.sizeMm.width / manifest.sizeMm.height;
           if (Math.abs(width / height - expected) / expected > 0.03) fail(`${path}: proporzioni ${(width / height).toFixed(3)}, attese ${expected.toFixed(3)}`);
         }

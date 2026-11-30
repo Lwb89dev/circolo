@@ -34,5 +34,766 @@
         "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Print%2C_playing-card_%28BM_1875%2C1211.172-211_3%29.jpg"
       }
     }
+  },
+  "gallica-btv1b10509171v": {
+    "title": "Mazzo di 40 carte di disegno piacentino, legno colorato a mano, primo Ottocento",
+    "object": "Bibliothèque nationale de France, «Jeu de cartes italien», btv1b10509171v",
+    "maker": "Fabbrica di Giovanni Capelli, Piacenza (iscrizioni sul re di coppe e sul re di bastoni)",
+    "date": "inizio del XIX secolo (circa 1800 secondo il catalogo)",
+    "repository": "Wikimedia Commons (da Gallica)",
+    "commonsLicense": "Public domain",
+    "institutionClaim": "Gallica consente il riuso non commerciale gratuito e chiede un compenso per quello commerciale",
+    "projectDecision": "Usate come pubblico dominio secondo la linea scelta dal titolare per le riproduzioni di Commons (2026-11-29/30)",
+    "files": {
+      "cups_king": {
+        "file": "piacentine/cups_king.jpg",
+        "sha1": "fda8083fd5889e8e1334a3c9980f060474688c8d",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2801_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2801_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(01_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_knight": {
+        "file": "piacentine/cups_knight.jpg",
+        "sha1": "e9ebd049ddeeb7a17b2900514a5ab9c983d789f0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2803_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2803_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(03_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_jack": {
+        "file": "piacentine/cups_jack.jpg",
+        "sha1": "8c1efdc79da24b065aca13b708cc6f35ddffc516",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2805_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2805_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(05_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_ace": {
+        "file": "piacentine/cups_ace.jpg",
+        "sha1": "ce86fb218461a030de19fab0ebaba131686cf2c0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2807_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2807_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(07_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_2": {
+        "file": "piacentine/cups_2.jpg",
+        "sha1": "8691ff2d5cacc0bf82bc2f1ceafb7f486990c593",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2809_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2809_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(09_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_3": {
+        "file": "piacentine/cups_3.jpg",
+        "sha1": "6fa4658d4184f151f341cab77003979a4fa3a7fe",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2811_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2811_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(11_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_4": {
+        "file": "piacentine/cups_4.jpg",
+        "sha1": "e1740a8660798164944ee494703c39d09404b23b",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2813_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2813_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(13_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_5": {
+        "file": "piacentine/cups_5.jpg",
+        "sha1": "0ac5be8f0459ce81b7992c71a5f452262cda2f32",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2815_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2815_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(15_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_6": {
+        "file": "piacentine/cups_6.jpg",
+        "sha1": "bdbfb7f2ad3feb3039fdfb913be875c3072f5b2c",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2817_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2817_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(17_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "cups_7": {
+        "file": "piacentine/cups_7.jpg",
+        "sha1": "7238293cab2f50efdfac46adb5a6d86f7931d55c",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2819_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2819_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(19_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_ace": {
+        "file": "piacentine/coins_ace.jpg",
+        "sha1": "21a869f9a2efbe9aa4647aae6abe500f50c09af1",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2821_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2821_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(21_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_king": {
+        "file": "piacentine/coins_king.jpg",
+        "sha1": "dfb5f63b7cbf6db420fb4a67934e42791f8ae094",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2823_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2823_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(23_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_knight": {
+        "file": "piacentine/coins_knight.jpg",
+        "sha1": "8b2edf83688f30b3cecdc31d911fac16a30613c0",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2825_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2825_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(25_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_jack": {
+        "file": "piacentine/coins_jack.jpg",
+        "sha1": "eded909b612a98c759f2ba964ab6b341883560d6",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2827_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2827_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(27_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_2": {
+        "file": "piacentine/coins_2.jpg",
+        "sha1": "ff91b1dfb3a76549ee7d36676fbbfd0db379092b",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2829_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2829_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(29_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_3": {
+        "file": "piacentine/coins_3.jpg",
+        "sha1": "16fbbb794b5dea8dd04a7e4c4f76670143e727dd",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2831_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2831_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(31_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_4": {
+        "file": "piacentine/coins_4.jpg",
+        "sha1": "84234e71e886f9be4ea1760296f5793b845f14a6",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2833_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2833_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(33_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_5": {
+        "file": "piacentine/coins_5.jpg",
+        "sha1": "b289ab6d5cce2bdb83dc6f73667db583f88b0762",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2835_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2835_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(35_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_6": {
+        "file": "piacentine/coins_6.jpg",
+        "sha1": "6f9b88fe5246d1a32d48729d9d72b76612c57f56",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2837_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2837_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(37_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "coins_7": {
+        "file": "piacentine/coins_7.jpg",
+        "sha1": "1a67a9ac5ea6b1f7f212bf7cf973bacaf3882f9f",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2839_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2839_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(39_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_king": {
+        "file": "piacentine/swords_king.jpg",
+        "sha1": "1705c333bae4011e7be1019cb55e97ab3dd04a1c",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2841_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2841_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(41_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_knight": {
+        "file": "piacentine/swords_knight.jpg",
+        "sha1": "f431ee1e76e813e36487d8bcb3e1c7b26fd72172",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2843_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2843_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(43_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_jack": {
+        "file": "piacentine/swords_jack.jpg",
+        "sha1": "b4ee0319c06b2003c4fe24e86f3013b2b01d9d9d",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2845_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2845_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(45_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_ace": {
+        "file": "piacentine/swords_ace.jpg",
+        "sha1": "4a2177a49815424be048f8b81942bc1cef84fd81",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2847_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2847_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(47_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_2": {
+        "file": "piacentine/swords_2.jpg",
+        "sha1": "871581933bce533001521b3aed9ba851808822d6",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2849_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2849_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(49_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_3": {
+        "file": "piacentine/swords_3.jpg",
+        "sha1": "ffd2ae2df38b6ba3c0a2811f5a8630b0085c338b",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2851_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2851_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(51_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_4": {
+        "file": "piacentine/swords_4.jpg",
+        "sha1": "a7975d6d61d14ca5ce85c4732456ff2e31b8190a",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2853_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2853_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(53_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_5": {
+        "file": "piacentine/swords_5.jpg",
+        "sha1": "2cf0777bf7a7a00f6bcbf9f1690880c5866c40bb",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2855_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2855_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(55_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_6": {
+        "file": "piacentine/swords_6.jpg",
+        "sha1": "dd197f7b706b7b5febe24e68de7043033c8cf676",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2857_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2857_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(57_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "swords_7": {
+        "file": "piacentine/swords_7.jpg",
+        "sha1": "09563a2ba28104181cb9dc6c37d70934d1ab191e",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2859_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2859_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(59_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_king": {
+        "file": "piacentine/clubs_king.jpg",
+        "sha1": "33574d8d60a6ccbe54cfee95ec7a57785a5dbccf",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2861_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2861_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(61_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_knight": {
+        "file": "piacentine/clubs_knight.jpg",
+        "sha1": "b2349af5d0e99d0d14a21b77fbe63a4025b207b8",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2863_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2863_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(63_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_jack": {
+        "file": "piacentine/clubs_jack.jpg",
+        "sha1": "b0c5d4c4b5fbd87cd2339f7a06dc1c5953332f07",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2865_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2865_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(65_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_ace": {
+        "file": "piacentine/clubs_ace.jpg",
+        "sha1": "1814738d4903ed633de55d4e320cfbdfc4dc72a5",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2867_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2867_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(67_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_2": {
+        "file": "piacentine/clubs_2.jpg",
+        "sha1": "c3521865759c216f5fcc3f51cf9f53eb124674c4",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2869_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2869_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(69_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_3": {
+        "file": "piacentine/clubs_3.jpg",
+        "sha1": "cbe162899fb239653533bb4ffad827869bb8c213",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2871_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2871_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(71_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_4": {
+        "file": "piacentine/clubs_4.jpg",
+        "sha1": "07e8f383751ea1aa727f99d907723817f6468d39",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2873_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2873_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(73_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_5": {
+        "file": "piacentine/clubs_5.jpg",
+        "sha1": "29c75f9ce60c6f8949a15873b7f49ecc4f5e6c44",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2875_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2875_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(75_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_6": {
+        "file": "piacentine/clubs_6.jpg",
+        "sha1": "527f979d13712a045f7425ebcb459f11893487cd",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2877_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2877_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(77_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "clubs_7": {
+        "file": "piacentine/clubs_7.jpg",
+        "sha1": "e01ba7f9a0afa832946ce0874dc70c6c262f7da3",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2879_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2879_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(79_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      },
+      "back": {
+        "file": "piacentine/back.jpg",
+        "sha1": "ceb21bb6bb5ce858349fc59db145bf813c54b2dd",
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2802_of_81%29.jpg/960px-Jeu_de_cartes_italien_-_jeu_de_cartes%2C_estampe_-_btv1b10509171v_%2802_of_81%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(02_of_81).jpg",
+        "download": true,
+        "thumbnailWidth": 960
+      }
+    }
+  },
+  "bm-1901-0110-5": {
+    "title": "Mazzo di 40 carte «N° 32 Romagnolo», litografia colorata a mano, 1889",
+    "object": "British Museum 1901,0110.5.1-40",
+    "maker": "Guglielmo Murari, Bari",
+    "date": "1889",
+    "repository": "Wikimedia Commons",
+    "commonsLicense": "Public domain",
+    "institutionClaim": "Il British Museum dichiara le proprie riproduzioni CC BY-NC-SA 4.0",
+    "projectDecision": "Usate come pubblico dominio per decisione del titolare del progetto (2026-11-29)",
+    "files": {
+      "sheet1": {
+        "file": "romagnole/sheet1.jpg",
+        "sha1": "592c57a907f66df6c38f486586955818199587fe",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Print%2C_playing-card_%28BM_1901%2C0110.5.1-40_1%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.5.1-40_1).jpg",
+        "download": true
+      },
+      "sheet2": {
+        "file": "romagnole/sheet2.jpg",
+        "sha1": "3f4f82820d1a894901c6a2257e2e4097fcc81f43",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Print%2C_playing-card_%28BM_1901%2C0110.5.1-40_2%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.5.1-40_2).jpg",
+        "download": true
+      }
+    }
+  },
+  "commons-zzandro-bresciane": {
+    "title": "Mazzo bresciano da 52 carte, ridisegno vettoriale del disegno tradizionale",
+    "object": "Serie di file SVG «Brescia deck»",
+    "maker": "ZZandro (ridisegno)",
+    "date": "2020",
+    "repository": "Wikimedia Commons",
+    "commonsLicense": "CC BY-SA 4.0",
+    "institutionClaim": "",
+    "projectDecision": "Usabile con attribuzione; le immagini restano CC BY-SA 4.0",
+    "files": {
+      "coins_ace": {
+        "file": "bresciane/coins_ace.svg",
+        "sha1": "1e0ca65fb731ddf436ef05783dba270ef8eeae8d",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Asso-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Asso-Denari.svg",
+        "download": true
+      },
+      "coins_2": {
+        "file": "bresciane/coins_2.svg",
+        "sha1": "43f4853d68a51055aab64859b3f28ecebd707262",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/02-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:02-Denari.svg",
+        "download": true
+      },
+      "coins_3": {
+        "file": "bresciane/coins_3.svg",
+        "sha1": "77ea163855ee2878b681863e224bb3217e308a0f",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/03-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:03-Denari.svg",
+        "download": true
+      },
+      "coins_4": {
+        "file": "bresciane/coins_4.svg",
+        "sha1": "4375af2d047058fcf68b4392f25fdd379e962db6",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/04-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:04-Denari.svg",
+        "download": true
+      },
+      "coins_5": {
+        "file": "bresciane/coins_5.svg",
+        "sha1": "89e40903454db6005c2f01be74671bd9d528092f",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/05-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:05-Denari.svg",
+        "download": true
+      },
+      "coins_6": {
+        "file": "bresciane/coins_6.svg",
+        "sha1": "1a3ca8009d68759656d350b574037157c3fa57f6",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/06-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:06-Denari.svg",
+        "download": true
+      },
+      "coins_7": {
+        "file": "bresciane/coins_7.svg",
+        "sha1": "2b932f0e24b37462667ccc26181734f37e4bc075",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/07-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:07-Denari.svg",
+        "download": true
+      },
+      "coins_8": {
+        "file": "bresciane/coins_8.svg",
+        "sha1": "9223c035a6be4eb60386ce3499fc7120be6f0f2e",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/08-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:08-Denari.svg",
+        "download": true
+      },
+      "coins_9": {
+        "file": "bresciane/coins_9.svg",
+        "sha1": "37c78b66340e6f61aa2b3559709a18d9317cb730",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/09-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:09-Denari.svg",
+        "download": true
+      },
+      "coins_10": {
+        "file": "bresciane/coins_10.svg",
+        "sha1": "b97ee3a7c45f04610ceadb790cc641b1cb0e7b79",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/84/10-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:10-Denari.svg",
+        "download": true
+      },
+      "coins_jack": {
+        "file": "bresciane/coins_jack.svg",
+        "sha1": "7db1c711d2a785afb1c4a9d6dfae9e9f20027f4f",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Fante-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fante-Denari.svg",
+        "download": true
+      },
+      "coins_knight": {
+        "file": "bresciane/coins_knight.svg",
+        "sha1": "c6f973086edb7ef26d7abe883d9aeb9c9a5f2e15",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Cavallo-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cavallo-Denari.svg",
+        "download": true
+      },
+      "coins_king": {
+        "file": "bresciane/coins_king.svg",
+        "sha1": "45197d3b30785fb6da389b1e5d54f5120de5bdfe",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Re-Denari.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Re-Denari.svg",
+        "download": true
+      },
+      "cups_ace": {
+        "file": "bresciane/cups_ace.svg",
+        "sha1": "49545fbd5376518499163fea2409f72ba7be4ad3",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Asso-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Asso-Coppe.svg",
+        "download": true
+      },
+      "cups_2": {
+        "file": "bresciane/cups_2.svg",
+        "sha1": "9ed811504fefddc1bcfdddc5fa42a28cb04b573b",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/02-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:02-Coppe.svg",
+        "download": true
+      },
+      "cups_3": {
+        "file": "bresciane/cups_3.svg",
+        "sha1": "46ab9da526442119cb5a3c7f0b73cb0f7439ce15",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/03-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:03-Coppe.svg",
+        "download": true
+      },
+      "cups_4": {
+        "file": "bresciane/cups_4.svg",
+        "sha1": "c47b4f4e42b697bcfa7c169661bd5a759a696c47",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/04-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:04-Coppe.svg",
+        "download": true
+      },
+      "cups_5": {
+        "file": "bresciane/cups_5.svg",
+        "sha1": "73b817c4479bc0bc7f489bf4f945b4a5700b6345",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/29/05-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:05-Coppe.svg",
+        "download": true
+      },
+      "cups_6": {
+        "file": "bresciane/cups_6.svg",
+        "sha1": "f676ba555132cecc202b8230e868e381b6a1e04e",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/25/06-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:06-Coppe.svg",
+        "download": true
+      },
+      "cups_7": {
+        "file": "bresciane/cups_7.svg",
+        "sha1": "0d47eb46f3e201b1f52eb8d5f1c3d7b8124af78e",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/07-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:07-Coppe.svg",
+        "download": true
+      },
+      "cups_8": {
+        "file": "bresciane/cups_8.svg",
+        "sha1": "3e8b42c125b597f0656e132888b2ddad2c0fa389",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/08-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:08-Coppe.svg",
+        "download": true
+      },
+      "cups_9": {
+        "file": "bresciane/cups_9.svg",
+        "sha1": "fb79968b172ec98da9f32d548bd0bcf8c2e1741c",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/09-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:09-Coppe.svg",
+        "download": true
+      },
+      "cups_10": {
+        "file": "bresciane/cups_10.svg",
+        "sha1": "062e786b8a20b8c107798cd2b0dde9c5859b5b01",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/10-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:10-Coppe.svg",
+        "download": true
+      },
+      "cups_jack": {
+        "file": "bresciane/cups_jack.svg",
+        "sha1": "6a26ca84cdb61ab1857038406ee4cbe74dd510b2",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Fante-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fante-Coppe.svg",
+        "download": true
+      },
+      "cups_knight": {
+        "file": "bresciane/cups_knight.svg",
+        "sha1": "6e34ea6bb7e5456400dd69360d87340ba0d760c4",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Cavallo-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cavallo-Coppe.svg",
+        "download": true
+      },
+      "cups_king": {
+        "file": "bresciane/cups_king.svg",
+        "sha1": "15ac032074424dc0901a5abca6582f1734a94c13",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Re-Coppe.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Re-Coppe.svg",
+        "download": true
+      },
+      "swords_ace": {
+        "file": "bresciane/swords_ace.svg",
+        "sha1": "9ca865a918f548d0aaebfadccc35475ce67695ec",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Asso-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Asso-Spade.svg",
+        "download": true
+      },
+      "swords_2": {
+        "file": "bresciane/swords_2.svg",
+        "sha1": "a8cf628530a5532d6367524860551ce5dc0d22f9",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/02-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:02-Spade.svg",
+        "download": true
+      },
+      "swords_3": {
+        "file": "bresciane/swords_3.svg",
+        "sha1": "9fab4e02d57f95a4af38ecae5c7d8279723c931b",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/52/03-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:03-Spade.svg",
+        "download": true
+      },
+      "swords_4": {
+        "file": "bresciane/swords_4.svg",
+        "sha1": "df5c9eaf3e4892202d02b70e7248cf5abdefbe33",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/04-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:04-Spade.svg",
+        "download": true
+      },
+      "swords_5": {
+        "file": "bresciane/swords_5.svg",
+        "sha1": "20923a425d878dc2ad5ce66332dac505cbf8a063",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/05-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:05-Spade.svg",
+        "download": true
+      },
+      "swords_6": {
+        "file": "bresciane/swords_6.svg",
+        "sha1": "6e3e570362d2bc8c0b7bd4b1eaaaba48e5830372",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/06-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:06-Spade.svg",
+        "download": true
+      },
+      "swords_7": {
+        "file": "bresciane/swords_7.svg",
+        "sha1": "66759ace832ec159d246bb359a4e96b7bbd54a17",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/07-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:07-Spade.svg",
+        "download": true
+      },
+      "swords_8": {
+        "file": "bresciane/swords_8.svg",
+        "sha1": "c2ba11b9c02a5a707ff8babf4d57360ffca22da2",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/08-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:08-Spade.svg",
+        "download": true
+      },
+      "swords_9": {
+        "file": "bresciane/swords_9.svg",
+        "sha1": "0fb4050540d967cc6268ca1448c15463db135be9",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/7/74/09-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:09-Spade.svg",
+        "download": true
+      },
+      "swords_10": {
+        "file": "bresciane/swords_10.svg",
+        "sha1": "7da1f0571152cd684c81d66d68ed2495793bde9b",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/10-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:10-Spade.svg",
+        "download": true
+      },
+      "swords_jack": {
+        "file": "bresciane/swords_jack.svg",
+        "sha1": "c1dcb24d1ff38aaa969b8c1f06cffba6c55007d3",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Fante-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fante-Spade.svg",
+        "download": true
+      },
+      "swords_knight": {
+        "file": "bresciane/swords_knight.svg",
+        "sha1": "31652ff190fe358dbc73970b4759b5f589d1c514",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Cavallo-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cavallo-Spade.svg",
+        "download": true
+      },
+      "swords_king": {
+        "file": "bresciane/swords_king.svg",
+        "sha1": "9211f2c98482f2ebd65b2ed1f4f7dbbc574b5d28",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Re-Spade.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Re-Spade.svg",
+        "download": true
+      },
+      "clubs_ace": {
+        "file": "bresciane/clubs_ace.svg",
+        "sha1": "9ccca8482bc8128c5a1aad9e3cfc9a8ea38f28a6",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Asso-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Asso-Bastoni.svg",
+        "download": true
+      },
+      "clubs_2": {
+        "file": "bresciane/clubs_2.svg",
+        "sha1": "5ffdfcdae114b8bd39ef41be883291d512daeb1b",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/02-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:02-Bastoni.svg",
+        "download": true
+      },
+      "clubs_3": {
+        "file": "bresciane/clubs_3.svg",
+        "sha1": "c8dc34d4dc20da2c39ba0149c6f2f360720a4ab6",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/03-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:03-Bastoni.svg",
+        "download": true
+      },
+      "clubs_4": {
+        "file": "bresciane/clubs_4.svg",
+        "sha1": "5eb7ab95333f14cc4c617e1a2e60d9e26c50b326",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/04-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:04-Bastoni.svg",
+        "download": true
+      },
+      "clubs_5": {
+        "file": "bresciane/clubs_5.svg",
+        "sha1": "b5643de5b503f8410cf6ef5965655e730ef270a2",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/5b/05-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:05-Bastoni.svg",
+        "download": true
+      },
+      "clubs_6": {
+        "file": "bresciane/clubs_6.svg",
+        "sha1": "794f63785e23b30fcc695fac5fc689572675a984",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/06-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:06-Bastoni.svg",
+        "download": true
+      },
+      "clubs_7": {
+        "file": "bresciane/clubs_7.svg",
+        "sha1": "5a4036c93a888d69ab834bc5456cd90d27e965e1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/07-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:07-Bastoni.svg",
+        "download": true
+      },
+      "clubs_8": {
+        "file": "bresciane/clubs_8.svg",
+        "sha1": "7a926a475dff185a56e5bb5800e4e5f2a138c298",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/08-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:08-Bastoni.svg",
+        "download": true
+      },
+      "clubs_9": {
+        "file": "bresciane/clubs_9.svg",
+        "sha1": "7ebf8b786f3975f4eb4fd2c96ce715806acb7f29",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/09-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:09-Bastoni.svg",
+        "download": true
+      },
+      "clubs_10": {
+        "file": "bresciane/clubs_10.svg",
+        "sha1": "bb91c2e8415ff2eb40e0f23c831c014835b2d726",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/10-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:10-Bastoni.svg",
+        "download": true
+      },
+      "clubs_jack": {
+        "file": "bresciane/clubs_jack.svg",
+        "sha1": "c50993e88894c1c7ae75fed3c1d809308ef26292",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Fante-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Fante-Bastoni.svg",
+        "download": true
+      },
+      "clubs_knight": {
+        "file": "bresciane/clubs_knight.svg",
+        "sha1": "512255bafeb7843e4bc1ec0bd914dc4ff2bca3b1",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Cavallo-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Cavallo-Bastoni.svg",
+        "download": true
+      },
+      "clubs_king": {
+        "file": "bresciane/clubs_king.svg",
+        "sha1": "921ff3b88544210c404360659671e7f7937373e9",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Re-Bastoni.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:Re-Bastoni.svg",
+        "download": true
+      }
+    }
+  },
+  "commons-fomin-english-cc0": {
+    "title": "Mazzo francese di disegno inglese da 52 carte, 2 jolly e dorsi",
+    "object": "«English pattern playing cards deck PLUS CC0.svg»",
+    "maker": "Dmitry Fomin",
+    "date": "2010 circa",
+    "repository": "Wikimedia Commons",
+    "commonsLicense": "CC0 1.0",
+    "institutionClaim": "",
+    "projectDecision": "Dominio pubblico (CC0)",
+    "files": {
+      "sheet": {
+        "file": "francesi/sheet.svg",
+        "sha1": "8e07a590a778914bd4cb7ae655615bc5756c2f84",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/English_pattern_playing_cards_deck_PLUS_CC0.svg",
+        "page": "https://commons.wikimedia.org/wiki/File:English_pattern_playing_cards_deck_PLUS_CC0.svg",
+        "download": true
+      }
+    }
   }
 }

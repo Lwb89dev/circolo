@@ -20,16 +20,16 @@
     "re"
   ],
   "sizeMm": {
-    "width": 50,
-    "height": 94
+    "width": 49,
+    "height": 91
   },
   "history": {
-    "it": "L'uso del disegno a Bologna comincia probabilmente a fine Seicento con il gioco spagnolo dell'ombre.",
-    "en": "In Bologna the pattern probably came into use in the late 17th century with the Spanish game of ombre."
+    "it": "Gli asset di questa app riproducono un mazzo di Giovanni Capelli, fabbricante di Piacenza, che il catalogo della Bibliothèque nationale de France data al 1800. Viene dalla collezione Georges Marteau. L'uso del disegno a Bologna comincia probabilmente a fine Seicento con il gioco spagnolo dell'ombre.",
+    "en": "The art in this app reproduces a pack by Giovanni Capelli, a card maker in Piacenza, dated 1800 by the Bibliothèque nationale de France catalogue. It comes from the Georges Marteau collection. In Bologna the pattern probably came into use in the late 17th century with the Spanish game of ombre."
   },
   "openQuestions": [
-    "Le scansioni su Wikimedia Commons riproducono mazzi commerciali moderni e non sono utilizzabili.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    "Il dorso riporta «Milano»: è quello fotografato con il mazzo, ma potrebbe non essere nato insieme alle facce.",
+    "Le dimensioni sono quelle dell'esemplare riprodotto (91 × 49 mm)."
   ],
   "sources": [
     {
@@ -40,6 +40,83 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "Bibliothèque nationale de France, btv1b10509171v (via Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Jeu_de_cartes_italien_-_jeu_de_cartes,_estampe_-_btv1b10509171v_(01_of_81).jpg"
     }
-  ]
+  ],
+  "curiosities": [
+    {
+      "it": "Il re di coppe porta il bollo di Piacenza e il nome del fabbricante, «Giovanni Capelli»; sul re di bastoni c'è l'indirizzo.",
+      "en": "The king of cups carries the Piacenza stamp and the maker's name, “Giovanni Capelli”; the king of clubs gives the address."
+    },
+    {
+      "it": "L'asso di denari è una grande aquila coronata con lo stemma al centro; l'asso di spade un amorino che regge una scimitarra.",
+      "en": "The ace of coins is a large crowned eagle with arms in the middle; the ace of swords a cupid holding a scimitar."
+    },
+    {
+      "it": "Il cinque di denari ha al centro una moneta con due ritratti di profilo.",
+      "en": "The five of coins has a central coin with two profile portraits."
+    }
+  ],
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "it": "Giovanni Capelli, Piacenza",
+      "en": "Giovanni Capelli, Piacenza"
+    },
+    "date": "circa 1800",
+    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "licenseNote": {
+      "it": "Riproduzioni di un'opera in pubblico dominio conservata alla Bibliothèque nationale de France, il cui portale Gallica chiede un compenso per il riuso commerciale. Il timbro rosso della biblioteca è stato rimosso.",
+      "en": "Reproductions of a public-domain work held by the Bibliothèque nationale de France, whose Gallica portal asks a fee for commercial reuse. The library's red ownership stamp has been removed."
+    },
+    "widthPx": 520,
+    "heightPx": 990,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ],
+    "back": "back"
+  }
 }

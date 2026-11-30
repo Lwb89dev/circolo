@@ -22,8 +22,8 @@
     "height": 88
   },
   "openQuestions": [
-    "Esiste un mazzo storico completo candidato (G. Murari, Bari, 1889; British Museum 1901,0110.5): da elaborare.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    "Il dorso non è fotografato: l'app usa un dorso semplice.",
+    "L'esemplare ha proporzioni diverse dalla taglia comunemente indicata (58 × 88 mm)."
   ],
   "sources": [
     {
@@ -34,6 +34,87 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "British Museum 1901,0110.5 (via Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.5.1-40_1).jpg"
     }
-  ]
+  ],
+  "history": {
+    "it": "Gli asset di questa app riproducono un mazzo stampato nel 1889 da Guglielmo Murari a Bari, venduto come «N° 32 Romagnolo»: litografia colorata a mano, conservata al British Museum.",
+    "en": "The art in this app reproduces a pack printed in 1889 by Guglielmo Murari in Bari and sold as “N° 32 Romagnolo”: a hand-coloured lithograph held by the British Museum."
+  },
+  "curiosities": [
+    {
+      "it": "L'asso di denari è occupato dal bollo del Regno d'Italia da 30 centesimi.",
+      "en": "The ace of coins carries the 30-centesimi duty stamp of the Kingdom of Italy."
+    },
+    {
+      "it": "Sul quattro di spade c'è la pubblicità della «Menta Pezziol», bibita refrigerante di Padova.",
+      "en": "The four of swords carries an advertisement for “Menta Pezziol”, a refreshing drink from Padua."
+    },
+    {
+      "it": "Il quattro di coppe vanta carte «tutt'un pezzo molto resistenti al giuoco».",
+      "en": "The four of cups boasts of one-piece cards that stand up well to play."
+    }
+  ],
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "it": "Guglielmo Murari, Bari",
+      "en": "Guglielmo Murari, Bari"
+    },
+    "date": "1889",
+    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "licenseNote": {
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0.",
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images."
+    },
+    "widthPx": 360,
+    "heightPx": 594,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ],
+    "exemplarRatioDiffers": true
+  }
 }

@@ -25,6 +25,7 @@ keystore.properties
 node_modules/
 tools/card-generator/output/
 tools/card-generator/.cache/
+tools/card-generator/references/downloads/
 
 # Sistema
 .DS_Store

@@ -26,14 +26,41 @@ export async function loadRecipe(deck) {
   return { recipe, source };
 }
 
-/** Carica una scansione verificandone l'impronta. */
-export async function loadSheet(source, name) {
+/** I byte di un file sorgente, verificati contro l'impronta registrata. */
+export async function loadBytes(source, name) {
   const entry = source.files[name];
-  const bytes = await readFile(join(TOOL_DIR, "references", "files", entry.file));
+  if (!entry) throw new Error(`File sorgente sconosciuto: ${name}`);
+  const folder = entry.download ? "downloads" : "files";
+  const bytes = await readFile(join(TOOL_DIR, "references", folder, entry.file));
   const actual = digest("sha1", bytes);
   if (actual !== entry.sha1) throw new Error(`${entry.file}: sha1 ${actual}, atteso ${entry.sha1}`);
+  return bytes;
+}
+
+/** Carica una scansione verificandone l'impronta. */
+export async function loadSheet(source, name) {
+  const bytes = await loadBytes(source, name);
   const { data, info } = await sharp(bytes).removeAlpha().toColourspace("srgb").raw().toBuffer({ resolveWithObject: true });
   return { data, width: info.width, height: info.height };
+}
+
+/**
+ * Disegna un SVG ingrandito di [scale] su fondo bianco. Le coordinate dei ritagli
+ * nelle ricette sono quelle dell'SVG a scala 1.
+ */
+export async function renderSvg(source, name, scale) {
+  const bytes = await loadBytes(source, name);
+  const { data, info } = await sharp(bytes, { density: 72 * scale, limitInputPixels: false })
+    .flatten({ background: "#ffffff" })
+    .toColourspace("srgb")
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  return { data, width: info.width, height: info.height, channels: info.channels };
+}
+
+export async function svgSize(source, name) {
+  const { width, height } = await sharp(await loadBytes(source, name), { limitInputPixels: false }).metadata();
+  return { width, height };
 }
 
 // Campionamento bicubico (Catmull-Rom), per non impastare i tratti d'inchiostro.
@@ -124,6 +151,77 @@ export function restoreBySymmetry(pixels, width, height, region) {
       const to = (y * width + x) * 3;
       const from = ((height - 1 - y) * width + (width - 1 - x)) * 3;
       for (let c = 0; c < 3; c++) pixels[to + c] = Math.round(source[from + c] * mix + source[to + c] * (1 - mix));
+    }
+  }
+}
+
+/**
+ * Toglie il timbro rosso di una biblioteca dentro l'ellisse [region]: sono segni
+ * di possesso, non parte della carta. Si cancellano solo i pixel dell'inchiostro
+ * del timbro (e un alone di 2 px), riempiendoli per diffusione dai vicini.
+ */
+export function removeStamp(pixels, width, height, region) {
+  const cx = region.cx * width;
+  const cy = region.cy * height;
+  const rx = region.rx * width;
+  const ry = region.ry * height;
+  const inside = (x, y) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1;
+  const mask = new Uint8Array(width * height);
+  const x0 = Math.max(0, Math.floor(cx - rx));
+  const x1 = Math.min(width - 1, Math.ceil(cx + rx));
+  const y0 = Math.max(0, Math.floor(cy - ry));
+  const y1 = Math.min(height - 1, Math.ceil(cy + ry));
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      if (!inside(x, y)) continue;
+      const p = (y * width + x) * 3;
+      const [r, g, b] = [pixels[p], pixels[p + 1], pixels[p + 2]];
+      // Rosso-arancio dell'inchiostro del timbro, anche sbiadito sul fondo chiaro.
+      if (r > 105 && r - g > region.minRedness && r - b > region.minRedness * 0.8) mask[y * width + x] = 1;
+    }
+  }
+  const grown = Uint8Array.from(mask);
+  const halo = region.halo ?? 2;
+  for (let y = y0; y <= y1; y++) {
+    for (let x = x0; x <= x1; x++) {
+      if (!mask[y * width + x]) continue;
+      for (let dy = -halo; dy <= halo; dy++) {
+        for (let dx = -halo; dx <= halo; dx++) {
+          const yy = y + dy;
+          const xx = x + dx;
+          if (yy >= 0 && yy < height && xx >= 0 && xx < width) grown[yy * width + xx] = 1;
+        }
+      }
+    }
+  }
+  // Riga per riga: si specchia ciò che sta subito a sinistra e a destra del buco e
+  // si sfumano le due copie. I filetti orizzontali della cornice proseguono e la
+  // grana della carta resta.
+  const source = Buffer.from(pixels);
+  const clean = (x, y) => {
+    let xx = Math.min(width - 1, Math.max(0, x));
+    while (xx > 0 && grown[y * width + xx]) xx--;
+    return (y * width + xx) * 3;
+  };
+  for (let y = y0 - halo; y <= y1 + halo; y++) {
+    if (y < 0 || y >= height) continue;
+    let x = Math.max(0, x0 - halo);
+    while (x <= Math.min(width - 1, x1 + halo)) {
+      if (!grown[y * width + x]) {
+        x++;
+        continue;
+      }
+      let end = x;
+      while (end + 1 < width && grown[y * width + end + 1]) end++;
+      const left = x - 1;
+      const right = end + 1;
+      for (let i = x; i <= end; i++) {
+        const a = clean(left - (i - x), y);
+        const b = clean(right + (end - i), y);
+        const t = (i - left) / (right - left);
+        for (let c = 0; c < 3; c++) pixels[(y * width + i) * 3 + c] = Math.round(source[a + c] * (1 - t) + source[b + c] * t);
+      }
+      x = end + 1;
     }
   }
 }
