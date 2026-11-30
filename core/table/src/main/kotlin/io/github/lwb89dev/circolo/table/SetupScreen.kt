@@ -1,0 +1,84 @@
+package io.github.lwb89dev.circolo.table
+
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import io.github.lwb89dev.circolo.design.ChoiceGroup
+import io.github.lwb89dev.circolo.design.CircoloButton
+import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
+import io.github.lwb89dev.circolo.design.PageScaffold
+import io.github.lwb89dev.circolo.design.SectionTitle
+
+/**
+ * Impostazioni di una partita. Le scelte specifiche del gioco stanno in [options];
+ * avversario, mazzo e avvio sono uguali per tutti.
+ *
+ * @param levelDetails descrizione di ciascuno dei cinque avversari
+ */
+@Composable
+fun GameSetupScreen(
+    title: String,
+    tagline: String,
+    difficulty: Int,
+    onDifficulty: (Int) -> Unit,
+    levelDetails: List<String>,
+    deckName: String,
+    canResume: Boolean,
+    onBack: () -> Unit,
+    onResume: () -> Unit,
+    onRules: () -> Unit,
+    onStart: (openCards: Boolean) -> Unit,
+    options: @Composable ColumnScope.() -> Unit,
+) {
+    PageScaffold(title, onBack) {
+        Text(tagline, style = MaterialTheme.typography.bodyLarge)
+        if (canResume) {
+            CircoloButton(
+                stringResource(R.string.table_setup_resume),
+                onResume,
+                Modifier.fillMaxWidth().padding(top = 16.dp).testTag("resume"),
+            )
+            Text(
+                stringResource(R.string.table_setup_replaces),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        TextButton(onRules, Modifier.testTag("setup-rules")) { Text(stringResource(R.string.table_setup_rules)) }
+
+        options()
+
+        SectionTitle(stringResource(R.string.table_setup_difficulty))
+        ChoiceGroup(
+            (1..5).toList(),
+            difficulty,
+            { difficultyName(it) },
+            onDifficulty,
+            detail = { levelDetails[it - 1] },
+        )
+        SectionTitle(stringResource(R.string.table_setup_deck))
+        Text(stringResource(R.string.table_setup_deck_note, deckName), style = MaterialTheme.typography.bodyMedium)
+
+        CircoloButton(
+            stringResource(R.string.table_setup_start),
+            { onStart(false) },
+            Modifier.fillMaxWidth().padding(top = 24.dp).testTag("start"),
+        )
+        CircoloOutlinedButton(
+            stringResource(R.string.table_setup_open_cards),
+            { onStart(true) },
+            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("start-open"),
+        )
+        Spacer(Modifier.height(32.dp))
+    }
+}

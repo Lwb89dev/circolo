@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Tricks with a trump suit. You need more than 60 of the 120 points.</string>
+
+    <string name="briscola_setup_length">Length</string>
+    <string name="briscola_length_single">A single hand</string>
+    <string name="briscola_length_three">Best of three hands</string>
+    <string name="briscola_length_five">Best of five hands</string>
+
+    <string name="briscola_level_1_detail">Grabs only the juiciest tricks</string>
+    <string name="briscola_level_2_detail">Looks at the trick, does not count cards</string>
+    <string name="briscola_level_3_detail">Remembers played cards and saves trumps</string>
+    <string name="briscola_level_4_detail">Reasons about the cards you may hold</string>
+    <string name="briscola_level_5_detail">Simulates many hands and solves the ending. Never sees your cards.</string>
+
+    <string name="briscola_trump_line">Trump: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of" tools:ignore="PluralsCandidate">best of %1$d</string>
+    <string name="briscola_stock_count">Stock: %1$d</string>
+    <string name="briscola_stock_description">Stock of %1$d cards, with %2$s underneath</string>
+    <string name="briscola_trump_taken_description">Stock exhausted. The face-up trump was %1$s</string>
+    <string name="briscola_taken_line">cards won %1$d, others %2$d</string>
+
+    <string name="briscola_trick_taken">%1$s takes the trick (%2$d points)</string>
+    <string name="briscola_played">%1$s plays %2$s</string>
+    <string name="briscola_trump_drawn">%1$s drew the face-up trump. Your turn.</string>
+
+    <string name="briscola_advice_play">play %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">take the points on the table</string>
+    <string name="briscola_advice_takes_cheaply">win it cheaply</string>
+    <string name="briscola_advice_trump">worth ruffing with a trump</string>
+    <string name="briscola_advice_partner">give points to your partner, who is winning</string>
+    <string name="briscola_advice_discard">let go of a cheap card</string>
+    <string name="briscola_advice_lead_low">lead a low card</string>
+    <string name="briscola_advice_lead_high">no hidden card can beat it</string>
+    <string name="briscola_advice_keep_trumps">keep your trump for a better trick</string>
+
+    <string name="briscola_hand_won">Hand won</string>
+    <string name="briscola_hand_lost">Hand lost</string>
+    <string name="briscola_hand_drawn">Sixty all</string>
+    <string name="briscola_points">Points</string>
+    <string name="briscola_hands_won">Hands won</string>
+    <string name="briscola_total_points_note">Each hand holds 120 points: you need at least 61.</string>
+
+    <string name="briscola_rules_title">Briscola rules</string>
+    <string name="briscola_rules_goal_title">Goal</string>
+    <string name="briscola_rules_goal">Win more than 60 of the 120 card points in tricks. At 60 each the hand is drawn.</string>
+    <string name="briscola_rules_values_title">Points and card strength</string>
+    <string name="briscola_rules_values">Ace 11, three 10, king 4, knight (or queen) 3, jack 2; the rest are worth nothing. From the strongest: ace, three, king, knight, jack, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Deal and draw</string>
+    <string name="briscola_rules_deal">Three cards each; the next one is turned face up under the stock and its suit is trumps. After each trick everyone draws, starting with the winner. The face-up card is drawn last.</string>
+    <string name="briscola_rules_trick_title">The trick</string>
+    <string name="briscola_rules_trick">One card each, with no obligation to follow suit. The highest trump wins; with no trumps, the highest card of the suit led. The winner leads.</string>
+    <string name="briscola_rules_match_title">Pairs and longer matches</string>
+    <string name="briscola_rules_match">With four players partners sit opposite and may not talk. Play a single hand or best of three or five: drawn hands do not count.</string>
+</resources>

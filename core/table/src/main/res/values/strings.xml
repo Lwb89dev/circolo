@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_level_1">Principiante</string>
+    <string name="table_level_2">Occasionale</string>
+    <string name="table_level_3">Esperto</string>
+    <string name="table_level_4">Maestro</string>
+    <string name="table_level_5">Campione</string>
+
+    <string name="table_you">Tu</string>
+    <string name="table_us">Voi</string>
+    <string name="table_them">Avversari</string>
+    <string name="table_opponent">Avversario</string>
+    <string name="table_opponent_right">Avversario a destra</string>
+    <string name="table_opponent_left">Avversario a sinistra</string>
+    <string name="table_partner">Compagno</string>
+    <string name="table_opponent_numbered">Avversario %1$d</string>
+    <string name="table_dealer_mark">mazziere</string>
+    <string name="table_turn_yours">Tocca a te</string>
+    <string name="table_turn_other">Tocca a %1$s</string>
+    <string name="table_thinking">%1$s sta pensando…</string>
+    <string name="table_hand_count">%1$s, carte in mano: %2$d</string>
+    <string name="table_in_hand">%1$s, nella tua mano</string>
+    <string name="table_played_by">%1$s, giocata da %2$s</string>
+    <string name="table_state_selected">scelta</string>
+    <string name="table_state_suggested">consigliata</string>
+    <string name="table_state_not_playable">non si può giocare ora</string>
+    <string name="table_open_cards_badge">Carte scoperte · non conta nelle statistiche</string>
+    <string name="table_advice_prefix">Consiglio: %1$s</string>
+
+    <string name="table_button_menu">Menu della partita</string>
+    <string name="table_button_zoom">Ingrandisci</string>
+    <string name="table_button_play">Gioca</string>
+    <string name="table_button_pick_card">Scegli una carta</string>
+    <string name="table_button_cancel">Annulla</string>
+    <string name="table_button_advice">Consiglio</string>
+
+    <string name="table_menu_title">Partita in pausa</string>
+    <string name="table_menu_resume">Continua a giocare</string>
+    <string name="table_menu_rules">Regole</string>
+    <string name="table_menu_exit">Esci (la partita resta salvata)</string>
+    <string name="table_menu_abandon">Abbandona la partita</string>
+    <string name="table_abandon_confirm">Abbandonare? La partita viene cancellata e non entra nelle statistiche.</string>
+    <string name="table_corrupted_title">Nessuna partita da riprendere</string>
+    <string name="table_corrupted_body">La partita salvata non c\'è o non si può rileggere con questa versione del regolamento.</string>
+    <string name="table_corrupted_delete">Elimina la partita salvata</string>
+
+    <string name="table_round_continue">Avanti</string>
+    <string name="table_match_rematch">Rivincita</string>
+    <string name="table_match_leave">Torna al circolo</string>
+    <string name="table_match_won">Partita vinta</string>
+    <string name="table_match_lost">Partita persa</string>
+    <string name="table_match_drawn">Partita patta</string>
+
+    <string name="table_setup_players">Giocatori</string>
+    <string name="table_setup_players_2">Uno contro uno</string>
+    <string name="table_setup_players_4">A coppie, in quattro</string>
+    <string name="table_setup_players_4_detail">Con te un compagno e due avversari, tutti gestiti dal computer</string>
+    <string name="table_setup_difficulty">Avversario</string>
+    <string name="table_setup_deck">Mazzo</string>
+    <string name="table_setup_deck_note">Si usa %1$s. Il mazzo preferito si sceglie nella collezione.</string>
+    <string name="table_setup_start">Siediti al tavolo</string>
+    <string name="table_setup_open_cards">Prova a carte scoperte</string>
+    <string name="table_setup_resume">Riprendi la partita in corso</string>
+    <string name="table_setup_replaces">Iniziandone una nuova, quella in corso viene cancellata.</string>
+    <string name="table_setup_rules">Leggi le regole</string>
+</resources>
