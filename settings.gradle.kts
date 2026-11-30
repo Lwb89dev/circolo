@@ -45,6 +45,7 @@ include(":games:scala40:ui")
 include(":games:burraco:engine")
 include(":games:burraco:ai")
 include(":games:burraco:ui")
+include(":games:poker:engine")
 
 include(":features:home")
 include(":features:onboarding")

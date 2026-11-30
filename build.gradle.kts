@@ -18,5 +18,6 @@ tasks.register("engineTest") {
         ":games:scala40:ai:test",
         ":games:burraco:engine:test",
         ":games:burraco:ai:test",
+        ":games:poker:engine:test",
     )
 }
