@@ -220,7 +220,7 @@ internal fun ScoreTable(score: RoundScore, totals: List<Int>, players: Int) {
 }
 
 @Composable
-internal fun CorruptedNotice(onExit: () -> Unit) {
+internal fun CorruptedNotice(onExit: () -> Unit, onDelete: () -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -229,5 +229,7 @@ internal fun CorruptedNotice(onExit: () -> Unit) {
         Text(stringResource(R.string.corrupted_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(stringResource(R.string.corrupted_body), Modifier.padding(vertical = 12.dp), textAlign = TextAlign.Center)
         CircoloButton(stringResource(R.string.match_leave), onExit)
+        // Lasciandola salvata si può riprovare con un'altra versione; altrimenti si elimina.
+        TextButton(onDelete) { Text(stringResource(R.string.corrupted_delete)) }
     }
 }

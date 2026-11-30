@@ -107,6 +107,7 @@
     <string name="menu_exit">Leave (the game stays saved)</string>
     <string name="menu_abandon">Abandon the game</string>
     <string name="abandon_confirm">Abandon? The game is deleted and does not count in statistics.</string>
+    <string name="corrupted_delete">Delete the saved game</string>
     <string name="corrupted_title">No game to resume</string>
     <string name="corrupted_body">The saved game is missing or cannot be read with this version of the rules.</string>
 

@@ -1,6 +1,13 @@
 package io.github.lwb89dev.circolo.app
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertHasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -50,6 +57,13 @@ class AppSmokeTest {
             compose.onAllNodesWithTag("advice").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("score").assertIsDisplayed()
+
+        // TalkBack: ogni carta in mano ha un nome, si può attivare e ingrandire.
+        val inHand = hasContentDescription("nella tua mano", substring = true)
+        compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 3 }
+        val mine = compose.onAllNodes(inHand)
+        mine.assertCountEquals(3)
+        mine.onFirst().assertHasClickAction().assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))
 
         // Menu → esci: la partita resta e la home propone di riprenderla.
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }

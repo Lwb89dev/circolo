@@ -100,7 +100,7 @@ fun ScopaTableScreen(
     TableSurface(options.theme, Modifier.fillMaxSize()) {
         val view = ui.view
         when {
-            ui.corrupted -> CorruptedNotice(onExit)
+            ui.corrupted -> CorruptedNotice(onExit) { viewModel.abandon(onExit) }
             view != null -> TableLayout(
                 ui = ui,
                 view = view,

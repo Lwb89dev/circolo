@@ -4,6 +4,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
+import io.github.lwb89dev.circolo.persistence.MatchEntity
 import io.github.lwb89dev.circolo.scopa.ScopaPhase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -151,6 +152,31 @@ class ScopaTableViewModelTest {
         assertEquals(1, results.size)
         assertEquals("offline", results.single().mode)
         assertEquals(ScopaPhase.MATCH_OVER, model.ui.value.view!!.phase)
+    }
+
+    @Test
+    fun `una partita salvata illeggibile si puo eliminare`() = runTest(dispatcher) {
+        val id = store.start(
+            MatchEntity(
+                gameId = SCOPA_GAME_ID, rulesId = "scopa-classica/1", configJson = "{non json", seed = 1,
+                deckId = "napoletane", difficulty = 1, createdAt = 1, updatedAt = 1,
+            ),
+        )
+        val model = viewModel(null)
+        await(model) { it.corrupted }
+        // Non viene cancellata da sola.
+        assertEquals(id, store.load(SCOPA_GAME_ID)!!.match.id)
+        var left = false
+        model.abandon { left = true }
+        withContext(Dispatchers.Default) {
+            withTimeout(10_000) {
+                while (!left) {
+                    testScheduler.advanceUntilIdle()
+                    kotlinx.coroutines.delay(2)
+                }
+            }
+        }
+        assertNull(store.load(SCOPA_GAME_ID))
     }
 
     @Test
