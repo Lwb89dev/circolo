@@ -154,6 +154,20 @@ class ScalaViewModel(
         mutableOrder.value = sortHand(hand(), mode).map { it.id }
     }
 
+    /** Le carte in mano nell'ordine mostrato, senza quelle preparate. */
+    private fun shownHand(): List<Card> {
+        val staged = usablePrepared().flatMapTo(HashSet()) { meld -> meld.cards.map { it.id } }
+        return ordered(hand(), mutableOrder.value).filterNot { it.id in staged }
+    }
+
+    /** Porta la carta [id] al posto [index] della mano mostrata (trascinamento). */
+    fun moveTo(id: CardId, index: Int) {
+        val shown = shownHand().map { it.id }.toMutableList()
+        if (!shown.remove(id)) return
+        shown.add(index.coerceIn(0, shown.size), id)
+        mutableOrder.value = shown + hand().map { it.id }.filterNot { it in shown }
+    }
+
     /** Sposta la carta scelta di un posto a sinistra o a destra. */
     fun move(offset: Int) {
         val id = mutableSelected.value.singleOrNull() ?: return

@@ -33,7 +33,10 @@
     <string name="burraco_no_melds">No melds</string>
 
     <string name="burraco_draw">Draw from the stock</string>
-    <string name="burraco_pile_description">Pile: %1$s on top, %2$d cards. Tap to take it</string>
+    <plurals name="burraco_pile_description">
+        <item quantity="one">Pile: %1$s on top, %2$d card. Tap to take it</item>
+        <item quantity="other">Pile: %1$s on top, %2$d cards. Tap to take it</item>
+    </plurals>
     <string name="burraco_look_pile">Pile (%1$d)</string>
     <string name="burraco_pile_title">Discard pile: %1$d</string>
     <string name="burraco_meld_description">Meld: %1$s</string>

@@ -7,6 +7,10 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,13 +33,20 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -45,6 +56,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.lwb89dev.circolo.cards.Card
@@ -56,6 +68,7 @@ import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.deckStyle
+import kotlin.math.roundToInt
 
 /** Tocco per scegliere, pressione lunga per ingrandire (anche da TalkBack). */
 @OptIn(ExperimentalFoundationApi::class)
@@ -208,6 +221,9 @@ fun SideSeat(
 /**
  * La mano del giocatore. Le carte si sovrappongono quando non stanno affiancate;
  * oltre [perRow] si dispongono su più file.
+ *
+ * @param onReorder se presente, le carte si possono trascinare: riceve la carta
+ *   e il suo nuovo posto. Chi lo usa offre anche un modo senza trascinamento.
  */
 @Composable
 fun PlayerHand(
@@ -221,13 +237,17 @@ fun PlayerHand(
     suggested: Set<CardId> = emptySet(),
     dimmed: Set<CardId> = emptySet(),
     perRow: Int = 8,
+    onReorder: ((CardId, Int) -> Unit)? = null,
 ) {
     val lines = ((cards.size + perRow - 1) / perRow).coerceAtLeast(1)
     val rows = if (lines > 1) cards.chunked((cards.size + lines - 1) / lines) else listOf(cards)
     val rowHeight = if (rows.size > 1) cardHeight * 0.82f else cardHeight
     Column(modifier.fillMaxWidth().padding(top = 12.dp).testTag("hand"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        rows.forEach { row ->
-            BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight)) {
+        val rowSizes = rows.map { it.size }
+        rows.forEachIndexed { rowIndex, row ->
+            // La riga con la carta trascinata passa sopra le altre.
+            var lifted by remember { mutableStateOf(false) }
+            BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight).zIndex(if (lifted) 1f else 0f)) {
                 val width = rowHeight * deckStyle(deck).ratio
                 val step = handStep(row.size, width, maxWidth, 8.dp)
                 val total = if (row.isEmpty()) 0.dp else width + step * (row.size - 1)
@@ -242,12 +262,47 @@ fun PlayerHand(
                                 card.id in suggested -> stringResource(R.string.table_state_suggested)
                                 else -> ""
                             }
+                            var drag by remember { mutableStateOf(Offset.Zero) }
+                            val dragged = drag != Offset.Zero
+                            val move by rememberUpdatedState(onReorder)
                             PlayingCard(
                                 deck,
                                 card.face,
                                 Modifier
                                     .offset(x = step * index, y = if (isSelected) (-10).dp else 0.dp)
-                                    .zIndex(index.toFloat())
+                                    .zIndex(if (dragged) row.size.toFloat() else index.toFloat())
+                                    .then(
+                                        if (onReorder == null) {
+                                            Modifier
+                                        } else {
+                                            Modifier.pointerInput(card.id, rowSizes, index, step) {
+                                                // Parte solo con un movimento orizzontale: quello
+                                                // verticale resta allo scorrimento della mano.
+                                                awaitEachGesture {
+                                                    val down = awaitFirstDown(requireUnconsumed = false)
+                                                    val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                                                        change.consume()
+                                                        drag = Offset(over, 0f)
+                                                    } ?: return@awaitEachGesture
+                                                    lifted = true
+                                                    val completed = drag(start.id) { change ->
+                                                        drag += change.positionChange()
+                                                        change.consume()
+                                                    }
+                                                    if (completed) {
+                                                        val to = dropIndex(
+                                                            rowSizes, rowIndex, index, drag.x, drag.y,
+                                                            step.toPx(), (rowHeight + 6.dp).toPx(),
+                                                        )
+                                                        move?.invoke(card.id, to)
+                                                    }
+                                                    drag = Offset.Zero
+                                                    lifted = false
+                                                }
+                                            }
+                                        },
+                                    )
+                                    .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
                                     .height(rowHeight)
                                     .semantics {
                                         contentDescription = name

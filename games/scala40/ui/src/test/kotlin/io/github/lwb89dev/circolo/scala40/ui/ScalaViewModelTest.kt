@@ -124,6 +124,10 @@ class ScalaViewModelTest {
         model.move(-1)
         assertEquals(last, model.order.value[model.order.value.size - 2])
         model.clearSelection()
+        // Trascinata in testa.
+        model.moveTo(last, 0)
+        assertEquals(last, model.order.value.first())
+        assertEquals(hand.size, model.order.value.toSet().size)
         // Tre carte a caso quasi mai formano una combinazione: l'errore è spiegato.
         val junk = listOf(hand[0], hand[1], hand[2])
         if (arrange(junk) == null) {

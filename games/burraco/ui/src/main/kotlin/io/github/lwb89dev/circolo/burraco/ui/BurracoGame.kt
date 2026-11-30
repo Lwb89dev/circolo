@@ -140,15 +140,21 @@ class BurracoViewModel(
         mutableOrder.value = emptyList()
     }
 
+    private fun shownHand(): List<CardId> = ordered(hand(), mutableSort.value, mutableOrder.value).map { it.id }
+
+    /** Porta la carta [id] al posto [index] (trascinamento). */
+    fun moveTo(id: CardId, index: Int) {
+        val current = shownHand().toMutableList()
+        if (!current.remove(id)) return
+        current.add(index.coerceIn(0, current.size), id)
+        mutableOrder.value = current
+    }
+
     /** Sposta la carta scelta di un posto a sinistra o a destra. */
     fun move(offset: Int) {
         val id = mutableSelected.value.singleOrNull() ?: return
-        val current = ordered(hand(), mutableSort.value, mutableOrder.value).map { it.id }.toMutableList()
-        val from = current.indexOf(id)
-        if (from < 0) return
-        current.removeAt(from)
-        current.add((from + offset).coerceIn(0, current.size), id)
-        mutableOrder.value = current
+        val from = shownHand().indexOf(id)
+        if (from >= 0) moveTo(id, from + offset)
     }
 
     /** Le carte scelte che sono ancora in mano. */

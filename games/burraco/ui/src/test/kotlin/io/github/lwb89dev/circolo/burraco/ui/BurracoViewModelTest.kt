@@ -115,6 +115,8 @@ class BurracoViewModelTest {
         model.toggle(bySuit.last())
         model.move(-1)
         assertEquals(bySuit.last(), ordered(hand, model.sortMode.value, model.order.value)[hand.size - 2])
+        model.moveTo(bySuit.last().id, 0)
+        assertEquals(bySuit.last(), ordered(hand, model.sortMode.value, model.order.value).first())
         model.sort(SortMode.BY_RANK)
         assertEquals(sortHand(hand, SortMode.BY_RANK), ordered(hand, model.sortMode.value, model.order.value))
     }

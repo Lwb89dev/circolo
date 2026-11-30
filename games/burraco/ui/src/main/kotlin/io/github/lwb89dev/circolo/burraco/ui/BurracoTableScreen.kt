@@ -211,7 +211,9 @@ fun BurracoTableScreen(
                     )
                     val top = view.topDiscard()
                     if (top != null) {
-                        val take = stringResource(R.string.burraco_pile_description, cardName(top.face), view.discard.size)
+                        val take = pluralStringResource(
+                            R.plurals.burraco_pile_description, view.discard.size, cardName(top.face), view.discard.size,
+                        )
                         PlayingCard(
                             deck, top.face,
                             Modifier.height(height)
@@ -245,6 +247,7 @@ fun BurracoTableScreen(
                         selected = chosen,
                         suggested = suggested(advised),
                         perRow = 11,
+                        onReorder = viewModel::moveTo,
                     )
                 }
                 Row(

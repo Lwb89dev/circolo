@@ -1,5 +1,9 @@
 package io.github.lwb89dev.circolo.app
 
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.swipe
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
@@ -114,6 +118,18 @@ class AppSmokeTest {
         compose.onNodeWithTag("draw-stock").performClick()
         val inHand = hasContentDescription("nella tua mano", substring = true)
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 14 }
+
+        // Le carte della mano, nell'ordine in cui si vedono.
+        fun order(): List<Int> = compose.onAllNodes(inHand).fetchSemanticsNodes()
+            .sortedWith(compareBy({ it.boundsInRoot.top }, { it.boundsInRoot.left }))
+            .map { it.id }
+        val before = order()
+        // Trascinata verso destra, la prima carta cambia posto.
+        compose.onAllNodes(inHand)[0].performTouchInput {
+            swipe(Offset(width * 0.2f, centerY), Offset(width * 0.2f + width * 3f, centerY), durationMillis = 400)
+        }
+        compose.waitForIdle()
+        assertTrue("ordine invariato", order().indexOf(before.first()) > 0)
     }
 
     @Test

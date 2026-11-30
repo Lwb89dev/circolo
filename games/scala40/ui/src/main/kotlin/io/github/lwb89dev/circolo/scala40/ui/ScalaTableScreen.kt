@@ -254,6 +254,7 @@ fun ScalaTableScreen(
                     selected = selected.toSet(),
                     suggested = suggested(advised),
                     perRow = 7,
+                    onReorder = viewModel::moveTo,
                 )
                 Row(
                     Modifier.fillMaxWidth(),

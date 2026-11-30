@@ -33,7 +33,10 @@
     <string name="burraco_no_melds">Nessun gioco</string>
 
     <string name="burraco_draw">Pesca dal tallone</string>
-    <string name="burraco_pile_description">Monte: in cima %1$s, %2$d carte. Tocca per raccoglierlo</string>
+    <plurals name="burraco_pile_description">
+        <item quantity="one">Monte: in cima %1$s, %2$d carta. Tocca per raccoglierlo</item>
+        <item quantity="other">Monte: in cima %1$s, %2$d carte. Tocca per raccoglierlo</item>
+    </plurals>
     <string name="burraco_look_pile">Monte (%1$d)</string>
     <string name="burraco_pile_title">Monte degli scarti: %1$d</string>
     <string name="burraco_meld_description">Gioco: %1$s</string>

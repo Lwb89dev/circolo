@@ -4,6 +4,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import io.github.lwb89dev.circolo.design.CARD_RATIO
+import kotlin.math.roundToInt
 
 /** Larghezza di ogni carta e carte per riga. */
 data class CardGrid(val width: Dp, val columns: Int)
@@ -27,6 +28,19 @@ fun fitCards(count: Int, width: Dp, height: Dp, maxHeight: Dp, gap: Dp, ratio: F
         if (candidate >= best.width) best = CardGrid(candidate, columns)
     }
     return best.copy(width = maxOf(best.width, 0.dp))
+}
+
+/**
+ * Il posto in cui finisce una carta trascinata di ([dx], [dy]) dalla colonna
+ * [column] della riga [row]. Le righe sono centrate e possono avere lunghezze
+ * diverse.
+ */
+fun dropIndex(rowSizes: List<Int>, row: Int, column: Int, dx: Float, dy: Float, step: Float, rowPitch: Float): Int {
+    val targetRow = (row + (dy / rowPitch).roundToInt()).coerceIn(0, rowSizes.lastIndex)
+    val fromCentre = (column - (rowSizes[row] - 1) / 2f) * step + dx
+    val targetColumn = (fromCentre / step + (rowSizes[targetRow] - 1) / 2f).roundToInt()
+        .coerceIn(0, rowSizes[targetRow] - 1)
+    return rowSizes.take(targetRow).sum() + targetColumn
 }
 
 /** Distanza tra l'inizio di una carta e della successiva in una mano sovrapposta. */
