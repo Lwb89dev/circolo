@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.ai
 
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.random.Random
 
 enum class Difficulty(val level: Int) {
@@ -31,7 +32,8 @@ class ThinkingBudget(
     fun iterations(base: Int): Int = (base * effort).toInt().coerceAtLeast(1)
 }
 
-class SearchCancelled : RuntimeException("Ricerca annullata")
+/** È una [CancellationException]: nelle coroutine vale come un annullamento ordinario. */
+class SearchCancelled : CancellationException("Ricerca annullata")
 
 class BudgetClock internal constructor(private val deadline: Long, private val cancelled: () -> Boolean) {
     /** `true` quando il tempo è scaduto; lancia [SearchCancelled] se la ricerca è stata annullata. */

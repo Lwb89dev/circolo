@@ -75,6 +75,12 @@ class ScopaPropertyTest {
             }
             assertTrue(match.state.totals[match.state.winner!!] >= target)
 
+            // Il riepilogo per le statistiche torna con i punti assegnati.
+            val summaries = (0..1).map { ScopaSummary.of(config, match.log, it) }
+            summaries.forEachIndexed { team, s ->
+                assertEquals(match.state.totals[team], s.sweeps + s.settebelli + s.primiere + s.cardPoints + s.coinPoints)
+            }
+
             // Replay: lo stesso registro, anche dopo serializzazione, ricostruisce lo stesso stato.
             val serializer = ListSerializer(ScopaAction.serializer())
             val restored = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
