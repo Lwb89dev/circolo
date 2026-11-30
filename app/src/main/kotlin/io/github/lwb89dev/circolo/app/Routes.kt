@@ -46,3 +46,14 @@ data class TableRoute(
         )
     }
 }
+
+/** Impostazioni, tavolo e regole dei giochi del tavolo comune. */
+@Serializable data class GameSetupRoute(val gameId: String)
+
+@Serializable data class GameRulesRoute(val gameId: String)
+
+/**
+ * @param setup impostazioni in JSON di una partita nuova; vuoto per riprendere
+ *              quella salvata
+ */
+@Serializable data class GameTableRoute(val gameId: String, val setup: String = "")

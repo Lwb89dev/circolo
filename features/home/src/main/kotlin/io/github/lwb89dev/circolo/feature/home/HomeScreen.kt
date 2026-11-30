@@ -1,6 +1,5 @@
 package io.github.lwb89dev.circolo.feature.home
 
-import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -25,7 +24,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
@@ -33,14 +31,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.core.view.WindowCompat
 import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
@@ -54,10 +50,21 @@ import io.github.lwb89dev.circolo.design.SectionTitle
 /** Partita lasciata a metà, già descritta in parole. */
 data class ResumeInfo(val title: String, val detail: String)
 
+/** Un gioco proposto in home, già descritto in parole. */
+data class HomeGame(
+    val id: String,
+    val title: String,
+    val players: String,
+    val description: String,
+    /** Mazzo con cui lo si giocherebbe, e tre carte da mostrare. */
+    val deck: String,
+    val fan: List<CardFace>,
+)
+
 data class HomeActions(
     val onResume: () -> Unit,
-    val onPlayScopa: () -> Unit,
-    val onScopaRules: () -> Unit,
+    val onPlay: (String) -> Unit,
+    val onRules: (String) -> Unit,
     val onLearn: () -> Unit,
     val onCollection: () -> Unit,
     val onStatistics: () -> Unit,
@@ -65,8 +72,14 @@ data class HomeActions(
 )
 
 @Composable
-fun HomeScreen(appName: String, deck: String, resume: ResumeInfo?, actions: HomeActions) {
-    LightStatusBarIcons()
+fun HomeScreen(
+    appName: String,
+    games: List<HomeGame>,
+    /** Giochi non ancora pronti, o `null` se non ce ne sono. */
+    coming: String?,
+    resume: ResumeInfo?,
+    actions: HomeActions,
+) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).testTag("home"),
@@ -89,13 +102,15 @@ fun HomeScreen(appName: String, deck: String, resume: ResumeInfo?, actions: Home
                     }
                 }
                 SectionTitle(stringResource(R.string.home_play))
-                ScopaCard(deck, actions)
-                Text(
-                    stringResource(R.string.home_coming),
-                    Modifier.padding(top = 12.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                games.forEach { game -> GameCard(game, actions) }
+                coming?.let {
+                    Text(
+                        it,
+                        Modifier.padding(top = 12.dp),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
 
                 SectionTitle(stringResource(R.string.home_club))
                 val full = Modifier.fillMaxWidth().padding(bottom = 8.dp)
@@ -112,19 +127,6 @@ fun HomeScreen(appName: String, deck: String, resume: ResumeInfo?, actions: Home
                 Spacer(Modifier.height(24.dp))
             }
         }
-    }
-}
-
-/** La testata è scura: finché si è in home le icone di sistema devono essere chiare. */
-@Composable
-private fun LightStatusBarIcons() {
-    val view = LocalView.current
-    DisposableEffect(view) {
-        val window = (view.context as? Activity)?.window
-        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
-        val previous = controller?.isAppearanceLightStatusBars
-        controller?.isAppearanceLightStatusBars = false
-        onDispose { if (previous != null) controller.isAppearanceLightStatusBars = previous }
     }
 }
 
@@ -162,14 +164,16 @@ private fun Hero(appName: String) {
 }
 
 @Composable
-private fun ScopaCard(deck: String, actions: HomeActions) {
-    OutlinedCard(Modifier.fillMaxWidth()) {
+private fun GameCard(game: HomeGame, actions: HomeActions) {
+    // Il primo gioco conserva le etichette storiche usate nei test.
+    val suffix = if (game.id == "scopa") "" else "-${game.id}"
+    OutlinedCard(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            CardFan(deck)
+            CardFan(game.deck, game.fan)
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.home_scopa), style = MaterialTheme.typography.headlineMedium)
-                Text(stringResource(R.string.home_scopa_players), style = MaterialTheme.typography.labelMedium)
-                Text(stringResource(R.string.home_scopa_description), style = MaterialTheme.typography.bodyMedium)
+                Text(game.title, style = MaterialTheme.typography.headlineMedium)
+                Text(game.players, style = MaterialTheme.typography.labelMedium)
+                Text(game.description, style = MaterialTheme.typography.bodyMedium)
             }
         }
         Row(
@@ -177,22 +181,26 @@ private fun ScopaCard(deck: String, actions: HomeActions) {
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(actions.onScopaRules, Modifier.testTag("home-rules")) { Text(stringResource(R.string.home_rules)) }
-            CircoloButton(stringResource(R.string.home_start), actions.onPlayScopa, Modifier.testTag("home-play"))
+            TextButton({ actions.onRules(game.id) }, Modifier.testTag("home-rules$suffix")) {
+                Text(stringResource(R.string.home_rules))
+            }
+            CircoloButton(stringResource(R.string.home_start), { actions.onPlay(game.id) }, Modifier.testTag("home-play$suffix"))
         }
     }
 }
 
+private val DEFAULT_FAN = listOf(
+    CardFace.Suited(Suit.CUPS, Rank.KNIGHT),
+    CardFace.Suited(Suit.SWORDS, Rank.ACE),
+    CardFace.Suited(Suit.COINS, Rank.SEVEN),
+)
+
 /** Ventaglio di tre carte vere del mazzo, usato come illustrazione. */
 @Composable
-fun CardFan(deck: String, modifier: Modifier = Modifier) {
-    val faces = listOf(
-        CardFace.Suited(Suit.CUPS, Rank.KNIGHT) to -12f,
-        CardFace.Suited(Suit.SWORDS, Rank.ACE) to 0f,
-        CardFace.Suited(Suit.COINS, Rank.SEVEN) to 12f,
-    )
+fun CardFan(deck: String, faces: List<CardFace> = DEFAULT_FAN, modifier: Modifier = Modifier) {
     Box(modifier.width(110.dp).height(130.dp)) {
-        faces.forEachIndexed { index, (face, angle) ->
+        faces.forEachIndexed { index, face ->
+            val angle = (index - (faces.size - 1) / 2f) * 12f
             PlayingCard(
                 deck,
                 face,

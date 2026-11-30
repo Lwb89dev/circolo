@@ -1,0 +1,180 @@
+package io.github.lwb89dev.circolo.app
+
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import io.github.lwb89dev.circolo.briscola.BriscolaConfig
+import io.github.lwb89dev.circolo.briscola.ui.BRISCOLA_GAME_ID
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaGame
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaRulesText
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaSetupScreen
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaSummary
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaTableScreen
+import io.github.lwb89dev.circolo.briscola.ui.BriscolaViewModel
+import io.github.lwb89dev.circolo.cards.CardFace
+import io.github.lwb89dev.circolo.cards.GameId
+import io.github.lwb89dev.circolo.cards.Rank
+import io.github.lwb89dev.circolo.cards.Suit
+import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.persistence.GameStore
+import io.github.lwb89dev.circolo.persistence.ResultEntity
+import io.github.lwb89dev.circolo.table.SavedTable
+import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.difficultyName
+import kotlinx.serialization.SerializationException
+import kotlinx.serialization.json.Json
+import io.github.lwb89dev.circolo.R
+import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+
+/** Il mazzo con cui si gioca: il preferito se compatibile, altrimenti quello predefinito. */
+data class DeckChoice(val id: String, val name: String, val compositionId: String)
+
+/** Ciò che serve a un tavolo, oltre alle impostazioni della partita. */
+class TableDependencies(
+    val store: GameStore,
+    val pace: Long,
+    val theme: TableTheme,
+    val assistant: Boolean,
+)
+
+/** Un gioco del tavolo comune, descritto per home, navigazione e statistiche. */
+interface GameEntry {
+    val id: String
+    val game: GameId
+
+    @get:StringRes val title: Int
+
+    @get:StringRes val players: Int
+
+    @get:StringRes val description: Int
+
+    /** Tre carte del mazzo che illustrano la scheda in home. */
+    val fan: List<CardFace>
+
+    fun defaultSetup(deck: DeckChoice): TableSetup
+
+    @Composable
+    fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    )
+
+    /** @param launch `null` per riprendere la partita salvata */
+    @Composable
+    fun TableScreen(launch: TableSetup?, dependencies: TableDependencies, onExit: () -> Unit, onRematch: (TableSetup) -> Unit)
+
+    @Composable
+    fun RulesText()
+
+    @get:StringRes val rulesTitle: Int
+
+    /** Una riga che descrive la partita in sospeso. */
+    @Composable
+    fun resumeDetail(saved: SavedTable, difficulty: Int): String
+
+    /** Righe di statistiche proprie del gioco, come (etichetta, valore). */
+    @Composable
+    fun statistics(results: List<ResultEntity>): List<Pair<String, String>>
+}
+
+private const val STARTED = "table-started"
+
+object BriscolaEntry : GameEntry {
+    override val id = BRISCOLA_GAME_ID
+    override val game = GameId.BRISCOLA
+    override val title = BriscolaR.string.briscola_name
+    override val players = R.string.players_two_or_pairs
+    override val description = R.string.briscola_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.CLUBS, Rank.THREE),
+        CardFace.Suited(Suit.COINS, Rank.ACE),
+        CardFace.Suited(Suit.CUPS, Rank.KING),
+    )
+    override val rulesTitle = BriscolaR.string.briscola_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 2,
+        config = BriscolaGame.encode(BriscolaConfig(compositionId = deck.compositionId)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = BriscolaSetupScreen(initial, deck.name, deck.compositionId, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: BriscolaViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    BriscolaViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        BriscolaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun RulesText() = BriscolaRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(BriscolaSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands_won) to summaries.sumOf { it.handsWon }.toString(),
+            stringResource(R.string.stats_hands_lost) to summaries.sumOf { it.handsLost }.toString(),
+            stringResource(R.string.stats_hands_drawn) to summaries.sumOf { it.handsDrawn }.toString(),
+            stringResource(R.string.stats_best_hand) to (summaries.maxOfOrNull { it.bestHand } ?: 0).toString(),
+        )
+    }
+}
+
+/**
+ * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
+ * ripresa, non ricominciata.
+ */
+private fun androidx.lifecycle.viewmodel.CreationExtras.resumeOr(launch: TableSetup?): TableSetup? {
+    val handle = createSavedStateHandle()
+    val started = handle.get<Boolean>(STARTED) == true
+    handle[STARTED] = true
+    return if (started) null else launch
+}
+
+private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, text: String): T? = try {
+    Json.decodeFromString(serializer, text)
+} catch (_: SerializationException) {
+    null
+} catch (_: IllegalArgumentException) {
+    null
+}
+
+/** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
+val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry)
+
+fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

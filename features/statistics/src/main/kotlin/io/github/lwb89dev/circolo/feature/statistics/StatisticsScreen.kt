@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.SectionTitle
 import io.github.lwb89dev.circolo.persistence.ResultEntity
-import io.github.lwb89dev.circolo.scopa.ui.difficultyName
+import io.github.lwb89dev.circolo.table.difficultyName
 
 @Composable
 private fun Line(label: String, value: String) {
@@ -46,38 +46,57 @@ private fun duration(millis: Long): String {
     }
 }
 
+/** Un gioco di cui mostrare le statistiche, con le righe che gli sono proprie. */
+class StatsGame(
+    val id: String,
+    val name: String,
+    val extras: @Composable (List<ResultEntity>) -> List<Pair<String, String>>,
+)
+
 /** Statistiche personali: restano sul dispositivo, senza classifiche. */
 @Composable
-fun StatisticsScreen(results: List<ResultEntity>, deckName: (String) -> String, onBack: () -> Unit) {
-    val scopa = GameStatistics.of(results.filter { it.gameId == "scopa" })
+fun StatisticsScreen(results: List<ResultEntity>, games: List<StatsGame>, deckName: (String) -> String, onBack: () -> Unit) {
     PageScaffold(stringResource(R.string.stats_title), onBack) {
-        SectionTitle(stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name))
-        if (scopa == null) {
-            Text(stringResource(R.string.stats_empty), Modifier.testTag("stats-empty"))
-        } else {
-            Line(stringResource(R.string.stats_played), scopa.overall.played.toString())
-            Line(stringResource(R.string.stats_won), scopa.overall.won.toString())
-            Line(stringResource(R.string.stats_lost), scopa.overall.lost.toString())
-            Line(stringResource(R.string.stats_rate), "${scopa.overall.winRate}%")
-            Line(stringResource(R.string.stats_average_score), "%.1f".format(scopa.averageScore))
-            Line(stringResource(R.string.stats_best_score), scopa.bestScore.toString())
-            Line(stringResource(R.string.stats_average_time), duration(scopa.averageMillis))
-            Line(stringResource(R.string.stats_total_time), duration(scopa.totalMillis))
-
-            SectionTitle(stringResource(R.string.stats_scopa_specific))
-            Line(stringResource(R.string.stats_sweeps), scopa.scopa.sweeps.toString())
-            Line(stringResource(R.string.stats_settebelli), scopa.scopa.settebelli.toString())
-            Line(stringResource(R.string.stats_primiere), scopa.scopa.primiere.toString())
-            Line(stringResource(R.string.stats_rounds), scopa.scopa.rounds.toString())
-
-            SectionTitle(stringResource(R.string.stats_by_difficulty))
-            scopa.byDifficulty.forEach { (level, tally) -> Line(difficultyName(level), tallyText(tally)) }
-            SectionTitle(stringResource(R.string.stats_by_deck))
-            scopa.byDeck.forEach { (deck, tally) -> Line(deckName(deck), tallyText(tally)) }
-            SectionTitle(stringResource(R.string.stats_by_mode))
-            Line(stringResource(R.string.stats_offline), tallyText(scopa.offline))
-            Text(stringResource(R.string.stats_online_missing), style = MaterialTheme.typography.bodySmall)
+        if (results.isEmpty()) {
+            Text(stringResource(R.string.stats_empty), Modifier.padding(top = 16.dp).testTag("stats-empty"))
+        }
+        games.forEach { game ->
+            val own = results.filter { it.gameId == game.id }
+            val statistics = GameStatistics.of(own) ?: return@forEach
+            GameSection(game, own, statistics, deckName)
+        }
+        if (results.isNotEmpty()) {
+            Text(
+                stringResource(R.string.stats_online_missing),
+                Modifier.padding(top = 16.dp),
+                style = MaterialTheme.typography.bodySmall,
+            )
         }
         Spacer(Modifier.height(32.dp))
     }
+}
+
+@Composable
+private fun GameSection(game: StatsGame, results: List<ResultEntity>, statistics: GameStatistics, deckName: (String) -> String) {
+    SectionTitle(game.name, Modifier.testTag("stats-${game.id}"))
+    Line(stringResource(R.string.stats_played), statistics.overall.played.toString())
+    Line(stringResource(R.string.stats_won), statistics.overall.won.toString())
+    Line(stringResource(R.string.stats_lost), statistics.overall.lost.toString())
+    if (statistics.overall.drawn > 0) Line(stringResource(R.string.stats_drawn), statistics.overall.drawn.toString())
+    Line(stringResource(R.string.stats_rate), "${statistics.overall.winRate}%")
+    Line(stringResource(R.string.stats_average_score), "%.1f".format(statistics.averageScore))
+    Line(stringResource(R.string.stats_best_score), statistics.bestScore.toString())
+    Line(stringResource(R.string.stats_average_time), duration(statistics.averageMillis))
+    Line(stringResource(R.string.stats_total_time), duration(statistics.totalMillis))
+    game.extras(results).forEach { (label, value) -> Line(label, value) }
+
+    Subtitle(stringResource(R.string.stats_by_difficulty))
+    statistics.byDifficulty.forEach { (level, tally) -> Line(difficultyName(level), tallyText(tally)) }
+    Subtitle(stringResource(R.string.stats_by_deck))
+    statistics.byDeck.forEach { (deck, tally) -> Line(deckName(deck), tallyText(tally)) }
+}
+
+@Composable
+private fun Subtitle(text: String) {
+    Text(text, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleMedium)
 }

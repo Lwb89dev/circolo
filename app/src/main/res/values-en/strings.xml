@@ -2,4 +2,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="resume_detail" tools:ignore="PluralsCandidate">%1$s · %2$d players · to %3$d points</string>
     <string name="resume_open_cards">Guided open-card game</string>
+    <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d players</string>
+    <string name="players_two_or_pairs">2 players, or 4 in pairs</string>
+    <string name="scopa_description">Capture cards from the table, chase the settebello and sweep when you can.</string>
+    <string name="coming_soon">Coming: Tressette, Sette e Mezzo, Scala Quaranta and Burraco. Online play over Nostr will follow.</string>
+    <string name="stats_sweeps">Sweeps made</string>
+    <string name="stats_settebelli">Settebelli won</string>
+    <string name="stats_primiere">Primiere won</string>
+    <string name="stats_rounds">Rounds</string>
+    <string name="briscola_description">Trump tricks: bring home the aces and threes, and do not waste your trumps.</string>
+    <string name="stats_hands_won">Hands won</string>
+    <string name="stats_hands_lost">Hands lost</string>
+    <string name="stats_hands_drawn">Hands drawn</string>
+    <string name="stats_best_hand">Best hand (points)</string>
 </resources>

@@ -4,12 +4,8 @@
     <string name="home_resume">Game in progress</string>
     <string name="home_resume_button">Resume game</string>
     <string name="home_play">Play</string>
-    <string name="home_scopa">Scopa</string>
-    <string name="home_scopa_players">2 players, or 4 in pairs</string>
-    <string name="home_scopa_description">Capture cards from the table, go for the settebello and sweep when you can.</string>
     <string name="home_rules">Rules</string>
     <string name="home_start">Play</string>
-    <string name="home_coming">Coming: Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco. Online play over Nostr will follow.</string>
     <string name="home_club">The club</string>
     <string name="home_learn">Learn</string>
     <string name="home_collection">Deck collection</string>

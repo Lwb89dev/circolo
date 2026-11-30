@@ -34,12 +34,21 @@ class AppSmokeTest {
 
     private fun waitFor(tag: String) = compose.waitUntilAtLeastOneExists(hasTestTag(tag), timeoutMillis = 20_000)
 
+    /** L'onboarding può essere già stato saltato da un altro test dello stesso processo. */
+    private fun enterHome() {
+        compose.waitUntil(20_000) {
+            compose.onAllNodesWithTag("onboarding-skip").fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodesWithTag("home").fetchSemanticsNodes().isNotEmpty()
+        }
+        if (compose.onAllNodesWithTag("onboarding-skip").fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithTag("onboarding-skip").performClick()
+        }
+        waitFor("home")
+    }
+
     @Test
     fun `dal benvenuto alla prima giocata e ritorno`() {
-        waitFor("onboarding-skip")
-        compose.onNodeWithTag("onboarding-skip").performClick()
-
-        waitFor("home")
+        enterHome()
         compose.onNodeWithTag("home-collection").performScrollTo().performClick()
         waitFor("deck-napoletane")
         compose.onNodeWithTag("deck-napoletane").performScrollTo().assertIsDisplayed()
@@ -67,6 +76,29 @@ class AppSmokeTest {
 
         // Menu → esci: la partita resta e la home propone di riprenderla.
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
+    /** Ogni gioco del tavolo comune si apre dalla home e arriva al turno del giocatore. */
+    @Test
+    fun `la briscola si apre e si gioca`() = openAndPlay("briscola", "briscola-table")
+
+    private fun openAndPlay(game: String, table: String) {
+        enterHome()
+        compose.onNodeWithTag("home-play-$game").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor(table)
+        waitFor("hand")
+        compose.waitUntil(30_000) { compose.onAllNodesWithTag("advice").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("score").assertIsDisplayed()
+        val inHand = hasContentDescription("nella tua mano", substring = true)
+        compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(inHand).onFirst().assertHasClickAction()
+            .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))
+        // La prima carta giocabile si gioca con due tocchi.
+        compose.onAllNodes(inHand).onFirst().performClick()
+        compose.onNodeWithTag("confirm").performClick()
         compose.waitForIdle()
     }
 }

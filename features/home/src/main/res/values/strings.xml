@@ -4,12 +4,8 @@
     <string name="home_resume">Partita in sospeso</string>
     <string name="home_resume_button">Continua la partita</string>
     <string name="home_play">Gioca</string>
-    <string name="home_scopa">Scopa</string>
-    <string name="home_scopa_players">2 giocatori o 4 a coppie</string>
-    <string name="home_scopa_description">Prendi le carte dal tavolo, punta al settebello e spazza quando puoi.</string>
     <string name="home_rules">Regole</string>
     <string name="home_start">Gioca</string>
-    <string name="home_coming">In preparazione: Briscola, Tressette, Sette e Mezzo, Scala Quaranta e Burraco. Il gioco in rete con Nostr arriverà in seguito.</string>
     <string name="home_club">Il circolo</string>
     <string name="home_learn">Impara</string>
     <string name="home_collection">Collezione dei mazzi</string>

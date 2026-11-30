@@ -1,6 +1,13 @@
 package io.github.lwb89dev.circolo.app
 
+import android.app.Activity
 import android.net.Uri
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -12,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -31,8 +39,11 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.lwb89dev.circolo.BuildConfig
 import io.github.lwb89dev.circolo.R
+import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.Compatibility
 import io.github.lwb89dev.circolo.cards.GameId
+import io.github.lwb89dev.circolo.cards.Rank
+import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.CircoloTheme
 import io.github.lwb89dev.circolo.design.LocalDeckLibrary
 import io.github.lwb89dev.circolo.design.PageScaffold
@@ -41,13 +52,16 @@ import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.feature.collection.CollectionScreen
 import io.github.lwb89dev.circolo.feature.collection.DeckScreen
 import io.github.lwb89dev.circolo.feature.home.HomeActions
+import io.github.lwb89dev.circolo.feature.home.HomeGame
 import io.github.lwb89dev.circolo.feature.home.HomeScreen
 import io.github.lwb89dev.circolo.feature.home.ResumeInfo
 import io.github.lwb89dev.circolo.feature.onboarding.OnboardingScreen
 import io.github.lwb89dev.circolo.feature.settings.DataMessage
 import io.github.lwb89dev.circolo.feature.settings.SettingsActions
 import io.github.lwb89dev.circolo.feature.settings.SettingsScreen
+import io.github.lwb89dev.circolo.feature.statistics.GameStatistics
 import io.github.lwb89dev.circolo.feature.statistics.StatisticsScreen
+import io.github.lwb89dev.circolo.feature.statistics.StatsGame
 import io.github.lwb89dev.circolo.persistence.ImportException
 import io.github.lwb89dev.circolo.persistence.MatchEntity
 import io.github.lwb89dev.circolo.persistence.UserSettings
@@ -60,7 +74,9 @@ import io.github.lwb89dev.circolo.scopa.ui.ScopaTableScreen
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTableViewModel
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTutorialScreen
 import io.github.lwb89dev.circolo.scopa.ui.TableOptions
-import io.github.lwb89dev.circolo.scopa.ui.difficultyName
+import io.github.lwb89dev.circolo.table.SavedTable
+import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.difficultyName
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.map
@@ -71,6 +87,14 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 
 private const val DEFAULT_DECK = "napoletane"
+private const val DEFAULT_FRENCH_DECK = "francesi"
+
+/** Le tre carte che illustrano la Scopa in home. */
+private val SCOPA_FAN = listOf(
+    CardFace.Suited(Suit.CUPS, Rank.KNIGHT),
+    CardFace.Suited(Suit.SWORDS, Rank.ACE),
+    CardFace.Suited(Suit.COINS, Rank.SEVEN),
+)
 private const val STARTED = "table-started"
 private const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
 
@@ -108,12 +132,18 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
     val update: ((UserSettings) -> UserSettings) -> Unit = { change -> scope.launch { container.settings.update(change) } }
 
     val library = container.decks
-    // Solo un mazzo con immagini e compatibile può stare sul tavolo.
-    val deck = library.manifest(settings.favoriteDeck)
-        ?.takeIf { it.assets != null && Compatibility.of(GameId.SCOPA, it).isPlayable }
-        ?: library.manifest(DEFAULT_DECK)!!
-    val composition = Compatibility.of(GameId.SCOPA, deck).playComposition!!.id
+    // Solo un mazzo con immagini e compatibile può stare sul tavolo: il preferito
+    // se va bene per quel gioco, altrimenti quello predefinito.
+    fun deckFor(game: GameId): DeckChoice {
+        val usable = listOf(settings.favoriteDeck, DEFAULT_DECK, DEFAULT_FRENCH_DECK)
+            .mapNotNull(library::manifest)
+            .first { it.assets != null && Compatibility.of(game, it).isPlayable }
+        return DeckChoice(usable.id, usable.name, Compatibility.of(game, usable).playComposition!!.id)
+    }
+    val deck = library.manifest(deckFor(GameId.SCOPA).id)!!
+    val composition = deckFor(GameId.SCOPA).compositionId
     val theme = TableTheme.ofKey(settings.tableTheme)
+    val pace = if (settings.reducedMotion) 600L else (850 * settings.animationSpeed.scale).toLong()
 
     fun finishOnboarding(thenTutorial: Boolean) {
         update { it.copy(onboardingDone = true) }
@@ -121,20 +151,52 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         if (thenTutorial) navigation.navigate(TutorialRoute)
     }
 
+    SystemBarIcons(navigation, theme)
+
     NavHost(navigation, startDestination = start) {
         composable<OnboardingRoute> {
             OnboardingScreen(deck.id, onDone = { finishOnboarding(false) }, onStartScopa = { finishOnboarding(true) })
         }
         composable<HomeRoute> {
             val latest by container.store.latestMatch.collectAsStateWithLifecycle(null)
+            val scopa = HomeGame(
+                id = SCOPA_GAME_ID,
+                title = stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name),
+                players = stringResource(R.string.players_two_or_pairs),
+                description = stringResource(R.string.scopa_description),
+                deck = deck.id,
+                fan = SCOPA_FAN,
+            )
+            val others = GAME_CATALOG.map { entry ->
+                HomeGame(
+                    id = entry.id,
+                    title = stringResource(entry.title),
+                    players = stringResource(entry.players),
+                    description = stringResource(entry.description),
+                    deck = deckFor(entry.game).id,
+                    fan = entry.fan,
+                )
+            }
             HomeScreen(
                 appName = stringResource(R.string.app_name),
-                deck = deck.id,
+                games = listOf(scopa) + others,
+                coming = stringResource(R.string.coming_soon),
                 resume = latest?.let { resumeInfo(it) },
                 actions = HomeActions(
-                    onResume = { navigation.navigate(TableRoute(resume = true)) },
-                    onPlayScopa = { navigation.navigate(ScopaSetupRoute) },
-                    onScopaRules = { navigation.navigate(RulesRoute) },
+                    onResume = {
+                        val gameId = latest?.gameId
+                        if (gameId == SCOPA_GAME_ID) {
+                            navigation.navigate(TableRoute(resume = true))
+                        } else if (gameId != null) {
+                            navigation.navigate(GameTableRoute(gameId))
+                        }
+                    },
+                    onPlay = { id ->
+                        navigation.navigate(if (id == SCOPA_GAME_ID) ScopaSetupRoute else GameSetupRoute(id))
+                    },
+                    onRules = { id ->
+                        navigation.navigate(if (id == SCOPA_GAME_ID) RulesRoute else GameRulesRoute(id))
+                    },
                     onLearn = { navigation.navigate(TutorialRoute) },
                     onCollection = { navigation.navigate(CollectionRoute) },
                     onStatistics = { navigation.navigate(StatisticsRoute) },
@@ -165,9 +227,47 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 onTutorial = { navigation.navigate(TutorialRoute) },
             )
         }
+        composable<GameSetupRoute> { stack ->
+            val entry = gameEntry(stack.toRoute<GameSetupRoute>().gameId) ?: return@composable
+            val choice = deckFor(entry.game)
+            val canResume by produceState(false, entry) { value = container.store.load(entry.id) != null }
+            // Le ultime scelte, con il mazzo e la composizione di adesso.
+            val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
+                ?: entry.defaultSetup(choice)
+            entry.SetupScreen(
+                initial = initial,
+                deck = choice,
+                canResume = canResume,
+                onBack = { navigation.popBackStack() },
+                onResume = { navigation.navigate(GameTableRoute(entry.id)) },
+                onRules = { navigation.navigate(GameRulesRoute(entry.id)) },
+                onStart = { setup ->
+                    update { it.copy(lastSetups = it.lastSetups + (entry.id to encodeSetup(setup))) }
+                    navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup)))
+                },
+            )
+        }
+        composable<GameTableRoute> { stack ->
+            val route = stack.toRoute<GameTableRoute>()
+            val entry = gameEntry(route.gameId) ?: return@composable
+            entry.TableScreen(
+                launch = route.setup.takeIf { it.isNotEmpty() }?.let(::decodeSetup),
+                dependencies = TableDependencies(container.store, pace, theme, settings.assistant),
+                onExit = { navigation.backToHome() },
+                onRematch = { setup ->
+                    navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup))) { popUpTo(HomeRoute) }
+                },
+            )
+        }
+        composable<GameRulesRoute> { stack ->
+            val entry = gameEntry(stack.toRoute<GameRulesRoute>().gameId) ?: return@composable
+            PageScaffold(stringResource(entry.rulesTitle), { navigation.popBackStack() }) {
+                entry.RulesText()
+                Spacer(Modifier.height(32.dp))
+            }
+        }
         composable<TableRoute> { entry ->
             val route = entry.toRoute<TableRoute>()
-            val pace = if (settings.reducedMotion) 600L else (850 * settings.animationSpeed.scale).toLong()
             val table: ScopaTableViewModel = viewModel(
                 factory = viewModelFactory {
                     initializer {
@@ -243,7 +343,14 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         }
         composable<StatisticsRoute> {
             val results by container.store.allResults.collectAsStateWithLifecycle(emptyList())
-            StatisticsScreen(results, deckName = { library.manifest(it)?.name ?: it }, onBack = { navigation.popBackStack() })
+            val games = listOf(scopaStatistics()) +
+                GAME_CATALOG.map { entry -> StatsGame(entry.id, stringResource(entry.title)) { entry.statistics(it) } }
+            StatisticsScreen(
+                results,
+                games,
+                deckName = { library.manifest(it)?.name ?: it },
+                onBack = { navigation.popBackStack() },
+            )
         }
         composable<SettingsRoute> {
             val context = LocalContext.current
@@ -302,6 +409,60 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
     }
 }
 
+/**
+ * Un solo responsabile per le icone di sistema: chiare sulla testata scura della
+ * home e sui tavoli scuri, scure sulle pagine chiare. Se ogni schermata le
+ * impostasse da sé, quella in uscita potrebbe sovrascrivere quella in entrata.
+ */
+@Composable
+private fun SystemBarIcons(navigation: NavController, theme: TableTheme) {
+    val destination = navigation.currentBackStackEntryAsState().value?.destination ?: return
+    val table = destination.hasRoute<TableRoute>() || destination.hasRoute<GameTableRoute>() ||
+        destination.hasRoute<TutorialRoute>()
+    val darkStatus = when {
+        table -> theme == TableTheme.TERRAZZA
+        destination.hasRoute<HomeRoute>() -> false
+        else -> !isSystemInDarkTheme()
+    }
+    val darkNavigation = if (table) theme == TableTheme.TERRAZZA else !isSystemInDarkTheme()
+    val view = LocalView.current
+    SideEffect {
+        val window = (view.context as? Activity)?.window ?: return@SideEffect
+        WindowCompat.getInsetsController(window, view).run {
+            isAppearanceLightStatusBars = darkStatus
+            isAppearanceLightNavigationBars = darkNavigation
+        }
+    }
+}
+
+private fun encodeSetup(setup: TableSetup): String = Json.encodeToString(TableSetup.serializer(), setup)
+
+private fun decodeSetup(text: String): TableSetup? = try {
+    Json.decodeFromString(TableSetup.serializer(), text)
+} catch (_: SerializationException) {
+    null
+} catch (_: IllegalArgumentException) {
+    null
+}
+
+@Composable
+private fun scopaStatistics(): StatsGame {
+    val name = stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name)
+    val sweeps = stringResource(R.string.stats_sweeps)
+    val settebelli = stringResource(R.string.stats_settebelli)
+    val primiere = stringResource(R.string.stats_primiere)
+    val rounds = stringResource(R.string.stats_rounds)
+    return StatsGame(SCOPA_GAME_ID, name) { results ->
+        val summary = GameStatistics.of(results)?.scopa ?: return@StatsGame emptyList()
+        listOf(
+            sweeps to summary.sweeps.toString(),
+            settebelli to summary.settebelli.toString(),
+            primiere to summary.primiere.toString(),
+            rounds to summary.rounds.toString(),
+        )
+    }
+}
+
 private fun NavController.backToHome() {
     popBackStack(HomeRoute, inclusive = false)
 }
@@ -320,6 +481,21 @@ private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
 
 @Composable
 private fun resumeInfo(match: MatchEntity): ResumeInfo? {
+    gameEntry(match.gameId)?.let { entry ->
+        val saved = try {
+            Json.decodeFromString(SavedTable.serializer(), match.configJson)
+        } catch (_: SerializationException) {
+            return null
+        } catch (_: IllegalArgumentException) {
+            return null
+        }
+        val detail = if (saved.openCards) {
+            stringResource(R.string.resume_open_cards)
+        } else {
+            entry.resumeDetail(saved, match.difficulty.coerceIn(1, 5))
+        }
+        return ResumeInfo(stringResource(entry.title), detail)
+    }
     if (match.gameId != SCOPA_GAME_ID) return null
     // Dettagli dalla configurazione salvata, senza rigiocare la partita.
     val saved = try {

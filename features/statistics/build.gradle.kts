@@ -10,5 +10,5 @@ dependencies {
     implementation(project(":core:design"))
     implementation(project(":core:persistence"))
     implementation(project(":games:scopa:engine"))
-    implementation(project(":games:scopa:ui"))
+    implementation(project(":core:table"))
 }

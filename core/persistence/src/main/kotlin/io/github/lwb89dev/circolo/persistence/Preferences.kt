@@ -37,6 +37,8 @@ data class UserSettings(
     val scopaPlayers: Int = 2,
     val scopaDifficulty: Int = 1,
     val scopaTarget: Int = 11,
+    /** Ultime impostazioni scelte per ogni gioco del tavolo comune, in JSON. */
+    val lastSetups: Map<String, String> = emptyMap(),
 )
 
 private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
@@ -70,6 +72,9 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             scopaPlayers = p[SCOPA_PLAYERS] ?: d.scopaPlayers,
             scopaDifficulty = p[SCOPA_DIFFICULTY] ?: d.scopaDifficulty,
             scopaTarget = p[SCOPA_TARGET] ?: d.scopaTarget,
+            lastSetups = p.asMap().entries
+                .filter { it.key.name.startsWith(SETUP_PREFIX) }
+                .associate { it.key.name.removePrefix(SETUP_PREFIX) to it.value.toString() },
         )
     }
 
@@ -87,9 +92,11 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[SCOPA_PLAYERS] = s.scopaPlayers
         p[SCOPA_DIFFICULTY] = s.scopaDifficulty
         p[SCOPA_TARGET] = s.scopaTarget
+        s.lastSetups.forEach { (game, setup) -> p[stringPreferencesKey(SETUP_PREFIX + game)] = setup }
     }
 
     private companion object {
+        const val SETUP_PREFIX = "setup."
         val ONBOARDING = booleanPreferencesKey("onboarding_done")
         val DECK = stringPreferencesKey("favorite_deck")
         val THEME = stringPreferencesKey("table_theme")
