@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_empty">No finished games yet. Guided games do not count.</string>
+    <string name="stats_played">Games played</string>
+    <string name="stats_won">Won</string>
+    <string name="stats_lost">Lost</string>
+    <string name="stats_rate">Win rate</string>
+    <string name="stats_average_score">Average score</string>
+    <string name="stats_best_score">Best score</string>
+    <string name="stats_average_time">Average length</string>
+    <string name="stats_total_time">Time at the table</string>
+    <string name="stats_scopa_specific">At the Scopa table</string>
+    <string name="stats_sweeps">Scope scored</string>
+    <string name="stats_settebelli">Settebelli taken</string>
+    <string name="stats_primiere">Primiere won</string>
+    <string name="stats_rounds">Deals</string>
+    <string name="stats_by_difficulty">By opponent</string>
+    <string name="stats_by_deck">By deck</string>
+    <string name="stats_by_mode">Against whom</string>
+    <string name="stats_offline">Against the computer</string>
+    <string name="stats_online_missing">Online play is not available yet.</string>
+    <string name="stats_tally">%1$d played, %2$d won (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

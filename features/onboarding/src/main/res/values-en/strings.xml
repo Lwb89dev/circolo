@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_play">Let’s learn Scopa</string>
+    <string name="onboarding_look_around">Let me look around</string>
+    <string name="onboarding_position">Page %1$d of %2$d</string>
+
+    <string name="onboarding_welcome_title">Welcome to the club</string>
+    <string name="onboarding_welcome_body">An afternoon at an Italian village club: a coffee, a wooden table, well-worn cards and an unhurried game.</string>
+    <string name="onboarding_traditions_title">Every land, its cards</string>
+    <string name="onboarding_traditions_body">Italian decks change from region to region: suits, court cards, proportions. The first complete deck is a 19th-century Neapolitan one; others will follow when faithful, free-to-use art exists.</string>
+    <string name="onboarding_table_title">Your table</string>
+    <string name="onboarding_table_body">Play with no connection and no account. No ads, purchases or data collection.</string>
+    <string name="onboarding_together_title">Playing together</string>
+    <string name="onboarding_together_body">Play between people over Nostr, an open network with no game server, is planned. It is not available yet and will stay optional.</string>
+    <string name="onboarding_first_title">Your first game</string>
+    <string name="onboarding_first_body">We start with Scopa and a guided game with open cards. Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco are in the works.</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_table">Il tavolo</string>
+    <string name="theme_circolo">Il Circolo</string>
+    <string name="theme_osteria">L\'Osteria</string>
+    <string name="theme_caffe">Il Caffè</string>
+    <string name="theme_terrazza">La Terrazza</string>
+    <string name="settings_animations">Animazioni</string>
+    <string name="speed_fast">Rapide</string>
+    <string name="speed_normal">Normali</string>
+    <string name="speed_relaxed">Rilassate</string>
+    <string name="settings_reduced_motion">Riduci le animazioni</string>
+    <string name="settings_accessibility">Leggibilità</string>
+    <string name="settings_high_contrast">Contrasto elevato</string>
+    <string name="settings_card_labels">Scritte sulle carte</string>
+    <string name="settings_card_labels_detail">Aggiunge valore e seme in piccolo, senza modificare il disegno</string>
+    <string name="settings_game">Gioco</string>
+    <string name="settings_captures">Evidenzia le prese possibili</string>
+    <string name="settings_captures_detail">Mostra cosa si può prendere, non cosa conviene</string>
+    <string name="settings_assistant">Pulsante «Consiglio»</string>
+    <string name="settings_assistant_detail">Solo nelle partite contro il computer</string>
+    <string name="settings_no_audio">Suoni e vibrazione arriveranno in una prossima versione.</string>
+    <string name="settings_data">I tuoi dati</string>
+    <string name="settings_data_detail">Restano su questo dispositivo. Puoi esportarli in un file e importarli altrove.</string>
+    <string name="settings_export">Esporta partite e statistiche</string>
+    <string name="settings_import">Importa da un file</string>
+    <string name="settings_clear">Azzera le statistiche</string>
+    <string name="settings_clear_confirm">Tutti i risultati salvati verranno cancellati.</string>
+    <string name="settings_clear_yes">Azzera</string>
+    <string name="settings_cancel">Annulla</string>
+    <string name="data_exported">Esportazione completata.</string>
+    <string name="data_imported">Importazione completata. Risultati aggiunti: %1$d. Partite in sospeso aggiunte: %2$d.</string>
+    <string name="data_failed">Operazione non riuscita: il file non è leggibile o non è di questa app.</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_version">Versione %1$s, in sviluppo</string>
+    <string name="settings_privacy">L\'app non chiede il permesso di accedere a Internet: non può inviare dati. Nessun account, nessuna telemetria, nessuna pubblicità, nessun denaro in gioco.</string>
+    <string name="settings_licenses">Codice: licenza MIT. Caratteri EB Garamond e Source Sans 3: SIL Open Font License 1.1. Carte napoletane: riproduzioni di un\'opera in pubblico dominio (vedi la scheda del mazzo). Icona e illustrazione del tavolo: originali del progetto.</string>
+</resources>
