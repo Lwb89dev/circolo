@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="burraco_name">Burraco</string>
+    <string name="burraco_tagline">Sette carte fanno burraco: vai a pozzetto e chiudi per primo.</string>
+
+    <string name="burraco_setup_players">Tavolo</string>
+    <string name="burraco_pairs">A coppie</string>
+    <string name="burraco_head_to_head">Uno contro uno</string>
+    <string name="burraco_setup_target">Si arriva a</string>
+    <string name="burraco_target_full">Partita classica</string>
+    <string name="burraco_target_short">Partita breve</string>
+    <string name="burraco_level_1">Raccoglie di rado e scarta senza pensarci troppo</string>
+    <string name="burraco_level_2">Cala il gioco più lungo e tiene le carte vicine</string>
+    <string name="burraco_level_3">Pesa ogni calata e non regala carte che si legano</string>
+    <string name="burraco_level_4">Come l\'Esperto, ma legge meglio il monte e le matte</string>
+
+    <string name="burraco_score_pairs">Noi %1$d · Loro %2$d</string>
+    <string name="burraco_score_two">Tu %1$d · Avv. %2$d</string>
+    <string name="burraco_us">Noi</string>
+    <string name="burraco_them">Loro</string>
+    <string name="burraco_you">Tu</string>
+    <string name="burraco_opponent">Avversario</string>
+    <string name="burraco_seat_left">Sinistra</string>
+    <string name="burraco_seat_right">Destra</string>
+    <string name="burraco_hand_number">Mano %1$d</string>
+    <string name="burraco_stock">Tallone: %1$d</string>
+    <plurals name="burraco_seat_cards">
+        <item quantity="one">%1$d carta</item>
+        <item quantity="other">%1$d carte</item>
+    </plurals>
+    <string name="burraco_pozzetto_taken">pozzetto preso</string>
+    <string name="burraco_pozzetto_waiting">pozzetto da prendere</string>
+    <string name="burraco_no_melds">Nessun gioco</string>
+
+    <string name="burraco_draw">Pesca dal tallone</string>
+    <string name="burraco_pile_description">Monte: in cima %1$s, %2$d carte. Tocca per raccoglierlo</string>
+    <string name="burraco_look_pile">Monte (%1$d)</string>
+    <string name="burraco_pile_title">Monte degli scarti: %1$d</string>
+    <string name="burraco_meld_description">Gioco: %1$s</string>
+    <string name="burraco_clean">Pulito</string>
+    <string name="burraco_semi">Semipulito</string>
+    <string name="burraco_dirty">Sporco</string>
+
+    <string name="burraco_sort_suit">Per seme</string>
+    <string name="burraco_sort_rank">Per valore</string>
+    <string name="burraco_move_left">Sposta a sinistra</string>
+    <string name="burraco_move_right">Sposta a destra</string>
+    <string name="burraco_lay">Apri gioco</string>
+    <string name="burraco_discard">Scarta</string>
+
+    <string name="burraco_draw_or_take">Pesca dal tallone o raccogli il monte</string>
+    <string name="burraco_play_then_discard">Cala o tocca un tuo gioco per legare, poi scarta</string>
+    <string name="burraco_last_turn">Ultimo turno: il tallone è finito</string>
+    <string name="burraco_drew">%1$s pesca</string>
+    <string name="burraco_drew_last">%1$s pesca: ultimo turno</string>
+    <plurals name="burraco_took_pile">
+        <item quantity="one">%1$s raccoglie %2$d carta</item>
+        <item quantity="other">%1$s raccoglie %2$d carte</item>
+    </plurals>
+    <string name="burraco_took_pozzetto">%1$s prende il pozzetto</string>
+    <string name="burraco_lays">%1$s apre un gioco</string>
+    <plurals name="burraco_attaches">
+        <item quantity="one">%1$s lega %2$d carta</item>
+        <item quantity="other">%1$s lega %2$d carte</item>
+    </plurals>
+    <string name="burraco_discards">%1$s scarta %2$s</string>
+
+    <string name="burraco_advice_stock">pesca dal tallone</string>
+    <string name="burraco_advice_pile">raccogli il monte</string>
+    <string name="burraco_advice_lay">apri un gioco con le carte evidenziate</string>
+    <string name="burraco_advice_attach">lega la carta evidenziata</string>
+    <string name="burraco_advice_discard">scarta %1$s</string>
+
+    <string name="burraco_error_meld">Queste carte non formano una combinazione né una sequenza.</string>
+    <string name="burraco_error_attach">Le carte non si legano a quel gioco.</string>
+    <string name="burraco_error_duplicate">Hai già una combinazione di questo valore: lega lì.</string>
+    <string name="burraco_error_keep">Dopo il pozzetto devi tenerti almeno uno scarto.</string>
+    <string name="burraco_error_taken">La carta appena raccolta da sola non si riscarta.</string>
+    <string name="burraco_error_no_burraco">Senza burraco non puoi restare con una sola carta.</string>
+    <string name="burraco_error_wild">Non si chiude scartando una matta.</string>
+    <string name="burraco_error_other">Mossa non ammessa.</string>
+
+    <string name="burraco_closed_by">Chiude %1$s</string>
+    <string name="burraco_stalemate">Stallo: mano finita</string>
+    <string name="burraco_stock_out">Tallone finito</string>
+    <string name="burraco_row_table">Carte in gioco</string>
+    <string name="burraco_row_burraco">Burrachi</string>
+    <string name="burraco_row_closing">Chiusura</string>
+    <string name="burraco_row_hand">Carte in mano</string>
+    <string name="burraco_row_pozzetto">Pozzetto</string>
+    <string name="burraco_row_total">Mano</string>
+    <string name="burraco_row_score">Punti</string>
+    <string name="burraco_target_note" tools:ignore="PluralsCandidate">Vince chi arriva a %1$d con più punti.</string>
+
+    <string name="burraco_rules_title">Regole del Burraco</string>
+    <string name="burraco_rules_goal_title">Obiettivo</string>
+    <string name="burraco_rules_goal">Fare più punti calando giochi, soprattutto burrachi. Si gioca a coppie o uno contro uno con due mazzi francesi e i jolly.</string>
+    <string name="burraco_rules_turn_title">Il turno</string>
+    <string name="burraco_rules_turn">Si pesca dal tallone o si raccoglie tutto il monte, si cala quanto si vuole e si scarta. L\'unica carta raccolta dal monte non si riscarta subito.</string>
+    <string name="burraco_rules_melds_title">I giochi</string>
+    <string name="burraco_rules_melds">Combinazioni dello stesso valore (non i 2) o sequenze di un seme, almeno tre carte. Jolly e 2 sono matte, una per gioco; il 2 del seme al suo posto è naturale. La matta resta dov\'è finché arriva la carta che sostituisce.</string>
+    <string name="burraco_rules_burraco_title">Burraco</string>
+    <string name="burraco_rules_burraco">Almeno sette carte. Pulito, senza matte: 200. Semipulito, con sette naturali di fila e una matta: 150. Sporco: 100.</string>
+    <string name="burraco_rules_pozzetto_title">Pozzetto</string>
+    <string name="burraco_rules_pozzetto">Chi finisce le carte per primo nella coppia prende il pozzetto: subito se le cala tutte, dal turno dopo se l\'ultima la scarta.</string>
+    <string name="burraco_rules_close_title">Chiusura</string>
+    <string name="burraco_rules_close">Serve il pozzetto preso, almeno un burraco e scartare l\'ultima carta, che non sia una matta. Vale 100. Le ultime due carte del tallone non si giocano.</string>
+    <string name="burraco_rules_score_title">Punti</string>
+    <string name="burraco_rules_score">Jolly 30, due 20, asso 15, dal re all\'8 10, dal 7 al 3 5. Si sommano i giochi e si tolgono le carte in mano; meno 100 a chi non ha preso il pozzetto se gli altri l\'hanno preso.</string>
+</resources>

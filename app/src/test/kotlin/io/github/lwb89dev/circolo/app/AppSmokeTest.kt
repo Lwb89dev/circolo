@@ -116,6 +116,19 @@ class AppSmokeTest {
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 14 }
     }
 
+    @Test
+    fun `il burraco si apre e si pesca`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-burraco").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("burraco-table")
+        compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("advice") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("draw-stock").performClick()
+        val inHand = hasContentDescription("nella tua mano", substring = true)
+        compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 12 }
+    }
+
     private fun openAndPlay(game: String, table: String) {
         enterHome()
         compose.onNodeWithTag("home-play-$game").performScrollTo().performClick()

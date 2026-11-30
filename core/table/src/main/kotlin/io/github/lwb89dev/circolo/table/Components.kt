@@ -207,7 +207,7 @@ fun SideSeat(
 
 /**
  * La mano del giocatore. Le carte si sovrappongono quando non stanno affiancate;
- * oltre [perRow] si dispongono su due file.
+ * oltre [perRow] si dispongono su più file.
  */
 @Composable
 fun PlayerHand(
@@ -222,7 +222,8 @@ fun PlayerHand(
     dimmed: Set<CardId> = emptySet(),
     perRow: Int = 8,
 ) {
-    val rows = if (cards.size > perRow) cards.chunked((cards.size + 1) / 2) else listOf(cards)
+    val lines = ((cards.size + perRow - 1) / perRow).coerceAtLeast(1)
+    val rows = if (lines > 1) cards.chunked((cards.size + lines - 1) / lines) else listOf(cards)
     val rowHeight = if (rows.size > 1) cardHeight * 0.82f else cardHeight
     Column(modifier.fillMaxWidth().padding(top = 12.dp).testTag("hand"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         rows.forEach { row ->

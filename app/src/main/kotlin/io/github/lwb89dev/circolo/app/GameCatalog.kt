@@ -15,6 +15,14 @@ import io.github.lwb89dev.circolo.briscola.ui.BriscolaSetupScreen
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaSummary
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaTableScreen
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaViewModel
+import io.github.lwb89dev.circolo.burraco.BurracoConfig
+import io.github.lwb89dev.circolo.burraco.ui.BURRACO_GAME_ID
+import io.github.lwb89dev.circolo.burraco.ui.BurracoGame
+import io.github.lwb89dev.circolo.burraco.ui.BurracoRulesText
+import io.github.lwb89dev.circolo.burraco.ui.BurracoSetupScreen
+import io.github.lwb89dev.circolo.burraco.ui.BurracoSummary
+import io.github.lwb89dev.circolo.burraco.ui.BurracoTableScreen
+import io.github.lwb89dev.circolo.burraco.ui.BurracoViewModel
 import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.GameId
 import io.github.lwb89dev.circolo.cards.Rank
@@ -54,6 +62,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+import io.github.lwb89dev.circolo.burraco.ui.R as BurracoR
 import io.github.lwb89dev.circolo.scala40.ui.R as ScalaR
 import io.github.lwb89dev.circolo.setteemezzo.ui.R as SetteR
 import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
@@ -383,6 +392,73 @@ object ScalaEntry : GameEntry {
     }
 }
 
+object BurracoEntry : GameEntry {
+    override val id = BURRACO_GAME_ID
+    override val game = GameId.BURRACO
+    override val title = BurracoR.string.burraco_name
+    override val players = R.string.players_four_or_two
+    override val description = R.string.burraco_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.SWORDS, Rank.SEVEN),
+        CardFace.Suited(Suit.SWORDS, Rank.EIGHT),
+        CardFace.Joker(0),
+    )
+    override val rulesTitle = BurracoR.string.burraco_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 4,
+        config = BurracoGame.encode(BurracoConfig(players = 4)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = BurracoSetupScreen(initial, deck.name, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: BurracoViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    BurracoViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        BurracoTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun RulesText() = BurracoRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(BurracoSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands) to summaries.sumOf { it.hands }.toString(),
+            stringResource(R.string.stats_closed) to summaries.sumOf { it.closed }.toString(),
+            stringResource(R.string.stats_burraco_clean) to summaries.sumOf { it.clean }.toString(),
+            stringResource(R.string.stats_burraco_other) to summaries.sumOf { it.semi + it.dirty }.toString(),
+        )
+    }
+}
+
 /**
  * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
  * ripresa, non ricominciata.
@@ -403,6 +479,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 }
 
 /** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
-val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry)
+val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

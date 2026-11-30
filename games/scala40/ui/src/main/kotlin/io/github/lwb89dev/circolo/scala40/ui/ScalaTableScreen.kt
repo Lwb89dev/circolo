@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -131,7 +132,8 @@ fun ScalaTableScreen(
                         val detail = if (view.active[seat]) {
                             stringResource(
                                 if (view.opened[seat]) R.string.scala_opponent_opened else R.string.scala_opponent_closed,
-                                view.handSizes[seat], view.scores[seat],
+                                pluralStringResource(R.plurals.scala_cards, view.handSizes[seat], view.handSizes[seat]),
+                                view.scores[seat],
                             )
                         } else {
                             stringResource(R.string.scala_out)

@@ -1,0 +1,538 @@
+package io.github.lwb89dev.circolo.burraco.ui
+
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.lwb89dev.circolo.burraco.Burraco
+import io.github.lwb89dev.circolo.burraco.BurracoAction
+import io.github.lwb89dev.circolo.burraco.BurracoEvent
+import io.github.lwb89dev.circolo.burraco.BurracoObservation
+import io.github.lwb89dev.circolo.burraco.BurracoPhase
+import io.github.lwb89dev.circolo.burraco.BurracoViolations
+import io.github.lwb89dev.circolo.burraco.HandEnd
+import io.github.lwb89dev.circolo.burraco.Meld
+import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.cards.CardId
+import io.github.lwb89dev.circolo.design.CardEmphasis
+import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.StatusLine
+import io.github.lwb89dev.circolo.table.SummaryDialog
+import io.github.lwb89dev.circolo.table.SummaryRow
+import io.github.lwb89dev.circolo.table.TableButton
+import io.github.lwb89dev.circolo.table.TableFrame
+import io.github.lwb89dev.circolo.table.TableOutlinedButton
+import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.TableUi
+import io.github.lwb89dev.circolo.table.matchTitle
+import io.github.lwb89dev.circolo.table.seatName
+import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.design.R as DesignR
+import io.github.lwb89dev.circolo.table.R as TableR
+
+private typealias Ui = TableUi<BurracoAction, BurracoEvent, BurracoObservation>
+
+@Composable
+fun BurracoTableScreen(
+    viewModel: BurracoViewModel,
+    theme: TableTheme,
+    assistant: Boolean,
+    onExit: () -> Unit,
+    onRematch: (TableSetup) -> Unit,
+) {
+    val ui by viewModel.table.collectAsStateWithLifecycle()
+    val selected by viewModel.selected.collectAsStateWithLifecycle()
+    val sortMode by viewModel.sortMode.collectAsStateWithLifecycle()
+    val order by viewModel.order.collectAsStateWithLifecycle()
+    var lookingAtPile by remember { mutableStateOf(false) }
+    val deck = ui.setup?.deckId ?: "francesi"
+
+    TableFrame(
+        theme = theme,
+        ui = ui,
+        deckId = deck,
+        rulesTitle = stringResource(R.string.burraco_rules_title),
+        rules = { BurracoRulesText() },
+        onExit = onExit,
+        onAbandon = { viewModel.abandon(onExit) },
+    ) { menu, zoom ->
+        val view = ui.view!!
+        val players = view.config.players
+        val ratio = deckStyle(deck).ratio
+        val hand = ordered(view.hand, sortMode, order)
+        val chosen = hand.mapNotNull { card -> card.id.takeIf { it in selected } }.toSet()
+        val playing = ui.myTurn && view.phase == BurracoPhase.PLAY
+        val drawing = ui.myTurn && view.phase == BurracoPhase.DRAW
+        val advised = ui.advice
+
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("burraco-table")) {
+            val landscape = maxWidth > maxHeight
+            val handHeight = if (landscape) min(maxHeight * 0.24f, 110.dp) else min(maxHeight * 0.11f, (maxWidth / 6.5f) / ratio)
+            val meldHeight = handHeight * 0.68f
+
+            @Composable
+            fun header() {
+                ScoreHeader(
+                    stringResource(
+                        if (players == 4) R.string.burraco_score_pairs else R.string.burraco_score_two,
+                        view.scores[OUR_SIDE], view.scores[1 - OUR_SIDE],
+                    ),
+                    listOf(
+                        stringResource(R.string.burraco_hand_number, view.handIndex + 1),
+                        stringResource(R.string.burraco_stock, view.stockSize),
+                    ),
+                    theme,
+                    menu,
+                    openCards = ui.setup?.openCards == true,
+                )
+            }
+
+            @Composable
+            fun seats() {
+                // Sinistra, compagno, destra: come al tavolo.
+                val seats = if (players == 4) listOf(3, 2, 1) else listOf(1)
+                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    seats.forEach { seat ->
+                        // In tre colonne servono nomi corti; per intero li legge TalkBack.
+                        val name = seatName(seat, players)
+                        val short = when {
+                            players == 2 -> name
+                            seat == 1 -> stringResource(R.string.burraco_seat_right)
+                            seat == 3 -> stringResource(R.string.burraco_seat_left)
+                            else -> name
+                        }
+                        val active = ui.turn == seat || ui.thinking == seat
+                        val detail = pluralStringResource(R.plurals.burraco_seat_cards, view.handSizes[seat], view.handSizes[seat])
+                        Column(
+                            Modifier.weight(1f)
+                                .then(if (active) Modifier.border(1.dp, theme.accent, RoundedCornerShape(6.dp)) else Modifier)
+                                .padding(2.dp)
+                                .semantics { contentDescription = "$name, $detail" },
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
+                            Text(short, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
+                            Text(detail, style = MaterialTheme.typography.labelSmall)
+                            ui.openHands?.get(seat)?.let { Strip(deck, it, meldHeight * 0.7f, 0.22f, zoom) }
+                        }
+                    }
+                }
+            }
+
+            @OptIn(ExperimentalLayoutApi::class)
+            @Composable
+            fun melds(side: Int, modifier: Modifier) {
+                val name = sideName(side, players)
+                val pozzetto = stringResource(if (view.taken[side]) R.string.burraco_pozzetto_taken else R.string.burraco_pozzetto_waiting)
+                val target = side == OUR_SIDE && playing && chosen.isNotEmpty()
+                Column(modifier.fillMaxWidth()) {
+                    Text("$name · $pozzetto", style = MaterialTheme.typography.labelMedium, color = theme.accent)
+                    val mine = view.melds.filter { it.side == side }
+                    if (mine.isEmpty()) {
+                        Text(
+                            stringResource(R.string.burraco_no_melds),
+                            Modifier.alpha(0.6f),
+                            style = MaterialTheme.typography.bodySmall,
+                        )
+                    }
+                    FlowRow(
+                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("melds-$side"),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        mine.forEach { meld ->
+                            key(meld.id) { TableMeld(deck, meld, meldHeight, theme, target, { viewModel.attach(meld.id) }, zoom) }
+                        }
+                    }
+                }
+            }
+
+            @Composable
+            fun piles() {
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 2.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    val height = handHeight * 0.8f
+                    val draw = stringResource(R.string.burraco_draw)
+                    PlayingCard(
+                        deck, null,
+                        Modifier.height(height)
+                            .semantics { contentDescription = draw }
+                            .tappable(onClick = { if (drawing) viewModel.drawStock() }, onLongClick = {})
+                            .testTag("draw-stock"),
+                        emphasis = if (drawing && advised !is BurracoAction.TakeDiscard) CardEmphasis.HIGHLIGHTED else CardEmphasis.NONE,
+                        describe = false,
+                    )
+                    val top = view.topDiscard()
+                    if (top != null) {
+                        val take = stringResource(R.string.burraco_pile_description, cardName(top.face), view.discard.size)
+                        PlayingCard(
+                            deck, top.face,
+                            Modifier.height(height)
+                                .semantics { contentDescription = take }
+                                .tappable(
+                                    onClick = { if (drawing) viewModel.takeDiscard() else lookingAtPile = true },
+                                    onLongClick = { lookingAtPile = true },
+                                )
+                                .testTag("take-discard"),
+                            emphasis = if (advised is BurracoAction.TakeDiscard) CardEmphasis.HIGHLIGHTED else CardEmphasis.NONE,
+                            describe = false,
+                        )
+                    } else {
+                        Box(Modifier.height(height).width(height * ratio))
+                    }
+                    TextButton({ lookingAtPile = true }, enabled = view.discard.isNotEmpty()) {
+                        Text(stringResource(R.string.burraco_look_pile, view.discard.size), color = theme.onTable)
+                    }
+                }
+            }
+
+            @Composable
+            fun handArea() {
+                StatusLine(statusText(ui, view), theme, framed = ui.violation != null)
+                // Raccolto il monte la mano può diventare lunga: scorre.
+                Column(Modifier.heightIn(max = handHeight * 2.6f).verticalScroll(rememberScrollState())) {
+                    PlayerHand(
+                        deck, hand, handHeight,
+                        onTap = viewModel::toggle,
+                        onZoom = zoom,
+                        selected = chosen,
+                        suggested = suggested(advised),
+                        perRow = 11,
+                    )
+                }
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton({ viewModel.sort(SortMode.BY_SUIT) }) { Text(stringResource(R.string.burraco_sort_suit), color = theme.onTable) }
+                    TextButton({ viewModel.sort(SortMode.BY_RANK) }) { Text(stringResource(R.string.burraco_sort_rank), color = theme.onTable) }
+                    if (chosen.size == 1) {
+                        val left = stringResource(R.string.burraco_move_left)
+                        val right = stringResource(R.string.burraco_move_right)
+                        TextButton({ viewModel.move(-1) }, Modifier.semantics { contentDescription = left }) {
+                            Text("◀", color = theme.onTable)
+                        }
+                        TextButton({ viewModel.move(1) }, Modifier.semantics { contentDescription = right }) {
+                            Text("▶", color = theme.onTable)
+                        }
+                    }
+                }
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TableButton(
+                        stringResource(R.string.burraco_lay), theme, viewModel::lay,
+                        Modifier.testTag("lay"), enabled = playing && chosen.size >= 3,
+                    )
+                    TableButton(
+                        stringResource(R.string.burraco_discard), theme, viewModel::discard,
+                        Modifier.testTag("discard"), enabled = playing && chosen.size == 1,
+                    )
+                    if ((assistant || ui.setup?.openCards == true) && chosen.isEmpty()) {
+                        TableOutlinedButton(
+                            stringResource(TableR.string.table_button_advice), theme, viewModel::advise,
+                            Modifier.testTag("advice"), enabled = ui.myTurn && !ui.advising,
+                        )
+                    }
+                }
+            }
+
+            if (landscape) {
+                Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        header()
+                        seats()
+                        melds(1 - OUR_SIDE, Modifier.weight(1f))
+                        piles()
+                        melds(OUR_SIDE, Modifier.weight(1.2f))
+                    }
+                    Column(
+                        Modifier.width(this@BoxWithConstraints.maxWidth * 0.46f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) { handArea() }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    header()
+                    seats()
+                    melds(1 - OUR_SIDE, Modifier.weight(1f))
+                    piles()
+                    melds(OUR_SIDE, Modifier.weight(1.2f))
+                    handArea()
+                }
+            }
+        }
+
+        if (lookingAtPile) PileDialog(deck, view.discard, zoom) { lookingAtPile = false }
+    }
+
+    val pause = ui.pause
+    val view = ui.view
+    if (pause != null && view != null && ui.shown == null) {
+        val ended = pause.filterIsInstance<BurracoEvent.HandEnded>().single()
+        HandSummary(ui, view, ended, viewModel::proceed, { ui.setup?.let(onRematch) }, onExit)
+    }
+}
+
+/** «Noi» e «Loro» a coppie; in due, tu e l'avversario. */
+@Composable
+private fun sideName(side: Int, players: Int): String = stringResource(
+    when {
+        side == OUR_SIDE -> if (players == 4) R.string.burraco_us else R.string.burraco_you
+        players == 4 -> R.string.burraco_them
+        else -> R.string.burraco_opponent
+    },
+)
+
+@Composable
+private fun HandSummary(
+    ui: Ui,
+    view: BurracoObservation,
+    ended: BurracoEvent.HandEnded,
+    onContinue: () -> Unit,
+    onRematch: () -> Unit,
+    onLeave: () -> Unit,
+) {
+    val players = view.config.players
+    val result = ended.result
+    val closer = result.closer
+    val sides = result.sides
+
+    @Composable
+    fun row(label: Int, values: List<Int>, bold: Boolean = false) =
+        SummaryRow(stringResource(label), values.map(Int::toString), bold)
+
+    SummaryDialog(
+        title = when {
+            ui.finished -> matchTitle(if (view.winner == OUR_SIDE) "win" else "loss")
+            closer != null -> stringResource(R.string.burraco_closed_by, seatName(closer, players))
+            result.end == HandEnd.STALEMATE -> stringResource(R.string.burraco_stalemate)
+            else -> stringResource(R.string.burraco_stock_out)
+        },
+        columns = listOf(sideName(OUR_SIDE, players), sideName(1 - OUR_SIDE, players)),
+        rows = listOf(
+            row(R.string.burraco_row_table, sides.map { it.table }),
+            row(R.string.burraco_row_burraco, sides.map { it.burraco }),
+            row(R.string.burraco_row_closing, sides.map { it.closing }),
+            row(R.string.burraco_row_hand, sides.map { -it.hand }),
+            row(R.string.burraco_row_pozzetto, sides.map { -it.pozzetto }),
+            row(R.string.burraco_row_total, sides.map { it.total }, bold = true),
+            row(R.string.burraco_row_score, ended.scores, bold = true),
+        ),
+        finished = ui.finished,
+        onContinue = onContinue,
+        onRematch = onRematch,
+        onLeave = onLeave,
+        note = stringResource(R.string.burraco_target_note, view.config.targetScore),
+    )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PileDialog(deck: String, pile: List<Card>, onZoom: (Card) -> Unit, onClose: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(stringResource(R.string.burraco_pile_title, pile.size)) },
+        text = {
+            FlowRow(
+                Modifier.verticalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                // Dall'ultima scartata alla prima.
+                pile.asReversed().forEach { card ->
+                    key(card.id) {
+                        PlayingCard(deck, card.face, Modifier.height(72.dp).tappable({ onZoom(card) }, { onZoom(card) }))
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClose) { Text(stringResource(DesignR.string.action_close)) } },
+    )
+}
+
+private fun suggested(advice: BurracoAction?): Set<CardId> = when (advice) {
+    is BurracoAction.Discard -> setOf(advice.card)
+    is BurracoAction.Attach -> advice.cards.toSet()
+    is BurracoAction.Lay -> advice.cards.toSet()
+    else -> emptySet()
+}
+
+/** Carte in fila, sovrapposte di [overlap] larghezze. */
+@Composable
+private fun Strip(deck: String, cards: List<Card>, height: Dp, overlap: Float, onZoom: (Card) -> Unit) {
+    val width = height * deckStyle(deck).ratio
+    val step = width * overlap
+    Box(Modifier.width(if (cards.isEmpty()) 0.dp else width + step * (cards.size - 1)).height(height)) {
+        cards.forEachIndexed { index, card ->
+            key(card.id) {
+                PlayingCard(
+                    deck, card.face,
+                    Modifier.offset(x = step * index).height(height).tappable({ onZoom(card) }, { onZoom(card) }),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun burracoName(burraco: Burraco): String = stringResource(
+    when (burraco) {
+        Burraco.CLEAN -> R.string.burraco_clean
+        Burraco.SEMI -> R.string.burraco_semi
+        Burraco.DIRTY -> R.string.burraco_dirty
+    },
+)
+
+@Composable
+private fun TableMeld(
+    deck: String,
+    meld: Meld,
+    height: Dp,
+    theme: TableTheme,
+    target: Boolean,
+    onAttach: () -> Unit,
+    onZoom: (Card) -> Unit,
+) {
+    val names = meld.cards.map { cardName(it.face) }.joinToString(", ")
+    val burraco = meld.burraco?.let { burracoName(it) }
+    val description = stringResource(R.string.burraco_meld_description, names) + burraco?.let { ". $it" }.orEmpty()
+    val width = height * deckStyle(deck).ratio
+    // Le sequenze si leggono dall'angolo; i giochi lunghi si stringono.
+    val step = width * if (meld.cards.size >= 7) 0.3f else 0.42f
+    Column(
+        Modifier
+            .heightIn(min = 48.dp)
+            .then(
+                when {
+                    target -> Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(6.dp))
+                    burraco != null -> Modifier.border(1.dp, theme.onTable.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
+                    else -> Modifier
+                },
+            )
+            .tappable(
+                onClick = { if (target) onAttach() else onZoom(meld.cards.first()) },
+                onLongClick = { onZoom(meld.cards.first()) },
+            )
+            .padding(3.dp)
+            .semantics(mergeDescendants = true) { contentDescription = description }
+            .testTag("meld-${meld.id}"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(Modifier.width(width + step * (meld.cards.size - 1)).height(height)) {
+            meld.cards.forEachIndexed { index, card ->
+                key(card.id) { PlayingCard(deck, card.face, Modifier.offset(x = step * index).height(height), describe = false) }
+            }
+        }
+        burraco?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = theme.accent, textAlign = TextAlign.Center) }
+    }
+}
+
+@Composable
+private fun statusText(ui: Ui, view: BurracoObservation): String {
+    val players = view.config.players
+    // Il pozzetto è la notizia: ha la precedenza sulla mossa che l'ha causato.
+    val event = ui.shown?.events?.let { events ->
+        events.firstOrNull { it is BurracoEvent.TookPozzetto } ?: events.firstOrNull()
+    }
+    val advice = ui.advice
+
+    @Composable
+    fun who(seat: Int) = seatName(seat, players)
+
+    return when {
+        ui.violation != null -> violationText(ui.violation!!)
+        event is BurracoEvent.TookPozzetto -> stringResource(R.string.burraco_took_pozzetto, who(event.seat))
+        event is BurracoEvent.DrewStock ->
+            stringResource(if (event.lastTurn) R.string.burraco_drew_last else R.string.burraco_drew, who(event.seat))
+        event is BurracoEvent.TookDiscard ->
+            pluralStringResource(R.plurals.burraco_took_pile, event.cards.size, who(event.seat), event.cards.size)
+        event is BurracoEvent.Laid -> stringResource(R.string.burraco_lays, who(event.seat))
+        event is BurracoEvent.Attached ->
+            pluralStringResource(R.plurals.burraco_attaches, event.cards.size, who(event.seat), event.cards.size)
+        event is BurracoEvent.Discarded ->
+            stringResource(R.string.burraco_discards, who(event.seat), cardName(event.card.face))
+        advice != null -> stringResource(TableR.string.table_advice_prefix, adviceText(advice, view))
+        ui.thinking != null -> stringResource(TableR.string.table_thinking, who(ui.thinking!!))
+        ui.myTurn && view.lastTurn -> stringResource(R.string.burraco_last_turn)
+        ui.myTurn && view.phase == BurracoPhase.DRAW -> stringResource(R.string.burraco_draw_or_take)
+        ui.myTurn -> stringResource(R.string.burraco_play_then_discard)
+        ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, who(ui.turn))
+        else -> ""
+    }
+}
+
+@Composable
+private fun adviceText(advice: BurracoAction, view: BurracoObservation): String = when (advice) {
+    is BurracoAction.DrawStock -> stringResource(R.string.burraco_advice_stock)
+    is BurracoAction.TakeDiscard -> stringResource(R.string.burraco_advice_pile)
+    is BurracoAction.Lay -> stringResource(R.string.burraco_advice_lay)
+    is BurracoAction.Attach -> stringResource(R.string.burraco_advice_attach)
+    is BurracoAction.Discard -> view.hand.firstOrNull { it.id == advice.card }
+        ?.let { stringResource(R.string.burraco_advice_discard, cardName(it.face)) }.orEmpty()
+    is BurracoAction.Deal -> ""
+}
+
+@Composable
+private fun violationText(code: String): String = stringResource(
+    when (code) {
+        BurracoViolations.INVALID_MELD -> R.string.burraco_error_meld
+        BurracoViolations.CANNOT_ATTACH -> R.string.burraco_error_attach
+        BurracoViolations.DUPLICATE_SET -> R.string.burraco_error_duplicate
+        BurracoViolations.MUST_KEEP_CARD -> R.string.burraco_error_keep
+        BurracoViolations.DISCARD_TAKEN -> R.string.burraco_error_taken
+        BurracoViolations.NO_BURRACO -> R.string.burraco_error_no_burraco
+        BurracoViolations.CLOSE_WITH_WILD -> R.string.burraco_error_wild
+        else -> R.string.burraco_error_other
+    },
+)

@@ -5,7 +5,7 @@
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d players</string>
     <string name="players_two_or_pairs">2 players, or 4 in pairs</string>
     <string name="scopa_description">Capture cards from the table, chase the settebello and sweep when you can.</string>
-    <string name="coming_soon">Coming: Burraco. Online play over Nostr will follow.</string>
+    <string name="coming_soon">Online play over Nostr will follow.</string>
     <string name="stats_sweeps">Sweeps made</string>
     <string name="stats_settebelli">Settebelli won</string>
     <string name="stats_primiere">Primiere won</string>
@@ -25,6 +25,9 @@
     <string name="scala_description">Two French packs: open with 40, lay off, reclaim jokers and go out first.</string>
     <string name="stats_closed">Hands gone out</string>
     <string name="stats_penalty">Penalty points</string>
+    <string name="burraco_description">Two packs and jokers: meld sequences and sets, make burracos, take the pozzetto and go out.</string>
+    <string name="stats_burraco_clean">Clean burracos</string>
+    <string name="stats_burraco_other">Semi-clean and dirty burracos</string>
     <string name="briscola_description">Trump tricks: bring home the aces and threes, and do not waste your trumps.</string>
     <string name="stats_hands_won">Hands won</string>
     <string name="stats_hands_lost">Hands lost</string>

@@ -15,8 +15,12 @@
     <string name="scala_score_line">Punti %1$d / %2$d</string>
     <string name="scala_hand_number">Mano %1$d</string>
     <string name="scala_stock">Mazzo: %1$d</string>
-    <string name="scala_opponent_opened" tools:ignore="PluralsCandidate">%1$d carte · aperto · %2$d</string>
-    <string name="scala_opponent_closed" tools:ignore="PluralsCandidate">%1$d carte · %2$d punti</string>
+    <plurals name="scala_cards">
+        <item quantity="one">%1$d carta</item>
+        <item quantity="other">%1$d carte</item>
+    </plurals>
+    <string name="scala_opponent_opened" tools:ignore="PluralsCandidate">%1$s · aperto · %2$d</string>
+    <string name="scala_opponent_closed" tools:ignore="PluralsCandidate">%1$s · %2$d punti</string>
     <string name="scala_out">fuori</string>
     <string name="scala_no_melds">Ancora nessuna combinazione.\nPer aprire servono 40 punti.</string>
     <string name="scala_draw_stock">Pesca</string>

@@ -43,6 +43,7 @@ include(":games:scala40:ai")
 include(":games:scala40:ui")
 include(":games:burraco:engine")
 include(":games:burraco:ai")
+include(":games:burraco:ui")
 
 include(":features:home")
 include(":features:onboarding")
