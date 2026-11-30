@@ -64,11 +64,18 @@ sealed class PokerRules(val variant: PokerVariant) :
     /** Il minimo per aprire: fanti, poi donne, poi re, secondo quante volte si è passato. */
     fun openingRequirement(passedOut: Int): Int = 11 + passedOut % 3
 
-    /** Si può aprire con queste carte (solo poker all'italiana)? */
-    fun canOpen(hand: List<Card>, passedOut: Int): Boolean {
+    /**
+     * Si può aprire con queste carte (solo poker all'italiana)? Serve la coppia
+     * richiesta o qualunque punto superiore a una coppia, oppure il progetto di
+     * scala reale aperto.
+     */
+    fun canOpen(hand: List<Card>, passedOut: Int, lowest: Int): Boolean {
         val byValue = hand.groupingBy { pokerValue(it.rank!!) }.eachCount()
         val requirement = openingRequirement(passedOut)
         if (byValue.any { (value, count) -> count >= 2 && value >= requirement }) return true
+        // «O meglio»: doppia coppia e tutto ciò che vale di più.
+        val category = ItalianEvaluator(lowest).evaluate(hand.map(::encode).toIntArray()).category
+        if (category >= HandCategory.TWO_PAIR) return true
         // Oppure quattro carte di fila dello stesso seme, senza asso, aperte alle due estremità.
         return hand.groupBy { it.suit }.values.any { suited ->
             val values = suited.map { pokerValue(it.rank!!) }.filter { it != 14 }.sorted()
@@ -94,7 +101,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         if (state.acted[seat] && state.currentBet - state.bets[seat] < state.minRaise) return null
         // Rilanciare senza nessuno che possa rispondere non ha senso.
         if (bettingSeats(state).none { it != seat }) return null
-        if (isOpening(state) && !canOpen(state.hands[seat], state.passedOut)) return null
+        if (isOpening(state) && !canOpen(state.hands[seat], state.passedOut, state.config.lowestValue)) return null
         var most = state.bets[seat] + stack
         if (variant == PokerVariant.ITALIAN) {
             // Il piatto: quanto c'è dopo aver visto.
@@ -317,7 +324,9 @@ sealed class PokerRules(val variant: PokerVariant) :
     }
 
     private fun raise(state: PokerState, seat: Int, to: Int): Outcome<PokerState, PokerEvent> {
-        if (isOpening(state) && !canOpen(state.hands[seat], state.passedOut)) return reject(PokerViolations.CANNOT_OPEN)
+        if (isOpening(state) && !canOpen(state.hands[seat], state.passedOut, state.config.lowestValue)) {
+            return reject(PokerViolations.CANNOT_OPEN)
+        }
         val range = raiseRange(state) ?: return reject(PokerViolations.CANNOT_RAISE)
         if (to < range.first) return reject(PokerViolations.BET_TOO_SMALL)
         if (to > range.last) return reject(PokerViolations.BET_TOO_BIG)

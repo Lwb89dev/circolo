@@ -168,19 +168,25 @@ class ItalianPokerRulesTest {
             c(Rank.KING, Suit.CLUBS), c(Rank.ACE, Suit.CLUBS),
         )
         val jacks = listOf(
-            c(Rank.JACK, Suit.CUPS), c(Rank.JACK, Suit.COINS), c(Rank.NINE, Suit.SWORDS),
+            c(Rank.JACK, Suit.CUPS), c(Rank.JACK, Suit.COINS), c(Rank.QUEEN, Suit.SWORDS),
             c(Rank.NINE, Suit.CLUBS), c(Rank.ACE, Suit.CUPS),
         )
-        assertTrue(!ItalianPokerRules.canOpen(tens, 0))
-        assertTrue(ItalianPokerRules.canOpen(jacks, 0))
-        assertTrue(!ItalianPokerRules.canOpen(jacks, 1)) // ora servono le donne
-        assertTrue(ItalianPokerRules.canOpen(jacks, 3)) // e dopo i re si ricomincia
+        assertTrue(!ItalianPokerRules.canOpen(tens, 0, 9))
+        // «Fanti o meglio»: anche una doppia coppia bassa apre.
+        val twoPair = listOf(
+            c(Rank.NINE, Suit.CUPS), c(Rank.NINE, Suit.COINS), c(Rank.TEN, Suit.SWORDS),
+            c(Rank.TEN, Suit.CLUBS), c(Rank.ACE, Suit.CLUBS),
+        )
+        assertTrue(ItalianPokerRules.canOpen(twoPair, 2, 9))
+        assertTrue(ItalianPokerRules.canOpen(jacks, 0, 9))
+        assertTrue(!ItalianPokerRules.canOpen(jacks, 1, 9)) // ora servono le donne
+        assertTrue(ItalianPokerRules.canOpen(jacks, 3, 9)) // e dopo i re si ricomincia
         // Quattro di fila dello stesso seme aprono senza coppie.
         val draw = listOf(
             c(Rank.NINE, Suit.CUPS), c(Rank.TEN, Suit.CUPS), c(Rank.JACK, Suit.CUPS),
             c(Rank.QUEEN, Suit.CUPS), c(Rank.ACE, Suit.CLUBS),
         )
-        assertTrue(ItalianPokerRules.canOpen(draw, 2))
+        assertTrue(ItalianPokerRules.canOpen(draw, 2, 9))
 
         var passing = state.copy(hands = listOf(tens, tens))
         passing = ItalianPokerRules.act(passing, PokerAction.Check(passing.turn))

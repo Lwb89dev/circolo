@@ -311,6 +311,7 @@ internal class DrawPlayer(
         val counts = IntArray(15)
         codes.forEach { counts[valueOf(it)]++ }
         if ((requirement..14).any { counts[it] >= 2 }) return true
+        if (evaluator.evaluate(codes).category >= HandCategory.TWO_PAIR) return true
         return codes.groupBy(::suitOf).values.any { suited ->
             suited.map(::valueOf).filter { it != 14 }.sorted().windowed(4).any { it.last() - it.first() == 3 }
         }
