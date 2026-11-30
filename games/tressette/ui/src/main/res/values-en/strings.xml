@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tressette_name">Tressette</string>
+    <string name="tressette_tagline">Follow suit, the three rules, and points are counted in thirds.</string>
+
+    <string name="tressette_players_4">In pairs, four players</string>
+    <string name="tressette_players_4_detail">With signals to your partner and declarations</string>
+    <string name="tressette_players_2">One against one</string>
+    <string name="tressette_players_2_detail">Draw from the stock and show the card drawn</string>
+    <string name="tressette_setup_target">Points to win</string>
+    <string name="tressette_setup_declarations">Declarations</string>
+    <string name="tressette_setup_declarations_detail">Napoletana, three or four of a kind (3s, 2s, aces)</string>
+
+    <string name="tressette_level_1">Follows suit and little else</string>
+    <string name="tressette_level_2">Looks at the trick on the table</string>
+    <string name="tressette_level_3">Counts cards, gives and reads signals</string>
+    <string name="tressette_level_4">Reasons about the cards you may hold</string>
+    <string name="tressette_level_5">Simulates many hands and solves the ending. Never sees your cards.</string>
+
+    <string name="tressette_score_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="tressette_target">to %1$d</string>
+    <string name="tressette_stock">Stock: %1$d</string>
+    <string name="tressette_trick_number">Trick %1$d/10</string>
+    <string name="tressette_tricks_line" tools:ignore="PluralsCandidate">tricks %1$d, others %2$d</string>
+    <string name="tressette_trick_taken">%1$s takes the trick</string>
+    <string name="tressette_played">%1$s plays %2$s</string>
+    <string name="tressette_played_signal">%1$s leads %2$s: “%3$s”</string>
+    <string name="tressette_your_turn_signal">%1$s said “%2$s”. Your turn.</string>
+    <string name="tressette_drew">%1$s draws %2$s</string>
+    <string name="tressette_declares" tools:ignore="PluralsCandidate">%1$s declares %2$s (+%3$d)</string>
+    <string name="tressette_napoletana">a napoletana in %1$s</string>
+    <string name="tressette_three_of">three %1$ss</string>
+    <string name="tressette_four_of">four %1$ss</string>
+    <string name="tressette_signal_busso">Busso</string>
+    <string name="tressette_signal_striscio">Striscio</string>
+    <string name="tressette_signal_volo">Volo</string>
+    <string name="tressette_must_follow">You must follow the suit led.</string>
+    <string name="tressette_not_allowed">Move not allowed.</string>
+
+    <string name="tressette_advice_play">play %1$s, %2$s</string>
+    <string name="tressette_advice_win">win the trick</string>
+    <string name="tressette_advice_partner">give points to your partner, who is winning</string>
+    <string name="tressette_advice_discard">let go of a cheap card</string>
+    <string name="tressette_advice_boss">you command that suit</string>
+    <string name="tressette_advice_lead">lead without exposing yourself</string>
+
+    <string name="tressette_hand_over">Hand over</string>
+    <string name="tressette_cards_points">Tricks</string>
+    <string name="tressette_declared_points">Declared</string>
+    <string name="tressette_hand_points">Hand</string>
+    <string name="tressette_total">Total</string>
+    <string name="tressette_last_trick_note">The point for the last trick went to: %1$s.</string>
+
+    <string name="tressette_rules_title">Tressette rules</string>
+    <string name="tressette_rules_goal_title">Goal</string>
+    <string name="tressette_rules_goal">Be first to reach the chosen score with points from tricks and declarations.</string>
+    <string name="tressette_rules_values_title">Strength and points</string>
+    <string name="tressette_rules_values">From the strongest: 3, 2, ace, king, knight, jack, 7, 6, 5, 4. An ace is 1 point; 3s, 2s and court cards a third; the last trick 1. Fractions are dropped each hand: tricks are worth 11 points in all.</string>
+    <string name="tressette_rules_trick_title">The trick</string>
+    <string name="tressette_rules_trick">You must follow suit if you can. The strongest card of the suit led wins. There are no trumps.</string>
+    <string name="tressette_rules_declare_title">Declarations</string>
+    <string name="tressette_rules_declare">Napoletana (3, 2 and ace of one suit) 3 points; three 3s, 2s or aces 3 points; four of them 4. With four players they are declared after the first trick.</string>
+    <string name="tressette_rules_signals_title">Signals, with four</string>
+    <string name="tressette_rules_signals">Only the leader, and only if true. Busso: I hold the highest card left, play your highest. Striscio: I hold other low cards of the suit. Volo: I have no more.</string>
+    <string name="tressette_rules_two_title">Two players</string>
+    <string name="tressette_rules_two">After each trick both draw, winner first, and show the card drawn. Declarations can be completed by drawing.</string>
+</resources>

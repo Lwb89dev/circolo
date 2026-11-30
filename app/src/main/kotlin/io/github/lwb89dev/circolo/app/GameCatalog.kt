@@ -25,10 +25,19 @@ import io.github.lwb89dev.circolo.persistence.ResultEntity
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.difficultyName
+import io.github.lwb89dev.circolo.tressette.TressetteConfig
+import io.github.lwb89dev.circolo.tressette.ui.TRESSETTE_GAME_ID
+import io.github.lwb89dev.circolo.tressette.ui.TressetteGame
+import io.github.lwb89dev.circolo.tressette.ui.TressetteRulesText
+import io.github.lwb89dev.circolo.tressette.ui.TressetteSetupScreen
+import io.github.lwb89dev.circolo.tressette.ui.TressetteSummary
+import io.github.lwb89dev.circolo.tressette.ui.TressetteTableScreen
+import io.github.lwb89dev.circolo.tressette.ui.TressetteViewModel
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
 
 /** Il mazzo con cui si gioca: il preferito se compatibile, altrimenti quello predefinito. */
 data class DeckChoice(val id: String, val name: String, val compositionId: String)
@@ -155,6 +164,73 @@ object BriscolaEntry : GameEntry {
     }
 }
 
+object TressetteEntry : GameEntry {
+    override val id = TRESSETTE_GAME_ID
+    override val game = GameId.TRESSETTE
+    override val title = TressetteR.string.tressette_name
+    override val players = R.string.players_four_or_two
+    override val description = R.string.tressette_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.SWORDS, Rank.TWO),
+        CardFace.Suited(Suit.CUPS, Rank.THREE),
+        CardFace.Suited(Suit.CLUBS, Rank.ACE),
+    )
+    override val rulesTitle = TressetteR.string.tressette_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 4,
+        config = TressetteGame.encode(TressetteConfig(compositionId = deck.compositionId)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = TressetteSetupScreen(initial, deck.name, deck.compositionId, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: TressetteViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    TressetteViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        TressetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun RulesText() = TressetteRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(TressetteSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands) to summaries.sumOf { it.hands }.toString(),
+            stringResource(R.string.stats_napoletane) to summaries.sumOf { it.napoletane }.toString(),
+            stringResource(R.string.stats_declaration_points) to summaries.sumOf { it.declarationPoints }.toString(),
+            stringResource(R.string.stats_last_tricks) to summaries.sumOf { it.lastTricks }.toString(),
+        )
+    }
+}
+
 /**
  * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
  * ripresa, non ricominciata.
@@ -175,6 +251,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 }
 
 /** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
-val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry)
+val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

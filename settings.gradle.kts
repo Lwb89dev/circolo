@@ -34,6 +34,7 @@ include(":games:briscola:ai")
 include(":games:briscola:ui")
 include(":games:tressette:engine")
 include(":games:tressette:ai")
+include(":games:tressette:ui")
 
 include(":features:home")
 include(":features:onboarding")

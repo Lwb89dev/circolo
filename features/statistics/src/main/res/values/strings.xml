@@ -11,10 +11,6 @@
     <string name="stats_best_score">Miglior punteggio</string>
     <string name="stats_average_time">Durata media</string>
     <string name="stats_total_time">Tempo al tavolo</string>
-    <string name="stats_sweeps">Scope fatte</string>
-    <string name="stats_settebelli">Settebelli presi</string>
-    <string name="stats_primiere">Primiere vinte</string>
-    <string name="stats_rounds">Smazzate</string>
     <string name="stats_by_difficulty">Per avversario</string>
     <string name="stats_by_deck">Per mazzo</string>
     <string name="stats_online_missing">Il gioco in rete non è ancora disponibile.</string>

@@ -11,10 +11,6 @@
     <string name="stats_best_score">Best score</string>
     <string name="stats_average_time">Average length</string>
     <string name="stats_total_time">Time at the table</string>
-    <string name="stats_sweeps">Scope scored</string>
-    <string name="stats_settebelli">Settebelli taken</string>
-    <string name="stats_primiere">Primiere won</string>
-    <string name="stats_rounds">Deals</string>
     <string name="stats_by_difficulty">By opponent</string>
     <string name="stats_by_deck">By deck</string>
     <string name="stats_online_missing">Online play is not available yet.</string>

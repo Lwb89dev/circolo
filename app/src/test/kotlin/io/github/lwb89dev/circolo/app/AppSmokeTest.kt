@@ -83,6 +83,9 @@ class AppSmokeTest {
     @Test
     fun `la briscola si apre e si gioca`() = openAndPlay("briscola", "briscola-table")
 
+    @Test
+    fun `il tressette si apre e si gioca`() = openAndPlay("tressette", "tressette-table")
+
     private fun openAndPlay(game: String, table: String) {
         enterHome()
         compose.onNodeWithTag("home-play-$game").performScrollTo().performClick()
