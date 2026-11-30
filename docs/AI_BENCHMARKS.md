@@ -1,0 +1,55 @@
+# Benchmark dell'IA — Scopa
+
+Misure del 2026-11-30, strumento `tools/ai-benchmark`. Output grezzo in [`benchmarks/`](benchmarks/).
+
+## Metodo
+
+- Partite complete a 11 punti, senza interfaccia; ogni mossa passa dalle regole vere.
+- Per ogni seme si giocano **due partite a posti scambiati** con le stesse smazzate, per ridurre il peso della fortuna.
+- Seme base 40: i risultati sono ripetibili (le simulazioni si contano; il tempo massimo qui non interviene).
+- Intervallo di confidenza di Wilson al 95%.
+- Macchina: AMD Ryzen 9 8940HX (16 core, 32 thread), 28 partite in parallelo, JDK 21.
+
+```bash
+./gradlew :tools:ai-benchmark:run --args="--games=1000 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:3,5:1,ismcts:4"
+./gradlew :tools:ai-benchmark:run --args="--games=400 --players=4 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:1"
+```
+
+## In due (1.000 partite per riga)
+
+| A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
+|---|---:|---|---|---|---:|
+| Occasionale – Principiante | 75,4% | 72,6–78,0 | 11,32 – 7,65 | 0,07 / 0,12 | 0 |
+| Esperto – Occasionale | 59,6% | 56,5–62,6 | 10,24 – 8,91 | 0,13 / 0,37 | 0 |
+| Maestro – Esperto | 66,4% | 63,4–69,3 | 10,69 – 8,25 | 6,5 / 16,8 | 0 |
+| Campione – Maestro | 62,4% | 59,4–65,3 | 10,48 – 8,88 | 88 / 258 | 0 |
+| Campione – Esperto | 73,3% | 70,5–75,9 | 11,10 – 7,84 | 87 / 256 | 0 |
+| Campione – Principiante | 93,4% | 91,7–94,8 | 12,25 – 5,35 | 87 / 255 | 0 |
+| *IS-MCTS – Maestro* | 60,6% | 57,5–63,6 | 10,51 – 8,99 | 299 / 712 | 0 |
+
+## In quattro, a coppie (400 partite per riga)
+
+| A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
+|---|---:|---|---|---|---:|
+| Occasionale – Principiante | 78,8% | 74,5–82,5 | 11,51 – 7,23 | 0,08 / 0,17 | 0 |
+| Esperto – Occasionale | 55,8% | 50,9–60,5 | 9,97 – 9,18 | 0,18 / 0,47 | 0 |
+| Maestro – Esperto | 60,3% | 55,4–64,9 | 10,29 – 8,85 | 6,9 / 17,0 | 0 |
+| Campione – Maestro | 66,8% | 62,0–71,2 | 10,82 – 8,56 | 386 / 2.096 | 0 |
+| Campione – Principiante | 91,0% | 87,8–93,4 | 12,32 – 5,69 | 388 / 2.062 | 0 |
+
+Ogni livello batte quello immediatamente inferiore con l'intervallo sopra il 50%. Il passo più debole è Esperto–Occasionale in quattro (limite inferiore 50,9%): lì c'è margine di miglioramento.
+
+La Scopa ha molta fortuna: il livello più alto **non** vince ogni partita.
+
+## Memoria
+
+Heap in uso campionato a fine confronto, con 28 partite in parallelo: 826 MiB in due, 405 MiB in quattro. È un valore d'insieme della macchina virtuale, non il consumo di una singola decisione. L'app, ferma al tavolo, usa circa 44 MB (vedi [TEST_REPORT.md](TEST_REPORT.md)).
+
+## Cosa questi numeri non dicono
+
+- **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.
+- **Forza contro persone.** Non è stata misurata.
+
+## Scelte fatte con il benchmark
+
+Per il livello Campione sono state confrontate varianti (400 partite contro il Maestro): Monte Carlo con 384 mondi (64,8–65,5%), ibrido IS-MCTS con finale esatto (61,8%), 96 mondi con simulazioni semplici (57,3%). Si è tenuto il Monte Carlo a 384 mondi con peso ridotto dell'euristica.
