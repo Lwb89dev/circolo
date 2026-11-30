@@ -93,6 +93,7 @@ Misure del 2026-11-30: partite di 20 mani, uno contro uno, banco a rotazione, 2.
 | Maestro – Esperto | 52,9% | 50,7–55,1 | 0,9 |
 | Campione – Maestro | 51,0% | 48,8–53,1 | 0,3 |
 | Campione – Occasionale | 55,0% | 52,8–57,2 | 1,1 |
+| Campione – Principiante | 59,7% | 57,5–61,8 | 2,4 |
 
 **È un gioco quasi tutto di fortuna:** anche la strategia migliore vince poco più della metà delle partite. Il Campione **non è distinguibile** dal Maestro. La regola «pesca sotto il cinque» (Occasionale) è già molto buona; le prime versioni a valore atteso la battevano di rado o ci perdevano, perché immaginavano che chi si era fermato potesse avere pochissimo.
 
