@@ -1,0 +1,107 @@
+package io.github.lwb89dev.circolo.persistence
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+
+enum class AnimationSpeed(val scale: Float) {
+    FAST(0.6f),
+    NORMAL(1f),
+    RELAXED(1.7f),
+}
+
+data class UserSettings(
+    val onboardingDone: Boolean = false,
+    val favoriteDeck: String = "napoletane",
+    val tableTheme: String = "circolo",
+    val animationSpeed: AnimationSpeed = AnimationSpeed.NORMAL,
+    val reducedMotion: Boolean = false,
+    val highContrast: Boolean = false,
+    val cardLabels: Boolean = false,
+    /** Evidenzia le prese possibili della carta scelta (non suggerisce strategia). */
+    val showLegalCaptures: Boolean = true,
+    /** Mostra il pulsante «Consiglio» nelle partite contro il computer. */
+    val assistant: Boolean = true,
+    val completedTutorials: Set<String> = emptySet(),
+    val scopaPlayers: Int = 2,
+    val scopaDifficulty: Int = 1,
+    val scopaTarget: Int = 11,
+)
+
+private val Context.settingsStore: DataStore<Preferences> by preferencesDataStore("settings")
+
+class SettingsRepository(private val store: DataStore<Preferences>) {
+
+    constructor(context: Context) : this(context.settingsStore)
+
+    val settings: Flow<UserSettings> = store.data
+        // Un file di preferenze illeggibile non deve impedire di giocare.
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map(::read)
+
+    suspend fun update(change: (UserSettings) -> UserSettings) {
+        store.edit { preferences -> write(preferences, change(read(preferences))) }
+    }
+
+    private fun read(p: Preferences): UserSettings {
+        val d = UserSettings()
+        return UserSettings(
+            onboardingDone = p[ONBOARDING] ?: d.onboardingDone,
+            favoriteDeck = p[DECK] ?: d.favoriteDeck,
+            tableTheme = p[THEME] ?: d.tableTheme,
+            animationSpeed = AnimationSpeed.entries.firstOrNull { it.name == p[SPEED] } ?: d.animationSpeed,
+            reducedMotion = p[REDUCED] ?: d.reducedMotion,
+            highContrast = p[CONTRAST] ?: d.highContrast,
+            cardLabels = p[LABELS] ?: d.cardLabels,
+            showLegalCaptures = p[CAPTURES] ?: d.showLegalCaptures,
+            assistant = p[ASSISTANT] ?: d.assistant,
+            completedTutorials = p[TUTORIALS] ?: d.completedTutorials,
+            scopaPlayers = p[SCOPA_PLAYERS] ?: d.scopaPlayers,
+            scopaDifficulty = p[SCOPA_DIFFICULTY] ?: d.scopaDifficulty,
+            scopaTarget = p[SCOPA_TARGET] ?: d.scopaTarget,
+        )
+    }
+
+    private fun write(p: androidx.datastore.preferences.core.MutablePreferences, s: UserSettings) {
+        p[ONBOARDING] = s.onboardingDone
+        p[DECK] = s.favoriteDeck
+        p[THEME] = s.tableTheme
+        p[SPEED] = s.animationSpeed.name
+        p[REDUCED] = s.reducedMotion
+        p[CONTRAST] = s.highContrast
+        p[LABELS] = s.cardLabels
+        p[CAPTURES] = s.showLegalCaptures
+        p[ASSISTANT] = s.assistant
+        p[TUTORIALS] = s.completedTutorials
+        p[SCOPA_PLAYERS] = s.scopaPlayers
+        p[SCOPA_DIFFICULTY] = s.scopaDifficulty
+        p[SCOPA_TARGET] = s.scopaTarget
+    }
+
+    private companion object {
+        val ONBOARDING = booleanPreferencesKey("onboarding_done")
+        val DECK = stringPreferencesKey("favorite_deck")
+        val THEME = stringPreferencesKey("table_theme")
+        val SPEED = stringPreferencesKey("animation_speed")
+        val REDUCED = booleanPreferencesKey("reduced_motion")
+        val CONTRAST = booleanPreferencesKey("high_contrast")
+        val LABELS = booleanPreferencesKey("card_labels")
+        val CAPTURES = booleanPreferencesKey("show_legal_captures")
+        val ASSISTANT = booleanPreferencesKey("assistant")
+        val TUTORIALS = stringSetPreferencesKey("completed_tutorials")
+        val SCOPA_PLAYERS = intPreferencesKey("scopa_players")
+        val SCOPA_DIFFICULTY = intPreferencesKey("scopa_difficulty")
+        val SCOPA_TARGET = intPreferencesKey("scopa_target")
+    }
+}
