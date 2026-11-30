@@ -2,7 +2,7 @@
 
 Esecuzione del 2026-11-30 (`test lintDebug`, assemblaggio debug e release).
 
-**164 test automatici, 0 falliti, 0 saltati.** Lint: 0 errori, 20 avvisi (plurali, due convenzioni di Compose, tre falsi «refusi» su parole italiane, Compose BOM non aggiornato).
+**172 test automatici, 0 falliti, 0 saltati** (aggiunti: suoni al volo delle carte, festa, conteggio dei punti, effetti audio). Lint: 0 errori, 20 avvisi (plurali, due convenzioni di Compose, tre falsi «refusi» su parole italiane, Compose BOM non aggiornato).
 
 | Gioco o modulo | Motore | IA | UI | Cosa coprono |
 |---|---:|---:|---:|---|
@@ -21,7 +21,7 @@ I property test giocano partite casuali controllando a ogni mossa che nessuna ca
 
 Il generatore delle carte ha la sua verifica (`npm run validate`): 458 file controllati.
 
-APK: release non firmata 20,3 MB, debug 34,1 MB.
+APK: release non firmata 20,5 MB, debug 34,1 MB.
 
 ## Prove in emulatore (Scopa, fase precedente)
 
@@ -48,6 +48,7 @@ Android 14, 1080 × 2400, emulatore temporaneo. Verificato a mano con schermate:
 
 ## Non verificato
 
+- Suoni e vibrazione non ascoltati su un telefono; fluidità delle animazioni non misurata su dispositivo (l'emulatore di prova disegna via software).
 - Briscola, Tressette, Sette e Mezzo, Scala Quaranta e Burraco giocati a mano su emulatore o dispositivo: le schermate controllate vengono da test Robolectric.
 - Nessun dispositivo fisico.
 - TalkBack non provato con la sintesi vocale: è controllata solo la presenza di descrizioni e azioni.
