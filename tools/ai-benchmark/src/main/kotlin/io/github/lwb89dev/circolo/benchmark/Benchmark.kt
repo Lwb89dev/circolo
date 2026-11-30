@@ -13,6 +13,9 @@ import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.SeededDeckAuthority
 import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.scopa.ScopaAction
+import io.github.lwb89dev.circolo.scala40.ScalaConfig
+import io.github.lwb89dev.circolo.scala40.ScalaRules
+import io.github.lwb89dev.circolo.scala40.ai.ScalaAgents
 import io.github.lwb89dev.circolo.setteemezzo.BankRule
 import io.github.lwb89dev.circolo.setteemezzo.SetteConfig
 import io.github.lwb89dev.circolo.setteemezzo.SetteRules
@@ -140,6 +143,18 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             val a = state.scores.filterIndexed { seat, _ -> seat % 2 == teamA }.sum()
             val b = state.scores.sum() - a
             Result(if (a > b) 1.0 else if (a < b) 0.0 else 0.5, a, b)
+        },
+    )
+    // Partite a eliminazione a 101; i punti sono quelli accumulati (meno è meglio).
+    "scala40" -> Bench(
+        rules = ScalaRules,
+        newState = { players, seed -> ScalaRules.newGame(ScalaConfig(players = players, firstDealer = (seed % players).toInt())) },
+        agent = { name -> ScalaAgents.of(requireNotNull(level(name))) },
+        result = { state, _, teamA ->
+            val a = state.scores.filterIndexed { seat, _ -> seat % 2 == teamA }.sum()
+            val b = state.scores.sum() - a
+            val winner = state.winner?.let { if (it % 2 == teamA) 1.0 else 0.0 } ?: 0.5
+            Result(winner, a, b)
         },
     )
     else -> error("gioco sconosciuto: $game")

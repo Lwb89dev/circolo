@@ -38,6 +38,8 @@ include(":games:tressette:ui")
 include(":games:setteemezzo:engine")
 include(":games:setteemezzo:ai")
 include(":games:setteemezzo:ui")
+include(":games:scala40:engine")
+include(":games:scala40:ai")
 
 include(":features:home")
 include(":features:onboarding")

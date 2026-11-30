@@ -23,7 +23,7 @@ import io.github.lwb89dev.circolo.design.SectionTitle
  * Impostazioni di una partita. Le scelte specifiche del gioco stanno in [options];
  * avversario, mazzo e avvio sono uguali per tutti.
  *
- * @param levelDetails descrizione di ciascuno dei cinque avversari
+ * @param levelDetails descrizione di ciascun avversario offerto, dal più debole
  */
 @Composable
 fun GameSetupScreen(
@@ -60,8 +60,8 @@ fun GameSetupScreen(
 
         SectionTitle(stringResource(R.string.table_setup_difficulty))
         ChoiceGroup(
-            (1..5).toList(),
-            difficulty,
+            (1..levelDetails.size).toList(),
+            difficulty.coerceAtMost(levelDetails.size),
             { difficultyName(it) },
             onDifficulty,
             detail = { levelDetails[it - 1] },

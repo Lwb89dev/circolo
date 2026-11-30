@@ -97,6 +97,20 @@ Misure del 2026-11-30: partite di 20 mani, uno contro uno, banco a rotazione, 2.
 
 **È un gioco quasi tutto di fortuna:** anche la strategia migliore vince poco più della metà delle partite. Il Campione **non è distinguibile** dal Maestro. La regola «pesca sotto il cinque» (Occasionale) è già molto buona; le prime versioni a valore atteso la battevano di rado o ci perdevano, perché immaginavano che chi si era fermato potesse avere pochissimo.
 
+## Scala Quaranta
+
+Misure del 2026-11-30: partite a eliminazione a 101, in due, 1.000 a riga. I punti sono le penalità accumulate (meno è meglio). Output grezzo: [`scala40-2-giocatori.txt`](benchmarks/scala40-2-giocatori.txt).
+
+| A contro B | Vittorie di A | IC 95% | Penalità medie A – B |
+|---|---:|---|---|
+| Occasionale – Principiante | 96,1% | 94,7–97,1 | 13 – 132 |
+| Esperto – Occasionale | 66,9% | 63,9–69,7 | 62 – 104 |
+| Esperto – Principiante | 99,1% | 98,3–99,5 | 6 – 135 |
+
+Zero mosse illegali. Esperto: 0,67 ms medi, 3 ms al 95° percentile.
+
+**Solo tre livelli.** Per Maestro e Campione sono state provate: simulazione di pescate future, conto esatto della prima pescata con una seconda simulata, e cinque modifiche di stile (attaccare tutto, spendere il jolly, pesare di più i punti o il potenziale, scegliere le combinazioni più lunghe, non nutrire l'avversario). Nessuna ha battuto l'Esperto in modo significativo (41–51%), quindi l'app non le offre.
+
 ## Cosa questi numeri non dicono
 
 - **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.

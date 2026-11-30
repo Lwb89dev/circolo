@@ -64,6 +64,16 @@ La ricerca Monte Carlo (`core/ai/MonteCarlo`) è generica: ogni gioco le fornisc
 
 Non servono mondi simulati: le probabilità si calcolano esattamente sulla composizione delle carte non viste.
 
+## Scala Quaranta: tre livelli
+
+| # | Nome | Metodo |
+|---|---|---|
+| 1 | Principiante | pesca solo dal mazzo, cala a volte, scarta quasi a caso |
+| 2 | Occasionale | prende dal pozzo se ci fa una combinazione, cala e attacca tutto, tiene le coppie |
+| 3 | Esperto | misura quanto la mano migliora con la carta del pozzo, riprende i jolly, trattiene jolly e combinazioni in costruzione, non scarta carte vicine a quelle prese dal prossimo |
+
+Prima di aprire tutti i livelli tengono le carte alte, che servono a raggiungere 40. La mano è valutata sull'osservazione: mani altrui e mazzo non esistono per l'agente.
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.

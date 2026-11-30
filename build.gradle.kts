@@ -14,5 +14,7 @@ tasks.register("engineTest") {
         ":games:tressette:ai:test",
         ":games:setteemezzo:engine:test",
         ":games:setteemezzo:ai:test",
+        ":games:scala40:engine:test",
+        ":games:scala40:ai:test",
     )
 }
