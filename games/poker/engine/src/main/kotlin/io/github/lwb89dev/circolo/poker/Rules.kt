@@ -547,9 +547,11 @@ sealed class PokerRules(val variant: PokerVariant) :
         events: MutableList<PokerEvent>,
     ): PokerState {
         val config = state.config
-        val stacks = state.stacks.mapIndexed { seat, stack -> stack + state.committed[seat] + delta[seat] }
+        val settled = state.stacks.mapIndexed { seat, stack -> stack + state.committed[seat] + delta[seat] }
         val result = PokerHandResult(pots, shown, delta, categories)
-        events.add(PokerEvent.HandEnded(result, stacks))
+        events.add(PokerEvent.HandEnded(result, settled))
+        // Con la ricarica il risultato resta nella mano; le fiches ripartono.
+        val stacks = if (config.refill) List(config.players) { config.startingStack } else settled
         val out = state.out.mapIndexed { seat, was -> was || stacks[seat] == 0 }
         out.indices.filter { out[it] && !state.out[it] }.forEach { events.add(PokerEvent.PlayerOut(it)) }
         val next = state.copy(

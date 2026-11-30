@@ -193,6 +193,8 @@ private fun wilson(wins: Double, n: Int): Pair<Double, Double> {
 fun main(args: Array<String>) {
     val options = args.associate { it.removePrefix("--").substringBefore('=') to it.substringAfter('=') }
     val name = options["game"] ?: "scopa"
+    // Il poker si misura in grandi bui, non in partite vinte.
+    if (name == "texas" || name == "poker-italiano") return pokerBenchmark(name, options)
     val pairs = (options["pairs"] ?: "2:1,3:2,4:3,5:4").split(',').map { it.split(':').let { p -> p[0] to p[1] } }
     val games = (options["games"] ?: "400").toInt()
     val players = (options["players"] ?: "2").toInt()

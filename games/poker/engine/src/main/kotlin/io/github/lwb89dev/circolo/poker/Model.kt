@@ -24,6 +24,8 @@ data class PokerConfig(
     val firstButton: Int = 0,
     /** La partita finisce se questo posto resta senza fiches. */
     val stopWhenOut: Int? = null,
+    /** Dopo ogni mano tutti tornano alle fiches iniziali (partite libere, misure). */
+    val refill: Boolean = false,
 ) {
     init {
         require(players in 2..6) { "Poker da 2 a 6 giocatori" }
