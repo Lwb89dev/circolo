@@ -28,6 +28,12 @@ interface TableGame<S : Any, A : Any, E : Any, O : Any> {
 
     fun agent(difficulty: Difficulty): Agent<O, A>
 
+    /** L'avversario del livello scelto. Il poker ne ha sette, oltre i cinque comuni. */
+    fun opponent(level: Int): Agent<O, A> = agent(Difficulty.ofLevel(level))
+
+    /** Chi dà i consigli: di norma il livello più forte. */
+    fun adviser(): Agent<O, A> = agent(Difficulty.CHAMPION)
+
     /** Dopo questi eventi si aspetta che il giocatore prosegua (fine di una mano). */
     fun pauses(events: List<E>): Boolean
 

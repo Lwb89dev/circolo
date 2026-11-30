@@ -5,7 +5,10 @@ import androidx.compose.ui.res.stringResource
 
 @Composable
 fun difficultyName(level: Int): String = stringResource(
-    listOf(R.string.table_level_1, R.string.table_level_2, R.string.table_level_3, R.string.table_level_4, R.string.table_level_5)[level - 1],
+    listOf(
+        R.string.table_level_1, R.string.table_level_2, R.string.table_level_3, R.string.table_level_4,
+        R.string.table_level_5, R.string.table_level_6, R.string.table_level_7,
+    )[level - 1],
 )
 
 /**

@@ -145,6 +145,24 @@ class AppSmokeTest {
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 12 }
     }
 
+    @Test
+    fun `il texas si apre e si vede la puntata`() = openAndPlayPoker("texas")
+
+    @Test
+    fun `il poker all'italiana si apre e si parla`() = openAndPlayPoker("poker-italiano")
+
+    private fun openAndPlayPoker(game: String) {
+        enterHome()
+        compose.onNodeWithTag("home-play-$game").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("poker-table")
+        compose.waitUntil(60_000) { compose.onAllNodes(hasTestTag("call") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("call").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("pot").assertExists()
+    }
+
     private fun openAndPlay(game: String, table: String) {
         enterHome()
         compose.onNodeWithTag("home-play-$game").performScrollTo().performClick()

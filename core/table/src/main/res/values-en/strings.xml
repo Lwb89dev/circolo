@@ -5,6 +5,8 @@
     <string name="table_level_3">Expert</string>
     <string name="table_level_4">Master</string>
     <string name="table_level_5">Champion</string>
+    <string name="table_level_6">Grandmaster</string>
+    <string name="table_level_7">Extreme</string>
 
     <string name="table_you">You</string>
     <string name="table_us">You two</string>

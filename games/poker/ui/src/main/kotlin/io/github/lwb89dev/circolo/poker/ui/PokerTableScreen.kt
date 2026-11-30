@@ -1,0 +1,602 @@
+package io.github.lwb89dev.circolo.poker.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.Celebration
+import io.github.lwb89dev.circolo.design.Chip
+import io.github.lwb89dev.circolo.design.ChipToss
+import io.github.lwb89dev.circolo.design.Cue
+import io.github.lwb89dev.circolo.design.DeckStack
+import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
+import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.backKey
+import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
+import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.poker.HandCategory
+import io.github.lwb89dev.circolo.poker.ItalianEvaluator
+import io.github.lwb89dev.circolo.poker.MoveKind
+import io.github.lwb89dev.circolo.poker.PokerAction
+import io.github.lwb89dev.circolo.poker.PokerEvent
+import io.github.lwb89dev.circolo.poker.PokerObservation
+import io.github.lwb89dev.circolo.poker.PokerPhase
+import io.github.lwb89dev.circolo.poker.PokerVariant
+import io.github.lwb89dev.circolo.poker.Street
+import io.github.lwb89dev.circolo.poker.TexasEvaluator
+import io.github.lwb89dev.circolo.poker.encode
+import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.StatusLine
+import io.github.lwb89dev.circolo.table.SummaryDialog
+import io.github.lwb89dev.circolo.table.SummaryRow
+import io.github.lwb89dev.circolo.table.TableButton
+import io.github.lwb89dev.circolo.table.TableFrame
+import io.github.lwb89dev.circolo.table.TableOutlinedButton
+import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.TableUi
+import io.github.lwb89dev.circolo.table.matchTitle
+import io.github.lwb89dev.circolo.table.seatName
+import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.R as TableR
+
+private typealias Ui = TableUi<PokerAction, PokerEvent, PokerObservation>
+
+@Composable
+fun PokerTableScreen(
+    viewModel: PokerViewModel,
+    theme: TableTheme,
+    assistant: Boolean,
+    onExit: () -> Unit,
+    onRematch: (TableSetup) -> Unit,
+) {
+    val ui by viewModel.table.collectAsStateWithLifecycle()
+    val discards by viewModel.discards.collectAsStateWithLifecycle()
+    val amount by viewModel.amount.collectAsStateWithLifecycle()
+    val deck = ui.setup?.deckId ?: "francesi"
+    val italian = viewModel.pokerGame == ItalianGame
+
+    TableFrame(
+        theme = theme,
+        ui = ui,
+        deckId = deck,
+        rulesTitle = stringResource(if (italian) R.string.poker_italian_rules_title else R.string.poker_texas_rules_title),
+        rules = { if (italian) ItalianPokerRulesText() else TexasRulesText() },
+        onExit = onExit,
+        onAbandon = { viewModel.abandon(onExit) },
+    ) { menu, zoom ->
+        val view = ui.view!!
+        val players = view.config.players
+        val result = view.lastHand
+        val revealed = result?.shown.orEmpty()
+
+        Chips(ui, view)
+
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("poker-table")) {
+            val landscape = maxWidth > maxHeight
+            val ratio = deckStyle(deck).ratio
+            val handHeight = if (landscape) min(maxHeight * 0.3f, 130.dp) else min(maxHeight * 0.14f, (maxWidth / 6f) / ratio)
+            val boardHeight = if (landscape) maxHeight * 0.2f else min(maxHeight * 0.11f, (maxWidth / 6.2f) / ratio)
+            val seatCard = boardHeight * 0.62f
+
+            @Composable
+            fun header() {
+                ScoreHeader(
+                    stringResource(if (italian) R.string.poker_italian_name else R.string.poker_texas_name),
+                    listOf(
+                        stringResource(R.string.poker_hand_number, view.handIndex + if (result == null) 1 else 0),
+                        if (italian) {
+                            stringResource(R.string.poker_ante_line, view.stake)
+                        } else {
+                            stringResource(R.string.poker_blinds_line, view.stake / 2, view.stake)
+                        },
+                    ),
+                    theme,
+                    menu,
+                    openCards = ui.setup?.openCards == true,
+                )
+            }
+
+            @Composable
+            fun opponents() {
+                val seats = (1 until players).toList()
+                val perRow = if (seats.size <= 3) seats.size else (seats.size + 1) / 2
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    seats.chunked(perRow).forEach { row ->
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                            row.forEach { seat ->
+                                OpponentSeat(
+                                    ui, view, seat, revealed[seat] ?: ui.openHands?.get(seat)?.takeIf { it.isNotEmpty() },
+                                    deck, seatCard, theme, Modifier.weight(1f).padding(horizontal = 3.dp), zoom,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            @Composable
+            fun center(modifier: Modifier) {
+                Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                    // Il piatto: qui volano le fiches.
+                    Row(
+                        Modifier.motionAnchor(Spots.POT).testTag("pot"),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Chip(Color(0xFFC8912E), Modifier.size(20.dp))
+                        val pot = if (result != null) result.pots.sumOf { it.amount } else view.pot
+                        Text(stringResource(R.string.poker_pot, pot), style = MaterialTheme.typography.titleLarge)
+                    }
+                    Row(
+                        Modifier.padding(top = 8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        DeckStack(
+                            deck, view.stockSize, boardHeight,
+                            stringResource(R.string.poker_deck), Modifier.padding(end = 8.dp),
+                        )
+                        if (!italian) {
+                            repeat(5) { index ->
+                                val card = view.board.getOrNull(index)
+                                Box(Modifier.height(boardHeight).width(boardHeight * ratio)) {
+                                    if (card != null) {
+                                        key(card.id) {
+                                            PlayingCard(
+                                                deck, card.face,
+                                                Modifier
+                                                    .cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK, exit = Spots.STOCK)
+                                                    .height(boardHeight)
+                                                    .tappable({ zoom(card) }, { zoom(card) }),
+                                            )
+                                        }
+                                    } else {
+                                        Box(
+                                            Modifier.fillMaxSize().alpha(0.35f)
+                                                .border(1.dp, theme.onTable, RoundedCornerShape(5.dp)),
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            @Composable
+            fun bottom() {
+                val canOpen = !ui.myTurn || !italianOpening(view) || viewModel.pokerGame.rules.raiseRange(view.asState()) != null
+        StatusLine(statusText(ui, view, canOpen), theme, framed = ui.violation != null)
+                OwnLine(view, italian, theme)
+                PlayerHand(
+                    deck, view.hand, handHeight,
+                    onTap = viewModel::toggleDiscard,
+                    onZoom = zoom,
+                    selected = discards,
+                    suggested = (ui.advice as? PokerAction.Draw)?.discards?.toSet().orEmpty(),
+                    perRow = 5,
+                )
+                Actions(ui, view, viewModel, amount, discards.size, theme, assistant || ui.setup?.openCards == true)
+            }
+
+            if (landscape) {
+                Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+                    Column(Modifier.weight(1f).fillMaxHeight()) {
+                        header()
+                        opponents()
+                        center(Modifier.weight(1f).fillMaxWidth())
+                    }
+                    Column(
+                        Modifier.width(this@BoxWithConstraints.maxWidth * 0.44f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) { bottom() }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    header()
+                    opponents()
+                    center(Modifier.weight(1f).fillMaxWidth())
+                    bottom()
+                }
+            }
+        }
+
+        // Un colore, un full o meglio che vince merita la festa.
+        val showdown = result?.takeIf { it.shown.isNotEmpty() }
+        val best = showdown?.let { r -> r.pots.flatMap { it.winners }.mapNotNull { r.categories[it] }.maxOrNull() }
+        val big = best != null && best >= if (italian) HandCategory.FULL_HOUSE else HandCategory.FLUSH
+        Celebration(showdown.takeIf { big }, best?.let { categoryName(it, italian) }.orEmpty() + "!")
+    }
+
+    val view = ui.view
+    if (view != null && ui.finished && ui.pause == null && ui.shown == null) {
+        val players = view.config.players
+        SummaryDialog(
+            title = matchTitle(if (view.winner == HUMAN_SEAT) "win" else if (view.winner == null) "draw" else "loss"),
+            columns = listOf(stringResource(R.string.poker_column_chips)),
+            rows = (0 until players).sortedByDescending { view.stacks[it] }.map { seat ->
+                SummaryRow(seatName(seat, players, partnership = false), listOf(view.stacks[seat].toString()), bold = seat == HUMAN_SEAT)
+            },
+            finished = true,
+            onContinue = {},
+            onRematch = { ui.setup?.let(onRematch) },
+            onLeave = onExit,
+            won = view.winner == HUMAN_SEAT,
+        )
+    }
+}
+
+/** Le fiches che volano: verso il piatto a ogni puntata, dal piatto a chi vince. */
+@Composable
+private fun Chips(ui: Ui, view: PokerObservation) {
+    view.history.forEachIndexed { index, move ->
+        val paid = move.kind == MoveKind.BLIND || move.kind == MoveKind.CALL ||
+            move.kind == MoveKind.BET || move.kind == MoveKind.RAISE
+        if (paid) key(ui.deals, index) { ChipToss(index, Spots.seat(move.seat), Spots.POT) }
+    }
+    val result = view.lastHand ?: return
+    result.pots.flatMap { it.winners }.distinct().forEach { winner ->
+        key(view.handIndex, winner) { ChipToss(view.handIndex, Spots.POT, Spots.seat(winner), count = 7, sound = Cue.POT) }
+    }
+}
+
+@Composable
+private fun OpponentSeat(
+    ui: Ui,
+    view: PokerObservation,
+    seat: Int,
+    open: List<Card>?,
+    deck: String,
+    cardHeight: Dp,
+    theme: TableTheme,
+    modifier: Modifier,
+    onZoom: (Card) -> Unit,
+) {
+    val players = view.config.players
+    val name = seatName(seat, players, partnership = false)
+    val active = ui.turn == seat || ui.thinking == seat
+    val folded = view.folded[seat] || view.out[seat]
+    val state = seatState(view, seat)
+    val description = stringResource(R.string.poker_seat_description, name, view.stacks[seat], state)
+    Column(
+        modifier
+            .motionAnchor(Spots.seat(seat))
+            .then(if (active) Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
+            .background(Color.Black.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+            .padding(4.dp)
+            .alpha(if (folded) 0.55f else 1f)
+            .semantics { contentDescription = description }
+            .testTag("seat-$seat"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (dealer(view) == seat) DealerButton()
+            Text(name, style = MaterialTheme.typography.labelMedium, color = if (active) theme.accent else theme.onTable, maxLines = 1)
+        }
+        Text(view.stacks[seat].toString(), style = MaterialTheme.typography.titleSmall)
+        val count = open?.size ?: view.handSizes[seat]
+        val width = cardHeight * deckStyle(deck).ratio
+        // Cinque carte si sovrappongono; due stanno quasi affiancate.
+        val step = width * if (count > 2) 0.42f else 0.85f
+        Box(Modifier.height(cardHeight).width(if (count == 0) 0.dp else width + step * (count - 1))) {
+            repeat(count) { index ->
+                val card = open?.getOrNull(index)
+                val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
+                key(slot) {
+                    PlayingCard(
+                        deck, card?.face,
+                        Modifier
+                            .offset(x = step * index)
+                            // Chi lascia butta le carte nel mazzo; allo showdown si girano.
+                            .cardSlot(slot, deck, card?.face, from = if (card != null) Spots.seat(seat) else Spots.STOCK, exit = Spots.STOCK)
+                            .height(cardHeight)
+                            .then(if (card != null) Modifier.tappable({ onZoom(card) }, { onZoom(card) }) else Modifier),
+                        describe = card != null,
+                    )
+                }
+            }
+        }
+        Text(state, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
+    }
+}
+
+/** Cosa sta facendo un posto: la puntata, il lasciare, il punto mostrato. */
+@Composable
+private fun seatState(view: PokerObservation, seat: Int): String {
+    val result = view.lastHand
+    if (result != null && seat in result.shown) {
+        val italian = view.config.variant == PokerVariant.ITALIAN
+        val category = result.categories[seat]?.let { categoryName(it, italian) }.orEmpty()
+        val won = result.delta[seat]
+        return if (won > 0) stringResource(R.string.poker_seat_won, category, won) else category
+    }
+    if (result != null && result.delta[seat] > 0) return stringResource(R.string.poker_seat_takes, result.delta[seat])
+    val draw = view.drawn[seat]
+    return when {
+        view.out[seat] -> stringResource(R.string.poker_seat_out)
+        view.folded[seat] -> stringResource(R.string.poker_seat_folded)
+        view.stacks[seat] == 0 -> stringResource(R.string.poker_seat_all_in)
+        view.bets[seat] > 0 -> stringResource(R.string.poker_seat_bet, view.bets[seat])
+        draw == 0 && view.street >= Street.DRAW -> stringResource(R.string.poker_seat_pat)
+        draw != null && view.street >= Street.DRAW -> pluralStringResource(R.plurals.poker_seat_drew, draw, draw)
+        else -> ""
+    }
+}
+
+/** Finché si guardano le carte, il mazziere è quello della mano appena finita. */
+private fun dealer(view: PokerObservation): Int = view.lastHand?.button ?: view.button
+
+@Composable
+private fun DealerButton() {
+    val description = stringResource(R.string.poker_dealer)
+    Box(
+        Modifier.size(18.dp).background(Color(0xFFF4F1E8), CircleShape).semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) { Text("D", style = MaterialTheme.typography.labelSmall, color = Color(0xFF25231F)) }
+}
+
+/** Le proprie fiches, la puntata in corso e il punto che si ha in mano. */
+@Composable
+private fun OwnLine(view: PokerObservation, italian: Boolean, theme: TableTheme) {
+    val hand = view.hand
+    val category = when {
+        hand.isEmpty() -> null
+        italian -> if (hand.size == 5) ItalianEvaluator(view.config.lowestValue).evaluate(hand.map(::encode).toIntArray()).category else null
+        view.board.size >= 3 -> TexasEvaluator.category(TexasEvaluator.evaluate((hand + view.board).map(::encode).toIntArray()))
+        hand.size == 2 && hand[0].rank == hand[1].rank -> HandCategory.PAIR
+        else -> null
+    }
+    Row(
+        Modifier.fillMaxWidth().testTag("own-line"),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (dealer(view) == HUMAN_SEAT) DealerButton()
+        Text(stringResource(R.string.poker_own_chips, view.stacks[HUMAN_SEAT]), style = MaterialTheme.typography.titleSmall)
+        if (view.bets[HUMAN_SEAT] > 0) {
+            Text(stringResource(R.string.poker_seat_bet, view.bets[HUMAN_SEAT]), style = MaterialTheme.typography.labelMedium)
+        }
+        category?.let { Text(categoryName(it, italian), style = MaterialTheme.typography.labelMedium, color = theme.accent) }
+    }
+}
+
+@Composable
+private fun Actions(
+    ui: Ui,
+    view: PokerObservation,
+    viewModel: PokerViewModel,
+    amount: Int?,
+    discarding: Int,
+    theme: TableTheme,
+    advice: Boolean,
+) {
+    val rules = viewModel.pokerGame.rules
+    val mine = ui.myTurn
+    val betting = mine && view.phase == PokerPhase.BETTING
+    val range = if (betting) rules.raiseRange(view.asState()) else null
+    val to = range?.let { (amount ?: it.first).coerceIn(it.first, it.last) }
+
+    val sliding = range != null && to != null && range.first < range.last
+
+    Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        // Altezze fisse: la mano non si sposta quando i comandi compaiono.
+        Row(
+            Modifier.fillMaxWidth().height(40.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (sliding) {
+                val full = view.pot + view.toCall
+                fun share(fraction: Double) = (view.currentBet + full * fraction).toInt().coerceIn(range.first, range.last)
+                Preset(stringResource(R.string.poker_half_pot), theme) { viewModel.setAmount(share(0.5)) }
+                Preset(stringResource(R.string.poker_full_pot), theme) { viewModel.setAmount(share(1.0)) }
+                Preset(stringResource(R.string.poker_max), theme) { viewModel.setAmount(range.last) }
+            }
+            if (advice && ui.pause == null) {
+                TextButton(viewModel::advise, Modifier.testTag("advice"), enabled = mine && !ui.advising) {
+                    Text(stringResource(R.string.poker_advice), color = theme.accent.copy(alpha = if (mine) 1f else 0.4f))
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+            if (sliding) {
+                val label = stringResource(R.string.poker_amount, to)
+                Slider(
+                    value = to.toFloat(),
+                    onValueChange = { viewModel.setAmount(it.toInt()) },
+                    valueRange = range.first.toFloat()..range.last.toFloat(),
+                    modifier = Modifier.fillMaxWidth().semantics { contentDescription = label }.testTag("amount"),
+                    colors = SliderDefaults.colors(
+                        thumbColor = theme.accent,
+                        activeTrackColor = theme.accent,
+                        inactiveTrackColor = theme.onTable.copy(alpha = 0.22f),
+                    ),
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 6.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            when {
+                ui.pause != null -> TableButton(
+                    stringResource(TableR.string.table_round_continue), theme, viewModel::proceed, Modifier.testTag("next-hand"),
+                )
+                view.phase == PokerPhase.DRAWING -> TableButton(
+                    if (discarding == 0) {
+                        stringResource(R.string.poker_stand_pat)
+                    } else {
+                        pluralStringResource(R.plurals.poker_change_cards, discarding, discarding)
+                    },
+                    theme, viewModel::draw, Modifier.testTag("draw"), enabled = mine,
+                )
+                else -> {
+                    if (betting && view.toCall > 0) {
+                        TableOutlinedButton(stringResource(R.string.poker_fold), theme, viewModel::fold, Modifier.testTag("fold"))
+                    }
+                    TableButton(
+                        when {
+                            view.toCall > 0 -> stringResource(R.string.poker_call, view.toCall)
+                            italianOpening(view) -> stringResource(R.string.poker_pass)
+                            else -> stringResource(R.string.poker_check)
+                        },
+                        theme, viewModel::checkOrCall, Modifier.testTag("call"), enabled = betting,
+                    )
+                    if (to != null) {
+                        TableButton(
+                            when {
+                                to == range.last && to - view.bets[HUMAN_SEAT] == view.stacks[HUMAN_SEAT] ->
+                                    stringResource(R.string.poker_all_in)
+                                italianOpening(view) -> stringResource(R.string.poker_open, to)
+                                view.currentBet == 0 -> stringResource(R.string.poker_bet, to)
+                                else -> stringResource(R.string.poker_raise, to)
+                            },
+                            theme, { viewModel.raise(to) }, Modifier.testTag("raise"),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Preset(text: String, theme: TableTheme, onClick: () -> Unit) {
+    TextButton(onClick) { Text(text, color = theme.onTable) }
+}
+
+private fun italianOpening(view: PokerObservation): Boolean =
+    view.config.variant == PokerVariant.ITALIAN && view.street == Street.FIRST && view.currentBet == 0
+
+@Composable
+fun categoryName(category: HandCategory, italian: Boolean): String = stringResource(
+    when (category) {
+        HandCategory.HIGH_CARD -> R.string.poker_high_card
+        HandCategory.PAIR -> R.string.poker_pair
+        HandCategory.TWO_PAIR -> R.string.poker_two_pair
+        HandCategory.TRIPS -> R.string.poker_trips
+        HandCategory.STRAIGHT -> R.string.poker_straight
+        HandCategory.FLUSH -> R.string.poker_flush
+        HandCategory.FULL_HOUSE -> R.string.poker_full
+        HandCategory.QUADS -> R.string.poker_quads
+        HandCategory.STRAIGHT_FLUSH -> if (italian) R.string.poker_royal_flush else R.string.poker_straight_flush
+    },
+)
+
+@Composable
+private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String {
+    val players = view.config.players
+    val events = ui.shown?.events ?: ui.events
+    val move = ui.shown?.events?.firstOrNull()
+    val ended = events.filterIsInstance<PokerEvent.HandEnded>().firstOrNull()
+    val passed = events.filterIsInstance<PokerEvent.PassedOut>().firstOrNull()
+    val advice = ui.advice
+
+    @Composable
+    fun who(seat: Int) = seatName(seat, players, partnership = false)
+
+    @Composable
+    fun said(seat: Int, mine: Int, theirs: Int, vararg values: Any): String =
+        if (seat == HUMAN_SEAT) stringResource(mine, *values) else stringResource(theirs, who(seat), *values)
+
+    return when {
+        ui.violation != null -> stringResource(R.string.poker_not_allowed)
+        passed != null -> stringResource(R.string.poker_passed_out, passed.carried)
+        ended != null && view.lastHand != null -> {
+            val result = view.lastHand!!
+            // Le fiches non coperte che tornano indietro non fanno un secondo vincitore.
+            val contested = result.pots.filter { it.eligible.size > 1 }.ifEmpty { result.pots }
+            val winners = contested.flatMap { it.winners }.distinct()
+            val mine = result.delta[HUMAN_SEAT]
+            when {
+                winners.size == 1 ->
+                    said(winners.single(), R.string.poker_you_win, R.string.poker_wins, contested.sumOf { it.amount })
+                HUMAN_SEAT in winners && mine > 0 -> stringResource(R.string.poker_split_you, mine)
+                else -> stringResource(R.string.poker_split)
+            }
+        }
+        move is PokerEvent.Folded -> said(move.seat, R.string.poker_you_folded, R.string.poker_folded)
+        move is PokerEvent.Checked && italianOpening(view) -> said(move.seat, R.string.poker_you_passed, R.string.poker_passed)
+        move is PokerEvent.Checked -> said(move.seat, R.string.poker_you_checked, R.string.poker_checked)
+        move is PokerEvent.Called -> said(move.seat, R.string.poker_you_called, R.string.poker_called, move.amount)
+        move is PokerEvent.Raised && move.allIn -> said(move.seat, R.string.poker_you_all_in, R.string.poker_goes_all_in, move.to)
+        move is PokerEvent.Raised && move.bet -> said(move.seat, R.string.poker_you_bet, R.string.poker_bets, move.to)
+        move is PokerEvent.Raised -> said(move.seat, R.string.poker_you_raised, R.string.poker_raises, move.to)
+        move is PokerEvent.Drew && move.count == 0 -> said(move.seat, R.string.poker_you_stand, R.string.poker_stands)
+        move is PokerEvent.Drew && move.seat == HUMAN_SEAT ->
+            pluralStringResource(R.plurals.poker_you_drew, move.count, move.count)
+        move is PokerEvent.Drew -> pluralStringResource(R.plurals.poker_draws, move.count, who(move.seat), move.count)
+        advice != null -> stringResource(TableR.string.table_advice_prefix, adviceText(advice, view))
+        ui.thinking != null -> stringResource(TableR.string.table_thinking, who(ui.thinking!!))
+        ui.myTurn && view.phase == PokerPhase.DRAWING -> stringResource(R.string.poker_choose_discards)
+        ui.myTurn && !canOpen -> stringResource(R.string.poker_cannot_open)
+        ui.myTurn && italianOpening(view) && view.passedOut % 3 != 0 -> stringResource(
+            R.string.poker_requirement,
+            stringResource(if (view.passedOut % 3 == 1) R.string.poker_queens else R.string.poker_kings),
+        )
+        ui.myTurn || ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
+        ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, who(ui.turn))
+        else -> ""
+    }
+}
+
+@Composable
+private fun adviceText(advice: PokerAction, view: PokerObservation): String = when (advice) {
+    is PokerAction.Fold -> stringResource(R.string.poker_advice_fold)
+    is PokerAction.Check -> stringResource(R.string.poker_advice_check)
+    is PokerAction.Call -> stringResource(R.string.poker_advice_call)
+    is PokerAction.Raise -> stringResource(R.string.poker_advice_raise, advice.to)
+    is PokerAction.Draw -> if (advice.discards.isEmpty()) {
+        stringResource(R.string.poker_advice_stand)
+    } else {
+        val names = view.hand.filter { it.id in advice.discards }.map { cardName(it.face) }.joinToString(", ")
+        stringResource(R.string.poker_advice_draw, names)
+    }
+    is PokerAction.Deal -> ""
+}

@@ -165,6 +165,8 @@ private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Uni
             GameId.SETTE_E_MEZZO to R.string.game_setteemezzo,
             GameId.SCALA_QUARANTA to R.string.game_scala40,
             GameId.BURRACO to R.string.game_burraco,
+            GameId.TEXAS to R.string.game_texas,
+            GameId.POKER_ITALIANO to R.string.game_poker,
         ).forEach { (game, name) ->
             val level = Compatibility.of(game, deck).level
             Fact(

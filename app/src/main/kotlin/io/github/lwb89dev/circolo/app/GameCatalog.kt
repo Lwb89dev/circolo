@@ -30,6 +30,19 @@ import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.ResultEntity
+import io.github.lwb89dev.circolo.poker.PokerConfig
+import io.github.lwb89dev.circolo.poker.PokerVariant
+import io.github.lwb89dev.circolo.poker.ui.ItalianGame
+import io.github.lwb89dev.circolo.poker.ui.ItalianPokerRulesText
+import io.github.lwb89dev.circolo.poker.ui.POKER_GAME_ID
+import io.github.lwb89dev.circolo.poker.ui.PokerSetupScreen
+import io.github.lwb89dev.circolo.poker.ui.PokerSummary
+import io.github.lwb89dev.circolo.poker.ui.PokerTableGame
+import io.github.lwb89dev.circolo.poker.ui.PokerTableScreen
+import io.github.lwb89dev.circolo.poker.ui.PokerViewModel
+import io.github.lwb89dev.circolo.poker.ui.TEXAS_GAME_ID
+import io.github.lwb89dev.circolo.poker.ui.TexasGame
+import io.github.lwb89dev.circolo.poker.ui.TexasRulesText
 import io.github.lwb89dev.circolo.scala40.ScalaConfig
 import io.github.lwb89dev.circolo.scala40.ui.SCALA_GAME_ID
 import io.github.lwb89dev.circolo.scala40.ui.ScalaGame
@@ -63,6 +76,7 @@ import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
 import io.github.lwb89dev.circolo.burraco.ui.R as BurracoR
+import io.github.lwb89dev.circolo.poker.ui.R as PokerR
 import io.github.lwb89dev.circolo.scala40.ui.R as ScalaR
 import io.github.lwb89dev.circolo.setteemezzo.ui.R as SetteR
 import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
@@ -459,6 +473,96 @@ object BurracoEntry : GameEntry {
     }
 }
 
+/** I due poker: cambiano regole, nomi e disegno della scheda. */
+sealed class PokerEntry(
+    private val table: PokerTableGame,
+    private val variant: PokerVariant,
+) : GameEntry {
+    override val players = R.string.players_two_to_six_poker
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 4,
+        config = table.encode(PokerConfig(variant, players = 4, handLimit = 20)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = PokerSetupScreen(table, initial, deck.name, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: PokerViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    PokerViewModel(table, dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        PokerTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(PokerSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(PokerR.string.poker_stats_hands) to summaries.sumOf { it.hands }.toString(),
+            stringResource(PokerR.string.poker_stats_won) to summaries.sumOf { it.won }.toString(),
+            stringResource(PokerR.string.poker_stats_showdowns) to summaries.sumOf { it.showdowns }.toString(),
+            stringResource(PokerR.string.poker_stats_biggest) to (summaries.maxOfOrNull { it.biggest } ?: 0).toString(),
+        )
+    }
+}
+
+object TexasEntry : PokerEntry(TexasGame, PokerVariant.TEXAS) {
+    override val id = TEXAS_GAME_ID
+    override val game = GameId.TEXAS
+    override val title = PokerR.string.poker_texas_name
+    override val description = R.string.texas_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.SWORDS, Rank.ACE),
+        CardFace.Suited(Suit.SWORDS, Rank.KING),
+        CardFace.Suited(Suit.CUPS, Rank.TEN),
+    )
+    override val rulesTitle = PokerR.string.poker_texas_rules_title
+
+    @Composable
+    override fun RulesText() = TexasRulesText()
+}
+
+object ItalianPokerEntry : PokerEntry(ItalianGame, PokerVariant.ITALIAN) {
+    override val id = POKER_GAME_ID
+    override val game = GameId.POKER_ITALIANO
+    override val title = PokerR.string.poker_italian_name
+    override val description = R.string.poker_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.CUPS, Rank.QUEEN),
+        CardFace.Suited(Suit.COINS, Rank.QUEEN),
+        CardFace.Suited(Suit.CLUBS, Rank.QUEEN),
+    )
+    override val rulesTitle = PokerR.string.poker_italian_rules_title
+
+    @Composable
+    override fun RulesText() = ItalianPokerRulesText()
+}
+
 /**
  * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
  * ripresa, non ricominciata.
@@ -479,6 +583,7 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 }
 
 /** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
-val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry)
+val GAME_CATALOG: List<GameEntry> =
+    listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

@@ -3,7 +3,6 @@ package io.github.lwb89dev.circolo.table
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.lwb89dev.circolo.ai.Agent
-import io.github.lwb89dev.circolo.ai.Difficulty
 import io.github.lwb89dev.circolo.ai.ThinkingBudget
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.engine.Actor
@@ -132,7 +131,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
             mutable.value = TableUi(loading = false, corrupted = true)
             return
         }
-        agent = game.agent(Difficulty.ofLevel(setup.difficulty))
+        agent = game.opponent(setup.difficulty)
         // Partita ripresa tra una mano e l'altra: si ripropone il riepilogo.
         val pending = if (match.actor !is Actor.Player) lastEvents()?.takeIf(game::pauses) else null
         mutable.value = TableUi(loading = false, setup = setup, pause = pending)
@@ -340,7 +339,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         advisor = viewModelScope.launch {
             mutable.update { it.copy(advising = true) }
             try {
-                val champion = game.agent(Difficulty.CHAMPION)
+                val champion = game.adviser()
                 val random = SplitMix64(seed xor (saved * 7_919L))
                 val advice = think { cancelled ->
                     champion.decide(view, ThinkingBudget(maxTimeMillis = 1_500, cancelled = cancelled), random)

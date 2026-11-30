@@ -127,6 +127,8 @@ data class PokerHandResult(
     val delta: List<Int>,
     /** I punti mostrati, per posto. */
     val categories: Map<Int, HandCategory> = emptyMap(),
+    /** Il mazziere di questa mano (lo stato è già passato al successivo). */
+    val button: Int = 0,
 )
 
 /** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */

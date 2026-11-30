@@ -31,6 +31,9 @@ SAMPLES = {
     **{f"audio_place_{i}": (f"Audio/card-place-{i}.ogg", 0.36) for i in range(1, 5)},
     **{f"audio_gather_{i}": (f"Audio/card-shove-{i}.ogg", 0.55) for i in range(1, 4)},
     "audio_shuffle": ("Audio/card-shuffle.ogg", 1.1),
+    # Le fiches del poker.
+    **{f"audio_chips_{i}": (f"Audio/chip-lay-{i}.ogg", 0.4) for i in range(1, 4)},
+    **{f"audio_pot_{i}": (f"Audio/chips-handle-{n}.ogg", 0.7) for i, n in enumerate((1, 3), 1)},
 }
 
 

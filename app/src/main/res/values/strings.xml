@@ -37,4 +37,7 @@
     <string name="stats_hands_lost">Mani perse</string>
     <string name="stats_hands_drawn">Mani patte</string>
     <string name="stats_best_hand">Miglior mano (punti)</string>
+    <string name="players_two_to_six_poker">Da 2 a 6 giocatori, fiches finte</string>
+    <string name="texas_description">Due carte tue e cinque in comune: punta, rilancia, o lascia al momento giusto.</string>
+    <string name="poker_description">Il poker di casa: apertura, cambio e mazzo ridotto, dove il colore batte il full.</string>
 </resources>

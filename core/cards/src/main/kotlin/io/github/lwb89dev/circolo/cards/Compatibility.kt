@@ -8,6 +8,8 @@ enum class GameId(val key: String) {
     TRESSETTE("tressette"),
     SETTE_E_MEZZO("setteemezzo"),
     BURRACO("burraco"),
+    TEXAS("texas"),
+    POKER_ITALIANO("poker-italiano"),
 }
 
 enum class CompatibilityLevel {
@@ -27,6 +29,7 @@ enum class CompatibilityReason {
     NATIVE_FORTY,
     SUBSET_OF_FIFTY_TWO,
     NEEDS_TWO_FRENCH_DECKS,
+    NEEDS_FRENCH_52,
     COMPOSITION_NOT_VERIFIED,
 }
 
@@ -45,7 +48,16 @@ object Compatibility {
     fun of(game: GameId, deck: DeckManifest): DeckCompatibility = when (game) {
         GameId.SCOPA, GameId.BRISCOLA, GameId.TRESSETTE, GameId.SETTE_E_MEZZO -> fortyCardGame(deck)
         GameId.SCALA_QUARANTA, GameId.BURRACO -> doubleDeckGame(deck)
+        GameId.TEXAS, GameId.POKER_ITALIANO -> pokerGame(deck)
     }
+
+    /** Il poker si gioca col mazzo francese da 52 (l'italiano ne usa una parte). */
+    private fun pokerGame(deck: DeckManifest): DeckCompatibility =
+        if (deck.composition == DeckCompositions.FRENCH_52.id) {
+            DeckCompatibility(CompatibilityLevel.AUTHENTIC, CompatibilityReason.NEEDS_FRENCH_52, DeckCompositions.FRENCH_52)
+        } else {
+            DeckCompatibility(CompatibilityLevel.INCOMPATIBLE, CompatibilityReason.NEEDS_FRENCH_52)
+        }
 
     private fun fortyCardGame(deck: DeckManifest): DeckCompatibility = when (deck.composition) {
         DeckCompositions.LATIN_40.id ->

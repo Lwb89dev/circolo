@@ -5,6 +5,8 @@
     <string name="table_level_3">Esperto</string>
     <string name="table_level_4">Maestro</string>
     <string name="table_level_5">Campione</string>
+    <string name="table_level_6">Gran Maestro</string>
+    <string name="table_level_7">Estremo</string>
 
     <string name="table_you">Tu</string>
     <string name="table_us">Voi</string>

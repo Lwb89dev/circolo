@@ -47,6 +47,7 @@ include(":games:burraco:ai")
 include(":games:burraco:ui")
 include(":games:poker:engine")
 include(":games:poker:ai")
+include(":games:poker:ui")
 
 include(":features:home")
 include(":features:onboarding")

@@ -38,6 +38,10 @@ class SoundBoard(
         Cue.GATHER to Voice(listOf(R.raw.audio_gather_1, R.raw.audio_gather_2, R.raw.audio_gather_3), 0.6f, gap = 200),
         Cue.SHUFFLE to Voice(listOf(R.raw.audio_shuffle), 0.7f, gap = 600),
         Cue.TICK to Voice(listOf(R.raw.audio_tick), 0.7f, gap = 30),
+        Cue.CHIPS to Voice(
+            listOf(R.raw.audio_chips_1, R.raw.audio_chips_2, R.raw.audio_chips_3), 0.7f, gap = 70, vary = 0.06f,
+        ),
+        Cue.POT to Voice(listOf(R.raw.audio_pot_1, R.raw.audio_pot_2), 0.8f, gap = 250),
         Cue.CHEER to Voice(listOf(R.raw.audio_cheer), 0.8f, gap = 600),
         Cue.WIN to Voice(listOf(R.raw.audio_win), 0.85f, gap = 1_000),
         Cue.REJECT to Voice(listOf(R.raw.audio_reject), 0.7f, gap = 150),

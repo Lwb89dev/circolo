@@ -3,6 +3,7 @@ package io.github.lwb89dev.circolo.design
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -29,6 +30,9 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -71,6 +75,9 @@ object Spots {
     /** Il monte degli scarti. */
     const val DISCARD = "discard"
 
+    /** Il piatto delle fiches. */
+    const val POT = "pot"
+
     /** La mano di un posto. */
     fun seat(seat: Int): String = "seat:$seat"
 
@@ -100,6 +107,10 @@ internal class Flight(
     val leaving: Boolean,
     /** È partita dalla mano del giocatore: si fa sentire di più. */
     val own: Boolean = false,
+    /** Un gettone di questo colore al posto di una carta. */
+    val chip: Color? = null,
+    /** Il suono alla partenza, se diverso dal fruscio. */
+    val sound: Cue? = null,
 ) {
     val progress = Animatable(0f)
 }
@@ -183,6 +194,27 @@ class CardMotion internal constructor(
         launch(Flight(++number, "toss:$key", deck, null, false, begin, { arrive }, leaving = true))
     }
 
+    /** Lancia [count] gettoni di lato [size] pixel da un punto all'altro. */
+    internal fun chips(from: String, to: String, count: Int, size: Float, sound: Cue) {
+        val start = anchors[from] ?: return
+        val end = anchors[to] ?: return
+        val box = Size(size, size)
+        val half = Offset(size / 2, size / 2)
+        repeat(count) { index ->
+            // Sparsi appena, come gettoni veri.
+            val scatter = Offset(((index * 37) % 11 - 5) * size / 14, ((index * 53) % 9 - 4) * size / 14)
+            val begin = Spot(start.center - half + scatter, box)
+            val arrive = Spot(end.center - half - scatter, box)
+            val number = ++number
+            launch(
+                Flight(
+                    number, "chip:$number", "", null, false, begin, { arrive }, leaving = true,
+                    chip = CHIP_COLOURS[index % CHIP_COLOURS.size], sound = sound,
+                ),
+            )
+        }
+    }
+
     private fun flushDepartures() {
         val keys = departed.toList()
         departed.clear()
@@ -210,7 +242,7 @@ class CardMotion internal constructor(
         }
         val wait = minOf(wave++ * STAGGER, MAX_WAIT).toLong() * millis / BASE_MILLIS
         if (millis == 0) {
-            feedback().play(if (flight.leaving) Cue.GATHER else if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
+            feedback().play(flight.sound ?: if (flight.leaving) Cue.GATHER else if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
             return
         }
         flights.removeAll { it.key == flight.key }
@@ -219,7 +251,7 @@ class CardMotion internal constructor(
         scope.launch {
             try {
                 delay(wait)
-                feedback().play(if (flight.leaving) Cue.GATHER else Cue.SLIDE)
+                feedback().play(flight.sound ?: if (flight.leaving) Cue.GATHER else Cue.SLIDE)
                 flight.progress.animateTo(1f, tween(millis, easing = THROW))
                 if (!flight.leaving) feedback().play(if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
             } finally {
@@ -233,6 +265,7 @@ class CardMotion internal constructor(
 
     internal companion object {
         const val BASE_MILLIS = 380
+        val CHIP_COLOURS = listOf(Color(0xFFC8912E), Color(0xFF9B2D30), Color(0xFFE9C46A), Color(0xFF2E5E4E))
         private const val STAGGER = 55
         private const val MAX_WAIT = 660
         private const val WAVE_NANOS = 40_000_000L
@@ -302,7 +335,24 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
             }
             .clearAndSetSemantics {},
     ) {
-        PlayingCard(flight.deck, if (faceUp) flight.face else null, Modifier.fillMaxSize(), describe = false)
+        val chip = flight.chip
+        if (chip != null) {
+            Chip(chip, Modifier.fillMaxSize())
+        } else {
+            PlayingCard(flight.deck, if (faceUp) flight.face else null, Modifier.fillMaxSize(), describe = false)
+        }
+    }
+}
+
+/** Un gettone: bordo a tacche e cerchio al centro. */
+@Composable
+fun Chip(colour: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val radius = size.minDimension / 2
+        drawCircle(colour, radius)
+        val edge = Stroke(radius * 0.28f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(radius * 0.52f, radius * 0.52f)))
+        drawCircle(Color(0xFFF4F1E8), radius * 0.84f, style = edge)
+        drawCircle(Color(0xFFF4F1E8), radius * 0.45f, style = Stroke(radius * 0.1f))
     }
 }
 
@@ -315,6 +365,16 @@ fun CardToss(event: Any?, deck: String, from: String, to: String, count: Int = 1
     val motion = LocalCardMotion.current ?: return
     LaunchedEffect(event) {
         if (event != null) repeat(count) { motion.toss("${System.identityHashCode(event)}:$it", deck, from, to) }
+    }
+}
+
+/** Quando [event] cambia (e non è `null`), fa volare dei gettoni da [from] a [to]. */
+@Composable
+fun ChipToss(event: Any?, from: String, to: String, count: Int = 3, sound: Cue = Cue.CHIPS) {
+    val motion = LocalCardMotion.current ?: return
+    val size = with(LocalDensity.current) { 22.dp.toPx() }
+    LaunchedEffect(event) {
+        if (event != null) motion.chips(from, to, count, size, sound)
     }
 }
 

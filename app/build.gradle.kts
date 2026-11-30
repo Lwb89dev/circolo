@@ -42,6 +42,7 @@ dependencies {
     implementation(project(":games:setteemezzo:ui"))
     implementation(project(":games:scala40:ui"))
     implementation(project(":games:burraco:ui"))
+    implementation(project(":games:poker:ui"))
     implementation(project(":features:home"))
     implementation(project(":features:onboarding"))
     implementation(project(":features:collection"))

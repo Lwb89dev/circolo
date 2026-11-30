@@ -21,7 +21,7 @@ internal fun hapticFor(cue: Cue, sdk: Int = Build.VERSION.SDK_INT): Int? = when 
         if (sdk >= Build.VERSION_CODES.R) HapticFeedbackConstants.CONFIRM else HapticFeedbackConstants.LONG_PRESS
     Cue.REJECT ->
         if (sdk >= Build.VERSION_CODES.R) HapticFeedbackConstants.REJECT else HapticFeedbackConstants.LONG_PRESS
-    Cue.SLIDE, Cue.PLACE, Cue.GATHER, Cue.SHUFFLE, Cue.TICK -> null
+    Cue.SLIDE, Cue.PLACE, Cue.GATHER, Cue.SHUFFLE, Cue.TICK, Cue.CHIPS, Cue.POT -> null
 }
 
 private fun vibrate(view: View, cue: Cue) {

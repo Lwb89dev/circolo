@@ -34,6 +34,8 @@
     <string name="game_setteemezzo">Sette e Mezzo</string>
     <string name="game_scala40">Scala Quaranta</string>
     <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Poker all\'italiana</string>
     <string name="compat_authentic">Sì</string>
     <string name="compat_adapted">Con adattamento</string>
     <string name="compat_unverified">Da verificare</string>

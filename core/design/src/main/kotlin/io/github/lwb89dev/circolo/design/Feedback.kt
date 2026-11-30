@@ -25,6 +25,12 @@ enum class Cue {
     /** Un punto contato a fine mano. */
     TICK,
 
+    /** Fiches puntate. */
+    CHIPS,
+
+    /** Il piatto raccolto da chi vince. */
+    POT,
+
     /** Scopa, burraco, sette e mezzo… */
     CHEER,
 

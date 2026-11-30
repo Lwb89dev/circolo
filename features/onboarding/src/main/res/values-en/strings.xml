@@ -15,5 +15,5 @@
     <string name="onboarding_together_title">Playing together</string>
     <string name="onboarding_together_body">Play between people over Nostr, an open network with no game server, is planned. It is not available yet and will stay optional.</string>
     <string name="onboarding_first_title">Your first game</string>
-    <string name="onboarding_first_body">Start with Scopa and a guided open-card game. The home screen also has Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco.</string>
+    <string name="onboarding_first_body">Start with Scopa and a guided open-card game. The home screen also has Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold\'em.</string>
 </resources>

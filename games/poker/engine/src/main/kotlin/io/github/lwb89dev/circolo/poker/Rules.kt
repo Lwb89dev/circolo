@@ -557,7 +557,7 @@ sealed class PokerRules(val variant: PokerVariant) :
     ): PokerState {
         val config = state.config
         val settled = state.stacks.mapIndexed { seat, stack -> stack + state.committed[seat] + delta[seat] }
-        val result = PokerHandResult(pots, shown, delta, categories)
+        val result = PokerHandResult(pots, shown, delta, categories, state.button)
         events.add(PokerEvent.HandEnded(result, settled))
         // Con la ricarica il risultato resta nella mano; le fiches ripartono.
         val stacks = if (config.refill) List(config.players) { config.startingStack } else settled
