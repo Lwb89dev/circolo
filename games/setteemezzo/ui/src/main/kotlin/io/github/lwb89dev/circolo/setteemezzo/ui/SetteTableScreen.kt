@@ -237,8 +237,9 @@ fun SetteTableScreen(
                 name,
                 listOf(total, if (delta > 0) "+$delta" else delta.toString(), scored.scores[seat].toString()),
                 bold = seat == HUMAN_SEAT,
-                // Il punteggio parte da quello di prima della mano.
-                from = listOf(0, 0, scored.scores[seat] - delta),
+                // La prima colonna sono carte, non punti: appare così com'è. Il
+                // punteggio parte da quello di prima della mano.
+                from = listOf(total.toIntOrNull() ?: 0, 0, scored.scores[seat] - delta),
             )
         }
         val best = view.scores.filterIndexed { seat, _ -> seat != HUMAN_SEAT }.max()
