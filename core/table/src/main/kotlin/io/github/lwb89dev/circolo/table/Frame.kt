@@ -38,6 +38,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
@@ -66,6 +67,7 @@ fun TableFrame(
 
     BackHandler(enabled = !menu && !ui.corrupted && !ui.finished) { menu = true }
 
+    ProvideDeckStyle(deckId) {
     TableSurface(theme, Modifier.fillMaxSize()) {
         when {
             ui.corrupted -> CorruptedNotice(onExit, onAbandon)
@@ -89,6 +91,7 @@ fun TableFrame(
             onExit = onExit,
             onAbandon = onAbandon,
         )
+    }
     }
 }
 

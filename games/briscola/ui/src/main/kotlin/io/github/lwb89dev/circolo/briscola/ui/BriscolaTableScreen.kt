@@ -33,10 +33,10 @@ import io.github.lwb89dev.circolo.briscola.BriscolaAction
 import io.github.lwb89dev.circolo.briscola.BriscolaEvent
 import io.github.lwb89dev.circolo.briscola.BriscolaObservation
 import io.github.lwb89dev.circolo.cards.Card
-import io.github.lwb89dev.circolo.design.CARD_RATIO
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.design.suitName
 import io.github.lwb89dev.circolo.table.ActionRow
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
@@ -91,12 +91,13 @@ fun BriscolaTableScreen(
         val trick = (taken?.plays ?: (view.current + listOfNotNull(shownPlay))).map { it.seat to it.card }
         val hand = if (shownPlay?.seat == HUMAN_SEAT) view.hand - shownPlay.card else view.hand
 
+        val ratio = deckStyle(deck).ratio
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("briscola-table")) {
             val landscape = maxWidth > maxHeight
             val handHeight = if (landscape) {
-                min(maxHeight * 0.46f, (maxWidth * 0.40f / 3.4f) / CARD_RATIO)
+                min(maxHeight * 0.46f, (maxWidth * 0.40f / 3.4f) / ratio)
             } else {
-                min(maxHeight * 0.22f, (maxWidth / 3.6f) / CARD_RATIO)
+                min(maxHeight * 0.22f, (maxWidth / 3.6f) / ratio)
             }
             val seatHeight = handHeight * if (landscape) 0.32f else 0.45f
 
@@ -278,7 +279,7 @@ private fun dealerMark(view: BriscolaObservation, seat: Int): String? =
 @Composable
 private fun Stock(view: BriscolaObservation, deck: String, height: Dp, onZoom: (Card) -> Unit) {
     val trump = view.trump ?: return
-    val width = height * CARD_RATIO
+    val width = height * deckStyle(deck).ratio
     val trumpName = cardName(trump.face)
     val description = if (view.stockSize > 0) {
         stringResource(R.string.briscola_stock_description, view.stockSize, trumpName)

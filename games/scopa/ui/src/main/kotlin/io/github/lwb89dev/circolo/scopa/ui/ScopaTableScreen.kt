@@ -66,9 +66,11 @@ import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
 
 data class TableOptions(
@@ -97,6 +99,7 @@ fun ScopaTableScreen(
 
     BackHandler(enabled = !menu && !ui.corrupted && ui.winner == null) { menu = true }
 
+    ProvideDeckStyle(ui.setup.deckId) {
     TableSurface(options.theme, Modifier.fillMaxSize()) {
         val view = ui.view
         when {
@@ -138,6 +141,7 @@ fun ScopaTableScreen(
             onRematch = { onRematch(ui.setup) },
             onLeave = onExit,
         )
+    }
     }
 }
 
@@ -187,11 +191,12 @@ private fun TableLayout(
         }
     }
 
+    val ratio = deckStyle(deck).ratio
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("scopa-table")) {
         if (maxWidth > maxHeight) {
             // In orizzontale: tavolo a sinistra, mano e comandi a destra.
             val sideWidth = maxWidth * 0.40f
-            val handHeight = min(maxHeight * 0.50f, ((sideWidth - 20.dp) / 3) / CARD_RATIO)
+            val handHeight = min(maxHeight * 0.50f, ((sideWidth - 20.dp) / 3) / ratio)
             val seatHeight = min(maxHeight * 0.14f, handHeight * 0.45f)
             Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
                 Column(Modifier.weight(1f)) {
@@ -212,7 +217,7 @@ private fun TableLayout(
             }
         } else {
             // La mano è l'elemento più grande: il resto si adatta intorno.
-            val handHeight = min(maxHeight * 0.22f, (maxWidth / 3.6f) / CARD_RATIO)
+            val handHeight = min(maxHeight * 0.22f, (maxWidth / 3.6f) / ratio)
             val seatHeight = handHeight * 0.45f
             Column(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
                 ScoreBar(view, ui.setup.openCards, options.theme, onMenu)
@@ -331,7 +336,7 @@ private fun SideSeat(ui: ScopaTableUi, view: ScopaObservation, seat: Int, deck: 
     val description = stringResource(R.string.hand_count, name, view.handSizes[seat])
     val active = view.turn == seat
     Column(
-        Modifier.width(cardHeight * CARD_RATIO + 24.dp).semantics { contentDescription = description },
+        Modifier.width(cardHeight * deckStyle(deck).ratio + 24.dp).semantics { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy((-cardHeight.value / 3).dp),
     ) {
@@ -357,14 +362,14 @@ internal data class CardGrid(val width: Dp, val columns: Int)
  * nell'area. Le righe sono costruite a mano: un contenitore "a flusso" scarta in
  * silenzio ciò che non entra, e sul tavolo non deve mai sparire una carta.
  */
-internal fun fitCards(count: Int, width: Dp, height: Dp, maxHeight: Dp, gap: Dp): CardGrid {
+internal fun fitCards(count: Int, width: Dp, height: Dp, maxHeight: Dp, gap: Dp, ratio: Float = CARD_RATIO): CardGrid {
     val cards = count.coerceAtLeast(1)
-    val cap = min(maxHeight * CARD_RATIO, width / 2)
+    val cap = min(maxHeight * ratio, width / 2)
     var best = CardGrid(0.dp, cards)
     for (columns in 1..cards) {
         val rows = (cards + columns - 1) / columns
         val byWidth = (width - gap * (columns - 1)) / columns
-        val byHeight = ((height - gap * (rows - 1)) / rows) * CARD_RATIO
+        val byHeight = ((height - gap * (rows - 1)) / rows) * ratio
         // Un dp di margine assorbe gli arrotondamenti in pixel.
         val candidate = min(min(byWidth, byHeight), cap) - 1.dp
         // A parità di grandezza vince la riga più lunga (meno righe).
@@ -388,12 +393,13 @@ private fun TableCards(
     // Durante la mostra della mossa la carta calata compare accanto a quelle in tavola.
     val cards = if (staged != null) view.table + staged.card else view.table
     val candidates = if (options.showLegalCaptures && ui.selected != null) ui.options.flatten().toSet() else emptySet()
+    val ratio = deckStyle(deck).ratio
     BoxWithConstraints(modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
         if (cards.isEmpty()) {
             Text(stringResource(R.string.table_empty), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.alpha(0.7f))
         }
         val gap = 8.dp
-        val grid = fitCards(cards.size, maxWidth, maxHeight, maxCardHeight, gap)
+        val grid = fitCards(cards.size, maxWidth, maxHeight, maxCardHeight, gap, ratio)
         val width = grid.width
         Column(
             Modifier.testTag("table-cards"),

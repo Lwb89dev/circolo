@@ -45,4 +45,13 @@
     <string name="short_cups">cups</string>
     <string name="short_swords">swd</string>
     <string name="short_clubs">clubs</string>
+    <!-- Semi francesi: denari=quadri, coppe=cuori, spade=picche, bastoni=fiori. -->
+    <string name="suit_french_coins">diamonds</string>
+    <string name="suit_french_cups">hearts</string>
+    <string name="suit_french_swords">spades</string>
+    <string name="suit_french_clubs">clubs</string>
+    <string name="short_french_coins">dia</string>
+    <string name="short_french_cups">hea</string>
+    <string name="short_french_swords">spa</string>
+    <string name="short_french_clubs">clu</string>
 </resources>

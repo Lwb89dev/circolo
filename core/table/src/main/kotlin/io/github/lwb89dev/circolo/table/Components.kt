@@ -49,13 +49,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
-import io.github.lwb89dev.circolo.design.CARD_RATIO
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.deckStyle
 
 /** Tocco per scegliere, pressione lunga per ingrandire (anche da TalkBack). */
 @OptIn(ExperimentalFoundationApi::class)
@@ -135,7 +135,7 @@ fun OpponentHand(
     val description = stringResource(R.string.table_hand_count, name, count)
     BoxWithConstraints(modifier.semantics { if (open == null) contentDescription = description }) {
         val shown = open?.size ?: count
-        val width = cardHeight * CARD_RATIO
+        val width = cardHeight * deckStyle(deck).ratio
         val step = handStep(shown, width, maxWidth, if (open != null) 4.dp else (-width.value * 0.45f).dp)
         val total = if (shown == 0) 0.dp else width + step * (shown - 1)
         Box(Modifier.align(Alignment.Center).width(total).height(cardHeight)) {
@@ -176,7 +176,7 @@ fun SideSeat(
     // Con molte carte la pila si stringe, per non uscire dal tavolo.
     val step = if (shown <= 4) cardHeight * 0.62f else (cardHeight * 2.4f) / (shown - 1)
     Column(
-        Modifier.width(cardHeight * CARD_RATIO + 28.dp).semantics { if (open == null) contentDescription = description },
+        Modifier.width(cardHeight * deckStyle(deck).ratio + 28.dp).semantics { if (open == null) contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -188,7 +188,7 @@ fun SideSeat(
         detail?.let { Text(it, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
         if (active) Box(Modifier.padding(top = 2.dp).size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         val total = if (shown == 0) 0.dp else cardHeight + step * (shown - 1)
-        Box(Modifier.padding(top = 6.dp).width(cardHeight * CARD_RATIO).height(total)) {
+        Box(Modifier.padding(top = 6.dp).width(cardHeight * deckStyle(deck).ratio).height(total)) {
             repeat(shown) { index ->
                 val card = open?.getOrNull(index)
                 key(card?.id ?: CardId(-1 - index)) {
@@ -227,7 +227,7 @@ fun PlayerHand(
     Column(modifier.fillMaxWidth().padding(top = 12.dp).testTag("hand"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         rows.forEach { row ->
             BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight)) {
-                val width = rowHeight * CARD_RATIO
+                val width = rowHeight * deckStyle(deck).ratio
                 val step = handStep(row.size, width, maxWidth, 8.dp)
                 val total = if (row.isEmpty()) 0.dp else width + step * (row.size - 1)
                 Box(Modifier.align(Alignment.Center).width(total).height(rowHeight)) {
@@ -284,10 +284,11 @@ fun TrickArea(
     winner: Int? = null,
     onZoom: (Card) -> Unit = {},
 ) {
+    val ratio = deckStyle(deck).ratio
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         // Tre carte in altezza e tre in larghezza devono starci senza coprirsi troppo.
-        val height = minOf(maxCardHeight, maxHeight / 2.1f, maxWidth / (3f * CARD_RATIO))
-        val width = height * CARD_RATIO
+        val height = minOf(maxCardHeight, maxHeight / 2.1f, maxWidth / (3f * ratio))
+        val width = height * ratio
         plays.forEach { (seat, card) ->
             key(card.id) {
                 val side = if (players == 2) seat * 2 else seat

@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -34,12 +35,33 @@ import androidx.compose.ui.unit.sp
 import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
+import io.github.lwb89dev.circolo.cards.SuitFamily
 
 /** Il fornitore delle immagini dei mazzi; assente nelle anteprime e in alcuni test. */
 val LocalDeckLibrary = compositionLocalOf<DeckLibrary?> { null }
 
 /** Proporzioni delle Napoletane di riferimento (51×82 mm). */
 const val CARD_RATIO = 510f / 820f
+
+/** Ciò che cambia da un mazzo all'altro: la forma delle carte e i nomi dei semi. */
+data class DeckStyle(val ratio: Float = CARD_RATIO, val family: SuitFamily = SuitFamily.SPANISH)
+
+/** Lo stile del mazzo in uso al tavolo o nella scheda aperta. */
+val LocalDeckStyle = compositionLocalOf { DeckStyle() }
+
+@Composable
+fun deckStyle(deck: String): DeckStyle {
+    val manifest = LocalDeckLibrary.current?.manifest(deck) ?: return DeckStyle()
+    val assets = manifest.assets
+    val ratio = if (assets == null) CARD_RATIO else assets.widthPx.toFloat() / assets.heightPx
+    return DeckStyle(ratio, manifest.family)
+}
+
+/** Fornisce a [content] proporzioni e nomi dei semi del mazzo [deck]. */
+@Composable
+fun ProvideDeckStyle(deck: String, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalDeckStyle provides deckStyle(deck), content = content)
+}
 
 enum class CardEmphasis {
     NONE,
@@ -94,7 +116,7 @@ fun PlayingCard(
     Box(
         modifier
             .offset(y = elevation)
-            .aspectRatio(CARD_RATIO)
+            .aspectRatio(deckStyle(deck).ratio)
             .clearAndSetSemantics { if (describe) contentDescription = description }
             .shadow(if (emphasis == CardEmphasis.SELECTED) 8.dp else 2.dp, shape)
             .clip(shape)
@@ -152,14 +174,17 @@ fun rankName(rank: Rank): String = stringResource(
 )
 
 @Composable
-fun suitName(suit: Suit): String = stringResource(
-    when (suit) {
-        Suit.COINS -> R.string.suit_coins
-        Suit.CUPS -> R.string.suit_cups
-        Suit.SWORDS -> R.string.suit_swords
-        Suit.CLUBS -> R.string.suit_clubs
-    },
-)
+fun suitName(suit: Suit): String {
+    val french = LocalDeckStyle.current.family == SuitFamily.FRENCH
+    return stringResource(
+        when (suit) {
+            Suit.COINS -> if (french) R.string.suit_french_coins else R.string.suit_coins
+            Suit.CUPS -> if (french) R.string.suit_french_cups else R.string.suit_cups
+            Suit.SWORDS -> if (french) R.string.suit_french_swords else R.string.suit_swords
+            Suit.CLUBS -> if (french) R.string.suit_french_clubs else R.string.suit_clubs
+        },
+    )
+}
 
 /** «Sette di denari»: usato anche come descrizione per TalkBack. */
 @Composable
@@ -189,14 +214,17 @@ private fun rankShort(rank: Rank): String = stringResource(
 )
 
 @Composable
-private fun suitShort(suit: Suit): String = stringResource(
-    when (suit) {
-        Suit.COINS -> R.string.short_coins
-        Suit.CUPS -> R.string.short_cups
-        Suit.SWORDS -> R.string.short_swords
-        Suit.CLUBS -> R.string.short_clubs
-    },
-)
+private fun suitShort(suit: Suit): String {
+    val french = LocalDeckStyle.current.family == SuitFamily.FRENCH
+    return stringResource(
+        when (suit) {
+            Suit.COINS -> if (french) R.string.short_french_coins else R.string.short_coins
+            Suit.CUPS -> if (french) R.string.short_french_cups else R.string.short_cups
+            Suit.SWORDS -> if (french) R.string.short_french_swords else R.string.short_swords
+            Suit.CLUBS -> if (french) R.string.short_french_clubs else R.string.short_clubs
+        },
+    )
+}
 
 @Composable
 private fun shortName(face: CardFace): String = when (face) {

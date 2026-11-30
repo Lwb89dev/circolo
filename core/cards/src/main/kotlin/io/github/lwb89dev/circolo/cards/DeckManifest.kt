@@ -39,6 +39,8 @@ data class DeckAssets(
     /** Chiavi [CardFace.key] disponibili. */
     val faces: List<String>,
     val back: String? = null,
+    /** L'esemplare riprodotto ha proporzioni diverse dalla taglia indicata in `sizeMm`. */
+    val exemplarRatioDiffers: Boolean = false,
 )
 
 /**
@@ -89,7 +91,9 @@ data class DeckManifest(
                 add("asset presenti ma composizione non dichiarata")
             } else {
                 (expected - assets.faces.toSet()).forEach { add("faccia mancante negli asset: $it") }
-                (assets.faces.toSet() - expected).forEach { add("faccia non prevista negli asset: $it") }
+                // Il mazzo francese può portare i due jolly, che servono a Scala Quaranta e Burraco.
+                val optional = if (composition == DeckCompositions.FRENCH_52.id) setOf("joker_0", "joker_1") else emptySet()
+                (assets.faces.toSet() - expected - optional).forEach { add("faccia non prevista negli asset: $it") }
             }
             if (assets.faces.size != assets.faces.toSet().size) add("facce duplicate negli asset")
         }

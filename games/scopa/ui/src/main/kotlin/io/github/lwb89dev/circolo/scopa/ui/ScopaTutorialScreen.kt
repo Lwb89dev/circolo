@@ -48,6 +48,8 @@ import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.ProvideDeckStyle
+import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
@@ -82,6 +84,7 @@ fun ScopaTutorialScreen(
     val shownTable = judged?.table ?: step.table
     val shownHand = if (judged != null) step.hand.filter { it.id != selected } else step.hand
 
+    ProvideDeckStyle(deck) {
     TableSurface(theme, Modifier.fillMaxSize()) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("tutorial")) {
             val cardHeight = if (maxWidth > maxHeight) maxHeight * 0.22f else maxHeight * 0.16f
@@ -194,6 +197,7 @@ fun ScopaTutorialScreen(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -267,7 +271,7 @@ private fun CardLine(
                     card.face,
                     Modifier
                         .height(height)
-                        .width(height * io.github.lwb89dev.circolo.design.CARD_RATIO)
+                        .width(height * deckStyle(deck).ratio)
                         .semantics {
                             contentDescription = name
                             selected = chosen

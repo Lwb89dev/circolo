@@ -40,10 +40,11 @@ import io.github.lwb89dev.circolo.cards.GameId
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.cards.SuitFamily
-import io.github.lwb89dev.circolo.design.CARD_RATIO
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.ProvideDeckStyle
+import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.design.SectionTitle
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.R as DesignR
@@ -94,7 +95,7 @@ private fun DeckRow(deck: DeckManifest, favorite: Boolean, onClick: () -> Unit) 
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             // Solo i mazzi con immagini vere hanno un'anteprima: niente disegni finti.
-            Box(Modifier.width(44.dp).height(44.dp / CARD_RATIO), contentAlignment = Alignment.Center) {
+            Box(Modifier.width(44.dp).height(44.dp / deckStyle(deck.id).ratio), contentAlignment = Alignment.Center) {
                 if (deck.assets != null) {
                     PlayingCard(deck.id, CardFace.Suited(Suit.COINS, Rank.ACE), thumbnail = true, describe = false)
                 } else {
@@ -123,9 +124,14 @@ private fun Fact(label: String, value: String) {
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DeckScreen(deck: DeckManifest, favorite: Boolean, onBack: () -> Unit, onFavorite: () -> Unit) {
+    ProvideDeckStyle(deck.id) { DeckContent(deck, favorite, onBack, onFavorite) }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Unit, onFavorite: () -> Unit) {
     var zoomed by remember { mutableStateOf<CardFace?>(null) }
     var zoomedBack by remember { mutableStateOf(false) }
     val language = language()
