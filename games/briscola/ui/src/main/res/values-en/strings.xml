@@ -54,4 +54,7 @@
     <string name="briscola_rules_trick">One card each, with no obligation to follow suit. The highest trump wins; with no trumps, the highest card of the suit led. The winner leads.</string>
     <string name="briscola_rules_match_title">Pairs and longer matches</string>
     <string name="briscola_rules_match">With four players partners sit opposite and may not talk. Play a single hand or best of three or five: drawn hands do not count.</string>
+    <string name="briscola_trick_taken_you">You take the trick (%1$d points)</string>
+    <string name="briscola_played_you">You play the %1$s</string>
+    <string name="briscola_trump_drawn_you">You drew the face-up trump. Your turn.</string>
 </resources>

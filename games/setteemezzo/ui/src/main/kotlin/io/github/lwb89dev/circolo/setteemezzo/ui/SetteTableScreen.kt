@@ -35,10 +35,18 @@ import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
+import io.github.lwb89dev.circolo.design.Celebration
+import io.github.lwb89dev.circolo.design.DeckStack
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.setteemezzo.SeatStatus
 import io.github.lwb89dev.circolo.setteemezzo.SetteAction
 import io.github.lwb89dev.circolo.setteemezzo.SetteEvent
@@ -141,7 +149,13 @@ fun SetteTableScreen(
 
             @Composable
             fun bottom() {
-                StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    // Il mazzo da cui il banco distribuisce.
+                    DeckStack(deck, 40, seatHeight * 0.8f, stringResource(R.string.sette_deck), Modifier.padding(start = 16.dp, end = 8.dp))
+                    Box(Modifier.weight(1f)) {
+                        StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null)
+                    }
+                }
                 val cards = cardsOf(HUMAN_SEAT).filterNotNull()
                 val total = SetteValues.total(cards, view.config.matta)
                 SeatLabel(
@@ -153,6 +167,7 @@ fun SetteTableScreen(
                         if (view.isBanker) stringResource(R.string.sette_banker_mark) else null,
                         ownStatus(view),
                     ).joinToString(" · "),
+                    Modifier.motionAnchor(Spots.pile(HUMAN_SEAT)),
                 )
                 PlayerHand(
                     deck, cards, handHeight,
@@ -199,6 +214,11 @@ fun SetteTableScreen(
                 }
             }
         }
+        val seven = ui.shown?.events?.filterIsInstance<SetteEvent.SevenAndHalf>()?.firstOrNull()
+        Celebration(
+            ui.shown.takeIf { seven != null },
+            stringResource(if (seven?.reale == true) R.string.sette_cheer_reale else R.string.sette_cheer),
+        )
     }
 
     val pause = ui.pause
@@ -280,6 +300,7 @@ private fun OpponentPanel(
     Column(
         modifier
             .then(if (view.banker == seat) Modifier.border(1.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
+            .motionAnchor(Spots.seat(seat))
             .padding(4.dp)
             .semantics { contentDescription = description }
             .testTag("seat-$seat"),
@@ -304,7 +325,12 @@ private fun OpponentPanel(
                         PlayingCard(
                             deck,
                             card?.face,
-                            Modifier.offset(x = step * index).height(cardHeight)
+                            Modifier.offset(x = step * index)
+                                .cardSlot(
+                                    card?.let { motionKey(it.id) } ?: backKey(seat, index),
+                                    deck, card?.face, from = Spots.STOCK, tilt = card?.let { thrownTilt(it.id) * 0.4f } ?: 0f,
+                                )
+                                .height(cardHeight)
                                 .then(if (card != null) Modifier.tappable({ onZoom(card) }, { onZoom(card) }) else Modifier)
                                 .semantics { if (label != null) contentDescription = label },
                             describe = false,
@@ -343,7 +369,9 @@ private fun statusText(ui: Ui, view: SetteObservation): String {
             if (seven.reale) R.string.sette_someone_reale else R.string.sette_someone_seven,
             seatName(seven.seat, players, false),
         )
+        drew?.seat == HUMAN_SEAT -> stringResource(R.string.sette_drew_you, cardName(drew.card.face))
         drew != null -> stringResource(R.string.sette_drew, seatName(drew.seat, players, false), cardName(drew.card.face))
+        stood?.seat == HUMAN_SEAT -> stringResource(R.string.sette_you_stand)
         stood != null -> stringResource(R.string.sette_someone_stands, seatName(stood.seat, players, false))
         advice != null -> stringResource(
             TableR.string.table_advice_prefix,
@@ -354,6 +382,7 @@ private fun statusText(ui: Ui, view: SetteObservation): String {
         )
         ui.thinking != null -> stringResource(TableR.string.table_thinking, seatName(ui.thinking!!, players, false))
         ui.myTurn -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players, false))
         else -> ""
     }

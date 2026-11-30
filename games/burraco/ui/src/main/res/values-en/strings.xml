@@ -110,4 +110,22 @@
     <string name="burraco_rules_close">Needs the pozzetto, at least one burraco and a final discard that is not wild. Worth 100. The last two stock cards are not played.</string>
     <string name="burraco_rules_score_title">Points</string>
     <string name="burraco_rules_score">Joker 30, two 20, ace 15, king to 8 are 10, 7 to 3 are 5. Add the melds, subtract cards in hand; minus 100 for no pozzetto if the others took theirs.</string>
+    <string name="burraco_you_pozzetto">You take your pozzetto!</string>
+    <string name="burraco_you_draw">You draw</string>
+    <string name="burraco_you_draw_last">You draw: last turn</string>
+    <string name="burraco_you_lay">You start a meld</string>
+    <string name="burraco_you_discard">You discard the %1$s</string>
+    <string name="burraco_you_closed">You went out!</string>
+    <plurals name="burraco_you_take_pile">
+        <item quantity="one">You take %1$d card</item>
+        <item quantity="other">You take %1$d cards</item>
+    </plurals>
+    <plurals name="burraco_you_attach">
+        <item quantity="one">You add %1$d card</item>
+        <item quantity="other">You add %1$d cards</item>
+    </plurals>
+    <string name="burraco_cheer_clean">Clean burraco!</string>
+    <string name="burraco_cheer_semi">Semi-clean burraco!</string>
+    <string name="burraco_cheer_dirty">Burraco!</string>
+    <string name="burraco_cheer_closed">Out!</string>
 </resources>

@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.scala40.ui
 
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -37,15 +38,23 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.design.CardEmphasis
+import io.github.lwb89dev.circolo.design.CardToss
+import io.github.lwb89dev.circolo.design.Celebration
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.scala40.Meld
 import io.github.lwb89dev.circolo.scala40.ScalaAction
 import io.github.lwb89dev.circolo.scala40.ScalaConfig
@@ -103,6 +112,11 @@ fun ScalaTableScreen(
         val playing = ui.myTurn && view.phase == ScalaPhase.PLAY
         val drawing = ui.myTurn && view.phase == ScalaPhase.DRAW
         val advised = ui.advice
+        // Chi ha appena mosso: le sue carte arrivano dal suo posto.
+        val moved = ui.shown
+        val arriving = moved?.seat?.let(Spots::seat)
+        val drew = moved?.events?.filterIsInstance<ScalaEvent.DrewStock>()?.singleOrNull()
+        if (drew != null && drew.seat != HUMAN_SEAT) CardToss(drew, deck, Spots.STOCK, Spots.seat(drew.seat))
 
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("scala-table")) {
             val landscape = maxWidth > maxHeight
@@ -140,6 +154,7 @@ fun ScalaTableScreen(
                         }
                         Column(
                             Modifier.weight(1f)
+                                .motionAnchor(Spots.seat(seat))
                                 .then(if (active) Modifier.border(1.dp, theme.accent, RoundedCornerShape(6.dp)) else Modifier)
                                 .padding(4.dp)
                                 .semantics { contentDescription = "$name, $detail" },
@@ -173,7 +188,9 @@ fun ScalaTableScreen(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         view.melds.forEach { meld ->
-                            key(meld.id) { TableMeld(deck, meld, meldHeight, theme, playing && selected.size == 1, viewModel::tapMeld, zoom) }
+                            key(meld.id) {
+                                TableMeld(deck, meld, meldHeight, theme, playing && selected.size == 1, viewModel::tapMeld, zoom, arriving)
+                            }
                         }
                     }
                 }
@@ -191,6 +208,7 @@ fun ScalaTableScreen(
                         PlayingCard(
                             deck, null,
                             Modifier.height(pileHeight)
+                                .motionAnchor(Spots.STOCK)
                                 .clickable(enabled = drawing, onClickLabel = stringResource(R.string.scala_draw_stock)) {
                                     viewModel.drawStock()
                                 }
@@ -199,18 +217,29 @@ fun ScalaTableScreen(
                         )
                     }
                     val top = view.topDiscard()
-                    PileColumn(stringResource(R.string.scala_discard_pile)) {
+                    PileColumn(stringResource(R.string.scala_discard_pile), Modifier.motionAnchor(Spots.DISCARD)) {
                         if (top != null) {
                             val label = stringResource(R.string.scala_discard_description, cardName(top.face))
+                            // Se un avversario la prende, vola da lui.
+                            val discarded = moved?.action is ScalaAction.Discard
+                            key(top.id) {
                             PlayingCard(
                                 deck, top.face,
-                                Modifier.height(pileHeight)
+                                Modifier
+                                    .cardSlot(
+                                        motionKey(top.id), deck, top.face,
+                                        from = arriving.takeIf { discarded },
+                                        exit = view.turn.takeIf { it != HUMAN_SEAT }?.let(Spots::seat),
+                                        tilt = thrownTilt(top.id),
+                                    )
+                                    .height(pileHeight)
                                     .semantics { contentDescription = label }
                                     .clickable(enabled = drawing && view.opened[HUMAN_SEAT]) { viewModel.drawDiscard() }
                                     .testTag("draw-discard"),
                                 emphasis = if (advised is ScalaAction.DrawDiscard) CardEmphasis.HIGHLIGHTED else CardEmphasis.NONE,
                                 describe = false,
                             )
+                            }
                         } else {
                             Box(Modifier.height(pileHeight).width(pileHeight * ratio))
                         }
@@ -328,6 +357,8 @@ fun ScalaTableScreen(
                 }
             }
         }
+        val closed = moved?.events?.filterIsInstance<ScalaEvent.HandEnded>()?.any { it.result.closer != null } == true
+        Celebration(moved.takeIf { closed }, stringResource(R.string.scala_cheer_closed))
     }
 
     val pause = ui.pause
@@ -343,6 +374,7 @@ fun ScalaTableScreen(
                     if (view.winner == HUMAN_SEAT) "win" else if (view.winner == null && view.active[HUMAN_SEAT]) "draw" else "loss",
                 )
                 closer == null -> stringResource(R.string.scala_hand_void)
+                closer == HUMAN_SEAT -> stringResource(R.string.scala_you_closed)
                 else -> stringResource(R.string.scala_closed_by, seatName(closer, players, partnership = false))
             },
             columns = listOf(stringResource(R.string.scala_column_hand), stringResource(R.string.scala_column_total)),
@@ -369,8 +401,8 @@ private fun suggested(advice: ScalaAction?): Set<io.github.lwb89dev.circolo.card
 }
 
 @Composable
-private fun PileColumn(label: String, content: @Composable () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+private fun PileColumn(label: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         content()
         Text(label, style = MaterialTheme.typography.labelSmall)
     }
@@ -386,7 +418,10 @@ private fun MeldStrip(deck: String, cards: List<Card>, height: Dp, onZoom: (Card
             key(card.id) {
                 PlayingCard(
                     deck, card.face,
-                    Modifier.offset(x = step * index).height(height).tappable({ onZoom(card) }, { onZoom(card) }),
+                    Modifier.offset(x = step * index)
+                        .cardSlot(motionKey(card.id), deck, card.face)
+                        .height(height)
+                        .tappable({ onZoom(card) }, { onZoom(card) }),
                 )
             }
         }
@@ -402,6 +437,7 @@ private fun TableMeld(
     target: Boolean,
     onTap: (Meld) -> Unit,
     onZoom: (Card) -> Unit,
+    arriving: String?,
 ) {
     val names = meld.cards.map { cardName(it.face) }.joinToString(", ")
     val description = stringResource(R.string.scala_meld_description, names, meld.points)
@@ -421,7 +457,17 @@ private fun TableMeld(
     ) {
         Box(Modifier.width(width + step * (meld.cards.size - 1)).height(height)) {
             meld.cards.forEachIndexed { index, card ->
-                key(card.id) { PlayingCard(deck, card.face, Modifier.offset(x = step * index).height(height), describe = false) }
+                key(card.id) {
+                    // Legando una carta le altre si scansano.
+                    val x by animateDpAsState(step * index, label = "meld")
+                    PlayingCard(
+                        deck, card.face,
+                        Modifier.offset { IntOffset(x.roundToPx(), 0) }
+                            .cardSlot(motionKey(card.id), deck, card.face, from = arriving)
+                            .height(height),
+                        describe = false,
+                    )
+                }
             }
         }
     }
@@ -434,6 +480,7 @@ private fun statusText(ui: Ui, view: ScalaObservation): String {
     val advice = ui.advice
     return when {
         ui.violation != null -> violationText(ui.violation!!)
+        event != null && movedByYou(event) -> yourMove(event)
         event is ScalaEvent.DrewStock -> stringResource(R.string.scala_drew_stock, seatName(event.seat, players, false))
         event is ScalaEvent.DrewDiscard ->
             stringResource(R.string.scala_drew_discard, seatName(event.seat, players, false), cardName(event.card.face))
@@ -452,9 +499,35 @@ private fun statusText(ui: Ui, view: ScalaObservation): String {
             stringResource(if (view.opened[HUMAN_SEAT]) R.string.scala_draw_either else R.string.scala_draw_first)
         ui.myTurn && view.obligations.isNotEmpty() -> stringResource(R.string.scala_must_use)
         ui.myTurn -> stringResource(R.string.scala_play_then_discard)
+        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players, false))
         else -> ""
     }
+}
+
+private fun movedByYou(event: ScalaEvent): Boolean = when (event) {
+    is ScalaEvent.DrewStock -> event.seat
+    is ScalaEvent.DrewDiscard -> event.seat
+    is ScalaEvent.Laid -> event.seat
+    is ScalaEvent.Attached -> event.seat
+    is ScalaEvent.Swapped -> event.seat
+    is ScalaEvent.Discarded -> event.seat
+    else -> -1
+} == HUMAN_SEAT
+
+/** La propria mossa, detta in seconda persona. */
+@Composable
+private fun yourMove(event: ScalaEvent): String = when (event) {
+    is ScalaEvent.DrewStock -> stringResource(R.string.scala_you_draw)
+    is ScalaEvent.DrewDiscard -> stringResource(R.string.scala_you_take, cardName(event.card.face))
+    is ScalaEvent.Laid -> stringResource(
+        if (event.opening) R.string.scala_you_open else R.string.scala_you_lay,
+        event.melds.sumOf { it.points },
+    )
+    is ScalaEvent.Attached -> stringResource(R.string.scala_you_attach, cardName(event.card.face))
+    is ScalaEvent.Swapped -> stringResource(R.string.scala_you_take_joker)
+    is ScalaEvent.Discarded -> stringResource(R.string.scala_you_discard, cardName(event.card.face))
+    else -> ""
 }
 
 @Composable

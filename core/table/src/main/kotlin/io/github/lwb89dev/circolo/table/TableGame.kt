@@ -34,6 +34,13 @@ interface TableGame<S : Any, A : Any, E : Any, O : Any> {
     /** Per quanto tenere in vista una mossa, rispetto al ritmo normale. */
     fun holdFactor(events: List<E>): Float = 1f
 
+    /**
+     * `true` se il tavolo passa subito allo stato nuovo e poi si ferma a farlo
+     * vedere (le carte si muovono appena si tocca). `false` se la mossa va
+     * mostrata prima del suo effetto, come una presa che sta per essere raccolta.
+     */
+    val instant: Boolean get() = false
+
     /** Le mani di tutti i posti: si mostrano solo nella partita a carte scoperte. */
     fun hands(state: S): List<List<Card>>
 

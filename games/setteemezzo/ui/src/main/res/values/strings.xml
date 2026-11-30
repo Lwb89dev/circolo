@@ -58,4 +58,9 @@
     <string name="sette_rules_score">I pari vanno al banco. Si vince o si perde un punto; il sette e mezzo reale (con due carte) che vince ne vale due. Non ci sono puntate.</string>
     <string name="sette_rules_bank_title">Il banco</string>
     <string name="sette_rules_bank">Secondo la scelta, passa a chi fa il reale oppure a ogni mano. Alla fine delle mani vince chi ha più punti.</string>
+    <string name="sette_deck">Mazzo</string>
+    <string name="sette_drew_you">Ricevi %1$s</string>
+    <string name="sette_you_stand">Stai</string>
+    <string name="sette_cheer">Sette e mezzo!</string>
+    <string name="sette_cheer_reale">Sette e mezzo reale!</string>
 </resources>

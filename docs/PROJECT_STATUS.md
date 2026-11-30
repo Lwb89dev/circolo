@@ -34,7 +34,7 @@ Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradi
 | Italiano e inglese | ✅ | alcune note nei manifest sono solo in italiano; qualche plurale da sistemare |
 | Accessibilità | ◐ | descrizioni per TalkBack, alto contrasto, etichette, animazioni ridotte; **non provata con TalkBack** né con caratteri molto grandi |
 | Orizzontale e tablet | ◐ | disposizioni orizzontali presenti; dei giochi nuovi non verificate a schermo |
-| Animazioni | ◐ | comparsa e selezione; **mancano** voli di distribuzione, presa e raccolta |
+| Animazioni | ✅ | distribuzione, lancio con giro, pesca, presa verso chi vince, scarti e giochi; feste per scopa, burraco, sette e mezzo, napoletana e chiusura; passaggi tra schermate. Rispettano «riduci animazioni». Fluidità **non misurata su telefono** |
 | Mano: ordinamento, riordino, trascinamento | ✅ in Scala Quaranta e Burraco | ordine per seme o valore, trascinamento o frecce |
 | Audio | ✗ | |
 | Multiplayer Nostr | ✗ | vedi PROTOCOL.md |

@@ -2,21 +2,27 @@ package io.github.lwb89dev.circolo.app
 
 import android.app.Activity
 import android.net.Uri
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
-import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.background
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -25,16 +31,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.lwb89dev.circolo.BuildConfig
@@ -45,7 +56,9 @@ import io.github.lwb89dev.circolo.cards.GameId
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.CircoloTheme
+import io.github.lwb89dev.circolo.design.DeckLibrary
 import io.github.lwb89dev.circolo.design.LocalDeckLibrary
+import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.Presentation
 import io.github.lwb89dev.circolo.design.TableTheme
@@ -153,7 +166,33 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 
     SystemBarIcons(navigation, theme)
 
-    NavHost(navigation, startDestination = start) {
+    // Le schermate scorrono; al tavolo ci si avvicina.
+    val move = LocalPresentation.current.millis(340)
+    fun NavBackStackEntry.isTable() = destination.hasRoute<GameTableRoute>() || destination.hasRoute<TableRoute>()
+    NavHost(
+        navigation,
+        startDestination = start,
+        enterTransition = {
+            when {
+                move == 0 -> EnterTransition.None
+                targetState.isTable() -> scaleIn(tween(move), initialScale = 1.18f) + fadeIn(tween(move))
+                else -> slideInHorizontally(tween(move)) { it / 4 } + fadeIn(tween(move))
+            }
+        },
+        exitTransition = {
+            if (move == 0) ExitTransition.None else scaleOut(tween(move), targetScale = 0.94f) + fadeOut(tween(move / 2))
+        },
+        popEnterTransition = {
+            if (move == 0) EnterTransition.None else scaleIn(tween(move), initialScale = 0.94f) + fadeIn(tween(move))
+        },
+        popExitTransition = {
+            when {
+                move == 0 -> ExitTransition.None
+                initialState.isTable() -> scaleOut(tween(move), targetScale = 1.12f) + fadeOut(tween(move))
+                else -> slideOutHorizontally(tween(move)) { it / 4 } + fadeOut(tween(move))
+            }
+        },
+    ) {
         composable<OnboardingRoute> {
             OnboardingScreen(deck.id, onDone = { finishOnboarding(false) }, onStartScopa = { finishOnboarding(true) })
         }
@@ -205,6 +244,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             )
         }
         composable<ScopaSetupRoute> {
+            Preload(library, deck.id)
             val latest by container.store.latestMatch.collectAsStateWithLifecycle(null)
             ScopaSetupScreen(
                 initial = ScopaSetup(
@@ -230,6 +270,8 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         composable<GameSetupRoute> { stack ->
             val entry = gameEntry(stack.toRoute<GameSetupRoute>().gameId) ?: return@composable
             val choice = deckFor(entry.game)
+            // Il mazzo si carica mentre si scelgono le impostazioni.
+            Preload(library, choice.id)
             val canResume by produceState(false, entry) { value = container.store.load(entry.id) != null }
             // Le ultime scelte, con il mazzo e la composizione di adesso.
             val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
@@ -250,6 +292,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         composable<GameTableRoute> { stack ->
             val route = stack.toRoute<GameTableRoute>()
             val entry = gameEntry(route.gameId) ?: return@composable
+            Preload(library, deckFor(entry.game).id)
             entry.TableScreen(
                 launch = route.setup.takeIf { it.isNotEmpty() }?.let(::decodeSetup),
                 dependencies = TableDependencies(container.store, pace, theme, settings.assistant),
@@ -285,6 +328,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 },
             )
             val ui by table.ui.collectAsStateWithLifecycle()
+            Preload(library, ui.setup.deckId)
             ScopaTableScreen(
                 viewModel = table,
                 options = TableOptions(theme, settings.showLegalCaptures, settings.assistant || ui.setup.openCards),
@@ -516,4 +560,10 @@ private fun resumeInfo(match: MatchEntity): ResumeInfo? {
         stringResource(R.string.resume_detail, difficultyName(match.difficulty.coerceIn(1, 5)), config.players, config.targetScore)
     }
     return ResumeInfo(stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name), detail)
+}
+
+/** Carica le immagini di un mazzo prima che servano, perché le carte in volo le abbiano già. */
+@Composable
+private fun Preload(library: DeckLibrary, deck: String) {
+    LaunchedEffect(library, deck) { library.preload(deck) }
 }

@@ -64,4 +64,10 @@
     <string name="tressette_rules_signals">Solo chi esce, e solo se è vero. Busso: ho la carta più alta rimasta, giocami la tua più alta. Striscio: ho altre carte basse di quel seme. Volo: non ne ho più.</string>
     <string name="tressette_rules_two_title">In due</string>
     <string name="tressette_rules_two">Dopo ogni presa si pesca, prima chi ha preso, e la carta pescata si mostra. Le accuse si possono completare pescando.</string>
+    <string name="tressette_trick_taken_you">Prendi tu</string>
+    <string name="tressette_played_you">Giochi %1$s</string>
+    <string name="tressette_played_signal_you">Esci con %1$s: «%2$s»</string>
+    <string name="tressette_drew_you">Peschi %1$s</string>
+    <string name="tressette_declares_you">Accusi %1$s (+%2$d)</string>
+    <string name="tressette_cheer_napoletana">Napoletana!</string>
 </resources>

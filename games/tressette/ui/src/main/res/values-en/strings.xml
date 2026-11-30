@@ -64,4 +64,10 @@
     <string name="tressette_rules_signals">Only the leader, and only if true. Busso: I hold the highest card left, play your highest. Striscio: I hold other low cards of the suit. Volo: I have no more.</string>
     <string name="tressette_rules_two_title">Two players</string>
     <string name="tressette_rules_two">After each trick both draw, winner first, and show the card drawn. Declarations can be completed by drawing.</string>
+    <string name="tressette_trick_taken_you">You take the trick</string>
+    <string name="tressette_played_you">You play the %1$s</string>
+    <string name="tressette_played_signal_you">You lead the %1$s: “%2$s”</string>
+    <string name="tressette_drew_you">You draw the %1$s</string>
+    <string name="tressette_declares_you">You declare %1$s (+%2$d)</string>
+    <string name="tressette_cheer_napoletana">Napoletana!</string>
 </resources>

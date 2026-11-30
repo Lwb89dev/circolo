@@ -58,4 +58,9 @@
     <string name="sette_rules_score">Ties go to the banker. You win or lose a point; a winning royal seven and a half (two cards) is worth two. There are no stakes.</string>
     <string name="sette_rules_bank_title">The bank</string>
     <string name="sette_rules_bank">As chosen, it passes to a royal seven and a half or changes every hand. After the last hand the highest score wins.</string>
+    <string name="sette_deck">Deck</string>
+    <string name="sette_drew_you">You get the %1$s</string>
+    <string name="sette_you_stand">You stand</string>
+    <string name="sette_cheer">Seven and a half!</string>
+    <string name="sette_cheer_reale">Royal seven and a half!</string>
 </resources>

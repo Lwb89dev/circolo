@@ -88,4 +88,13 @@
     <string name="scala_rules_discard">You may not discard a card that fits a meld (two players: only before opening). Go out by discarding your last card; never in the first round.</string>
     <string name="scala_rules_score_title">Points</string>
     <string name="scala_rules_score">Joker 25, ace 11, court cards 10, others their number. The fourth time the stock runs out, the hand is voided.</string>
+    <string name="scala_you_draw">You draw</string>
+    <string name="scala_you_take">You take the %1$s from the discards</string>
+    <string name="scala_you_open">You open with %1$d points</string>
+    <string name="scala_you_lay">You meld %1$d points</string>
+    <string name="scala_you_attach">You lay off the %1$s</string>
+    <string name="scala_you_take_joker">You reclaim the joker</string>
+    <string name="scala_you_discard">You discard the %1$s</string>
+    <string name="scala_you_closed">You went out!</string>
+    <string name="scala_cheer_closed">Out!</string>
 </resources>

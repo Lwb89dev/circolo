@@ -2,8 +2,7 @@ package io.github.lwb89dev.circolo.scopa.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
@@ -36,7 +35,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +43,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -56,6 +53,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -63,14 +61,22 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.design.CARD_RATIO
 import io.github.lwb89dev.circolo.design.CardEmphasis
+import io.github.lwb89dev.circolo.design.CardMotionLayer
+import io.github.lwb89dev.circolo.design.Celebration
 import io.github.lwb89dev.circolo.design.CircoloIcons
-import io.github.lwb89dev.circolo.design.LocalPresentation
+import io.github.lwb89dev.circolo.design.DeckStack
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
 
 data class TableOptions(
@@ -104,18 +110,21 @@ fun ScopaTableScreen(
         val view = ui.view
         when {
             ui.corrupted -> CorruptedNotice(onExit) { viewModel.abandon(onExit) }
-            view != null -> TableLayout(
-                ui = ui,
-                view = view,
-                options = options,
-                onMenu = { menu = true },
-                onZoom = { zoomed = it },
-                onSelect = viewModel::selectCard,
-                onToggle = viewModel::toggleTable,
-                onConfirm = viewModel::confirm,
-                onCancel = viewModel::clearSelection,
-                onAdvice = viewModel::requestAdvice,
-            )
+            view != null -> CardMotionLayer(Modifier.fillMaxSize()) {
+                TableLayout(
+                    ui = ui,
+                    view = view,
+                    options = options,
+                    onMenu = { menu = true },
+                    onZoom = { zoomed = it },
+                    onSelect = viewModel::selectCard,
+                    onToggle = viewModel::toggleTable,
+                    onConfirm = viewModel::confirm,
+                    onCancel = viewModel::clearSelection,
+                    onAdvice = viewModel::requestAdvice,
+                )
+                Celebration(ui.staged?.takeIf { it.sweep }, stringResource(R.string.celebrate_sweep))
+            }
         }
     }
 
@@ -209,7 +218,7 @@ private fun TableLayout(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
                 ) {
-                    Status(ui, view, options.theme)
+                    DeckAndStatus(ui, view, deck, seatHeight, options.theme)
                     PlayerInfo(view, HUMAN, options.theme)
                     Hand(ui, view, deck, handHeight, onSelect, onZoom)
                     Actions(ui, options, onConfirm, onCancel, onAdvice)
@@ -223,12 +232,25 @@ private fun TableLayout(
                 ScoreBar(view, ui.setup.openCards, options.theme, onMenu)
                 Seat(ui, view, top, deck, seatHeight, options.theme, Modifier.fillMaxWidth(), onZoom)
                 middle(handHeight * 0.9f, seatHeight, Modifier.weight(1f))
-                Status(ui, view, options.theme)
+                DeckAndStatus(ui, view, deck, seatHeight, options.theme)
                 PlayerInfo(view, HUMAN, options.theme, Modifier.align(Alignment.CenterHorizontally))
                 Hand(ui, view, deck, handHeight, onSelect, onZoom)
                 Actions(ui, options, onConfirm, onCancel, onAdvice)
             }
         }
+    }
+}
+
+/** Il mazzo da cui il mazziere distribuisce, accanto a ciò che succede. */
+@Composable
+private fun DeckAndStatus(ui: ScopaTableUi, view: ScopaObservation, deck: String, cardHeight: Dp, theme: TableTheme) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        DeckStack(
+            deck, view.stockSize, cardHeight * 0.9f,
+            stringResource(R.string.stock_count, view.stockSize),
+            Modifier.padding(start = 16.dp, end = 8.dp),
+        )
+        Box(Modifier.weight(1f)) { Status(ui, view, theme) }
     }
 }
 
@@ -275,7 +297,12 @@ private fun PlayerInfo(view: ScopaObservation, seat: Int, theme: TableTheme, mod
     val active = view.turn == seat
     val name = seatName(seat, players) + if (view.dealer == seat) " (${stringResource(R.string.dealer_mark)})" else ""
     val pile = stringResource(R.string.pile, view.captured[team].size, view.sweeps[team])
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+    // Le carte prese volano accanto al nome di chi le ha prese.
+    Row(
+        modifier.motionAnchor(Spots.pile(seat)),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         // Il turno è segnato da un punto e da una sottolineatura, non dal solo colore.
         if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
@@ -303,17 +330,33 @@ private fun Seat(
         val description = stringResource(R.string.hand_count, seatName(seat, view.config.players), view.handSizes[seat])
         Row(
             Modifier.height(if (open != null) cardHeight * 1.35f else cardHeight)
+                .motionAnchor(Spots.seat(seat))
                 .semantics { if (open == null) contentDescription = description },
             horizontalArrangement = Arrangement.spacedBy(if (open != null) 6.dp else (-14).dp),
         ) {
             if (open != null) {
                 open.filter { it != ui.staged?.card }.forEach { card ->
                     key(card.id) {
-                        PlayingCard(deck, card.face, Modifier.tappable(onClick = {}, onLongClick = { onZoom(card) }))
+                        PlayingCard(
+                            deck, card.face,
+                            Modifier.cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK)
+                                .tappable(onClick = {}, onLongClick = { onZoom(card) }),
+                        )
                     }
                 }
             } else {
-                repeat(view.handSizes[seat]) { PlayingCard(deck, null, describe = false) }
+                val count = view.handSizes[seat]
+                repeat(count) { index ->
+                    // A ventaglio, come in mano a qualcuno.
+                    val fan = (index - (count - 1) / 2f) * 6f
+                    key(index) {
+                        PlayingCard(
+                            deck, null,
+                            Modifier.cardSlot(backKey(seat, index), deck, null, from = Spots.STOCK, tilt = fan),
+                            describe = false,
+                        )
+                    }
+                }
             }
         }
     }
@@ -336,7 +379,10 @@ private fun SideSeat(ui: ScopaTableUi, view: ScopaObservation, seat: Int, deck: 
     val description = stringResource(R.string.hand_count, name, view.handSizes[seat])
     val active = view.turn == seat
     Column(
-        Modifier.width(cardHeight * deckStyle(deck).ratio + 24.dp).semantics { contentDescription = description },
+        Modifier.width(cardHeight * deckStyle(deck).ratio + 24.dp)
+            .motionAnchor(Spots.seat(seat))
+            .motionAnchor(Spots.pile(seat))
+            .semantics { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy((-cardHeight.value / 3).dp),
     ) {
@@ -349,7 +395,15 @@ private fun SideSeat(ui: ScopaTableUi, view: ScopaObservation, seat: Int, deck: 
         )
         val open = ui.openHands?.get(seat)
         repeat(view.handSizes[seat]) { index ->
-            PlayingCard(deck, open?.getOrNull(index)?.face, Modifier.height(cardHeight), describe = false)
+            val card = open?.getOrNull(index)
+            val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
+            key(slot) {
+                PlayingCard(
+                    deck, card?.face,
+                    Modifier.cardSlot(slot, deck, card?.face, from = Spots.STOCK).height(cardHeight),
+                    describe = false,
+                )
+            }
         }
     }
 }
@@ -424,37 +478,36 @@ private fun TableCards(
                                 card.id in candidates -> stringResource(R.string.takeable)
                                 else -> ""
                             }
-                            Arriving {
-                                PlayingCard(
-                                    deck,
-                                    card.face,
-                                    Modifier
-                                        .width(width)
-                                        .semantics {
-                                            contentDescription = name
-                                            stateDescription = state
-                                        }
-                                        .tappable(onClick = { onToggle(card.id) }, onLongClick = { onZoom(card) })
-                                        .testTag("table-${card.face.key}"),
-                                    emphasis = emphasis,
-                                    describe = false,
-                                )
-                            }
+                            // La carta giocata arriva da chi la cala; le altre dal mazzo.
+                            val from = if (staged != null && card == staged.card) Spots.seat(staged.seat) else Spots.STOCK
+                            // Presa: la giocata e le carte catturate volano da chi le prende.
+                            val winner = staged?.takeIf { it.take.isNotEmpty() && (card == it.card || card in it.take) }?.seat
+                            PlayingCard(
+                                deck,
+                                card.face,
+                                Modifier
+                                    .cardSlot(
+                                        motionKey(card.id), deck, card.face,
+                                        from = from,
+                                        exit = winner?.let(Spots::pile),
+                                        tilt = thrownTilt(card.id) * 0.6f,
+                                    )
+                                    .width(width)
+                                    .semantics {
+                                        contentDescription = name
+                                        stateDescription = state
+                                    }
+                                    .tappable(onClick = { onToggle(card.id) }, onLongClick = { onZoom(card) })
+                                    .testTag("table-${card.face.key}"),
+                                emphasis = emphasis,
+                                describe = false,
+                            )
                         }
                     }
                 }
             }
         }
     }
-}
-
-/** Comparsa breve di una carta appena arrivata sul tavolo. */
-@Composable
-private fun Arriving(content: @Composable () -> Unit) {
-    val duration = LocalPresentation.current.millis(220)
-    val progress = remember { Animatable(if (duration == 0) 1f else 0f) }
-    LaunchedEffect(Unit) { progress.animateTo(1f, tween(duration)) }
-    Box(Modifier.scale(1.12f - 0.12f * progress.value).alpha(progress.value)) { content() }
 }
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -471,6 +524,14 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
     val staged = ui.staged
     val message = when {
         ui.violation != null -> violationText(ui.violation)
+        staged != null && staged.seat == HUMAN -> stringResource(
+            when {
+                staged.sweep -> R.string.move_sweep_you
+                staged.take.isNotEmpty() -> R.string.move_takes_you
+                else -> R.string.move_places_you
+            },
+            cardName(staged.card.face),
+        )
         staged != null && staged.sweep ->
             stringResource(R.string.move_sweep, seatName(staged.seat, players), cardName(staged.card.face))
         staged != null && staged.take.isNotEmpty() ->
@@ -478,11 +539,13 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
         staged != null -> stringResource(R.string.move_places, seatName(staged.seat, players), cardName(staged.card.face))
         ui.advice != null -> adviceText(ui.advice)
         ui.notice == TableNotice.MISDEAL -> stringResource(R.string.notice_misdeal)
+        ui.notice == TableNotice.TABLE_AWARDED && ui.noticeSeat == 0 ->
+            stringResource(if (players == 4) R.string.notice_table_awarded_us else R.string.notice_table_awarded_you)
         ui.notice == TableNotice.TABLE_AWARDED ->
             stringResource(R.string.notice_table_awarded, teamName(ui.noticeSeat, players))
         ui.thinking -> stringResource(R.string.thinking, seatName(view.turn, players))
         ui.notice == TableNotice.NEW_HANDS -> stringResource(R.string.notice_new_hands)
-        ui.myTurn -> stringResource(R.string.turn_yours)
+        ui.myTurn || view.turn == HUMAN -> stringResource(R.string.turn_yours)
         else -> stringResource(R.string.turn_other, seatName(view.turn, players))
     }
     // Due righe riservate: il tavolo non cambia misura a ogni messaggio.
@@ -547,7 +610,7 @@ private fun Hand(
     onZoom: (Card) -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().height(height + 16.dp).padding(top = 12.dp).testTag("hand"),
+        Modifier.fillMaxWidth().height(height + 16.dp).motionAnchor(Spots.seat(HUMAN)).padding(top = 12.dp).testTag("hand"),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Bottom,
     ) {
@@ -556,12 +619,14 @@ private fun Hand(
                 val selected = ui.selected == card.id
                 val name = stringResource(R.string.in_hand, cardName(card.face))
                 val state = if (selected) stringResource(R.string.state_selected) else ""
+                val lift by animateDpAsState(if (selected) (-12).dp else 0.dp, label = "lift")
                 PlayingCard(
                     deck,
                     card.face,
                     Modifier
+                        .offset { IntOffset(0, lift.roundToPx()) }
+                        .cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK)
                         .height(height)
-                        .offset(y = if (selected) (-10).dp else 0.dp)
                         .semantics {
                             contentDescription = name
                             stateDescription = state

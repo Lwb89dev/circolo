@@ -23,9 +23,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.Celebration
+import io.github.lwb89dev.circolo.design.DeckStack
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.rankName
 import io.github.lwb89dev.circolo.design.suitName
 import io.github.lwb89dev.circolo.table.ActionRow
@@ -132,12 +136,16 @@ fun TressetteTableScreen(
                 val seat = if (players == 2) 1 else 2
                 val name = seatName(seat, players)
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    SeatLabel(name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat))
+                    SeatLabel(
+                        name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat),
+                        Modifier.motionAnchor(Spots.pile(seat)),
+                    )
                     OpponentHand(
                         deck, name, view.handSizes[seat], ui.openHands?.get(seat),
                         if (ui.openHands != null) seatHeight * 1.25f else seatHeight,
                         Modifier.fillMaxWidth().padding(top = 4.dp),
                         zoom,
+                        seat = seat,
                     )
                 }
             }
@@ -147,13 +155,22 @@ fun TressetteTableScreen(
                 SideSeat(
                     deck, seatName(seat, players), ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
                     ui.openHands?.get(seat), seatHeight * 0.75f, theme, dealerMark(view, seat), zoom,
+                    seat = seat,
                 )
             }
 
             @Composable
             fun middle(modifier: Modifier) {
                 Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    if (players == 4) side(3)
+                    if (players == 4) {
+                        side(3)
+                    } else {
+                        DeckStack(
+                            deck, view.stockSize, seatHeight * 1.1f,
+                            stringResource(R.string.tressette_stock, view.stockSize),
+                            Modifier.padding(end = 6.dp),
+                        )
+                    }
                     TrickArea(
                         deck, trick, players, handHeight * 1.05f,
                         Modifier.weight(1f).fillMaxHeight().testTag("trick"),
@@ -176,6 +193,7 @@ fun TressetteTableScreen(
                         dealerMark(view, HUMAN_SEAT),
                         stringResource(R.string.tressette_tricks_line, mine, view.tricks.size - mine),
                     ).joinToString(" · "),
+                    Modifier.motionAnchor(Spots.pile(HUMAN_SEAT)),
                 )
                 PlayerHand(
                     deck, hand, handHeight,
@@ -246,6 +264,11 @@ fun TressetteTableScreen(
                 }
             }
         }
+        val napoletana = (ui.shown?.events ?: ui.events).takeIf { events ->
+            events.filterIsInstance<TressetteEvent.Declared>()
+                .any { event -> event.declarations.any { it.kind == DeclarationKind.NAPOLETANA } }
+        }
+        Celebration(napoletana, stringResource(R.string.tressette_cheer_napoletana))
     }
 
     val pause = ui.pause
@@ -302,7 +325,11 @@ private fun declarationText(declaration: Declaration, players: Int): String {
         DeclarationKind.FOUR_OF_A_KIND ->
             stringResource(R.string.tressette_four_of, rankName(declaration.rank!!).lowercase())
     }
-    return stringResource(R.string.tressette_declares, who, what, declaration.points)
+    return if (declaration.seat == HUMAN_SEAT) {
+        stringResource(R.string.tressette_declares_you, what, declaration.points)
+    } else {
+        stringResource(R.string.tressette_declares, who, what, declaration.points)
+    }
 }
 
 @Composable
@@ -319,14 +346,23 @@ private fun statusText(ui: Ui, view: TressetteObservation): String {
         ui.violation == TressetteViolations.MUST_FOLLOW -> stringResource(R.string.tressette_must_follow)
         ui.violation != null -> stringResource(R.string.tressette_not_allowed)
         declared.isNotEmpty() -> declared.map { declarationText(it, players) }.joinToString(" · ")
+        played?.signal != null && played.seat == HUMAN_SEAT -> stringResource(
+            R.string.tressette_played_signal_you, cardName(played.card.face), signalName(played.signal!!),
+        )
         played?.signal != null -> stringResource(
             R.string.tressette_played_signal,
             seatName(played.seat, players), cardName(played.card.face), signalName(played.signal!!),
         )
         drawn.isNotEmpty() && (ui.shown != null || ui.myTurn) -> drawn.map {
-            stringResource(R.string.tressette_drew, seatName(it.seat, players), cardName(it.card.face))
+            if (it.seat == HUMAN_SEAT) {
+                stringResource(R.string.tressette_drew_you, cardName(it.card.face))
+            } else {
+                stringResource(R.string.tressette_drew, seatName(it.seat, players), cardName(it.card.face))
+            }
         }.joinToString(" · ")
+        taken?.winner == HUMAN_SEAT -> stringResource(R.string.tressette_trick_taken_you)
         taken != null -> stringResource(R.string.tressette_trick_taken, seatName(taken.winner, players))
+        played?.seat == HUMAN_SEAT -> stringResource(R.string.tressette_played_you, cardName(played.card.face))
         played != null -> stringResource(R.string.tressette_played, seatName(played.seat, players), cardName(played.card.face))
         advice != null -> stringResource(
             TableR.string.table_advice_prefix,
@@ -336,6 +372,7 @@ private fun statusText(ui: Ui, view: TressetteObservation): String {
         ui.myTurn && lead?.signal != null ->
             stringResource(R.string.tressette_your_turn_signal, seatName(lead.seat, players), signalName(lead.signal!!))
         ui.myTurn -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players))
         else -> ""
     }

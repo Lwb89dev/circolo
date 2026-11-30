@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.CardMotionLayer
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
 import io.github.lwb89dev.circolo.design.PlayingCard
@@ -71,7 +72,7 @@ fun TableFrame(
     TableSurface(theme, Modifier.fillMaxSize()) {
         when {
             ui.corrupted -> CorruptedNotice(onExit, onAbandon)
-            ui.view != null -> content({ menu = true }, { zoomed = it })
+            ui.view != null -> CardMotionLayer(Modifier.fillMaxSize()) { content({ menu = true }, { zoomed = it }) }
         }
     }
 

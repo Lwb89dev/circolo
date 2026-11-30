@@ -88,4 +88,13 @@
     <string name="scala_rules_discard">Non si scarta una carta che si attacca (in due, solo prima di aprire). Si chiude scartando l\'ultima; mai al primo giro.</string>
     <string name="scala_rules_score_title">Punti</string>
     <string name="scala_rules_score">Jolly 25, asso 11, figure 10, le altre il proprio numero. Al quarto esaurimento del mazzo la mano è annullata.</string>
+    <string name="scala_you_draw">Peschi</string>
+    <string name="scala_you_take">Prendi %1$s dal pozzo</string>
+    <string name="scala_you_open">Apri con %1$d punti</string>
+    <string name="scala_you_lay">Cali %1$d punti</string>
+    <string name="scala_you_attach">Attacchi %1$s</string>
+    <string name="scala_you_take_joker">Riprendi il jolly</string>
+    <string name="scala_you_discard">Scarti %1$s</string>
+    <string name="scala_you_closed">Hai chiuso!</string>
+    <string name="scala_cheer_closed">Chiusura!</string>
 </resources>

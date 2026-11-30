@@ -11,7 +11,7 @@
     <string name="setup_difficulty">Avversario</string>
     <string name="setup_target">Punti per vincere</string>
     <string name="setup_deck">Mazzo</string>
-    <string name="setup_deck_only">Per ora il mazzo completo e pronto è uno: %1$s.</string>
+    <string name="setup_deck_only">%1$s. Il mazzo si sceglie dalla Collezione.</string>
     <string name="setup_start">Siediti al tavolo</string>
     <string name="setup_resume">Riprendi la partita in corso</string>
     <string name="setup_replaces">Iniziandone una nuova, quella in corso viene cancellata.</string>
@@ -131,4 +131,10 @@
     <string name="rules_scoring">Un punto ciascuno per: più carte, più denari, il settebello (sette di denari), la primiera, e ogni scopa. A parità, carte, denari e primiera non assegnano punti. L\'ultima giocata della smazzata non fa mai scopa.</string>
     <string name="rules_primiera_title">La primiera</string>
     <string name="rules_primiera">Si prende la carta migliore di ogni seme: sette 21, sei 18, asso 16, cinque 15, quattro 14, tre 13, due 12, figure 10. Chi non ha tutti e quattro i semi non concorre.</string>
+    <string name="celebrate_sweep">Scopa!</string>
+    <string name="move_takes_you">Prendi con %1$s</string>
+    <string name="move_places_you">Cali %1$s</string>
+    <string name="move_sweep_you">Scopa! Svuoti il tavolo con %1$s</string>
+    <string name="notice_table_awarded_you">Le carte rimaste vanno a te, che hai preso per ultimo.</string>
+    <string name="notice_table_awarded_us">Le carte rimaste vanno a voi, che avete preso per ultimi.</string>
 </resources>

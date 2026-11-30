@@ -10,7 +10,7 @@
     <string name="setup_difficulty">Opponent</string>
     <string name="setup_target">Points to win</string>
     <string name="setup_deck">Deck</string>
-    <string name="setup_deck_only">Only one complete deck is ready for now: %1$s.</string>
+    <string name="setup_deck_only">%1$s. Pick your deck in the Collection.</string>
     <string name="setup_start">Take a seat</string>
     <string name="setup_resume">Resume the game in progress</string>
     <string name="setup_replaces">Starting a new game deletes the one in progress.</string>
@@ -124,4 +124,10 @@
     <string name="rules_scoring">One point each for: most cards, most coins, the settebello (seven of coins), the primiera, and every scopa. Ties give no point for cards, coins or primiera. The last play of a deal never scores a scopa.</string>
     <string name="rules_primiera_title">Primiera</string>
     <string name="rules_primiera">Take your best card of each suit: seven 21, six 18, ace 16, five 15, four 14, three 13, two 12, court cards 10. Without all four suits you cannot compete.</string>
+    <string name="celebrate_sweep">Scopa!</string>
+    <string name="move_takes_you">You take with the %1$s</string>
+    <string name="move_places_you">You play the %1$s</string>
+    <string name="move_sweep_you">Scopa! You clear the table with the %1$s</string>
+    <string name="notice_table_awarded_you">The remaining cards go to you, who took last.</string>
+    <string name="notice_table_awarded_us">The remaining cards go to your side, who took last.</string>
 </resources>

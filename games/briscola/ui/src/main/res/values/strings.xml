@@ -54,4 +54,7 @@
     <string name="briscola_rules_trick">Si gioca una carta a testa, senza obbligo di rispondere al seme. Vince la briscola più alta; se non ce ne sono, la carta più alta del seme di chi è uscito. Chi prende esce per primo.</string>
     <string name="briscola_rules_match_title">In coppia e partite lunghe</string>
     <string name="briscola_rules_match">In quattro i compagni siedono di fronte e non si parlano. Si può giocare una mano sola o al meglio di tre o cinque: le mani patte non contano.</string>
+    <string name="briscola_trick_taken_you">Prendi tu (%1$d punti)</string>
+    <string name="briscola_played_you">Giochi %1$s</string>
+    <string name="briscola_trump_drawn_you">Hai pescato la briscola scoperta. Tocca a te.</string>
 </resources>

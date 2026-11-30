@@ -1,6 +1,8 @@
 package io.github.lwb89dev.circolo.table
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.VectorConverter
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -34,11 +36,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -65,10 +68,18 @@ import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.design.thrownTilt
+import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /** Tocco per scegliere, pressione lunga per ingrandire (anche da TalkBack). */
 @OptIn(ExperimentalFoundationApi::class)
@@ -78,15 +89,6 @@ fun Modifier.tappable(onClick: () -> Unit, onLongClick: () -> Unit): Modifier = 
     onLongClick = onLongClick,
     onLongClickLabel = stringResource(R.string.table_button_zoom),
 )
-
-/** Comparsa breve di una carta appena arrivata sul tavolo. */
-@Composable
-fun Arriving(content: @Composable () -> Unit) {
-    val duration = LocalPresentation.current.millis(220)
-    val progress = remember { Animatable(if (duration == 0) 1f else 0f) }
-    LaunchedEffect(Unit) { progress.animateTo(1f, tween(duration)) }
-    Box(Modifier.scale(1.12f - 0.12f * progress.value).alpha(progress.value)) { content() }
-}
 
 /** Riga di intestazione: menu, punteggio e poche informazioni di contorno. */
 @Composable
@@ -144,9 +146,15 @@ fun OpponentHand(
     cardHeight: Dp,
     modifier: Modifier = Modifier,
     onZoom: (Card) -> Unit = {},
+    /** Il posto al tavolo, perché le carte partano e arrivino da qui. */
+    seat: Int? = null,
 ) {
     val description = stringResource(R.string.table_hand_count, name, count)
-    BoxWithConstraints(modifier.semantics { if (open == null) contentDescription = description }) {
+    BoxWithConstraints(
+        modifier
+            .then(if (seat != null) Modifier.motionAnchor(Spots.seat(seat)) else Modifier)
+            .semantics { if (open == null) contentDescription = description },
+    ) {
         val shown = open?.size ?: count
         val width = cardHeight * deckStyle(deck).ratio
         val step = handStep(shown, width, maxWidth, if (open != null) 4.dp else (-width.value * 0.45f).dp)
@@ -155,10 +163,21 @@ fun OpponentHand(
             repeat(shown) { index ->
                 val card = open?.getOrNull(index)
                 key(card?.id ?: CardId(-1 - index)) {
+                    // I dorsi stanno a ventaglio, come in mano a qualcuno.
+                    val fan = if (card == null) (index - (shown - 1) / 2f) * 3.5f else 0f
                     PlayingCard(
                         deck,
                         card?.face,
-                        Modifier.offset(x = step * index).height(cardHeight)
+                        Modifier.offset(x = step * index, y = (abs(fan) * 0.35f).dp)
+                            .then(
+                                if (seat != null) {
+                                    val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
+                                    Modifier.cardSlot(slot, deck, card?.face, from = Spots.STOCK, tilt = fan)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .height(cardHeight)
                             .then(if (card != null) Modifier.tappable(onClick = {}, onLongClick = { onZoom(card) }) else Modifier),
                         describe = card != null,
                     )
@@ -183,13 +202,16 @@ fun SideSeat(
     theme: TableTheme,
     detail: String? = null,
     onZoom: (Card) -> Unit = {},
+    seat: Int? = null,
 ) {
     val description = stringResource(R.string.table_hand_count, name, count)
     val shown = open?.size ?: count
     // Con molte carte la pila si stringe, per non uscire dal tavolo.
     val step = if (shown <= 4) cardHeight * 0.62f else (cardHeight * 2.4f) / (shown - 1)
     Column(
-        Modifier.width(cardHeight * deckStyle(deck).ratio + 28.dp).semantics { if (open == null) contentDescription = description },
+        Modifier.width(cardHeight * deckStyle(deck).ratio + 28.dp)
+            .then(if (seat != null) Modifier.motionAnchor(Spots.seat(seat)).motionAnchor(Spots.pile(seat)) else Modifier)
+            .semantics { if (open == null) contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
@@ -208,7 +230,16 @@ fun SideSeat(
                     PlayingCard(
                         deck,
                         card?.face,
-                        Modifier.offset(y = step * index).height(cardHeight)
+                        Modifier.offset(y = step * index)
+                            .then(
+                                if (seat != null) {
+                                    val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
+                                    Modifier.cardSlot(slot, deck, card?.face, from = Spots.STOCK)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .height(cardHeight)
                             .then(if (card != null) Modifier.tappable(onClick = {}, onLongClick = { onZoom(card) }) else Modifier),
                         describe = card != null,
                     )
@@ -224,6 +255,7 @@ fun SideSeat(
  *
  * @param onReorder se presente, le carte si possono trascinare: riceve la carta
  *   e il suo nuovo posto. Chi lo usa offre anche un modo senza trascinamento.
+ * @param arrivesFrom da dove vola una carta appena entrata in mano
  */
 @Composable
 fun PlayerHand(
@@ -238,93 +270,130 @@ fun PlayerHand(
     dimmed: Set<CardId> = emptySet(),
     perRow: Int = 8,
     onReorder: ((CardId, Int) -> Unit)? = null,
+    arrivesFrom: (Card) -> String = { Spots.STOCK },
 ) {
     val lines = ((cards.size + perRow - 1) / perRow).coerceAtLeast(1)
     val rows = if (lines > 1) cards.chunked((cards.size + lines - 1) / lines) else listOf(cards)
     val rowHeight = if (rows.size > 1) cardHeight * 0.82f else cardHeight
-    Column(modifier.fillMaxWidth().padding(top = 12.dp).testTag("hand"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        val rowSizes = rows.map { it.size }
-        rows.forEachIndexed { rowIndex, row ->
-            // La riga con la carta trascinata passa sopra le altre.
-            var lifted by remember { mutableStateOf(false) }
-            BoxWithConstraints(Modifier.fillMaxWidth().height(rowHeight).zIndex(if (lifted) 1f else 0f)) {
-                val width = rowHeight * deckStyle(deck).ratio
-                val step = handStep(row.size, width, maxWidth, 8.dp)
-                val total = if (row.isEmpty()) 0.dp else width + step * (row.size - 1)
-                Box(Modifier.align(Alignment.Center).width(total).height(rowHeight)) {
-                    row.forEachIndexed { index, card ->
-                        key(card.id) {
-                            val isSelected = card.id in selected
-                            val name = stringResource(R.string.table_in_hand, cardName(card.face))
-                            val state = when {
-                                isSelected -> stringResource(R.string.table_state_selected)
-                                card.id in dimmed -> stringResource(R.string.table_state_not_playable)
-                                card.id in suggested -> stringResource(R.string.table_state_suggested)
-                                else -> ""
-                            }
-                            var drag by remember { mutableStateOf(Offset.Zero) }
-                            val dragged = drag != Offset.Zero
-                            val move by rememberUpdatedState(onReorder)
-                            PlayingCard(
-                                deck,
-                                card.face,
-                                Modifier
-                                    .offset(x = step * index, y = if (isSelected) (-10).dp else 0.dp)
-                                    .zIndex(if (dragged) row.size.toFloat() else index.toFloat())
-                                    .then(
-                                        if (onReorder == null) {
-                                            Modifier
-                                        } else {
-                                            Modifier.pointerInput(card.id, rowSizes, index, step) {
-                                                // Parte solo con un movimento orizzontale: quello
-                                                // verticale resta allo scorrimento della mano.
-                                                awaitEachGesture {
-                                                    val down = awaitFirstDown(requireUnconsumed = false)
-                                                    val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                                                        change.consume()
-                                                        drag = Offset(over, 0f)
-                                                    } ?: return@awaitEachGesture
-                                                    lifted = true
-                                                    val completed = drag(start.id) { change ->
-                                                        drag += change.positionChange()
-                                                        change.consume()
-                                                    }
-                                                    if (completed) {
-                                                        val to = dropIndex(
-                                                            rowSizes, rowIndex, index, drag.x, drag.y,
-                                                            step.toPx(), (rowHeight + 6.dp).toPx(),
-                                                        )
-                                                        move?.invoke(card.id, to)
-                                                    }
-                                                    drag = Offset.Zero
-                                                    lifted = false
-                                                }
-                                            }
-                                        },
-                                    )
-                                    .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
-                                    .height(rowHeight)
-                                    .semantics {
-                                        contentDescription = name
-                                        stateDescription = state
-                                    }
-                                    .tappable(onClick = { onTap(card) }, onLongClick = { onZoom(card) })
-                                    .testTag("hand-${card.face.key}"),
-                                emphasis = when {
-                                    isSelected -> CardEmphasis.SELECTED
-                                    card.id in dimmed -> CardEmphasis.DIMMED
-                                    card.id in suggested -> CardEmphasis.HIGHLIGHTED
-                                    else -> CardEmphasis.NONE
-                                },
-                                describe = false,
-                            )
-                        }
-                    }
+    val rowSizes = rows.map { it.size }
+    val pitch = rowHeight + ROW_GAP
+    val glide = LocalPresentation.current.millis(240)
+    // Un solo contenitore per tutte le file: passando da una fila all'altra la
+    // carta scivola, invece di sparire e ricomparire.
+    BoxWithConstraints(
+        modifier.fillMaxWidth().motionAnchor(Spots.seat(HUMAN_SEAT)).padding(top = 12.dp)
+            .height(pitch * rows.size - ROW_GAP).testTag("hand"),
+    ) {
+        val width = rowHeight * deckStyle(deck).ratio
+        var offsetInRow = 0
+        val places = rows.flatMapIndexed { rowIndex, row ->
+            val step = handStep(row.size, width, maxWidth, 8.dp)
+            val total = if (row.isEmpty()) 0.dp else width + step * (row.size - 1)
+            val left = (maxWidth - total) / 2
+            val start = offsetInRow
+            offsetInRow += row.size
+            row.mapIndexed { column, card ->
+                HandPlace(card, rowIndex, column, start + column, step, left + step * column, pitch * rowIndex)
+            }
+        }
+        places.forEach { place ->
+            key(place.card.id) {
+                val card = place.card
+                val isSelected = card.id in selected
+                val name = stringResource(R.string.table_in_hand, cardName(card.face))
+                val state = when {
+                    isSelected -> stringResource(R.string.table_state_selected)
+                    card.id in dimmed -> stringResource(R.string.table_state_not_playable)
+                    card.id in suggested -> stringResource(R.string.table_state_suggested)
+                    else -> ""
                 }
+                var drag by remember { mutableStateOf(Offset.Zero) }
+                val dragged = drag != Offset.Zero
+                val move by rememberUpdatedState(onReorder)
+                val x = remember { Animatable(place.x, Dp.VectorConverter) }
+                val y = remember { Animatable(place.y, Dp.VectorConverter) }
+                LaunchedEffect(place.x) { x.animateTo(place.x, tween(glide)) }
+                LaunchedEffect(place.y) { y.animateTo(place.y, tween(glide)) }
+                val lift by animateDpAsState(if (isSelected) (-12).dp else 0.dp, tween(glide / 2), label = "lift")
+                val scope = rememberCoroutineScope()
+                PlayingCard(
+                    deck,
+                    card.face,
+                    Modifier
+                        .offset { IntOffset(x.value.roundToPx(), (y.value + lift).roundToPx()) }
+                        .zIndex(if (dragged) cards.size.toFloat() else place.index.toFloat())
+                        .then(
+                            if (onReorder == null) {
+                                Modifier
+                            } else {
+                                Modifier.pointerInput(card.id, rowSizes, place.index, place.step) {
+                                    // Parte solo con un movimento orizzontale: quello
+                                    // verticale resta allo scorrimento della mano.
+                                    awaitEachGesture {
+                                        val down = awaitFirstDown(requireUnconsumed = false)
+                                        val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                                            change.consume()
+                                            drag = Offset(over, 0f)
+                                        } ?: return@awaitEachGesture
+                                        val completed = drag(start.id) { change ->
+                                            drag += change.positionChange()
+                                            change.consume()
+                                        }
+                                        if (completed) {
+                                            val to = dropIndex(
+                                                rowSizes, place.row, place.column, drag.x, drag.y,
+                                                place.step.toPx(), pitch.toPx(),
+                                            )
+                                            // Riparte da dove è stata lasciata.
+                                            val droppedX = x.value + drag.x.toDp()
+                                            val droppedY = y.value + drag.y.toDp()
+                                            scope.launch {
+                                                x.snapTo(droppedX)
+                                                y.snapTo(droppedY)
+                                                x.animateTo(place.x, tween(glide))
+                                                y.animateTo(place.y, tween(glide))
+                                            }
+                                            move?.invoke(card.id, to)
+                                        }
+                                        drag = Offset.Zero
+                                    }
+                                }
+                            },
+                        )
+                        .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
+                        .cardSlot(motionKey(card.id), deck, card.face, from = arrivesFrom(card))
+                        .height(rowHeight)
+                        .semantics {
+                            contentDescription = name
+                            stateDescription = state
+                        }
+                        .tappable(onClick = { onTap(card) }, onLongClick = { onZoom(card) })
+                        .testTag("hand-${card.face.key}"),
+                    emphasis = when {
+                        isSelected -> CardEmphasis.SELECTED
+                        card.id in dimmed -> CardEmphasis.DIMMED
+                        card.id in suggested -> CardEmphasis.HIGHLIGHTED
+                        else -> CardEmphasis.NONE
+                    },
+                    describe = false,
+                )
             }
         }
     }
 }
+
+private val ROW_GAP = 6.dp
+
+/** Il posto di una carta nella mano. */
+private data class HandPlace(
+    val card: Card,
+    val row: Int,
+    val column: Int,
+    val index: Int,
+    val step: Dp,
+    val x: Dp,
+    val y: Dp,
+)
 
 /**
  * Le carte della presa al centro, ciascuna davanti a chi l'ha giocata: posto 0
@@ -356,18 +425,24 @@ fun TrickArea(
                 }
                 val name = stringResource(R.string.table_played_by, cardName(card.face), seatName(seat, players))
                 Box(Modifier.offset(dx, dy)) {
-                    Arriving {
-                        PlayingCard(
-                            deck,
-                            card.face,
-                            Modifier.height(height)
-                                .semantics { contentDescription = name }
-                                .tappable(onClick = {}, onLongClick = { onZoom(card) })
-                                .testTag("trick-${card.face.key}"),
-                            emphasis = if (winner == seat) CardEmphasis.SELECTED else CardEmphasis.NONE,
-                            describe = false,
-                        )
-                    }
+                    PlayingCard(
+                        deck,
+                        card.face,
+                        Modifier
+                            .cardSlot(
+                                motionKey(card.id), deck, card.face,
+                                from = Spots.seat(seat),
+                                // Presa chiusa: le carte volano da chi l'ha vinta.
+                                exit = winner?.let(Spots::pile),
+                                tilt = thrownTilt(card.id),
+                            )
+                            .height(height)
+                            .semantics { contentDescription = name }
+                            .tappable(onClick = {}, onLongClick = { onZoom(card) })
+                            .testTag("trick-${card.face.key}"),
+                        emphasis = if (winner == seat) CardEmphasis.SELECTED else CardEmphasis.NONE,
+                        describe = false,
+                    )
                 }
             }
         }

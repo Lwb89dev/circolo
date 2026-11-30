@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -34,9 +33,13 @@ import io.github.lwb89dev.circolo.briscola.BriscolaEvent
 import io.github.lwb89dev.circolo.briscola.BriscolaObservation
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.suitName
 import io.github.lwb89dev.circolo.table.ActionRow
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
@@ -125,12 +128,16 @@ fun BriscolaTableScreen(
             fun opponent(seat: Int, modifier: Modifier = Modifier) {
                 val name = seatName(seat, players)
                 Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-                    SeatLabel(name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat))
+                    SeatLabel(
+                        name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat),
+                        Modifier.motionAnchor(Spots.pile(seat)),
+                    )
                     OpponentHand(
                         deck, name, view.handSizes[seat], ui.openHands?.get(seat),
                         if (ui.openHands != null) seatHeight * 1.2f else seatHeight,
                         Modifier.fillMaxWidth().padding(top = 4.dp),
                         zoom,
+                        seat = seat,
                     )
                 }
             }
@@ -140,6 +147,7 @@ fun BriscolaTableScreen(
                 SideSeat(
                     deck, seatName(seat, players), ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
                     ui.openHands?.get(seat), seatHeight * 0.8f, theme, dealerMark(view, seat), zoom,
+                    seat = seat,
                 )
             }
 
@@ -175,6 +183,7 @@ fun BriscolaTableScreen(
                     ui.myTurn,
                     theme,
                     listOfNotNull(dealerMark(view, HUMAN_SEAT), stringResource(R.string.briscola_taken_line, mine, others)).joinToString(" · "),
+                    Modifier.motionAnchor(Spots.pile(HUMAN_SEAT)),
                 )
                 PlayerHand(
                     deck, hand, handHeight,
@@ -289,13 +298,15 @@ private fun Stock(view: BriscolaObservation, deck: String, height: Dp, onZoom: (
     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 4.dp)) {
         Box(
             Modifier.width(height + 4.dp).height(height)
+                .motionAnchor(Spots.STOCK)
                 .semantics { contentDescription = description }
                 .testTag("stock"),
         ) {
             if (view.stockSize > 0) {
                 PlayingCard(
                     deck, trump.face,
-                    Modifier.offset(x = width * 0.55f).height(height).rotate(90f)
+                    // La briscola pescata per ultima vola da qui nella mano.
+                    Modifier.offset(x = width * 0.55f).cardSlot(motionKey(trump.id), deck, trump.face, tilt = 90f).height(height)
                         .tappable(onClick = {}, onLongClick = { onZoom(trump) }),
                     describe = false,
                 )
@@ -328,15 +339,19 @@ private fun statusText(ui: Ui, view: BriscolaObservation): String {
     val trumpTaker = ui.events.filterIsInstance<BriscolaEvent.Drawn>().firstOrNull()?.trumpTakenBy
     val advice = (ui.advice as? BriscolaAction.Play)?.let { action -> view.hand.firstOrNull { it.id == action.card } }
     return when {
+        taken?.winner == HUMAN_SEAT -> stringResource(R.string.briscola_trick_taken_you, taken.points)
         taken != null -> stringResource(R.string.briscola_trick_taken, seatName(taken.winner, players), taken.points)
+        played?.seat == HUMAN_SEAT -> stringResource(R.string.briscola_played_you, cardName(played.card.face))
         played != null -> stringResource(R.string.briscola_played, seatName(played.seat, players), cardName(played.card.face))
         advice != null -> stringResource(
             TableR.string.table_advice_prefix,
             stringResource(R.string.briscola_advice_play, cardName(advice.face), adviceReasonText(explain(view, advice))),
         )
         ui.thinking != null -> stringResource(TableR.string.table_thinking, seatName(ui.thinking!!, players))
+        ui.myTurn && trumpTaker == HUMAN_SEAT -> stringResource(R.string.briscola_trump_drawn_you)
         ui.myTurn && trumpTaker != null -> stringResource(R.string.briscola_trump_drawn, seatName(trumpTaker, players))
         ui.myTurn -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players))
         else -> ""
     }

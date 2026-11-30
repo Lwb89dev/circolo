@@ -65,6 +65,10 @@ I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr
 - Disposizione verticale e orizzontale distinte; le carte non sono mai tagliate né deformate.
 - Immagini caricate fuori dal thread principale, in una cache LRU limitata (al massimo 80 MB).
 
+## Animazioni
+
+`core/design/CardMotion.kt`: ogni carta al tavolo dichiara il proprio posto (`cardSlot(chiave, …, from, exit)`), i punti di partenza e arrivo sono ancore (`motionAnchor`). Quando una carta ricompare altrove, o sparisce con una destinazione, ne vola una copia in un livello sopra il tavolo (`CardMotionLayer`), e nel frattempo il posto vero resta vuoto. I giochi non pilotano le animazioni: dichiarano solo da dove arriva e dove va ogni carta. Con «riduci animazioni» il livello non c'è.
+
 ## Privacy e rete
 
 Il manifest Android **non dichiara il permesso `INTERNET`**. L'unico permesso presente nell'APK è quello interno di AndroidX per i ricevitori non esportati.

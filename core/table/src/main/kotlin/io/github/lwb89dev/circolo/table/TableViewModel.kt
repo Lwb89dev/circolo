@@ -245,8 +245,10 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
         persist()
         val events = (outcome as Outcome.Accepted).events
+        val after = if (game.instant) game.rules.observe(match.state, HUMAN_SEAT) else null
         mutable.update {
             it.copy(
+                view = after ?: it.view,
                 shown = ShownMove(seat, action, events, before),
                 openHands = if (setup.openCards) game.hands(match.state) else null,
                 thinking = null,

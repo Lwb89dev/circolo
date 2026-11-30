@@ -46,6 +46,7 @@ data class ScalaSummary(
 
 object ScalaGame : TableGame<ScalaState, ScalaAction, ScalaEvent, ScalaObservation> {
     override val gameId = SCALA_GAME_ID
+    override val instant = true
     override val rules = ScalaRules
     override val actionSerializer: KSerializer<ScalaAction> = ScalaAction.serializer()
 
@@ -68,6 +69,7 @@ object ScalaGame : TableGame<ScalaState, ScalaAction, ScalaEvent, ScalaObservati
 
     // Le combinazioni calate vanno guardate; la pescata è rapida.
     override fun holdFactor(events: List<ScalaEvent>): Float = when {
+        events.any { it is ScalaEvent.HandEnded } -> 2.2f
         events.any { it is ScalaEvent.Laid || it is ScalaEvent.Swapped } -> 1.6f
         events.any { it is ScalaEvent.Attached || it is ScalaEvent.Discarded } -> 0.9f
         else -> 0.5f

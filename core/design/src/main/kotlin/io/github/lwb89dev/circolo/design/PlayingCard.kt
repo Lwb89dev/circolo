@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -97,8 +98,13 @@ fun PlayingCard(
     val presentation = LocalPresentation.current
     val library = LocalDeckLibrary.current
     val key = face?.key ?: "back"
-    val image by produceState(library?.cached(deck, key, thumbnail), library, deck, key, thumbnail) {
-        value = library?.load(deck, key, thumbnail)
+    // Il testo sostitutivo compare solo se l'immagine manca davvero, non mentre arriva.
+    val cached = library?.cached(deck, key, thumbnail)
+    // Cambiando carta si riparte da capo: mai l'immagine della carta di prima.
+    val loaded by key(deck, key, thumbnail) {
+        produceState(cached to (cached != null || library == null), library) {
+            if (library != null) value = library.load(deck, key, thumbnail) to true
+        }
     }
     val description = if (face == null) stringResource(R.string.card_back) else cardName(face)
     val shape = RoundedCornerShape(percent = 6)
@@ -122,10 +128,10 @@ fun PlayingCard(
             .clip(shape)
             .background(if (face == null) Palette.Bordeaux else Palette.PaperLight),
     ) {
-        val bitmap = image
+        val (bitmap, settled) = loaded
         if (bitmap != null) {
             Image(bitmap, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-        } else if (face != null) {
+        } else if (settled && face != null) {
             // Immagine mancante: si scrive che carta è, senza fingere un disegno.
             CardText(shortName(face), Modifier.align(Alignment.Center), Palette.Ink)
         }

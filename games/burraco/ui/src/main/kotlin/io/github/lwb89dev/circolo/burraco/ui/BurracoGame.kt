@@ -48,6 +48,7 @@ data class BurracoSummary(
 
 object BurracoGame : TableGame<BurracoState, BurracoAction, BurracoEvent, BurracoObservation> {
     override val gameId = BURRACO_GAME_ID
+    override val instant = true
     override val rules = BurracoRules
     override val actionSerializer: KSerializer<BurracoAction> = BurracoAction.serializer()
 
@@ -68,6 +69,7 @@ object BurracoGame : TableGame<BurracoState, BurracoAction, BurracoEvent, Burrac
 
     // I giochi calati e il pozzetto vanno guardati; la pescata è rapida.
     override fun holdFactor(events: List<BurracoEvent>): Float = when {
+        events.any { it is BurracoEvent.HandEnded } -> 2.2f
         events.any { it is BurracoEvent.TookPozzetto } -> 1.8f
         events.any { it is BurracoEvent.Laid || it is BurracoEvent.Attached } -> 1.1f
         events.any { it is BurracoEvent.TookDiscard || it is BurracoEvent.Discarded } -> 0.9f

@@ -110,4 +110,22 @@
     <string name="burraco_rules_close">Serve il pozzetto preso, almeno un burraco e scartare l\'ultima carta, che non sia una matta. Vale 100. Le ultime due carte del tallone non si giocano.</string>
     <string name="burraco_rules_score_title">Punti</string>
     <string name="burraco_rules_score">Jolly 30, due 20, asso 15, dal re all\'8 10, dal 7 al 3 5. Si sommano i giochi e si tolgono le carte in mano; meno 100 a chi non ha preso il pozzetto se gli altri l\'hanno preso.</string>
+    <string name="burraco_you_pozzetto">Prendi il pozzetto!</string>
+    <string name="burraco_you_draw">Peschi</string>
+    <string name="burraco_you_draw_last">Peschi: ultimo turno</string>
+    <string name="burraco_you_lay">Apri un gioco</string>
+    <string name="burraco_you_discard">Scarti %1$s</string>
+    <string name="burraco_you_closed">Hai chiuso!</string>
+    <plurals name="burraco_you_take_pile">
+        <item quantity="one">Raccogli %1$d carta</item>
+        <item quantity="other">Raccogli %1$d carte</item>
+    </plurals>
+    <plurals name="burraco_you_attach">
+        <item quantity="one">Leghi %1$d carta</item>
+        <item quantity="other">Leghi %1$d carte</item>
+    </plurals>
+    <string name="burraco_cheer_clean">Burraco pulito!</string>
+    <string name="burraco_cheer_semi">Burraco semipulito!</string>
+    <string name="burraco_cheer_dirty">Burraco!</string>
+    <string name="burraco_cheer_closed">Chiusura!</string>
 </resources>
