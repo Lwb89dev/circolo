@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="card_name">%1$s di %2$s</string>
+    <string name="card_back">Carta coperta</string>
+    <string name="card_joker">Matta</string>
+
+    <string name="suit_coins">denari</string>
+    <string name="suit_cups">coppe</string>
+    <string name="suit_swords">spade</string>
+    <string name="suit_clubs">bastoni</string>
+
+    <string name="rank_ace">Asso</string>
+    <string name="rank_2">Due</string>
+    <string name="rank_3">Tre</string>
+    <string name="rank_4">Quattro</string>
+    <string name="rank_5">Cinque</string>
+    <string name="rank_6">Sei</string>
+    <string name="rank_7">Sette</string>
+    <string name="rank_8">Otto</string>
+    <string name="rank_9">Nove</string>
+    <string name="rank_10">Dieci</string>
+    <string name="rank_jack">Fante</string>
+    <string name="rank_knight">Cavallo</string>
+    <string name="rank_queen">Donna</string>
+    <string name="rank_king">Re</string>
+
+    <string name="action_back">Indietro</string>
+    <string name="action_close">Chiudi</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">A</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">F</string>
+    <string name="short_knight">C</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">R</string>
+    <string name="short_coins">den</string>
+    <string name="short_cups">cop</string>
+    <string name="short_swords">spa</string>
+    <string name="short_clubs">bas</string>
+</resources>
