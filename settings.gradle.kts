@@ -41,6 +41,8 @@ include(":games:setteemezzo:ui")
 include(":games:scala40:engine")
 include(":games:scala40:ai")
 include(":games:scala40:ui")
+include(":games:burraco:engine")
+include(":games:burraco:ai")
 
 include(":features:home")
 include(":features:onboarding")

@@ -1,5 +1,8 @@
 package io.github.lwb89dev.circolo.benchmark
 
+import io.github.lwb89dev.circolo.burraco.BurracoConfig
+import io.github.lwb89dev.circolo.burraco.BurracoRules
+import io.github.lwb89dev.circolo.burraco.ai.BurracoAgents
 import io.github.lwb89dev.circolo.ai.Agent
 import io.github.lwb89dev.circolo.ai.Difficulty
 import io.github.lwb89dev.circolo.ai.ThinkingBudget
@@ -156,6 +159,15 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             val winner = state.winner?.let { if (it % 2 == teamA) 1.0 else 0.0 } ?: 0.5
             Result(winner, a, b)
         },
+    )
+    // Partite a 1005; i punti sono quelli di coppia.
+    "burraco" -> Bench(
+        rules = BurracoRules,
+        newState = { players, seed ->
+            BurracoRules.newGame(BurracoConfig(players = players, targetScore = 1005, firstDealer = (seed % players).toInt()))
+        },
+        agent = { name -> level(name)?.let(BurracoAgents::of) ?: BurracoAgents.experimental(name) },
+        result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.scores[teamA], state.scores[1 - teamA]) },
     )
     else -> error("gioco sconosciuto: $game")
 }

@@ -111,6 +111,26 @@ Zero mosse illegali. Esperto: 0,67 ms medi, 3 ms al 95° percentile.
 
 **Solo tre livelli.** Per Maestro e Campione sono state provate: simulazione di pescate future, conto esatto della prima pescata con una seconda simulata, e cinque modifiche di stile (attaccare tutto, spendere il jolly, pesare di più i punti o il potenziale, scegliere le combinazioni più lunghe, non nutrire l'avversario). Nessuna ha battuto l'Esperto in modo significativo (41–51%), quindi l'app non le offre.
 
+## Burraco
+
+Misure del 2026-11-30: partite a 1005, 2.000 a riga. Output grezzi: [`burraco-2-giocatori.txt`](benchmarks/burraco-2-giocatori.txt), [`burraco-4-giocatori.txt`](benchmarks/burraco-4-giocatori.txt).
+
+| A contro B | Due: vittorie di A | IC 95% | Quattro: vittorie di A | IC 95% |
+|---|---:|---|---:|---|
+| Occasionale – Principiante | 87,0% | 85,5–88,4 | 87,4% | 85,8–88,7 |
+| Esperto – Occasionale | 89,9% | 88,5–91,1 | 58,2% | 56,0–60,3 |
+| Maestro – Esperto | 69,5% | 67,4–71,5 | 68,5% | 66,4–70,4 |
+| Maestro – Principiante | 93,5% | 92,3–94,5 | 93,8% | 92,7–94,8 |
+
+Zero mosse illegali; tempi medi sotto 0,25 ms a decisione, 95° percentile intorno a 1 ms.
+
+Cosa è emerso mettendo a punto i pesi (confronti da 2.000–4.000 partite, non salvati):
+
+- **In due conviene raccogliere sempre il monte** da due carte in su: con quella sola regola l'Esperto batte la versione che sceglie caso per caso circa 80 a 20.
+- **In quattro è il contrario:** raccogliere sempre perde contro l'Occasionale (44%). L'Esperto a coppie raccoglie solo se le carte utili superano quelle da tenere.
+- Non scambiare mai a vuoto una carta singola: due avversari che lo fanno chiudono ogni mano in stallo e la partita non finisce.
+- Il Campione non è offerto: non c'è ancora una variante più forte del Maestro.
+
 ## Cosa questi numeri non dicono
 
 - **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.

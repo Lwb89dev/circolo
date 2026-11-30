@@ -74,6 +74,17 @@ Non servono mondi simulati: le probabilità si calcolano esattamente sulla compo
 
 Prima di aprire tutti i livelli tengono le carte alte, che servono a raggiungere 40. La mano è valutata sull'osservazione: mani altrui e mazzo non esistono per l'agente.
 
+## Burraco: quattro livelli
+
+| # | Nome | Metodo |
+|---|---|---|
+| 1 | Principiante | raccoglie solo ogni tanto, cala a caso, metà delle volte scarta senza pensare |
+| 2 | Occasionale | raccoglie se la carta in cima serve, cala il gioco più lungo, tiene le carte vicine |
+| 3 | Esperto | valuta ogni calata (punti, burraco, costo della matta, pozzetto) e non scarta carte che si legano al gioco avversario |
+| 4 | Maestro | stessi criteri con pesi trovati nel benchmark: guarda di più il monte, spende le matte diversamente |
+
+I pesi di Esperto e Maestro dipendono dal numero di giocatori (`Weights.of`). Non c'è ricerca né simulazione: decisioni sotto il millisecondo.
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.

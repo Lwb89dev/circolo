@@ -1,0 +1,10 @@
+burraco, 4 giocatori, 2000 partite per confronto (coppie a posti scambiati), seme 40, 28 thread.
+
+| A | B | Punteggio A | IC 95% | Pareggi | Punti medi A–B | Dev. std scarto | A ms media / p95 | B ms media / p95 | Violazioni |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 87,4% | 85,8–88,7% | 0 | 1359,32–739,24 | 503,43 | 0,14 / 0,36 | 0,12 / 0,35 | 0 |
+| 3 | 2 | 58,2% | 56,0–60,3% | 0 | 1132,08–1034,66 | 541,95 | 0,19 / 0,72 | 0,06 / 0,25 | 0 |
+| 4 | 3 | 68,5% | 66,4–70,4% | 0 | 1199,64–936,68 | 522,70 | 0,08 / 0,32 | 0,18 / 0,66 | 0 |
+| 4 | 1 | 93,8% | 92,7–94,8% | 0 | 1427,07–645,86 | 463,25 | 0,07 / 0,24 | 0,05 / 0,19 | 0 |
+
+Heap in uso (campionato a fine confronto, tutti i thread insieme): 325 MiB.
