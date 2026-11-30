@@ -24,10 +24,12 @@ Pagine dei file:
 
 - L'**opera** (stampa dell'Ottocento) è in pubblico dominio.
 - **Wikimedia Commons** classifica le riproduzioni come pubblico dominio (`PD-scan | PD-old-100-expired`).
-- Il **British Museum** dichiara invece le proprie immagini **CC BY-NC-SA 4.0** (la pagina Commons riporta la dichiarazione e la mette nella categoria «Uploads by copyfraud»). Una clausola «non commerciale» sarebbe incompatibile con i criteri di F-Droid.
+- Il **British Museum** dichiara invece le proprie immagini **CC BY-NC-SA 4.0** (la pagina Commons riporta la dichiarazione e la mette nella categoria «Uploads by copyfraud»). Una clausola «non commerciale» sarebbe incompatibile con una distribuzione libera in senso stretto.
 - Argomenti a favore del pubblico dominio: per le fotografie fedeli di opere piane in pubblico dominio, l'art. 14 della direttiva UE 2019/790 (recepita in Italia) esclude nuovi diritti, salvo che la riproduzione sia essa stessa originale. Fuori dall'UE il quadro può essere diverso.
 
-**Decisione del titolare del progetto (2026-11-29):** usare le immagini di Commons come pubblico dominio. Il rischio residuo è dichiarato qui, nel manifest e nella scheda del mazzo dentro l'app. Prima di pubblicare su uno store conviene riconsiderarlo (o procurarsi una scansione propria di un esemplare d'epoca).
+**Decisione del titolare del progetto (2026-11-29):** usare le immagini di Commons come pubblico dominio. Il rischio residuo è dichiarato qui, nel manifest e nella scheda del mazzo dentro l'app. 
+
+**Aggiornamento (2026-11-30):** la distribuzione sarà solo su Zapstore (non F-Droid) e il titolare conferma la scelta. L'app resta gratuita e senza pubblicità.
 
 ### Interventi sulle immagini
 

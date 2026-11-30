@@ -79,4 +79,4 @@ Il manifest Android **non dichiara il permesso `INTERNET`**. L'unico permesso pr
 - `compileSdk`/`targetSdk` 37, `minSdk` 26.
 - Compose BOM fermo a 2026.09.00: il successivo richiede la piattaforma 37.1.
 - Room 2.8 (non 3.0): API stabile e nota; la migrazione è confinata a `core/persistence`.
-- `applicationId` `io.github.lwb89dev.circolo` **provvisorio**: va confermato prima di pubblicare.
+- `applicationId` `app.circolo40.apk` (scelto dal titolare il 2026-11-30). Il namespace del codice resta `io.github.lwb89dev.circolo`: non è visibile agli utenti.

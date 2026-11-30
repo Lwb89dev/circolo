@@ -7,8 +7,8 @@ android {
     namespace = "io.github.lwb89dev.circolo"
 
     defaultConfig {
-        // Provvisorio: da confermare prima della prima pubblicazione, poi non cambia più.
-        applicationId = "io.github.lwb89dev.circolo"
+        // Identità su Zapstore: dopo la prima pubblicazione non cambia più.
+        applicationId = "app.circolo40.apk"
         versionCode = 1
         versionName = "0.1.0"
     }
@@ -25,7 +25,7 @@ android {
         }
     }
 
-    // F-Droid: niente blocco cifrato delle dipendenze dentro l'APK.
+    // Niente blocco cifrato delle dipendenze dentro l'APK: il contenuto resta verificabile.
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

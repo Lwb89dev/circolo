@@ -15,7 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-// Nome provvisorio: l'identità definitiva del progetto non è ancora stata decisa.
 rootProject.name = "circolo"
 
 include(":app")

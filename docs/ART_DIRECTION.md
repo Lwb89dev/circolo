@@ -42,6 +42,6 @@ Da migliorare: nel Caffè il marmo è solo suggerito.
 
 ## Marchio
 
-- Nome **provvisorio** «Circolo 40», scritto in un solo punto (`app/src/main/res/values/strings.xml`).
+- Nome «Circolo 40», scritto in un solo punto (`app/src/main/res/values/strings.xml`).
 - Icona e splash in `brand/`; sito in `github-pages/` (pubblicato dal branch `gh-pages`).
 - L'illustrazione del tavolo è usata solo come testata della home, non come sfondo dei pulsanti.

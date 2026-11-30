@@ -11,7 +11,7 @@ Le fasi seguono il progetto originale. Lo stato dettagliato è in [PROJECT_STATU
 | 4 — Collezione regionale | 16 mazzi con immagini | 1 su 16 |
 | 5 — Multiplayer Nostr | | da fare (prima la ricerca sui NIP) |
 | 6 — Rifinitura | audio, animazioni, accessibilità, tablet | in parte |
-| 7 — Distribuzione | firma, build riproducibili, SBOM, F-Droid/IzzyOnDroid | da fare |
+| 7 — Distribuzione | firma, build riproducibili, SBOM, pubblicazione su Zapstore | da fare |
 
 ## Prossimi passi consigliati
 

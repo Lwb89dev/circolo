@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Nome provvisorio: unico punto in cui è scritto. -->
+    <!-- Nome dell'app: unico punto in cui è scritto. -->
     <string name="app_name" translatable="false">Circolo 40</string>
     <!-- I giocatori sono sempre 2 o 4 e i punti almeno 11: il plurale è corretto. -->
     <string name="resume_detail" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori · a %3$d punti</string>
