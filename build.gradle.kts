@@ -8,5 +8,7 @@ tasks.register("engineTest") {
         ":core:ai:test",
         ":games:scopa:engine:test",
         ":games:scopa:ai:test",
+        ":games:briscola:engine:test",
+        ":games:briscola:ai:test",
     )
 }

@@ -29,6 +29,7 @@ include(":games:scopa:engine")
 include(":games:scopa:ai")
 include(":games:scopa:ui")
 include(":games:briscola:engine")
+include(":games:briscola:ai")
 
 include(":features:home")
 include(":features:onboarding")

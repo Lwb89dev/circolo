@@ -1,10 +1,10 @@
-# Benchmark dell'IA — Scopa
+# Benchmark dell'IA
 
 Misure del 2026-11-30, strumento `tools/ai-benchmark`. Output grezzo in [`benchmarks/`](benchmarks/).
 
 ## Metodo
 
-- Partite complete a 11 punti, senza interfaccia; ogni mossa passa dalle regole vere.
+- Partite complete (Scopa a 11 punti, Briscola a mano singola), senza interfaccia; ogni mossa passa dalle regole vere.
 - Per ogni seme si giocano **due partite a posti scambiati** con le stesse smazzate, per ridurre il peso della fortuna.
 - Seme base 40: i risultati sono ripetibili (le simulazioni si contano; il tempo massimo qui non interviene).
 - Intervallo di confidenza di Wilson al 95%.
@@ -15,7 +15,7 @@ Misure del 2026-11-30, strumento `tools/ai-benchmark`. Output grezzo in [`benchm
 ./gradlew :tools:ai-benchmark:run --args="--games=400 --players=4 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:1"
 ```
 
-## In due (1.000 partite per riga)
+## Scopa in due (1.000 partite per riga)
 
 | A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
 |---|---:|---|---|---|---:|
@@ -27,7 +27,7 @@ Misure del 2026-11-30, strumento `tools/ai-benchmark`. Output grezzo in [`benchm
 | Campione – Principiante | 93,4% | 91,7–94,8 | 12,25 – 5,35 | 87 / 255 | 0 |
 | *IS-MCTS – Maestro* | 60,6% | 57,5–63,6 | 10,51 – 8,99 | 299 / 712 | 0 |
 
-## In quattro, a coppie (400 partite per riga)
+## Scopa in quattro, a coppie (400 partite per riga)
 
 | A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
 |---|---:|---|---|---|---:|
@@ -44,6 +44,27 @@ La Scopa ha molta fortuna: il livello più alto **non** vince ogni partita.
 ## Memoria
 
 Heap in uso campionato a fine confronto, con 28 partite in parallelo: 826 MiB in due, 405 MiB in quattro. È un valore d'insieme della macchina virtuale, non il consumo di una singola decisione. L'app, ferma al tavolo, usa circa 44 MB (vedi [TEST_REPORT.md](TEST_REPORT.md)).
+
+## Briscola
+
+Misure del 2026-11-30, mano singola, seme 40, pareggi contati mezza vittoria. Output grezzo: [`briscola-2-giocatori.txt`](benchmarks/briscola-2-giocatori.txt), [`briscola-4-giocatori.txt`](benchmarks/briscola-4-giocatori.txt).
+
+| A contro B | In due (1.000) | IC 95% | In quattro (600) | IC 95% |
+|---|---:|---|---:|---|
+| Occasionale – Principiante | 71,6% | 68,7–74,3 | 60,3% | 56,4–64,2 |
+| Esperto – Occasionale | 62,7% | 59,6–65,6 | 61,8% | 57,8–65,6 |
+| Maestro – Esperto | 63,3% | 60,2–66,2 | 67,8% | 64,0–71,4 |
+| Campione – Maestro | 58,3% | 55,2–61,3 | 55,1% | 51,1–59,0 |
+| Campione – Principiante | 93,0% | 91,2–94,4 | 87,0% | 84,1–89,5 |
+
+Zero mosse illegali. Tempo per mossa del Campione: 83 ms medi e 185 ms al 95° percentile in due, 137 e 306 ms in quattro (PC, 28 partite in parallelo).
+
+```bash
+./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:3,5:1"
+./gradlew :tools:ai-benchmark:run --args="--game=briscola --players=4 --games=600 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:1"
+```
+
+**Messa a punto:** il primo Esperto in quattro non batteva l'Occasionale (48,5%). La causa era il peso troppo basso dato alle briscole; con un peso diverso per due e per quattro giocatori ora lo batte in entrambi i casi.
 
 ## Cosa questi numeri non dicono
 

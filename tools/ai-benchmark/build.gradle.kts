@@ -5,10 +5,11 @@ plugins {
 
 dependencies {
     implementation(project(":games:scopa:ai"))
+    implementation(project(":games:briscola:ai"))
     implementation(libs.kotlinx.serialization.json)
 }
 
 application {
-    mainClass.set("io.github.lwb89dev.circolo.benchmark.ScopaBenchmarkKt")
+    mainClass.set("io.github.lwb89dev.circolo.benchmark.BenchmarkKt")
     applicationDefaultJvmArgs = listOf("-Xmx2g")
 }

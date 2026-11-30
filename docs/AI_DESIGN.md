@@ -26,6 +26,20 @@ L'IA non modifica la distribuzione, non pilota la pesca e non riceve carte migli
 
 **Finale in due:** a mazzo finito le carte non viste sono esattamente la mano avversaria, quindi il calcolo è esatto. In quattro si calcola esattamente ogni mondo ipotetico.
 
+## Briscola: i cinque livelli
+
+| # | Nome | Metodo |
+|---|---|---|
+| 1 | Principiante | prende solo le prese da 10 punti in su con carte non di briscola, per il resto sceglie a caso evitando i carichi |
+| 2 | Occasionale | guarda solo la presa in tavola: prende se vale la pena, altrimenti cede la carta che costa meno |
+| 3 | Esperto | conta le carte non viste, stima il rischio che la presa venga superata, dà punti al compagno, pesa il valore di tenere le briscole (di più in quattro) |
+| 4 | Maestro | Monte Carlo: 60 mondi compatibili giocati con la politica dell'Esperto |
+| 5 | Campione | 800 mondi, finale esatto (alfa-beta) a mazzo finito |
+
+**Inferenza (4 e 5):** chi ha lasciato agli avversari una presa da almeno 10 punti probabilmente non ha due briscole; i mondi che gliele danno sono quasi sempre scartati. La briscola scoperta, quando è stata pescata davanti a tutti, viene assegnata a chi l'ha presa.
+
+La ricerca Monte Carlo (`core/ai/MonteCarlo`) è generica: ogni gioco le fornisce un `WorldModel` e un costruttore di mondi. Prima scelta provata e scartata: simulazioni con la politica dell'Occasionale, che rendevano il Maestro **più debole** dell'Esperto (45,6%).
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.
