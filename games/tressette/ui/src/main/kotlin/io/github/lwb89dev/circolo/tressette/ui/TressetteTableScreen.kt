@@ -291,12 +291,16 @@ fun TressetteTableScreen(
                 ),
                 SummaryRow(stringResource(R.string.tressette_declared_points), result.declared.map(Int::toString)),
                 SummaryRow(stringResource(R.string.tressette_hand_points), result.points.map(Int::toString)),
-                SummaryRow(stringResource(R.string.tressette_total), scored.totals.map(Int::toString), bold = true),
+                SummaryRow(
+                    stringResource(R.string.tressette_total), scored.totals.map(Int::toString), bold = true,
+                    from = scored.totals.mapIndexed { team, total -> total - result.points[team] }, separated = true,
+                ),
             ),
             finished = ui.finished,
             onContinue = viewModel::proceed,
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
+            won = view.winner == view.team,
             note = stringResource(R.string.tressette_last_trick_note, teamName(result.lastTrickTeam, players)),
         )
     }

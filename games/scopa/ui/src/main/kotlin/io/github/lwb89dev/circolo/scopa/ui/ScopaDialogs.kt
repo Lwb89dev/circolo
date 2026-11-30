@@ -4,15 +4,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -27,7 +24,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -35,7 +31,11 @@ import androidx.compose.ui.window.DialogProperties
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
+import io.github.lwb89dev.circolo.design.Cue
+import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.ScoreLine
+import io.github.lwb89dev.circolo.design.ScoreSheet
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.scopa.RoundScore
 import io.github.lwb89dev.circolo.design.R as DesignR
@@ -136,6 +136,7 @@ internal fun RoundDialog(
     onLeave: () -> Unit,
 ) {
     val players = if (pairs) 4 else 2
+    val feedback = LocalTableFeedback.current
     val title = when (winner) {
         null -> R.string.round_title
         0 -> R.string.match_won
@@ -146,7 +147,7 @@ internal fun RoundDialog(
         onDismissRequest = {},
         modifier = Modifier.testTag("round-dialog"),
         title = { Text(stringResource(title)) },
-        text = { ScoreTable(score, totals, players) },
+        text = { ScoreTable(score, totals, players) { if (winner == 0) feedback.play(Cue.WIN) } },
         confirmButton = {
             if (winner == null) {
                 CircoloButton(stringResource(R.string.round_continue), onContinue)
@@ -161,51 +162,48 @@ internal fun RoundDialog(
 }
 
 @Composable
-internal fun ScoreTable(score: RoundScore, totals: List<Int>, players: Int) {
-    @Composable
-    fun row(label: String, first: String, second: String, bold: Boolean = false) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 30.dp), verticalAlignment = Alignment.CenterVertically) {
-            val weight = if (bold) FontWeight.Bold else FontWeight.Normal
-            Text(label, Modifier.weight(1.3f), fontWeight = weight)
-            Text(first, Modifier.weight(1f), textAlign = TextAlign.Center, fontWeight = weight)
-            Text(second, Modifier.weight(1f), textAlign = TextAlign.Center, fontWeight = weight)
-        }
-    }
-
+internal fun ScoreTable(score: RoundScore, totals: List<Int>, players: Int, onCounted: () -> Unit = {}) {
     val mark = stringResource(R.string.point_mark)
     val none = stringResource(R.string.score_none)
     val missing = stringResource(R.string.primiera_missing)
     fun marked(text: String, won: Boolean) = if (won) "$text $mark" else text
 
-    Column(Modifier.verticalScroll(rememberScrollState())) {
-        row("", teamName(0, players), teamName(1, players), bold = true)
-        HorizontalDivider()
-        row(
+    val teams = score.teams
+    val lines = listOf(
+        ScoreLine(
             stringResource(R.string.score_cards),
-            marked(score.teams[0].cards.toString(), score.cardsWinner == 0),
-            marked(score.teams[1].cards.toString(), score.cardsWinner == 1),
-        )
-        row(
+            teams.indices.map { marked(teams[it].cards.toString(), score.cardsWinner == it) },
+        ),
+        ScoreLine(
             stringResource(R.string.score_coins),
-            marked(score.teams[0].coins.toString(), score.coinsWinner == 0),
-            marked(score.teams[1].coins.toString(), score.coinsWinner == 1),
-        )
-        row(
+            teams.indices.map { marked(teams[it].coins.toString(), score.coinsWinner == it) },
+        ),
+        ScoreLine(
             stringResource(R.string.score_settebello),
-            if (score.settebelloWinner == 0) "7 $mark" else none,
-            if (score.settebelloWinner == 1) "7 $mark" else none,
-        )
-        row(
+            teams.indices.map { if (score.settebelloWinner == it) "7 $mark" else none },
+        ),
+        ScoreLine(
             stringResource(R.string.score_primiera),
-            marked(score.teams[0].primiera?.toString() ?: missing, score.primieraWinner == 0),
-            marked(score.teams[1].primiera?.toString() ?: missing, score.primieraWinner == 1),
-        )
-        row(stringResource(R.string.score_sweeps), score.teams[0].sweeps.toString(), score.teams[1].sweeps.toString())
-        HorizontalDivider()
-        row(stringResource(R.string.score_round), score.teams[0].points.toString(), score.teams[1].points.toString())
-        row(stringResource(R.string.score_total), totals[0].toString(), totals[1].toString(), bold = true)
+            teams.indices.map { marked(teams[it].primiera?.toString() ?: missing, score.primieraWinner == it) },
+        ),
+        ScoreLine(stringResource(R.string.score_sweeps), teams.map { it.sweeps.toString() }),
+        // I punti della smazzata salgono uno a uno, poi si sommano al totale.
+        ScoreLine(stringResource(R.string.score_round), teams.map { it.points.toString() }, separated = true),
+        ScoreLine(
+            stringResource(R.string.score_total),
+            totals.map(Int::toString),
+            bold = true,
+            from = totals.mapIndexed { team, total -> total - teams[team].points },
+        ),
+    )
+    ScoreSheet(
+        listOf(teamName(0, players), teamName(1, players)),
+        lines,
+        Modifier.verticalScroll(rememberScrollState()),
+        onCounted,
+    ) {
         // Con quali carte si è fatta la primiera: aiuta a capire il conto.
-        score.teams.forEachIndexed { team, result ->
+        teams.forEachIndexed { team, result ->
             if (result.primiera != null) {
                 val names = result.primieraCards.map { cardName(it.face) }.joinToString(", ")
                 Text(

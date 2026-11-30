@@ -381,9 +381,13 @@ fun ScalaTableScreen(
             rows = (0 until players).map { seat ->
                 val name = seatName(seat, players, partnership = false) +
                     if (seat in result.eliminated) " (${stringResource(R.string.scala_out)})" else ""
-                SummaryRow(name, listOf(result.points[seat].toString(), ended.scores[seat].toString()), bold = seat == HUMAN_SEAT)
+                SummaryRow(
+                    name, listOf(result.points[seat].toString(), ended.scores[seat].toString()), bold = seat == HUMAN_SEAT,
+                    from = listOf(0, ended.scores[seat] - result.points[seat]),
+                )
             },
             finished = ui.finished,
+            won = view.winner == HUMAN_SEAT,
             onContinue = viewModel::proceed,
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,

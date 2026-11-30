@@ -264,7 +264,12 @@ fun BriscolaTableScreen(
         val rows = buildList {
             add(SummaryRow(stringResource(R.string.briscola_points), scored.result.points.map(Int::toString), bold = view.config.handsToWin == 1))
             if (view.config.handsToWin > 1) {
-                add(SummaryRow(stringResource(R.string.briscola_hands_won), scored.handsWon.map(Int::toString), bold = true))
+                add(
+                    SummaryRow(
+                        stringResource(R.string.briscola_hands_won), scored.handsWon.map(Int::toString), bold = true,
+                        from = scored.handsWon.mapIndexed { team, wins -> wins - if (scored.result.winner == team) 1 else 0 },
+                    ),
+                )
             }
         }
         SummaryDialog(
@@ -276,6 +281,7 @@ fun BriscolaTableScreen(
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
             note = stringResource(R.string.briscola_total_points_note),
+            won = view.winner == team,
         )
     }
 }

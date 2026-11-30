@@ -420,8 +420,8 @@ private fun HandSummary(
     val sides = result.sides
 
     @Composable
-    fun row(label: Int, values: List<Int>, bold: Boolean = false) =
-        SummaryRow(stringResource(label), values.map(Int::toString), bold)
+    fun row(label: Int, values: List<Int>, bold: Boolean = false, from: List<Int>? = null, separated: Boolean = false) =
+        SummaryRow(stringResource(label), values.map(Int::toString), bold, from, separated)
 
     SummaryDialog(
         title = when {
@@ -438,10 +438,14 @@ private fun HandSummary(
             row(R.string.burraco_row_closing, sides.map { it.closing }),
             row(R.string.burraco_row_hand, sides.map { -it.hand }),
             row(R.string.burraco_row_pozzetto, sides.map { -it.pozzetto }),
-            row(R.string.burraco_row_total, sides.map { it.total }, bold = true),
-            row(R.string.burraco_row_score, ended.scores, bold = true),
+            row(R.string.burraco_row_total, sides.map { it.total }, bold = true, separated = true),
+            row(
+                R.string.burraco_row_score, ended.scores, bold = true,
+                from = ended.scores.mapIndexed { side, score -> score - sides[side].total },
+            ),
         ),
         finished = ui.finished,
+        won = view.winner == OUR_SIDE,
         onContinue = onContinue,
         onRematch = onRematch,
         onLeave = onLeave,

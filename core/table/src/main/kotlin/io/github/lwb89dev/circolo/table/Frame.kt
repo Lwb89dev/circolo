@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -30,7 +29,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -43,6 +41,8 @@ import io.github.lwb89dev.circolo.design.Cue
 import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
+import io.github.lwb89dev.circolo.design.ScoreLine
+import io.github.lwb89dev.circolo.design.ScoreSheet
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
@@ -171,13 +171,14 @@ private fun CorruptedNotice(onExit: () -> Unit, onDelete: () -> Unit) {
 }
 
 /** Una riga del riepilogo: etichetta e un valore per colonna. */
-data class SummaryRow(val label: String, val values: List<String>, val bold: Boolean = false)
+typealias SummaryRow = ScoreLine
 
 /**
- * Riepilogo di fine mano o di partita. Si chiude solo con un pulsante, per non
- * perderlo con un tocco distratto.
+ * Riepilogo di fine mano o di partita: i punti si contano davanti agli occhi.
+ * Si chiude solo con un pulsante, per non perderlo con un tocco distratto.
  *
  * @param finished la partita è conclusa: si offrono rivincita e uscita
+ * @param won partita vinta: a conto finito suona la fanfara
  */
 @Composable
 fun SummaryDialog(
@@ -189,24 +190,20 @@ fun SummaryDialog(
     onRematch: () -> Unit,
     onLeave: () -> Unit,
     note: String? = null,
+    won: Boolean = false,
 ) {
+    val feedback = LocalTableFeedback.current
     AlertDialog(
         onDismissRequest = {},
         modifier = Modifier.testTag("round-dialog"),
         title = { Text(title, Modifier.semantics { heading() }) },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                @Composable
-                fun row(label: String, values: List<String>, bold: Boolean) {
-                    Row(Modifier.fillMaxWidth().heightIn(min = 30.dp), verticalAlignment = Alignment.CenterVertically) {
-                        val weight = if (bold) FontWeight.Bold else FontWeight.Normal
-                        Text(label, Modifier.weight(1.3f), fontWeight = weight)
-                        values.forEach { Text(it, Modifier.weight(1f), textAlign = TextAlign.Center, fontWeight = weight) }
-                    }
-                }
-                row("", columns, bold = true)
-                HorizontalDivider()
-                rows.forEach { row(it.label, it.values, it.bold) }
+            ScoreSheet(
+                columns,
+                rows,
+                Modifier.verticalScroll(rememberScrollState()),
+                onCounted = { if (finished && won) feedback.play(Cue.WIN) },
+            ) {
                 note?.let {
                     Text(
                         it,

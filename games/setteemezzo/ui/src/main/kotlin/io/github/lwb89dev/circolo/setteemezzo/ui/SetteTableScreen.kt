@@ -237,6 +237,8 @@ fun SetteTableScreen(
                 name,
                 listOf(total, if (delta > 0) "+$delta" else delta.toString(), scored.scores[seat].toString()),
                 bold = seat == HUMAN_SEAT,
+                // Il punteggio parte da quello di prima della mano.
+                from = listOf(0, 0, scored.scores[seat] - delta),
             )
         }
         val best = view.scores.filterIndexed { seat, _ -> seat != HUMAN_SEAT }.max()
@@ -259,6 +261,7 @@ fun SetteTableScreen(
             ),
             rows = rows,
             finished = ui.finished,
+            won = view.scores[HUMAN_SEAT] > best,
             onContinue = viewModel::proceed,
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
