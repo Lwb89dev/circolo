@@ -13,6 +13,10 @@ import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.SeededDeckAuthority
 import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.scopa.ScopaAction
+import io.github.lwb89dev.circolo.setteemezzo.BankRule
+import io.github.lwb89dev.circolo.setteemezzo.SetteConfig
+import io.github.lwb89dev.circolo.setteemezzo.SetteRules
+import io.github.lwb89dev.circolo.setteemezzo.ai.SetteAgents
 import io.github.lwb89dev.circolo.scopa.ScopaConfig
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaRules
@@ -122,6 +126,21 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
         },
         agent = { name -> level(name)?.let(TressetteAgents::of) ?: TressetteAgents.experimental(name) },
         result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.totals[teamA], state.totals[1 - teamA]) },
+    )
+    // Venti mani con il banco a rotazione, così tutti lo fanno lo stesso numero di volte.
+    "setteemezzo" -> Bench(
+        rules = SetteRules,
+        newState = { players, seed ->
+            SetteRules.newGame(
+                SetteConfig(players = players, hands = 20, bankRule = BankRule.ROTATING, firstBanker = (seed % players).toInt()),
+            )
+        },
+        agent = { name -> SetteAgents.of(requireNotNull(level(name))) },
+        result = { state, _, teamA ->
+            val a = state.scores.filterIndexed { seat, _ -> seat % 2 == teamA }.sum()
+            val b = state.scores.sum() - a
+            Result(if (a > b) 1.0 else if (a < b) 0.0 else 0.5, a, b)
+        },
     )
     else -> error("gioco sconosciuto: $game")
 }

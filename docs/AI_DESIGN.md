@@ -52,6 +52,18 @@ La ricerca Monte Carlo (`core/ai/MonteCarlo`) è generica: ogni gioco le fornisc
 
 **Cosa vincola i mondi ipotizzati:** semi mancanti (non risposta o «volo»), carte mostrate da accuse e pescate, la carta rivelata da «busso», e il fatto che in quattro chi non ha accusato non aveva combinazioni da accusare.
 
+## Sette e mezzo: i cinque livelli
+
+| # | Nome | Metodo |
+|---|---|---|
+| 1 | Principiante | si ferma a una soglia scelta a caso fra 3 e 6 |
+| 2 | Occasionale | pesca sotto il cinque |
+| 3 | Esperto | da giocatore calcola il valore atteso di una pescata sulle carte non viste; da banco pesca sotto il cinque |
+| 4 | Maestro | valore atteso con più pescate in avanti, anche da banco, leggendo chi si è fermato |
+| 5 | Campione | come il Maestro, e immagina il banco che regola la soglia sulle sue carte scoperte |
+
+Non servono mondi simulati: le probabilità si calcolano esattamente sulla composizione delle carte non viste.
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.

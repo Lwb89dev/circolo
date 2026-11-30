@@ -12,5 +12,7 @@ tasks.register("engineTest") {
         ":games:briscola:ai:test",
         ":games:tressette:engine:test",
         ":games:tressette:ai:test",
+        ":games:setteemezzo:engine:test",
+        ":games:setteemezzo:ai:test",
     )
 }

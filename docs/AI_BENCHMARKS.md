@@ -82,6 +82,20 @@ Zero mosse illegali. Campione: 55 ms medi e 190 ms al 95° percentile in quattro
 
 **Il passo più debole di tutto il progetto è Esperto – Occasionale** (intervallo che tocca il 50% su 1.000 partite; su 2.000 la stessa politica dava 54%, intervallo 52–56). Provate e scartate perché peggiorative: incassare i comandi appena possibile, evitare i semi in cui l'avversario è vuoto, uscire basso nel seme dove si ha il tre o il due. La prima versione dell'Esperto perdeva contro l'Occasionale (37,5% in due) per una stima del rischio che attribuiva all'avversario anche le carte del mazzo.
 
+## Sette e mezzo
+
+Misure del 2026-11-30: partite di 20 mani, uno contro uno, banco a rotazione, 2.000 partite a riga, pareggi contati mezza vittoria. Output grezzo: [`setteemezzo-2-giocatori.txt`](benchmarks/setteemezzo-2-giocatori.txt).
+
+| A contro B | Punteggio di A | IC 95% | Punti medi in più |
+|---|---:|---|---:|
+| Occasionale – Principiante | 56,4% | 54,2–58,5 | 1,6 |
+| Esperto – Occasionale | 52,2% | 50,0–54,4 | 0,5 |
+| Maestro – Esperto | 52,9% | 50,7–55,1 | 0,9 |
+| Campione – Maestro | 51,0% | 48,8–53,1 | 0,3 |
+| Campione – Occasionale | 55,0% | 52,8–57,2 | 1,1 |
+
+**È un gioco quasi tutto di fortuna:** anche la strategia migliore vince poco più della metà delle partite. Il Campione **non è distinguibile** dal Maestro. La regola «pesca sotto il cinque» (Occasionale) è già molto buona; le prime versioni a valore atteso la battevano di rado o ci perdevano, perché immaginavano che chi si era fermato potesse avere pochissimo.
+
 ## Cosa questi numeri non dicono
 
 - **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.
