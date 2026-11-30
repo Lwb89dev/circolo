@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Circolo40" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/circolo40_splash_background</item>
+        <item name="android:colorPrimary">#294637</item>
+        <item name="android:colorAccent">#813B32</item>
+    </style>
+
+    <style name="Theme.Circolo40.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/circolo40_splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/circolo40_splash</item>
+        <item name="postSplashScreenTheme">@style/Theme.Circolo40</item>
+    </style>
+</resources>

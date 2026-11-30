@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="resume_detail" tools:ignore="PluralsCandidate">%1$s · %2$d players · to %3$d points</string>
+    <string name="resume_open_cards">Guided open-card game</string>
+</resources>
