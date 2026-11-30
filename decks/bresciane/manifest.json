@@ -25,7 +25,7 @@
   },
   "openQuestions": [
     "Per i giochi da 40 carte si tolgono 8, 9 e 10: è un adattamento del progetto, non una prassi documentata.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    "La carta del cavallo di denari e il re di bastoni portano la firma del ridisegnatore."
   ],
   "sources": [
     {
@@ -36,6 +36,80 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "ZZandro, ridisegno vettoriale del mazzo bresciano (Wikimedia Commons, CC BY-SA 4.0)",
+      "url": "https://commons.wikimedia.org/wiki/File:Asso-Denari.svg"
     }
-  ]
+  ],
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "it": "ZZandro (ridisegno vettoriale del disegno tradizionale)",
+      "en": "ZZandro (vector redrawing of the traditional design)"
+    },
+    "date": "2020",
+    "license": "CC BY-SA 4.0",
+    "licenseNote": {
+      "it": "Immagini di ZZandro, Wikimedia Commons, con licenza CC BY-SA 4.0; qui convertite in WebP. Le immagini restano CC BY-SA 4.0.",
+      "en": "Artwork by ZZandro, Wikimedia Commons, under CC BY-SA 4.0; converted to WebP here. The images remain CC BY-SA 4.0."
+    },
+    "widthPx": 440,
+    "heightPx": 880,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_8",
+      "coins_9",
+      "coins_10",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_8",
+      "cups_9",
+      "cups_10",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_8",
+      "swords_9",
+      "swords_10",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_8",
+      "clubs_9",
+      "clubs_10",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ]
+  }
 }

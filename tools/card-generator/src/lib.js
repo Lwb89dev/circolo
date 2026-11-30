@@ -50,7 +50,11 @@ export async function loadSheet(source, name) {
  */
 export async function renderSvg(source, name, scale) {
   const bytes = await loadBytes(source, name);
-  const { data, info } = await sharp(bytes, { density: 72 * scale, limitInputPixels: false })
+  // Con le misure in millimetri la densità ingrandisce due volte (unità e resa):
+  // si misura quanto cresce davvero e si sceglie la densità di conseguenza.
+  const widthAt = async (density) => (await sharp(bytes, { density, limitInputPixels: false }).metadata()).width;
+  const exponent = Math.round(Math.log2((await widthAt(144)) / (await widthAt(72)))) || 1;
+  const { data, info } = await sharp(bytes, { density: 72 * scale ** (1 / exponent), limitInputPixels: false })
     .flatten({ background: "#ffffff" })
     .toColourspace("srgb")
     .raw()
