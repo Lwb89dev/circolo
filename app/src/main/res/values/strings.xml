@@ -9,7 +9,7 @@
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori</string>
     <string name="players_two_or_pairs">2 giocatori o 4 a coppie</string>
     <string name="scopa_description">Prendi le carte dal tavolo, punta al settebello e spazza quando puoi.</string>
-    <string name="coming_soon">In preparazione: Scala Quaranta e Burraco. Il gioco in rete con Nostr arriverà in seguito.</string>
+    <string name="coming_soon">In preparazione: Burraco. Il gioco in rete con Nostr arriverà in seguito.</string>
     <string name="stats_sweeps">Scope fatte</string>
     <string name="stats_settebelli">Settebelli presi</string>
     <string name="stats_primiere">Primiere vinte</string>
@@ -25,6 +25,10 @@
     <string name="stats_hands_banker">Mani al banco</string>
     <string name="stats_reali">Sette e mezzo reali</string>
     <string name="stats_busts">Volte sballato</string>
+    <string name="players_two_to_four">Da 2 a 4 giocatori</string>
+    <string name="scala_description">Due mazzi francesi: apri con 40, attacca, riprendi i jolly e chiudi per primo.</string>
+    <string name="stats_closed">Mani chiuse</string>
+    <string name="stats_penalty">Punti di penalità</string>
     <string name="briscola_description">Prese con la briscola, carichi da portare a casa e briscole da non sprecare.</string>
     <string name="stats_hands_won">Mani vinte</string>
     <string name="stats_hands_lost">Mani perse</string>

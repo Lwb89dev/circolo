@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="scala_name">Scala Quaranta</string>
+    <string name="scala_tagline">Open with 40 points, lay off your cards and go out first.</string>
+
+    <string name="scala_setup_players">Players</string>
+    <string name="scala_players_count" tools:ignore="PluralsCandidate">%1$d players</string>
+    <string name="scala_setup_target">Out at</string>
+    <string name="scala_target_short">Normal match</string>
+    <string name="scala_target_long">Long match</string>
+    <string name="scala_level_1">Melds when it remembers and discards almost at random</string>
+    <string name="scala_level_2">Melds everything at once and keeps pairs</string>
+    <string name="scala_level_3">Counts played cards, hoards the joker and gives no useful discards</string>
+
+    <string name="scala_score_line">Points %1$d / %2$d</string>
+    <string name="scala_hand_number">Hand %1$d</string>
+    <string name="scala_stock">Stock: %1$d</string>
+    <string name="scala_opponent_opened" tools:ignore="PluralsCandidate">%1$d cards · opened · %2$d</string>
+    <string name="scala_opponent_closed" tools:ignore="PluralsCandidate">%1$d cards · %2$d points</string>
+    <string name="scala_out">out</string>
+    <string name="scala_no_melds">No melds yet.\nYou need 40 points to open.</string>
+    <string name="scala_draw_stock">Draw</string>
+    <string name="scala_discard_pile">Discards</string>
+    <string name="scala_discard_description">Top discard: %1$s</string>
+    <string name="scala_meld_description">Meld: %1$s. Worth %2$d</string>
+    <string name="scala_unprepare">Undo (%1$d)</string>
+    <string name="scala_opening_total">Opening: %1$d of %2$d points</string>
+
+    <string name="scala_sort_suit">By suit</string>
+    <string name="scala_sort_rank">By rank</string>
+    <string name="scala_move_left">Move left</string>
+    <string name="scala_move_right">Move right</string>
+    <string name="scala_prepare">Set aside</string>
+    <string name="scala_open">Open</string>
+    <string name="scala_lay">Meld</string>
+    <string name="scala_discard">Discard</string>
+
+    <string name="scala_draw_first">Draw from the stock</string>
+    <string name="scala_draw_either">Draw from the stock or take the discard</string>
+    <string name="scala_play_then_discard">Meld if you like, then discard a card</string>
+    <string name="scala_must_use">First put the card you took on the table.</string>
+    <string name="scala_drew_stock">%1$s draws</string>
+    <string name="scala_drew_discard">%1$s takes %2$s from the discards</string>
+    <string name="scala_opens" tools:ignore="PluralsCandidate">%1$s opens with %2$d points</string>
+    <string name="scala_lays" tools:ignore="PluralsCandidate">%1$s melds %2$d points</string>
+    <string name="scala_attaches">%1$s lays off %2$s</string>
+    <string name="scala_takes_joker">%1$s reclaims the joker</string>
+    <string name="scala_discards">%1$s discards %2$s</string>
+
+    <string name="scala_advice_stock">draw from the stock</string>
+    <string name="scala_advice_discard_pile">take the discard</string>
+    <string name="scala_advice_lay">meld the highlighted cards</string>
+    <string name="scala_advice_attach">lay off %1$s</string>
+    <string name="scala_advice_swap">reclaim the joker with %1$s</string>
+    <string name="scala_advice_discard">discard %1$s</string>
+
+    <string name="scala_error_opening">Opening needs at least 40 points in new melds.</string>
+    <string name="scala_error_meld">These cards make neither a set nor a run.</string>
+    <string name="scala_error_not_opened">You have to open first.</string>
+    <string name="scala_error_attach">The card does not fit there.</string>
+    <string name="scala_error_keep">Keep at least one card to discard (two in the first round).</string>
+    <string name="scala_error_unusable">That card could not go on the table.</string>
+    <string name="scala_error_fits">You cannot discard a card that fits a meld.</string>
+    <string name="scala_error_joker">The joker cannot be discarded before opening.</string>
+    <string name="scala_error_first_round">No going out in the first round.</string>
+    <string name="scala_error_other">Move not allowed.</string>
+
+    <string name="scala_hand_void">Hand voided</string>
+    <string name="scala_closed_by">%1$s goes out</string>
+    <string name="scala_column_hand">Hand</string>
+    <string name="scala_column_total">Total</string>
+    <string name="scala_target_note" tools:ignore="PluralsCandidate">Reaching %1$d points knocks you out.</string>
+
+    <string name="scala_rules_title">Scala Quaranta rules</string>
+    <string name="scala_rules_goal_title">Goal</string>
+    <string name="scala_rules_goal">Get rid of every card, discarding the last one. Cards left in hand score against you; reaching the limit knocks you out.</string>
+    <string name="scala_rules_turn_title">The turn</string>
+    <string name="scala_rules_turn">Draw from the stock (from the discards only after opening, using the card at once), meld if you like, discard.</string>
+    <string name="scala_rules_melds_title">Melds and opening</string>
+    <string name="scala_rules_melds">Sets of different suits, or runs of three or more of one suit; ace below the 2 or above the king. One joker per meld. Open with at least 40 points.</string>
+    <string name="scala_rules_after_title">After opening</string>
+    <string name="scala_rules_after">Lay off on any meld. With the right card you reclaim a joker, which must go back on the table at once.</string>
+    <string name="scala_rules_discard_title">Discards and going out</string>
+    <string name="scala_rules_discard">You may not discard a card that fits a meld (two players: only before opening). Go out by discarding your last card; never in the first round.</string>
+    <string name="scala_rules_score_title">Points</string>
+    <string name="scala_rules_score">Joker 25, ace 11, court cards 10, others their number. The fourth time the stock runs out, the hand is voided.</string>
+</resources>

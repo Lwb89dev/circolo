@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="scala_name">Scala Quaranta</string>
+    <string name="scala_tagline">Apri con 40 punti, attacca le tue carte e chiudi per primo.</string>
+
+    <string name="scala_setup_players">Giocatori</string>
+    <string name="scala_players_count" tools:ignore="PluralsCandidate">%1$d giocatori</string>
+    <string name="scala_setup_target">Si esce a</string>
+    <string name="scala_target_short">Partita normale</string>
+    <string name="scala_target_long">Partita lunga</string>
+    <string name="scala_level_1">Cala quando si ricorda e scarta quasi a caso</string>
+    <string name="scala_level_2">Cala tutto subito e tiene le coppie</string>
+    <string name="scala_level_3">Conta le carte uscite, custodisce il jolly e non regala scarti utili</string>
+
+    <string name="scala_score_line">Punti %1$d / %2$d</string>
+    <string name="scala_hand_number">Mano %1$d</string>
+    <string name="scala_stock">Mazzo: %1$d</string>
+    <string name="scala_opponent_opened" tools:ignore="PluralsCandidate">%1$d carte · aperto · %2$d</string>
+    <string name="scala_opponent_closed" tools:ignore="PluralsCandidate">%1$d carte · %2$d punti</string>
+    <string name="scala_out">fuori</string>
+    <string name="scala_no_melds">Ancora nessuna combinazione.\nPer aprire servono 40 punti.</string>
+    <string name="scala_draw_stock">Pesca</string>
+    <string name="scala_discard_pile">Pozzo</string>
+    <string name="scala_discard_description">In cima al pozzo: %1$s</string>
+    <string name="scala_meld_description">Combinazione: %1$s. Vale %2$d</string>
+    <string name="scala_unprepare">Annulla (%1$d)</string>
+    <string name="scala_opening_total">Apertura: %1$d punti su %2$d</string>
+
+    <string name="scala_sort_suit">Per seme</string>
+    <string name="scala_sort_rank">Per valore</string>
+    <string name="scala_move_left">Sposta a sinistra</string>
+    <string name="scala_move_right">Sposta a destra</string>
+    <string name="scala_prepare">Prepara</string>
+    <string name="scala_open">Apri</string>
+    <string name="scala_lay">Cala</string>
+    <string name="scala_discard">Scarta</string>
+
+    <string name="scala_draw_first">Pesca dal mazzo</string>
+    <string name="scala_draw_either">Pesca dal mazzo o prendi dal pozzo</string>
+    <string name="scala_play_then_discard">Cala se vuoi, poi scarta una carta</string>
+    <string name="scala_must_use">Prima metti in tavola la carta presa.</string>
+    <string name="scala_drew_stock">%1$s pesca</string>
+    <string name="scala_drew_discard">%1$s prende %2$s dal pozzo</string>
+    <string name="scala_opens" tools:ignore="PluralsCandidate">%1$s apre con %2$d punti</string>
+    <string name="scala_lays" tools:ignore="PluralsCandidate">%1$s cala %2$d punti</string>
+    <string name="scala_attaches">%1$s attacca %2$s</string>
+    <string name="scala_takes_joker">%1$s riprende il jolly</string>
+    <string name="scala_discards">%1$s scarta %2$s</string>
+
+    <string name="scala_advice_stock">pesca dal mazzo</string>
+    <string name="scala_advice_discard_pile">prendi la carta del pozzo</string>
+    <string name="scala_advice_lay">cala le carte evidenziate</string>
+    <string name="scala_advice_attach">attacca %1$s</string>
+    <string name="scala_advice_swap">riprendi il jolly con %1$s</string>
+    <string name="scala_advice_discard">scarta %1$s</string>
+
+    <string name="scala_error_opening">Per aprire servono almeno 40 punti in combinazioni nuove.</string>
+    <string name="scala_error_meld">Queste carte non formano un tris né una scala.</string>
+    <string name="scala_error_not_opened">Prima devi aprire.</string>
+    <string name="scala_error_attach">La carta non si attacca lì.</string>
+    <string name="scala_error_keep">Devi tenerti almeno una carta da scartare (al primo giro due).</string>
+    <string name="scala_error_unusable">Quella carta non si potrebbe mettere in tavola.</string>
+    <string name="scala_error_fits">Non puoi scartare una carta che si attacca al tavolo.</string>
+    <string name="scala_error_joker">Il jolly non si scarta prima di aver aperto.</string>
+    <string name="scala_error_first_round">Al primo giro non si chiude.</string>
+    <string name="scala_error_other">Mossa non ammessa.</string>
+
+    <string name="scala_hand_void">Mano annullata</string>
+    <string name="scala_closed_by">Chiude %1$s</string>
+    <string name="scala_column_hand">Mano</string>
+    <string name="scala_column_total">Totale</string>
+    <string name="scala_target_note" tools:ignore="PluralsCandidate">Chi arriva a %1$d punti esce.</string>
+
+    <string name="scala_rules_title">Regole di Scala Quaranta</string>
+    <string name="scala_rules_goal_title">Obiettivo</string>
+    <string name="scala_rules_goal">Liberarsi di tutte le carte, l\'ultima scartandola. Chi resta con carte in mano prende punti; chi raggiunge il limite esce.</string>
+    <string name="scala_rules_turn_title">Il turno</string>
+    <string name="scala_rules_turn">Si pesca dal mazzo (dal pozzo solo dopo aver aperto, usando subito la carta), si cala se si vuole e si scarta.</string>
+    <string name="scala_rules_melds_title">Combinazioni e apertura</string>
+    <string name="scala_rules_melds">Tris o poker di semi diversi, o scale di almeno tre carte dello stesso seme; asso sotto il 2 o sopra il re. Un jolly per combinazione. Si apre con almeno 40 punti.</string>
+    <string name="scala_rules_after_title">Dopo l\'apertura</string>
+    <string name="scala_rules_after">Si attacca a qualsiasi combinazione. Con la carta giusta si riprende un jolly, da rimettere subito in tavola.</string>
+    <string name="scala_rules_discard_title">Scarti e chiusura</string>
+    <string name="scala_rules_discard">Non si scarta una carta che si attacca (in due, solo prima di aprire). Si chiude scartando l\'ultima; mai al primo giro.</string>
+    <string name="scala_rules_score_title">Punti</string>
+    <string name="scala_rules_score">Jolly 25, asso 11, figure 10, le altre il proprio numero. Al quarto esaurimento del mazzo la mano è annullata.</string>
+</resources>

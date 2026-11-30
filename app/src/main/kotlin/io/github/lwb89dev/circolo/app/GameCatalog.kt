@@ -22,6 +22,14 @@ import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.ResultEntity
+import io.github.lwb89dev.circolo.scala40.ScalaConfig
+import io.github.lwb89dev.circolo.scala40.ui.SCALA_GAME_ID
+import io.github.lwb89dev.circolo.scala40.ui.ScalaGame
+import io.github.lwb89dev.circolo.scala40.ui.ScalaRulesText
+import io.github.lwb89dev.circolo.scala40.ui.ScalaSetupScreen
+import io.github.lwb89dev.circolo.scala40.ui.ScalaSummary
+import io.github.lwb89dev.circolo.scala40.ui.ScalaTableScreen
+import io.github.lwb89dev.circolo.scala40.ui.ScalaViewModel
 import io.github.lwb89dev.circolo.setteemezzo.SetteConfig
 import io.github.lwb89dev.circolo.setteemezzo.ui.SETTE_GAME_ID
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteGame
@@ -46,6 +54,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+import io.github.lwb89dev.circolo.scala40.ui.R as ScalaR
 import io.github.lwb89dev.circolo.setteemezzo.ui.R as SetteR
 import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
 
@@ -308,6 +317,72 @@ object SetteEntry : GameEntry {
     }
 }
 
+object ScalaEntry : GameEntry {
+    override val id = SCALA_GAME_ID
+    override val game = GameId.SCALA_QUARANTA
+    override val title = ScalaR.string.scala_name
+    override val players = R.string.players_two_to_four
+    override val description = R.string.scala_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.CUPS, Rank.JACK),
+        CardFace.Suited(Suit.CUPS, Rank.QUEEN),
+        CardFace.Suited(Suit.CUPS, Rank.KING),
+    )
+    override val rulesTitle = ScalaR.string.scala_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 2,
+        config = ScalaGame.encode(ScalaConfig(players = 2)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = ScalaSetupScreen(initial, deck.name, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: ScalaViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    ScalaViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        ScalaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun RulesText() = ScalaRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(ScalaSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands) to summaries.sumOf { it.hands }.toString(),
+            stringResource(R.string.stats_closed) to summaries.sumOf { it.closed }.toString(),
+            stringResource(R.string.stats_penalty) to summaries.sumOf { it.penalty }.toString(),
+        )
+    }
+}
+
 /**
  * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
  * ripresa, non ricominciata.
@@ -328,6 +403,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 }
 
 /** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
-val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry)
+val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

@@ -40,6 +40,7 @@ include(":games:setteemezzo:ai")
 include(":games:setteemezzo:ui")
 include(":games:scala40:engine")
 include(":games:scala40:ai")
+include(":games:scala40:ui")
 
 include(":features:home")
 include(":features:onboarding")
