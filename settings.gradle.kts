@@ -37,6 +37,7 @@ include(":games:tressette:ai")
 include(":games:tressette:ui")
 include(":games:setteemezzo:engine")
 include(":games:setteemezzo:ai")
+include(":games:setteemezzo:ui")
 
 include(":features:home")
 include(":features:onboarding")

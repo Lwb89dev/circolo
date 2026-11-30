@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -85,6 +86,22 @@ class AppSmokeTest {
 
     @Test
     fun `il tressette si apre e si gioca`() = openAndPlay("tressette", "tressette-table")
+
+    @Test
+    fun `il sette e mezzo si apre e si gioca`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-setteemezzo").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("sette-table")
+        // Prima o poi tocca al giocatore: allora «Sto» si può premere.
+        compose.waitUntil(30_000) {
+            compose.onAllNodes(hasTestTag("stand") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("score").assertIsDisplayed()
+        compose.onNodeWithTag("stand").performClick()
+        compose.waitForIdle()
+    }
 
     private fun openAndPlay(game: String, table: String) {
         enterHome()

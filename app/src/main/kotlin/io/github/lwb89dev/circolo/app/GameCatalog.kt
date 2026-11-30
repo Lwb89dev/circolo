@@ -22,6 +22,15 @@ import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.ResultEntity
+import io.github.lwb89dev.circolo.setteemezzo.SetteConfig
+import io.github.lwb89dev.circolo.setteemezzo.ui.SETTE_GAME_ID
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteGame
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteRulesText
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteSetupScreen
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteSummary
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableConfig
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableScreen
+import io.github.lwb89dev.circolo.setteemezzo.ui.SetteViewModel
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.difficultyName
@@ -37,6 +46,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+import io.github.lwb89dev.circolo.setteemezzo.ui.R as SetteR
 import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
 
 /** Il mazzo con cui si gioca: il preferito se compatibile, altrimenti quello predefinito. */
@@ -231,6 +241,73 @@ object TressetteEntry : GameEntry {
     }
 }
 
+object SetteEntry : GameEntry {
+    override val id = SETTE_GAME_ID
+    override val game = GameId.SETTE_E_MEZZO
+    override val title = SetteR.string.sette_name
+    override val players = R.string.players_two_to_six
+    override val description = R.string.sette_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.CLUBS, Rank.JACK),
+        CardFace.Suited(Suit.COINS, Rank.KING),
+        CardFace.Suited(Suit.CUPS, Rank.SEVEN),
+    )
+    override val rulesTitle = SetteR.string.sette_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = 4,
+        config = SetteGame.encode(SetteTableConfig(SetteConfig(players = 4, firstBanker = 0, compositionId = deck.compositionId))),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = SetteSetupScreen(initial, deck.name, deck.compositionId, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: SetteViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    SetteViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        SetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun RulesText() = SetteRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(SetteSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands) to summaries.sumOf { it.hands }.toString(),
+            stringResource(R.string.stats_hands_banker) to summaries.sumOf { it.handsAsBanker }.toString(),
+            stringResource(R.string.stats_reali) to summaries.sumOf { it.reali }.toString(),
+            stringResource(R.string.stats_busts) to summaries.sumOf { it.busts }.toString(),
+        )
+    }
+}
+
 /**
  * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
  * ripresa, non ricominciata.
@@ -251,6 +328,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 }
 
 /** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
-val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry)
+val GAME_CATALOG: List<GameEntry> = listOf(BriscolaEntry, TressetteEntry, SetteEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

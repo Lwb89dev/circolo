@@ -9,7 +9,7 @@
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori</string>
     <string name="players_two_or_pairs">2 giocatori o 4 a coppie</string>
     <string name="scopa_description">Prendi le carte dal tavolo, punta al settebello e spazza quando puoi.</string>
-    <string name="coming_soon">In preparazione: Sette e Mezzo, Scala Quaranta e Burraco. Il gioco in rete con Nostr arriverà in seguito.</string>
+    <string name="coming_soon">In preparazione: Scala Quaranta e Burraco. Il gioco in rete con Nostr arriverà in seguito.</string>
     <string name="stats_sweeps">Scope fatte</string>
     <string name="stats_settebelli">Settebelli presi</string>
     <string name="stats_primiere">Primiere vinte</string>
@@ -20,6 +20,11 @@
     <string name="stats_napoletane">Napoletane accusate</string>
     <string name="stats_declaration_points">Punti da accuse</string>
     <string name="stats_last_tricks">Ultime prese vinte</string>
+    <string name="players_two_to_six">Da 2 a 6 contro il banco</string>
+    <string name="sette_description">Carta o sto? Avvicinati a sette e mezzo senza sballare, senza puntare nulla.</string>
+    <string name="stats_hands_banker">Mani al banco</string>
+    <string name="stats_reali">Sette e mezzo reali</string>
+    <string name="stats_busts">Volte sballato</string>
     <string name="briscola_description">Prese con la briscola, carichi da portare a casa e briscole da non sprecare.</string>
     <string name="stats_hands_won">Mani vinte</string>
     <string name="stats_hands_lost">Mani perse</string>

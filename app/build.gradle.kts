@@ -38,6 +38,7 @@ dependencies {
     implementation(project(":games:scopa:ui"))
     implementation(project(":games:briscola:ui"))
     implementation(project(":games:tressette:ui"))
+    implementation(project(":games:setteemezzo:ui"))
     implementation(project(":features:home"))
     implementation(project(":features:onboarding"))
     implementation(project(":features:collection"))
