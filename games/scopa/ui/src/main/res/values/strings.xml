@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scopa_name">Scopa</string>
+    <string name="scopa_tagline">Si prende per valore o per somma. Chi svuota il tavolo fa scopa.</string>
+
+    <!-- Impostazioni della partita -->
+    <string name="setup_players">Giocatori</string>
+    <string name="setup_players_2">Uno contro uno</string>
+    <string name="setup_players_4">A coppie, in quattro</string>
+    <string name="setup_players_4_detail">Con te un compagno e due avversari, tutti gestiti dal computer</string>
+    <string name="setup_difficulty">Avversario</string>
+    <string name="setup_target">Punti per vincere</string>
+    <string name="setup_deck">Mazzo</string>
+    <string name="setup_deck_only">Per ora il mazzo completo e pronto è uno: %1$s.</string>
+    <string name="setup_start">Siediti al tavolo</string>
+    <string name="setup_resume">Riprendi la partita in corso</string>
+    <string name="setup_replaces">Iniziandone una nuova, quella in corso viene cancellata.</string>
+    <string name="setup_tutorial">Impara con la partita guidata</string>
+
+    <string name="level_1">Principiante</string>
+    <string name="level_1_detail">Gioca semplice e sbaglia volentieri</string>
+    <string name="level_2">Occasionale</string>
+    <string name="level_2_detail">Prende bene, ma non conta le carte</string>
+    <string name="level_3">Esperto</string>
+    <string name="level_3_detail">Ricorda le carte uscite e sta attento alle scope</string>
+    <string name="level_4">Maestro</string>
+    <string name="level_4_detail">Ragiona sulle carte che puoi avere</string>
+    <string name="level_5">Campione</string>
+    <string name="level_5_detail">Simula molte mani e calcola il finale. Non vede le tue carte.</string>
+
+    <!-- Tavolo -->
+    <string name="you">Tu</string>
+    <string name="us">Voi</string>
+    <string name="them">Avversari</string>
+    <string name="opponent">Avversario</string>
+    <string name="opponent_right">Avversario a destra</string>
+    <string name="opponent_left">Avversario a sinistra</string>
+    <string name="partner">Compagno</string>
+    <string name="score_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="score_target">a %1$d</string>
+    <string name="stock_count">Mazzo: %1$d</string>
+    <string name="pile">Prese %1$d · Scope %2$d</string>
+    <string name="hand_count">%1$s, carte in mano: %2$d</string>
+    <string name="dealer_mark">mazziere</string>
+    <string name="turn_yours">Tocca a te</string>
+    <string name="turn_other">Tocca a %1$s</string>
+    <string name="thinking">%1$s sta pensando…</string>
+    <string name="table_empty">Il tavolo è vuoto</string>
+    <string name="open_cards_badge">Carte scoperte · non conta nelle statistiche</string>
+
+    <string name="move_takes">%1$s prende con %2$s</string>
+    <string name="move_places">%1$s cala %2$s</string>
+    <string name="move_sweep">Scopa! %1$s svuota il tavolo con %2$s</string>
+    <string name="notice_misdeal">Tre o più re in tavola: si rimescola.</string>
+    <string name="notice_new_hands">Tre carte nuove a testa.</string>
+    <string name="notice_table_awarded">Le carte rimaste vanno a %1$s, che ha preso per ultimo.</string>
+
+    <string name="button_take">Prendi</string>
+    <string name="button_place">Cala sul tavolo</string>
+    <string name="button_choose">Scegli cosa prendere</string>
+    <string name="button_pick_card">Scegli una carta</string>
+    <string name="button_advice">Consiglio</string>
+    <string name="button_cancel">Annulla</string>
+    <string name="button_menu">Menu della partita</string>
+    <string name="button_zoom">Ingrandisci</string>
+
+    <string name="in_hand">%1$s, nella tua mano</string>
+    <string name="on_table">%1$s, sul tavolo</string>
+    <string name="takeable">si può prendere</string>
+    <string name="state_selected">scelta</string>
+
+    <!-- Spiegazioni delle giocate non ammesse -->
+    <string name="violation_must_capture">Con questa carta puoi prendere, quindi devi farlo: scegli le carte sul tavolo.</string>
+    <string name="violation_single">Sul tavolo c\'è una carta di pari valore: devi prendere quella, non una somma.</string>
+    <string name="violation_only_one">Con più carte di pari valore se ne prende una sola.</string>
+    <string name="violation_sum">La somma delle carte scelte non è uguale al valore della tua carta.</string>
+    <string name="violation_select_hand">Prima scegli la carta da giocare, in basso.</string>
+    <string name="violation_other">Mossa non ammessa.</string>
+
+    <!-- Consigli -->
+    <string name="advice_title">Consiglio</string>
+    <string name="advice_sweep">fai scopa</string>
+    <string name="advice_settebello">prendi il settebello</string>
+    <string name="advice_coins">raccogli denari</string>
+    <string name="advice_seven">prendi un sette, utile per la primiera</string>
+    <string name="advice_many">raccogli molte carte</string>
+    <string name="advice_safe">lasci più di dieci sul tavolo: nessuna scopa possibile</string>
+    <string name="advice_sweepable">attenzione: ciò che resta si può prendere con una carta sola</string>
+    <string name="advice_lay_low">cedi una carta di poco valore</string>
+
+    <!-- Fine smazzata e fine partita -->
+    <string name="round_title">Conteggio della smazzata</string>
+    <string name="match_won">Partita vinta</string>
+    <string name="match_lost">Partita persa</string>
+    <string name="score_cards">Carte</string>
+    <string name="score_coins">Denari</string>
+    <string name="score_settebello">Settebello</string>
+    <string name="score_primiera">Primiera</string>
+    <string name="score_sweeps">Scope</string>
+    <string name="score_round">Punti della smazzata</string>
+    <string name="score_total">Totale</string>
+    <string name="score_none">—</string>
+    <string name="primiera_missing">manca un seme</string>
+    <string name="point_mark">(punto)</string>
+    <string name="round_continue">Nuova smazzata</string>
+    <string name="match_rematch">Rivincita</string>
+    <string name="match_leave">Torna al circolo</string>
+
+    <!-- Menu -->
+    <string name="menu_title">Partita in pausa</string>
+    <string name="menu_resume">Continua a giocare</string>
+    <string name="menu_rules">Regole</string>
+    <string name="menu_exit">Esci (la partita resta salvata)</string>
+    <string name="menu_abandon">Abbandona la partita</string>
+    <string name="abandon_confirm">Abbandonare? La partita viene cancellata e non entra nelle statistiche.</string>
+    <string name="corrupted_title">Nessuna partita da riprendere</string>
+    <string name="corrupted_body">La partita salvata non c\'è o non si può rileggere con questa versione del regolamento.</string>
+
+    <!-- Regole -->
+    <string name="rules_title">Regole della Scopa</string>
+    <string name="rules_goal_title">Obiettivo</string>
+    <string name="rules_goal">Raccogliere carte dal tavolo e fare più punti. Vince chi raggiunge per primo il punteggio stabilito con il totale più alto; a parità si gioca ancora.</string>
+    <string name="rules_values_title">Valori di presa</string>
+    <string name="rules_values">Asso 1, dal due al sette il proprio numero, fante 8, cavallo (o donna) 9, re 10.</string>
+    <string name="rules_turn_title">Il turno</string>
+    <string name="rules_turn">Si gioca una carta. Se sul tavolo c\'è una carta di pari valore si prende quella (una sola). Altrimenti si possono prendere carte la cui somma è uguale. Se si può prendere, è obbligatorio. Se non si prende nulla, la carta resta sul tavolo.</string>
+    <string name="rules_deal_title">La distribuzione</string>
+    <string name="rules_deal">Tre carte a testa e quattro scoperte in tavola. Finite le mani si distribuiscono altre tre carte. Con tre o quattro re in tavola si rimescola. Le carte rimaste alla fine vanno a chi ha preso per ultimo.</string>
+    <string name="rules_scoring_title">I punti</string>
+    <string name="rules_scoring">Un punto ciascuno per: più carte, più denari, il settebello (sette di denari), la primiera, e ogni scopa. A parità, carte, denari e primiera non assegnano punti. L\'ultima giocata della smazzata non fa mai scopa.</string>
+    <string name="rules_primiera_title">La primiera</string>
+    <string name="rules_primiera">Si prende la carta migliore di ogni seme: sette 21, sei 18, asso 16, cinque 15, quattro 14, tre 13, due 12, figure 10. Chi non ha tutti e quattro i semi non concorre.</string>
+</resources>
