@@ -20,7 +20,11 @@
     <string name="settings_captures_detail">Shows what can be taken, not what is best</string>
     <string name="settings_assistant">“Advice” button</string>
     <string name="settings_assistant_detail">Only in games against the computer</string>
-    <string name="settings_no_audio">Sound and vibration will come in a later version.</string>
+    <string name="settings_sound_section">Sound and vibration</string>
+    <string name="settings_sound">Sounds</string>
+    <string name="settings_sound_detail">Follow the media volume</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="settings_haptics_detail">For your own cards, celebrations and refused moves</string>
     <string name="settings_data">Your data</string>
     <string name="settings_data_detail">It stays on this device. You can export it to a file and import it elsewhere.</string>
     <string name="settings_export">Export games and statistics</string>

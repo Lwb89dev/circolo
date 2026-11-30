@@ -50,6 +50,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import io.github.lwb89dev.circolo.BuildConfig
 import io.github.lwb89dev.circolo.R
+import io.github.lwb89dev.circolo.audio.rememberTableFeedback
 import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.Compatibility
 import io.github.lwb89dev.circolo.cards.GameId
@@ -59,6 +60,7 @@ import io.github.lwb89dev.circolo.design.CircoloTheme
 import io.github.lwb89dev.circolo.design.DeckLibrary
 import io.github.lwb89dev.circolo.design.LocalDeckLibrary
 import io.github.lwb89dev.circolo.design.LocalPresentation
+import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.Presentation
 import io.github.lwb89dev.circolo.design.TableTheme
@@ -126,7 +128,8 @@ fun CircoloRoot(container: AppContainer) {
     } ?: Presentation()
 
     CircoloTheme(presentation) {
-        CompositionLocalProvider(LocalDeckLibrary provides container.decks) {
+        val feedback = rememberTableFeedback(container.sounds, current?.sound != false, current?.haptics != false)
+        CompositionLocalProvider(LocalDeckLibrary provides container.decks, LocalTableFeedback provides feedback) {
             if (current == null) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
             } else {

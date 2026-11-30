@@ -50,6 +50,8 @@ data class TableUi<A, E, O>(
     val busy: Boolean = false,
     /** Gli eventi dell'ultima azione applicata, per gli avvisi. */
     val events: List<E> = emptyList(),
+    /** Distribuzioni fatte da quando il tavolo è aperto. */
+    val deals: Int = 0,
     /** Fine mano in attesa che il giocatore prosegua. */
     val pause: List<E>? = null,
     val finished: Boolean = false,
@@ -207,6 +209,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
                     delay(pace() / 2)
                     val outcome = match.dealWith(SeededDeckAuthority(seed)) as? Outcome.Accepted ?: return
                     persist()
+                    mutable.update { it.copy(deals = it.deals + 1) }
                     show(outcome.events)
                 }
                 is Actor.Player -> {

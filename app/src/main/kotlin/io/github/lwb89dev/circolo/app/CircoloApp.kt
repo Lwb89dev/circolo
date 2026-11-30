@@ -2,6 +2,7 @@ package io.github.lwb89dev.circolo.app
 
 import android.app.Application
 import android.content.Context
+import io.github.lwb89dev.circolo.audio.SoundBoard
 import io.github.lwb89dev.circolo.design.DeckLibrary
 import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
@@ -13,6 +14,7 @@ class AppContainer(context: Context) {
     val store: GameStore by lazy { GameStore(database) }
     val settings: SettingsRepository by lazy { SettingsRepository(context) }
     val decks: DeckLibrary by lazy { DeckLibrary(context) }
+    val sounds: SoundBoard by lazy { SoundBoard(context) }
 }
 
 class CircoloApp : Application() {

@@ -20,7 +20,7 @@ In sviluppo. **Non è una versione da distribuire.** Il quadro completo, compres
 | Giocabili | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco |
 | Avversari | da 3 a 5 livelli secondo il gioco; non vedono le tue carte |
 | Mazzi con immagini | Napoletane, Piacentine, Romagnole, Bresciane, Francesi — in attesa di approvazione |
-| Multiplayer, audio, tutorial dei giochi diversi dalla Scopa | non ancora |
+| Multiplayer, tutorial dei giochi diversi dalla Scopa | non ancora |
 
 ## Cosa c'è
 

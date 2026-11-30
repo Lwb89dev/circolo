@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
@@ -57,6 +58,9 @@ import kotlinx.coroutines.launch
 /** Un rettangolo del tavolo, in coordinate della radice, e quanto è inclinato. */
 data class Spot(val position: Offset, val size: Size, val tilt: Float = 0f) {
     val center: Offset get() = position + Offset(size.width / 2, size.height / 2)
+
+    fun contains(point: Offset): Boolean = point.x >= position.x && point.x <= position.x + size.width &&
+        point.y >= position.y && point.y <= position.y + size.height
 }
 
 /** I posti da cui le carte partono o in cui finiscono. */
@@ -94,13 +98,17 @@ internal class Flight(
     val to: () -> Spot,
     /** Sta uscendo dal tavolo: svanisce arrivando. */
     val leaving: Boolean,
+    /** È partita dalla mano del giocatore: si fa sentire di più. */
+    val own: Boolean = false,
 ) {
     val progress = Animatable(0f)
 }
 
 class CardMotion internal constructor(
     private val scope: CoroutineScope,
+    /** Durata di un volo; 0 con le animazioni ridotte: restano i suoni. */
     private val millis: Int,
+    private val feedback: () -> TableFeedback,
 ) {
     private class Record {
         var instances = 0
@@ -159,7 +167,10 @@ class CardMotion internal constructor(
         if (previous != null && (previous.center - spot.center).getDistance() < MIN_TRAVEL) return
         // Si scopre in volo la carta che arriva da un mazzo o da una mano altrui.
         val flips = previous == null && record.face != null && from != null && from != Spots.seat(0)
-        launch(Flight(++number, key, record.deck, record.face, flips, source, { record.spot ?: spot }, leaving = false))
+        // Uscita dalla propria mano verso il tavolo, non un semplice riassestarsi.
+        val hand = anchors[Spots.seat(0)]
+        val own = previous != null && hand != null && hand.contains(previous.center) && !hand.contains(spot.center)
+        launch(Flight(++number, key, record.deck, record.face, flips, source, { record.spot ?: spot }, leaving = false, own = own))
     }
 
     /** Lancia dorsi da un punto all'altro, per le carte che non si vedono. */
@@ -198,13 +209,19 @@ class CardMotion internal constructor(
             wave = 0
         }
         val wait = minOf(wave++ * STAGGER, MAX_WAIT).toLong() * millis / BASE_MILLIS
+        if (millis == 0) {
+            feedback().play(if (flight.leaving) Cue.GATHER else if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
+            return
+        }
         flights.removeAll { it.key == flight.key }
         flights.add(flight)
         if (!flight.leaving) hidden[flight.key] = flight.number
         scope.launch {
             try {
                 delay(wait)
+                feedback().play(if (flight.leaving) Cue.GATHER else Cue.SLIDE)
                 flight.progress.animateTo(1f, tween(millis, easing = THROW))
+                if (!flight.leaving) feedback().play(if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
             } finally {
                 flights.remove(flight)
                 if (hidden[flight.key] == flight.number) hidden.remove(flight.key)
@@ -226,7 +243,7 @@ class CardMotion internal constructor(
     }
 }
 
-/** Assente (nessuna animazione) fuori dai tavoli e con le animazioni ridotte. */
+/** Assente fuori dai tavoli. */
 val LocalCardMotion = staticCompositionLocalOf<CardMotion?> { null }
 
 /** Il livello su cui volano le carte di [content]. */
@@ -235,11 +252,12 @@ fun CardMotionLayer(modifier: Modifier = Modifier, content: @Composable () -> Un
     val presentation = LocalPresentation.current
     val millis = presentation.millis(CardMotion.BASE_MILLIS)
     val scope = rememberCoroutineScope()
-    val motion = remember(scope, millis) { if (millis > 0) CardMotion(scope, millis) else null }
+    val feedback by rememberUpdatedState(LocalTableFeedback.current)
+    val motion = remember(scope, millis) { CardMotion(scope, millis) { feedback } }
     CompositionLocalProvider(LocalCardMotion provides motion) {
-        Box(modifier.onGloballyPositioned { motion?.origin = it.positionInRoot() }) {
+        Box(modifier.onGloballyPositioned { motion.origin = it.positionInRoot() }) {
             content()
-            motion?.flights?.forEach { flight -> key(flight.number) { FlyingCard(motion, flight) } }
+            motion.flights.forEach { flight -> key(flight.number) { FlyingCard(motion, flight) } }
         }
     }
 }

@@ -14,10 +14,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -125,8 +126,11 @@ fun Celebration(event: Any?, text: String, modifier: Modifier = Modifier) {
             times++
         }
     }
+    val feedback by rememberUpdatedState(LocalTableFeedback.current)
     LaunchedEffect(times) {
-        if (times == 0 || duration == 0) return@LaunchedEffect
+        if (times == 0) return@LaunchedEffect
+        feedback.play(Cue.CHEER)
+        if (duration == 0) return@LaunchedEffect
         running = times to text
         progress.snapTo(0f)
         progress.animateTo(1f, tween(duration, easing = LinearEasing))

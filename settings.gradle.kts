@@ -23,6 +23,7 @@ include(":core:cards")
 include(":core:engine")
 include(":core:ai")
 include(":core:design")
+include(":core:audio")
 include(":core:persistence")
 include(":core:table")
 

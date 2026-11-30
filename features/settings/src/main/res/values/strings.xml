@@ -20,7 +20,11 @@
     <string name="settings_captures_detail">Mostra cosa si può prendere, non cosa conviene</string>
     <string name="settings_assistant">Pulsante «Consiglio»</string>
     <string name="settings_assistant_detail">Solo nelle partite contro il computer</string>
-    <string name="settings_no_audio">Suoni e vibrazione arriveranno in una prossima versione.</string>
+    <string name="settings_sound_section">Suoni e vibrazione</string>
+    <string name="settings_sound">Suoni</string>
+    <string name="settings_sound_detail">Seguono il volume della musica</string>
+    <string name="settings_haptics">Vibrazione</string>
+    <string name="settings_haptics_detail">Per le tue carte, le feste e le mosse rifiutate</string>
     <string name="settings_data">I tuoi dati</string>
     <string name="settings_data_detail">Restano su questo dispositivo. Puoi esportarli in un file e importarli altrove.</string>
     <string name="settings_export">Esporta partite e statistiche</string>

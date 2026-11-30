@@ -83,6 +83,8 @@ data class ScopaTableUi(
     val thinking: Boolean = false,
     val notice: TableNotice? = null,
     val noticeSeat: Int = 0,
+    /** Distribuzioni fatte da quando il tavolo è aperto. */
+    val deals: Int = 0,
     /** Smazzata appena finita, in attesa che il giocatore prosegua. */
     val roundSummary: RoundScore? = null,
     val winner: Int? = null,
@@ -250,6 +252,7 @@ class ScopaTableViewModel(
                     val outcome = match.dealWith(SeededDeckAuthority(seed)) ?: return
                     persist()
                     announce(outcome)
+                    mutable.update { it.copy(deals = it.deals + 1) }
                     show()
                 }
                 is Actor.Player -> {

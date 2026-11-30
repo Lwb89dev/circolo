@@ -35,6 +35,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -64,7 +65,9 @@ import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CardMotionLayer
 import io.github.lwb89dev.circolo.design.Celebration
 import io.github.lwb89dev.circolo.design.CircoloIcons
+import io.github.lwb89dev.circolo.design.Cue
 import io.github.lwb89dev.circolo.design.DeckStack
+import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.Spots
@@ -104,6 +107,9 @@ fun ScopaTableScreen(
     var zoomed by remember { mutableStateOf<Card?>(null) }
 
     BackHandler(enabled = !menu && !ui.corrupted && ui.winner == null) { menu = true }
+    val feedback = LocalTableFeedback.current
+    LaunchedEffect(ui.deals) { if (ui.deals > 0) feedback.play(Cue.SHUFFLE) }
+    LaunchedEffect(ui.violation) { if (ui.violation != null) feedback.play(Cue.REJECT) }
 
     ProvideDeckStyle(ui.setup.deckId) {
     TableSurface(options.theme, Modifier.fillMaxSize()) {
@@ -609,6 +615,7 @@ private fun Hand(
     onSelect: (CardId) -> Unit,
     onZoom: (Card) -> Unit,
 ) {
+    val feedback = LocalTableFeedback.current
     Row(
         Modifier.fillMaxWidth().height(height + 16.dp).motionAnchor(Spots.seat(HUMAN)).padding(top = 12.dp).testTag("hand"),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
@@ -631,7 +638,13 @@ private fun Hand(
                             contentDescription = name
                             stateDescription = state
                         }
-                        .tappable(onClick = { onSelect(card.id) }, onLongClick = { onZoom(card) })
+                        .tappable(
+                            onClick = {
+                                feedback.play(Cue.SELECT)
+                                onSelect(card.id)
+                            },
+                            onLongClick = { onZoom(card) },
+                        )
                         .testTag("hand-${card.face.key}"),
                     emphasis = when {
                         selected -> CardEmphasis.SELECTED

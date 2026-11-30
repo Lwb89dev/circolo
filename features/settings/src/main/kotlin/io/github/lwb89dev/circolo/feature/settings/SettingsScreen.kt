@@ -123,6 +123,20 @@ fun SettingsScreen(
             { value -> update { it.copy(reducedMotion = value) } },
         )
 
+        SectionTitle(stringResource(R.string.settings_sound_section))
+        SwitchRow(
+            stringResource(R.string.settings_sound),
+            settings.sound,
+            { value -> update { it.copy(sound = value) } },
+            detail = stringResource(R.string.settings_sound_detail),
+        )
+        SwitchRow(
+            stringResource(R.string.settings_haptics),
+            settings.haptics,
+            { value -> update { it.copy(haptics = value) } },
+            detail = stringResource(R.string.settings_haptics_detail),
+        )
+
         SectionTitle(stringResource(R.string.settings_accessibility))
         SwitchRow(
             stringResource(R.string.settings_high_contrast),
@@ -149,8 +163,6 @@ fun SettingsScreen(
             { value -> update { it.copy(assistant = value) } },
             detail = stringResource(R.string.settings_assistant_detail),
         )
-        // Audio e vibrazione non ci sono ancora: niente interruttori che non fanno nulla.
-        Text(stringResource(R.string.settings_no_audio), style = MaterialTheme.typography.bodySmall)
 
         SectionTitle(stringResource(R.string.settings_data))
         Text(stringResource(R.string.settings_data_detail), style = MaterialTheme.typography.bodyMedium)

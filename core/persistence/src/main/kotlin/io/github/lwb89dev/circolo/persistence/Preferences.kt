@@ -33,6 +33,8 @@ data class UserSettings(
     val showLegalCaptures: Boolean = true,
     /** Mostra il pulsante «Consiglio» nelle partite contro il computer. */
     val assistant: Boolean = true,
+    val sound: Boolean = true,
+    val haptics: Boolean = true,
     val completedTutorials: Set<String> = emptySet(),
     val scopaPlayers: Int = 2,
     val scopaDifficulty: Int = 1,
@@ -68,6 +70,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             cardLabels = p[LABELS] ?: d.cardLabels,
             showLegalCaptures = p[CAPTURES] ?: d.showLegalCaptures,
             assistant = p[ASSISTANT] ?: d.assistant,
+            sound = p[SOUND] ?: d.sound,
+            haptics = p[HAPTICS] ?: d.haptics,
             completedTutorials = p[TUTORIALS] ?: d.completedTutorials,
             scopaPlayers = p[SCOPA_PLAYERS] ?: d.scopaPlayers,
             scopaDifficulty = p[SCOPA_DIFFICULTY] ?: d.scopaDifficulty,
@@ -88,6 +92,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[LABELS] = s.cardLabels
         p[CAPTURES] = s.showLegalCaptures
         p[ASSISTANT] = s.assistant
+        p[SOUND] = s.sound
+        p[HAPTICS] = s.haptics
         p[TUTORIALS] = s.completedTutorials
         p[SCOPA_PLAYERS] = s.scopaPlayers
         p[SCOPA_DIFFICULTY] = s.scopaDifficulty
@@ -106,6 +112,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val LABELS = booleanPreferencesKey("card_labels")
         val CAPTURES = booleanPreferencesKey("show_legal_captures")
         val ASSISTANT = booleanPreferencesKey("assistant")
+        val SOUND = booleanPreferencesKey("sound")
+        val HAPTICS = booleanPreferencesKey("haptics")
         val TUTORIALS = stringSetPreferencesKey("completed_tutorials")
         val SCOPA_PLAYERS = intPreferencesKey("scopa_players")
         val SCOPA_DIFFICULTY = intPreferencesKey("scopa_difficulty")

@@ -7,7 +7,8 @@ app                      navigazione, dipendenze, schermate di raccordo
 core/cards      (JVM)    carte logiche, composizioni, manifest, compatibilità
 core/engine     (JVM)    regole come macchina a stati, partita, mazziere, invarianti
 core/ai         (JVM)    difficoltà, budget, IS-MCTS e Monte Carlo determinizzato generici
-core/design     (And.)   tema, font, tavoli, carta, immagini dei mazzi (asset)
+core/design     (And.)   tema, font, tavoli, carta, immagini dei mazzi (asset), animazioni
+core/audio      (And.)   suoni e vibrazione (SoundPool, riscontro tattile della vista)
 core/persistence(And.)   Room, DataStore, esportazione
 core/table      (And.)   tavolo comune: ViewModel di partita, cornice, mano, impostazioni
 games/<gioco>/engine (JVM) regole: scopa, briscola, tressette, setteemezzo, scala40, burraco
@@ -32,7 +33,7 @@ cards ← engine ← ai
 
 I moduli `(JVM)` non dipendono da Android: il motore, le regole e l'IA si possono portare su desktop.
 
-I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr`, `core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) verranno creati quando avranno un contenuto: nel repository non ci sono moduli vuoti.
+I moduli previsti dal progetto e non ancora esistenti (`core/nostr`, `core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) verranno creati quando avranno un contenuto: nel repository non ci sono moduli vuoti.
 
 ## Motore
 
@@ -68,6 +69,10 @@ I moduli previsti dal progetto e non ancora esistenti (`core/audio`, `core/nostr
 ## Animazioni
 
 `core/design/CardMotion.kt`: ogni carta al tavolo dichiara il proprio posto (`cardSlot(chiave, …, from, exit)`), i punti di partenza e arrivo sono ancore (`motionAnchor`). Quando una carta ricompare altrove, o sparisce con una destinazione, ne vola una copia in un livello sopra il tavolo (`CardMotionLayer`), e nel frattempo il posto vero resta vuoto. I giochi non pilotano le animazioni: dichiarano solo da dove arriva e dove va ogni carta. Con «riduci animazioni» il livello non c'è.
+
+## Suoni
+
+`core/design` definisce i segnali (`Cue`) e l'interfaccia `TableFeedback`; non sa nulla di audio. `core/audio` li trasforma in suoni (`res/raw`, generati da `tools/audio/make_sounds.py`) e vibrazione. Le animazioni emettono i segnali quando le carte partono e si posano.
 
 ## Privacy e rete
 

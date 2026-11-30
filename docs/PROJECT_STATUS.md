@@ -29,14 +29,14 @@ Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradi
 | Tutorial | ◐ | scenari e carte scoperte per la Scopa; negli altri giochi solo la partita a carte scoperte e le regole |
 | Consiglio | ✅ | |
 | Collezione dei mazzi | ◐ | 17 schede, immagini per 5; niente astucci |
-| Impostazioni | ◐ | mancano audio e vibrazione |
+| Impostazioni | ✅ | |
 | Ambientazioni del tavolo | ✅ 4 | il Caffè andrebbe migliorato |
 | Italiano e inglese | ✅ | alcune note nei manifest sono solo in italiano; qualche plurale da sistemare |
 | Accessibilità | ◐ | descrizioni per TalkBack, alto contrasto, etichette, animazioni ridotte; **non provata con TalkBack** né con caratteri molto grandi |
 | Orizzontale e tablet | ◐ | disposizioni orizzontali presenti; dei giochi nuovi non verificate a schermo |
 | Animazioni | ✅ | distribuzione, lancio con giro, pesca, presa verso chi vince, scarti e giochi; feste per scopa, burraco, sette e mezzo, napoletana e chiusura; passaggi tra schermate. Rispettano «riduci animazioni». Fluidità **non misurata su telefono** |
 | Mano: ordinamento, riordino, trascinamento | ✅ in Scala Quaranta e Burraco | ordine per seme o valore, trascinamento o frecce |
-| Audio | ✗ | |
+| Suoni e vibrazione | ✅ | carte che partono e si posano, prese, mazzo, festa, mossa rifiutata; vibrazione solo per le proprie azioni; disattivabili. **Non ascoltati su un telefono** |
 | Multiplayer Nostr | ✗ | vedi PROTOCOL.md |
 | Distribuzione (firma, riproducibilità, SBOM, Zapstore) | ✗ | |
 

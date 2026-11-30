@@ -66,7 +66,9 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
+import io.github.lwb89dev.circolo.design.Cue
 import io.github.lwb89dev.circolo.design.LocalPresentation
+import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
@@ -278,6 +280,7 @@ fun PlayerHand(
     val rowSizes = rows.map { it.size }
     val pitch = rowHeight + ROW_GAP
     val glide = LocalPresentation.current.millis(240)
+    val feedback = LocalTableFeedback.current
     // Un solo contenitore per tutte le file: passando da una fila all'altra la
     // carta scivola, invece di sparire e ricomparire.
     BoxWithConstraints(
@@ -367,7 +370,13 @@ fun PlayerHand(
                             contentDescription = name
                             stateDescription = state
                         }
-                        .tappable(onClick = { onTap(card) }, onLongClick = { onZoom(card) })
+                        .tappable(
+                            onClick = {
+                                feedback.play(Cue.SELECT)
+                                onTap(card)
+                            },
+                            onLongClick = { onZoom(card) },
+                        )
                         .testTag("hand-${card.face.key}"),
                     emphasis = when {
                         isSelected -> CardEmphasis.SELECTED

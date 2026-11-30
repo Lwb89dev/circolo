@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,6 +39,8 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.design.CardMotionLayer
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
+import io.github.lwb89dev.circolo.design.Cue
+import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.TableSurface
@@ -67,6 +70,7 @@ fun TableFrame(
     var zoomed by remember { mutableStateOf<Card?>(null) }
 
     BackHandler(enabled = !menu && !ui.corrupted && !ui.finished) { menu = true }
+    TableSounds(deals = ui.deals, violation = ui.violation)
 
     ProvideDeckStyle(deckId) {
     TableSurface(theme, Modifier.fillMaxSize()) {
@@ -94,6 +98,14 @@ fun TableFrame(
         )
     }
     }
+}
+
+/** I suoni che non vengono da una carta in volo: il mazzo e la mossa rifiutata. */
+@Composable
+private fun TableSounds(deals: Int, violation: String?) {
+    val feedback = LocalTableFeedback.current
+    LaunchedEffect(deals) { if (deals > 0) feedback.play(Cue.SHUFFLE) }
+    LaunchedEffect(violation) { if (violation != null) feedback.play(Cue.REJECT) }
 }
 
 @Composable
