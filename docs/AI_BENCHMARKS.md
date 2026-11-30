@@ -66,6 +66,22 @@ Zero mosse illegali. Tempo per mossa del Campione: 83 ms medi e 185 ms al 95° p
 
 **Messa a punto:** il primo Esperto in quattro non batteva l'Occasionale (48,5%). La causa era il peso troppo basso dato alle briscole; con un peso diverso per due e per quattro giocatori ora lo batte in entrambi i casi.
 
+## Tressette
+
+Misure del 2026-11-30, una mano (a parità si continua), seme 40. Output grezzo: [`tressette-4-giocatori.txt`](benchmarks/tressette-4-giocatori.txt), [`tressette-2-giocatori.txt`](benchmarks/tressette-2-giocatori.txt).
+
+| A contro B (1.000 partite) | In quattro | IC 95% | In due | IC 95% |
+|---|---:|---|---:|---|
+| Occasionale – Principiante | 68,7% | 65,8–71,5 | 72,8% | 70,0–75,5 |
+| Esperto – Occasionale | 52,6% | 49,5–55,7 | 52,8% | 49,7–55,9 |
+| Maestro – Esperto | 64,5% | 61,5–67,4 | 67,4% | 64,4–70,2 |
+| Campione – Maestro | 57,2% | 54,1–60,2 | 59,4% | 56,3–62,4 |
+| Campione – Principiante | 82,2% | 79,7–84,4 | 84,2% | 81,8–86,3 |
+
+Zero mosse illegali. Campione: 55 ms medi e 190 ms al 95° percentile in quattro, 87 e 243 ms in due.
+
+**Il passo più debole di tutto il progetto è Esperto – Occasionale** (intervallo che tocca il 50% su 1.000 partite; su 2.000 la stessa politica dava 54%, intervallo 52–56). Provate e scartate perché peggiorative: incassare i comandi appena possibile, evitare i semi in cui l'avversario è vuoto, uscire basso nel seme dove si ha il tre o il due. La prima versione dell'Esperto perdeva contro l'Occasionale (37,5% in due) per una stima del rischio che attribuiva all'avversario anche le carte del mazzo.
+
 ## Cosa questi numeri non dicono
 
 - **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.

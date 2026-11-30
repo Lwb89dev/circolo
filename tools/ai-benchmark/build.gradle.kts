@@ -6,6 +6,7 @@ plugins {
 dependencies {
     implementation(project(":games:scopa:ai"))
     implementation(project(":games:briscola:ai"))
+    implementation(project(":games:tressette:ai"))
     implementation(libs.kotlinx.serialization.json)
 }
 

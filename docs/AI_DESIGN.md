@@ -40,6 +40,18 @@ L'IA non modifica la distribuzione, non pilota la pesca e non riceve carte migli
 
 La ricerca Monte Carlo (`core/ai/MonteCarlo`) è generica: ogni gioco le fornisce un `WorldModel` e un costruttore di mondi. Prima scelta provata e scartata: simulazioni con la politica dell'Occasionale, che rendevano il Maestro **più debole** dell'Esperto (45,6%).
 
+## Tressette: i cinque livelli
+
+| # | Nome | Metodo |
+|---|---|---|
+| 1 | Principiante | una carta giocabile a caso |
+| 2 | Occasionale | guarda la presa: vince col minimo se ci sono punti, altrimenti cede la carta più povera; esce dal seme lungo |
+| 3 | Esperto | conta le carte: dà punti al compagno sicuro, incassa gli assi al riparo, non spreca tre e due, segue «busso», in due esce dove l'avversario è vuoto; dà segni |
+| 4 | Maestro | Monte Carlo: 30 mondi compatibili |
+| 5 | Campione | 200 mondi, finale esatto con poche carte in mano |
+
+**Cosa vincola i mondi ipotizzati:** semi mancanti (non risposta o «volo»), carte mostrate da accuse e pescate, la carta rivelata da «busso», e il fatto che in quattro chi non ha accusato non aveva combinazioni da accusare.
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.

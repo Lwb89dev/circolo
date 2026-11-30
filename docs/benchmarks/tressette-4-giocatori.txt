@@ -1,0 +1,11 @@
+tressette, 4 giocatori, 1000 partite per confronto (coppie a posti scambiati), seme 40, 28 thread.
+
+| A | B | Punteggio A | IC 95% | Pareggi | Punti medi A–B | Dev. std scarto | A ms media / p95 | B ms media / p95 | Violazioni |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 68,7% | 65,8–71,5% | 0 | 8,19–5,39 | 6,44 | 0,32 / 2,39 | 0,29 / 2,05 | 0 |
+| 3 | 2 | 52,6% | 49,5–55,7% | 0 | 7,08–6,54 | 6,91 | 0,15 / 0,36 | 0,14 / 0,36 | 0 |
+| 4 | 3 | 64,5% | 61,5–67,4% | 0 | 7,72–5,98 | 6,51 | 5,76 / 22,21 | 0,02 / 0,04 | 0 |
+| 5 | 4 | 57,2% | 54,1–60,2% | 0 | 7,29–6,30 | 6,58 | 54,76 / 185,97 | 4,62 / 18,15 | 0 |
+| 5 | 1 | 82,2% | 79,7–84,4% | 0 | 9,06–4,40 | 5,69 | 55,04 / 189,92 | 0,03 / 0,06 | 0 |
+
+Heap in uso (campionato a fine confronto, tutti i thread insieme): 501 MiB.

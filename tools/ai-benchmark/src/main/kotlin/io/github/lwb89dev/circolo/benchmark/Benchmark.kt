@@ -17,6 +17,9 @@ import io.github.lwb89dev.circolo.scopa.ScopaConfig
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaRules
 import io.github.lwb89dev.circolo.scopa.ai.ScopaAgents
+import io.github.lwb89dev.circolo.tressette.TressetteConfig
+import io.github.lwb89dev.circolo.tressette.TressetteRules
+import io.github.lwb89dev.circolo.tressette.ai.TressetteAgents
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.math.sqrt
@@ -110,6 +113,15 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             val points = state.lastHand!!.points
             Result(teamOutcome(state.winner, teamA), points[teamA], points[1 - teamA])
         },
+    )
+    // Una sola mano (in caso di parità si prosegue); i punti comprendono le accuse.
+    "tressette" -> Bench(
+        rules = TressetteRules,
+        newState = { players, seed ->
+            TressetteRules.newGame(TressetteConfig(players = players, targetScore = 1, firstDealer = (seed % players).toInt()))
+        },
+        agent = { name -> level(name)?.let(TressetteAgents::of) ?: TressetteAgents.experimental(name) },
+        result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.totals[teamA], state.totals[1 - teamA]) },
     )
     else -> error("gioco sconosciuto: $game")
 }
