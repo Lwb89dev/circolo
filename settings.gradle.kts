@@ -55,3 +55,4 @@ include(":features:statistics")
 include(":features:settings")
 
 include(":tools:ai-benchmark")
+include(":tools:poker-trainer")

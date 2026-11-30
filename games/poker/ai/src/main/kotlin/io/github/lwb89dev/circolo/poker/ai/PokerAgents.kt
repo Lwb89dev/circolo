@@ -6,6 +6,7 @@ import io.github.lwb89dev.circolo.poker.PokerAction
 import io.github.lwb89dev.circolo.poker.PokerObservation
 import io.github.lwb89dev.circolo.poker.PokerPhase
 import io.github.lwb89dev.circolo.poker.PokerVariant
+import io.github.lwb89dev.circolo.poker.ai.blueprint.BlueprintPlayer
 import kotlin.random.Random
 
 /** I sette livelli del poker. Il settimo è addestrato (vedi `docs/AI_DESIGN.md`). */
@@ -61,8 +62,13 @@ object PokerAgents {
                 (observation.phase == PokerPhase.BETTING || observation.phase == PokerPhase.DRAWING),
         ) { "non è il turno di questo posto" }
         val samples = budget.iterations(SAMPLES[level].coerceAtLeast(1))
+        // Il settimo: la strategia addestrata uno contro uno; in più di due,
+        // il gioco del sesto con più simulazioni.
+        if (level == LEVELS) blueprint.decide(observation, random)?.let { return it }
         return heuristic(observation, minOf(level, 6), random, samples)
     }
+
+    private val blueprint = BlueprintPlayer()
 
     internal fun heuristic(observation: PokerObservation, level: Int, random: Random, samples: Int): PokerAction =
         when (observation.config.variant) {

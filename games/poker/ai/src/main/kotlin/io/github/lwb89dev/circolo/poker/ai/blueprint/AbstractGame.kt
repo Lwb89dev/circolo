@@ -108,7 +108,9 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         children.add(afterCall(spot, toCall))
         // Rilanci: solo se si ha ancora qualcosa e l'altro può rispondere.
         val otherLeft = stack - spot.paid[other]
-        if (left > toCall + 1e-9 && otherLeft > 1e-9 && spot.raises < MAX_RAISES + 1) {
+        // Prima del flop si arriva spesso al quarto rilancio.
+        val raises = if (variant == PokerVariant.TEXAS && spot.street == 0) MAX_RAISES + 1 else MAX_RAISES
+        if (left > toCall + 1e-9 && otherLeft > 1e-9 && spot.raises <= raises) {
             val pot = spot.paid[0] + spot.paid[1] + toCall
             val targets = LinkedHashMap<Double, Int>()
             val most = spot.bets[me] + left
@@ -117,7 +119,7 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
                 val amount = maxOf(to, minimum).coerceAtMost(most)
                 if (amount > current + 1e-9) targets.putIfAbsent(amount, if (amount >= most - 1e-9) Move.ALL_IN else move)
             }
-            if (spot.raises < MAX_RAISES) {
+            if (spot.raises < raises) {
                 offer(Move.HALF, current + pot * 0.5)
                 offer(Move.POT, current + pot)
             }
