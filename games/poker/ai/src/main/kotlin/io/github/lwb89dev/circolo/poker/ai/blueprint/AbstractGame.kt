@@ -46,9 +46,10 @@ class Node(
 )
 
 /**
- * Il gioco a due ridotto all'essenziale: poche taglie di puntata e al massimo
- * due rilanci (più l'all-in) per giro. Le carte stanno nei bucket; qui c'è
- * solo l'albero delle mosse, costruito sempre uguale.
+ * Il gioco a due ridotto all'essenziale: poche taglie di puntata e un tetto ai
+ * rilanci per giro (nel Texas due, tre prima del flop, più l'all-in;
+ * all'italiana quattro). Le carte stanno nei bucket; qui c'è solo l'albero
+ * delle mosse, costruito sempre uguale.
  *
  * @param stack le fiches iniziali in grandi bui (Texas) o inviti (italiano)
  */
@@ -108,8 +109,13 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         children.add(afterCall(spot, toCall))
         // Rilanci: solo se si ha ancora qualcosa e l'altro può rispondere.
         val otherLeft = stack - spot.paid[other]
-        // Prima del flop si arriva spesso al quarto rilancio.
-        val raises = if (variant == PokerVariant.TEXAS && spot.street == 0) MAX_RAISES + 1 else MAX_RAISES
+        // Prima del flop si arriva spesso al quarto rilancio; all'italiana, col
+        // limite del piatto, le mani lasciate fuori dall'albero costavano care.
+        val raises = when {
+            variant == PokerVariant.ITALIAN -> MAX_RAISES + 2
+            spot.street == 0 -> MAX_RAISES + 1
+            else -> MAX_RAISES
+        }
         if (left > toCall + 1e-9 && otherLeft > 1e-9 && spot.raises <= raises) {
             val pot = spot.paid[0] + spot.paid[1] + toCall
             val targets = LinkedHashMap<Double, Int>()

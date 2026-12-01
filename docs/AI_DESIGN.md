@@ -85,6 +85,52 @@ Prima di aprire tutti i livelli tengono le carte alte, che servono a raggiungere
 
 I pesi di Esperto e Maestro dipendono dal numero di giocatori (`Weights.of`). Non c'è ricerca né simulazione: decisioni sotto il millisecondo.
 
+## Poker: sette livelli
+
+Gli stessi sette nomi valgono per il Texas Hold'em e per il poker all'italiana (i due in più sono Gran Maestro ed Estremo). L'agente riceve solo l'osservazione: carte proprie, carte comuni, fiches, puntate e cambi visti da tutti.
+
+| # | Nome | Texas Hold'em | Poker all'italiana |
+|---|---|---|---|
+| 1 | Principiante | quasi a caso | quasi a caso |
+| 2 | Occasionale | guarda solo le proprie carte | guarda solo il proprio punto |
+| 3 | Esperto | forza iniziale, posizione, quote del piatto | cambio e puntate secondo il percentile della mano |
+| 4 | Maestro | probabilità di vittoria simulate contro mani a caso | simula le mani avversarie |
+| 5 | Campione | pesa le 1.326 mani possibili di ciascuno secondo come ha puntato; bluffa e semi-bluffa | tiene conto di quante carte ha cambiato e delle puntate |
+| 6 | Gran Maestro | come il 5, e studia le abitudini dell'avversario (quanto entra, rilancia, lascia) | ricostruisce anche cosa è compatibile con l'apertura e il primo giro |
+| 7 | Estremo | strategia addestrata (sotto) | strategia addestrata (sotto) |
+
+Nel poker all'italiana il livello 6 **non** usa le abitudini studiate: nel benchmark lo facevano giocare peggio.
+
+### Il livello 7
+
+Una strategia calcolata prima, con **Monte Carlo CFR a campionamento esterno** e sconto lineare, che gioca il gioco contro se stesso e riduce passo dopo passo i rimpianti. La tecnica è nota dalla letteratura (Zinkevich e altri 2007; Lanctot e altri 2009; Brown e Sandholm 2019); l'implementazione è del progetto (`tools/poker-trainer`).
+
+Il gioco vero è troppo grande, quindi si addestra su una **versione ridotta**, usata identica in addestramento e in partita (`poker/ai/blueprint`):
+
+- solo **uno contro uno**, con due profondità: 100 e 25 grandi bui (o inviti);
+- puntate: mezzo piatto, piatto, tutto (all'italiana il tutto solo se sta nel piatto); per giro al massimo due rilanci nel Texas (tre prima del flop) e quattro all'italiana, più l'eventuale tutto;
+- mani raggruppate: 169 tipi iniziali; al flop e al turn per probabilità di vittoria e potenziale (45 gruppi), al river 40; all'italiana 53 gruppi prima del cambio e 54 dopo;
+- nel poker all'italiana il cambio decide solo **quante** carte; quali, lo stabilisce una regola fissa.
+
+| Strategia | Insiemi d'informazione | Iterazioni |
+|---|---:|---:|
+| Texas, 100 bb | 998.740 | 596.085.224 |
+| Texas, 25 bb | 248.104 | 211.728.552 |
+| Italiano, 100 inviti | 1.693.728 | 1.520.640.300 |
+| Italiano, 25 inviti | 513.766 | 663.524.370 |
+
+Addestramento su un Ryzen 9 8940HX (28 thread per il Texas, 30 per l'italiano), circa 3 ore in tutto. Le strategie stanno nell'APK (`poker/*.bin`, circa 4 MB). Si rigenerano con:
+
+```bash
+./gradlew :tools:poker-trainer:run --args="--game=texas --stack=100 --minutes=90 --out=$PWD/games/poker/ai/src/main/resources/poker/texas-100.bin"
+```
+
+I thread aggiornano le tabelle senza lucchetti: due addestramenti **non danno file identici**.
+
+**Cosa non è.** Non è una strategia ottima del poker vero: è approssimata sul gioco ridotto, e nessuno ha misurato quanto un avversario che la studia potrebbe sfruttarla. Le puntate dell'avversario di taglia diversa vengono ricondotte alla più vicina; se la mano esce comunque dal gioco ridotto (per esempio con un rilancio oltre il tetto), il 7 ripiega sul gioco del 6, con più simulazioni.
+
+**Con tre o più giocatori** la strategia non si usa: il 7 gioca come il 6, con più simulazioni. Nel Texas torna in uso quando restano in due; nel poker all'italiana solo nelle partite nate a due, perché il mazzo cambia col numero dei giocatori.
+
 ## Budget
 
 Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.

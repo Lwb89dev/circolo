@@ -131,6 +131,68 @@ Cosa è emerso mettendo a punto i pesi (confronti da 2.000–4.000 partite, non 
 - Non scambiare mai a vuoto una carta singola: due avversari che lo fanno chiudono ogni mano in stallo e la partita non finisce.
 - Il Campione non è offerto: non c'è ancora una variante più forte del Maestro.
 
+## Poker
+
+Misure del 2026-12-01. Unità: **bb/100**, grandi bui (o inviti) vinti da A ogni 100 mani. Ogni confronto: 300 sessioni da 100 mani, rigiocate a posti scambiati con le stesse carte, con lo sforzo di calcolo del tavolo; le fiches si ricaricano a ogni mano. L'intervallo al 95% è sulle sessioni: se comprende lo zero, la differenza **non è dimostrata**.
+
+```bash
+./gradlew :tools:ai-benchmark:run --args="--game=texas --games=300 --hands=100 --effort=1.0 --pairs=2:1,3:2,4:3,5:4,6:5,7:6,7:5,7:4,7:1"
+# poker all'italiana: --game=poker-italiano; 25 bui: --stack=25; in quattro: --players=4 --games=100
+# provocatori: --pairs=6:maniaco,7:maniaco,6:punta,7:punta,6:vede,7:vede
+```
+
+Uno contro uno, a 100 bui, ogni livello batte il precedente con l'intervallo tutto sopra lo zero, in entrambi i poker. Il margine del 7 sul 6 è netto nel Texas (+30,6), più piccolo all'italiana (+10,8).
+
+### Uno contro uno, 100 bui
+
+| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+|---|---:|---|---:|---|
+| 2 contro 1 | +161,1 | +152,5 … +169,8 | +142,0 | +139,0 … +145,0 |
+| 3 contro 2 | +95,7 | +85,3 … +106,2 | +46,8 | +42,5 … +51,1 |
+| 4 contro 3 | +52,3 | +47,3 … +57,2 | +12,8 | +1,2 … +24,4 |
+| 5 contro 4 | +66,9 | +61,1 … +72,7 | +86,4 | +79,3 … +93,6 |
+| 6 contro 5 | +26,8 | +21,9 … +31,7 | +13,1 | +9,5 … +16,8 |
+| 7 contro 6 | +30,6 | +22,4 … +38,7 | +10,8 | +4,8 … +16,9 |
+| 7 contro 5 | +17,8 | +11,5 … +24,1 | +9,5 | +3,4 … +15,6 |
+| 7 contro 4 | +44,7 | +36,2 … +53,1 | +27,9 | +18,7 … +37,0 |
+| 7 contro 1 | +184,9 | +173,3 … +196,5 | +168,9 | +163,4 … +174,3 |
+
+### Uno contro uno, 25 bui
+
+| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+|---|---:|---|---:|---|
+| 7 contro 6 | +8,3 | +4,3 … +12,2 | +19,8 | +16,4 … +23,2 |
+| 7 contro 5 | +6,4 | +3,2 … +9,7 | +18,0 | +14,4 … +21,6 |
+| 7 contro 4 | +13,8 | +9,9 … +17,8 | +26,2 | +21,9 … +30,4 |
+| 7 contro 1 | +121,5 | +114,8 … +128,1 | +168,1 | +163,6 … +172,7 |
+
+### In quattro (A in un posto, B negli altri tre)
+
+| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+|---|---:|---|---:|---|
+| 2 contro 1 | +1021,6 | +970,7 … +1072,5 | +612,2 | +592,9 … +631,6 |
+| 4 contro 2 | +266,4 | +242,7 … +290,2 | +291,8 | +270,5 … +313,1 |
+| 6 contro 4 | +98,1 | +85,8 … +110,4 | +122,3 | +109,0 … +135,6 |
+| 7 contro 6 | +1,8 | −6,1 … +9,6 | −7,8 | −15,9 … +0,2 |
+
+In quattro il 7 **non è più forte del 6**: la strategia addestrata è solo per l'uno contro uno.
+
+### Contro stili estremi
+
+Tre «provocatori» prevedibili: **maniaco** (rilancia il piatto sei volte su dieci, non lascia mai), **punta** (attacca quando può parlare per primo, lascia ai contrattacchi senza una coppia), **vede** (non rilancia e non lascia mai).
+
+| Avversario | Texas: 6 | Texas: 7 | Italiano: 6 | Italiano: 7 |
+|---|---:|---:|---:|---:|
+| maniaco | +599,4 | +252,3 | +1042,0 | +141,9 |
+| punta | +37,3 | +119,5 | +99,7 | +63,6 |
+| vede | +479,8 | +162,8 | +791,5 | +196,7 |
+
+Qui nessuno dei due perde (tutti gli intervalli sono sopra lo zero). Contro chi non lascia mai, **il 6 guadagna molto più del 7**; contro «punta» succede lo stesso all'italiana, mentre nel Texas è il 7 a guadagnare di più. Il 7 segue una strategia fissa, che non cambia in base a chi ha davanti: è pensata per non farsi sfruttare più che per spremere. Quanto la sfrutterebbe un avversario che la studia **non è stato misurato**.
+
+### Un difetto trovato con il benchmark
+
+La prima versione del 7 all'italiana risultava pari al 6 (+0,7 bb/100, intervallo −7,4 … +8,7). Scomponendo le mani si è visto che nel 2,9% la situazione usciva dall'albero ridotto (quasi sempre un terzo rilancio nel primo giro) e che lì, ripiegando sul gioco del 6, perdeva in media 6 inviti per mano. L'albero all'italiana ora ammette quattro rilanci ed è stato riaddestrato: nella stessa diagnosi (40.000 mani contro il 6) il ripiego non scatta più, e il vantaggio è quello in tabella. Il rovescio: contro il «maniaco» il 7 all'italiana ora guadagna meno di prima (+141,9 invece di +293,7), perché quei rilanci non passano più al gioco del 6.
+
 ## Cosa questi numeri non dicono
 
 - **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.

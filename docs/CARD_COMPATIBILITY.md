@@ -4,27 +4,27 @@ La matrice è calcolata da `core/cards/…/Compatibility.kt` a partire dalla com
 
 **Sì** = composizione nativa · **Adatt.** = si tolgono o aggiungono carte (va segnalato) · **?** = composizione non verificata · **—** = impossibile.
 
-| Mazzo | Semi | Carte | Scopa | Briscola | Tressette | Sette e mezzo | Scala 40 | Burraco | Immagini |
-|---|---|---|---|---|---|---|---|---|---|
-| Piemontesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | no |
-| Milanesi | francesi | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Genovesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | no |
-| Toscane | francesi | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Salisburghesi | tedeschi | 36 o 40 | ? | ? | ? | ? | — | — | no |
-| Bergamasche | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Bresciane | italiani | 52 | Adatt. | Adatt. | Adatt. | Adatt. | — | — | **sì** |
-| Trentine | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | no |
-| Trevisane | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | no |
-| Triestine | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Primiera bolognese | italiani | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Piacentine | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
-| Romagnole | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
-| **Napoletane** | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | **sì** |
-| Siciliane | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Sarde | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | no |
-| Francesi | francesi | 52 + 2 jolly | Adatt. | Adatt. | Adatt. | Adatt. | Sì (doppio) | Sì (doppio) | **sì** |
+| Mazzo | Semi | Carte | Scopa | Briscola | Tressette | Sette e mezzo | Scala 40 | Burraco | Texas e poker it. | Immagini |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Piemontesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | — | no |
+| Milanesi | francesi | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Genovesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | — | no |
+| Toscane | francesi | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Salisburghesi | tedeschi | 36 o 40 | ? | ? | ? | ? | — | — | — | no |
+| Bergamasche | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Bresciane | italiani | 52 | Adatt. | Adatt. | Adatt. | Adatt. | — | — | — | **sì** |
+| Trentine | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | — | no |
+| Trevisane | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | — | no |
+| Triestine | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Primiera bolognese | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Piacentine | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
+| Romagnole | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
+| **Napoletane** | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
+| Siciliane | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Sarde | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
+| Francesi | francesi | 52 + 2 jolly | Adatt. | Adatt. | Adatt. | Adatt. | Sì (doppio) | Sì (doppio) | Sì | **sì** |
 
-Tutti e sei i giochi sono implementati. Un mazzo si può usare al tavolo quando è compatibile **e** ha le immagini: oggi Napoletane, Piacentine, Romagnole, Bresciane e Francesi. Scala Quaranta e Burraco usano le Francesi.
+Tutti gli otto giochi sono implementati. Un mazzo si può usare al tavolo quando è compatibile **e** ha le immagini: oggi Napoletane, Piacentine, Romagnole, Bresciane e Francesi. Scala Quaranta, Burraco, Texas Hold'em e poker all'italiana usano le Francesi (il poker all'italiana ne toglie le carte basse secondo il numero dei giocatori).
 
 ## Punti aperti
 

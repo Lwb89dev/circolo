@@ -1,8 +1,8 @@
 # Circolo 40
 
-Giochi di carte della tradizione italiana per Android: nativi, offline, senza account, senza pubblicità e senza denaro in gioco. Nome provvisorio.
+Giochi di carte della tradizione italiana per Android: nativi, offline, senza account, senza pubblicità e senza denaro in gioco (nel poker si punta solo con fiches finte). Nome provvisorio.
 
-*A native, offline-first Android app for traditional Italian card games: Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco, against the computer. Nostr multiplayer is planned. Site: <https://lwb89dev.github.io/circolo/>.*
+*A native, offline-first Android app for traditional Italian card games: Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em (play chips only), against the computer. Nostr multiplayer is planned. Site: <https://lwb89dev.github.io/circolo/>.*
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Schermata iniziale">
@@ -17,8 +17,8 @@ In sviluppo. **Non è una versione da distribuire.** Il quadro completo, compres
 
 | | |
 |---|---|
-| Giocabili | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco |
-| Avversari | da 3 a 5 livelli secondo il gioco; non vedono le tue carte |
+| Giocabili | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, poker all'italiana, Texas Hold'em |
+| Avversari | da 3 a 7 livelli secondo il gioco; non vedono le tue carte |
 | Mazzi con immagini | Napoletane, Piacentine, Romagnole, Bresciane, Francesi — in attesa di approvazione |
 | Multiplayer, tutorial dei giochi diversi dalla Scopa | non ancora |
 
@@ -30,7 +30,7 @@ In sviluppo. **Non è una versione da distribuire.** Il quadro completo, compres
 - Partita a carte scoperte, consigli, statistiche locali, esportazione dei dati; partita guidata per la Scopa.
 - Collezione dei 16 mazzi regionali più il francese, con schede basate su fonti.
 - Italiano e inglese.
-- Nessun permesso Internet; nessun denaro né puntate.
+- Nessun permesso Internet; nessun denaro, acquisto o premio. Le fiches del poker sono finte e non si comprano.
 
 ## Compilare
 

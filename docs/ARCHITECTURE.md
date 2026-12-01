@@ -11,11 +11,12 @@ core/design     (And.)   tema, font, tavoli, carta, immagini dei mazzi (asset), 
 core/audio      (And.)   suoni e vibrazione (SoundPool, riscontro tattile della vista)
 core/persistence(And.)   Room, DataStore, esportazione
 core/table      (And.)   tavolo comune: ViewModel di partita, cornice, mano, impostazioni
-games/<gioco>/engine (JVM) regole: scopa, briscola, tressette, setteemezzo, scala40, burraco
+games/<gioco>/engine (JVM) regole: scopa, briscola, tressette, setteemezzo, scala40, burraco, poker
 games/<gioco>/ai     (JVM) avversari
 games/<gioco>/ui     (And.) tavolo, impostazioni di partita, regole (la Scopa anche il tutorial)
 features/{home,onboarding,collection,statistics,settings}
 tools/ai-benchmark (JVM) simulazioni senza interfaccia
+tools/poker-trainer (JVM) addestra le strategie del livello 7 del poker (solo in sviluppo)
 tools/card-generator     Node: asset delle carte (solo in sviluppo)
 decks/                   manifest e immagini: unica fonte, copiata negli asset
 build-logic/             convention plugin Gradle

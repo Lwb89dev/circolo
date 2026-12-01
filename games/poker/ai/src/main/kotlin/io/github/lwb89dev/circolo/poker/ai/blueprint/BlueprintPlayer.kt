@@ -124,7 +124,8 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
                 Move.CALL -> true
                 else -> canRaise
             }
-        } ?: return null
+            // Se la strategia voleva solo mosse vietate (il requisito salito), si vede o si passa.
+        } ?: Move.CALL
         return when (move) {
             Move.FOLD -> table.fold()
             Move.CALL -> table.call()
@@ -140,12 +141,14 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
         random: Random,
         allowed: (Int) -> Boolean,
     ): Int? {
-        // Le mosse rarissime sono rumore dell'addestramento: si tagliano.
+        // Le mosse rarissime sono rumore dell'addestramento: si tagliano, in
+        // proporzione a quelle che qui si possono fare.
+        val mass = moves.indices.sumOf { if (allowed(moves[it])) probabilities[it].toDouble() else 0.0 }.toFloat()
+        if (mass <= 0f) return null
         val weights = FloatArray(moves.size) {
-            if (allowed(moves[it]) && probabilities[it] >= 0.03f) probabilities[it] else 0f
+            if (allowed(moves[it]) && probabilities[it] >= 0.03f * mass) probabilities[it] else 0f
         }
         val total = weights.sum()
-        if (total <= 0f) return null
         var target = random.nextFloat() * total
         for (i in moves.indices) {
             target -= weights[i]

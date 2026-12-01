@@ -16,7 +16,7 @@ Il codice originale del progetto è sotto licenza MIT (vedi `LICENSE`). I materi
 | Immagini delle carte bresciane di **ZZandro**, da Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:02-Denari.svg> e file collegati), convertite in WebP | **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/deed.it>) |
 | Immagini delle carte francesi di Dmitry Fomin e Loren Osborn, da Wikimedia Commons | CC0 1.0 |
 
-| Suoni delle carte: «Casino Audio» di Kenney (<https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips>), tagliati e ricodificati con `tools/audio/make_sounds.py`; gli altri suoni sono sintetizzati dallo stesso script | CC0 1.0 |
+| Suoni delle carte e delle fiches: «Casino Audio» di Kenney (<https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips>), tagliati e ricodificati con `tools/audio/make_sounds.py`; gli altri suoni sono sintetizzati dallo stesso script | CC0 1.0 |
 
 Nessun componente di Google Play Services, Firebase, pubblicità o telemetria.
 

@@ -1,0 +1,8 @@
+poker-italiano, 4 giocatori, 100 sessioni da 100 mani per confronto, rigiocate da ogni posto; sforzo 1.0, 100 bb ricaricati a ogni mano.
+
+| A | B | bb/100 di A | IC 95% | ms medi A | Violazioni |
+|---|---|---:|---|---:|---:|
+| 2 | 1 | +612,2 | +592,9 … +631,6 | 0,08 | 0 |
+| 4 | 2 | +291,8 | +270,5 … +313,1 | 0,61 | 0 |
+| 6 | 4 | +122,3 | +109,0 … +135,6 | 3,66 | 0 |
+| 7 | 6 | -7,8 | -15,9 … +0,2 | 4,96 | 0 |

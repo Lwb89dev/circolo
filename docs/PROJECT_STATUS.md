@@ -1,6 +1,6 @@
 # Stato del progetto
 
-Aggiornato al 2026-11-30. Versione 0.1.0, non pubblicata.
+Aggiornato al 2026-12-01. Versione 0.1.0, non pubblicata.
 
 Legenda: ✅ fatto e verificato · ◐ parziale · ✗ non iniziato.
 
@@ -14,6 +14,8 @@ Legenda: ✅ fatto e verificato · ◐ parziale · ✗ non iniziato.
 | Sette e Mezzo (2–6, senza puntate) | ✅ | ◐ 5 livelli; il Campione non si distingue dal Maestro | ✅ | ✗ (regole scritte) |
 | Scala Quaranta (2–4) | ✅ | ◐ 3 livelli | ✅ | ✗ (regole scritte) |
 | Burraco (2 o 4 a coppie) | ✅ | ◐ 4 livelli | ✅ | ✗ (regole scritte) |
+| Poker all'italiana (2–6, fiches finte) | ✅ | ◐ 7 livelli; il 7 è addestrato solo uno contro uno | ✅ | ✗ (regole scritte) |
+| Texas Hold'em no-limit (2–6, fiches finte) | ✅ | ◐ 7 livelli; il 7 è addestrato solo uno contro uno | ✅ | ✗ (regole scritte) |
 
 Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradini sono piccoli (intorno al 52–55%): è scritto lì.
 
@@ -21,7 +23,7 @@ Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradi
 
 | Funzione | Stato | Note |
 |---|---|---|
-| Motore universale, replay, invarianti | ✅ | provato con sei giochi |
+| Motore universale, replay, invarianti | ✅ | provato con otto giochi |
 | Salvataggio e ripristino | ✅ | una partita in sospeso per gioco |
 | Statistiche | ✅ | per ogni gioco, solo contro il computer |
 | Esportazione/importazione JSON | ✅ | provata nei test, non a mano sul dispositivo |
@@ -36,9 +38,9 @@ Le misure dei livelli sono in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Alcuni gradi
 | Orizzontale e tablet | ◐ | disposizioni orizzontali presenti; dei giochi nuovi non verificate a schermo |
 | Conteggio di fine mano | ✅ | i punti si contano uno a uno, un tocco mostra tutto |
 | Home | ✅ | giochi e ventagli si aprono all'ingresso, testata con parallasse |
-| Animazioni | ✅ | distribuzione, lancio con giro, pesca, presa verso chi vince, scarti e giochi; feste per scopa, burraco, sette e mezzo, napoletana e chiusura; passaggi tra schermate. Rispettano «riduci animazioni». Fluidità **non misurata su telefono** |
+| Animazioni | ✅ | distribuzione, lancio con giro, pesca, presa verso chi vince, scarti e giochi; feste per scopa, burraco, sette e mezzo, napoletana, chiusura e punti forti del poker; fiches che volano verso il piatto; passaggi tra schermate. Rispettano «riduci animazioni». Fluidità **non misurata su telefono** |
 | Mano: ordinamento, riordino, trascinamento | ✅ in Scala Quaranta e Burraco | ordine per seme o valore, trascinamento o frecce |
-| Suoni e vibrazione | ✅ | carte che partono e si posano, prese, mazzo, festa, mossa rifiutata; vibrazione solo per le proprie azioni; disattivabili. **Non ascoltati su un telefono** |
+| Suoni e vibrazione | ✅ | carte che partono e si posano, prese, mazzo, fiches, festa, mossa rifiutata; vibrazione solo per le proprie azioni; disattivabili. **Non ascoltati su un telefono** |
 | Multiplayer Nostr | ✗ | vedi PROTOCOL.md |
 | Distribuzione (firma, riproducibilità, SBOM, Zapstore) | ✗ | |
 
