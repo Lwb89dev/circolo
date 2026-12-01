@@ -91,6 +91,7 @@ import io.github.lwb89dev.circolo.scopa.ui.ScopaTutorialScreen
 import io.github.lwb89dev.circolo.scopa.ui.TableOptions
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.NAMED_LEVELS
 import io.github.lwb89dev.circolo.table.difficultyName
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -539,7 +540,7 @@ private fun resumeInfo(match: MatchEntity): ResumeInfo? {
         val detail = if (saved.openCards) {
             stringResource(R.string.resume_open_cards)
         } else {
-            entry.resumeDetail(saved, match.difficulty.coerceIn(1, 5))
+            entry.resumeDetail(saved, match.difficulty.coerceIn(1, NAMED_LEVELS))
         }
         return ResumeInfo(stringResource(entry.title), detail)
     }

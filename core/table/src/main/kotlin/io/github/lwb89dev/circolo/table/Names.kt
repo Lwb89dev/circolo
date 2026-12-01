@@ -3,6 +3,9 @@ package io.github.lwb89dev.circolo.table
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
+/** Quanti livelli hanno un nome; ogni gioco ne usa i primi. */
+const val NAMED_LEVELS = 7
+
 @Composable
 fun difficultyName(level: Int): String = stringResource(
     listOf(

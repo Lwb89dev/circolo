@@ -18,6 +18,7 @@ import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -150,6 +151,20 @@ class AppSmokeTest {
 
     @Test
     fun `il poker all'italiana si apre e si parla`() = openAndPlayPoker("poker-italiano")
+
+    @Test
+    fun `la partita in sospeso dice il livello scelto, anche il settimo`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-texas").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithText("Estremo").performScrollTo().performClick()
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("poker-table")
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithText("Esci (la partita resta salvata)").performClick()
+        waitFor("home-resume")
+        compose.onNodeWithText("Estremo · 4 giocatori").assertExists()
+    }
 
     private fun openAndPlayPoker(game: String) {
         enterHome()
