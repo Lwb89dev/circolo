@@ -60,3 +60,4 @@ include(":features:settings")
 
 include(":tools:ai-benchmark")
 include(":tools:poker-trainer")
+include(":tools:relay-probe")

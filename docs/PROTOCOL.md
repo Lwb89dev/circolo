@@ -8,7 +8,7 @@
 | Write the proposal: messages, sessions, recovery, test vectors | done, draft 1 |
 | Threat model | done for draft 1, in [THREAT_MODEL.md](THREAT_MODEL.md) |
 | A local relay for testing before public ones | done: in memory (`InMemoryRelay`) |
-| Check which public relays pass on the encrypted ephemeral events | **not done**: it needs publishing on them |
+| Check which public relays pass on the encrypted ephemeral events | done (2026-12-01): four chosen as defaults, see [the measurements](benchmarks/relays-2026-12-01.txt) |
 | Screens: create a table, invite, join, play | not done |
 | Deck commitment | not done |
 

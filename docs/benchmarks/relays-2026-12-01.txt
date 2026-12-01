@@ -1,0 +1,623 @@
+Relays tried for the card tables, 2026-12-01
+============================================
+
+Method. `tools/relay-probe` (the app's own `core/nostr` and `core/multiplayer`), from one home connection in Italy,
+within about an hour of one day. Throwaway keys, the table's ephemeral kind 24041, encrypted filler or real games.
+These are observations of that hour, not a guarantee: relays change their rules without notice.
+
+    ./gradlew :tools:relay-probe:run --args="load wss://example.org"
+
+Chosen defaults (`DEFAULT_RELAYS`)
+
+                          delivered   p50 one way   refusals in games   kept for later   wrong clock
+    relay.snort.social     486/486      ~55 ms            none                no          accepted
+    purplerelay.com        486/486     ~145 ms            none                yes         old refused
+    relay.ditto.pub        486/486     ~178 ms            none                no          accepted
+    nostr.sathoarder.com   486/486 (1)  ~130 ms           none                yes         old refused
+
+    (1) load rounds 2 and 3 plus the batch-2 round: three rounds, 162 events each.
+
+All four together: seven-seat Texas, 60 moves, each seen by everybody in 166 ms (p50), 207 ms at worst, no refusal,
+no repetition; Briscola by 2 and by 4, 116 to 182 ms at the 95th percentile (one move of 878 ms).
+
+Left out
+
+    nos.lol, nostr.mom      fastest (~45 ms) and complete in all three rounds, but after those and a few games from
+                            one address they refused even single messages ("rate-limited: slow down matey") ten
+                            minutes later. A player would carry that penalty to other apps.
+    relay.damus.io          503 at first, then banned the address after six events, then no connection
+    relay.primal.net        takes the connection and silently drops the table's kind: no answer, nothing delivered
+    relay.nostr.net         60 events a minute for a key, 120 for an address
+    relay.nostrcheck.me     "rate-limited: too many messages" in the bursts
+    offchain.pub, nostr.bitcoiner.social      only keys in their web of trust
+    nostr.data.haus         one message lost, delays up to 6 s, one failed subscription
+    temp.iris.to            passed everything; left out for its name
+    nostr.liberty.fans, nostr-01.yakihonne.com    passed everything, ~300-450 ms
+    bucket.coracle.social   dropped the connection under load
+    yabu.me                 blocked the key under load
+    nos.social, coinos, wirednet, minibits, fountain, nostrplebs, einundzwanzig, freeplace    refuse the kind or the key
+    nostr.wine, theforest, nostr21, nostr.land                 paid
+    others in the list      did not connect
+
+Wrong clocks. The strfry relays tried (nos.lol, nostr.mom, purplerelay.com, nostr.sathoarder.com) refuse an event
+dated 120 s or more in the past. relay.snort.social and relay.ditto.pub accept 900 s either way.
+
+Two mistakes of the probe, found and fixed during the day, are not in what follows: connections without a
+subscription, which relay.snort.social closes after 11 s (the app never opens one), and a four-player test game that
+moved the wrong seat.
+
+
+--- What the relays declare (NIP-11) ---
+
+# info, 2026-12-01T11:59:22.346965736Z
+wss://relay.damus.io                 strfry.git 1.1.0-158-gb705403ddf49  max_message_length=1000000
+wss://nos.lol                        strfry.git 1.1.3-3-g337829d  max_message_length=131072
+wss://relay.primal.net               strfry.git 1.1.3  max_message_length=1000000
+wss://nostr.oxtr.dev                 HTTP 502
+wss://purplerelay.com                strfry.git 1.1.3  max_message_length=131072
+wss://nostr.mom                      strfry.git 1.1.3-6-g2eb44e2  max_message_length=131072
+wss://offchain.pub                   strfry.git 1.1.3  max_message_length=131072
+wss://relay.snort.social             memlay 0.2.0  max_message_length=524288
+wss://relay.nostr.net                strfry.git 1.1.2-148-g4cd3cf6  max_message_length=262144
+wss://nostr-pub.wellorder.net        HTTP 503
+wss://relay.nostr.band               InterruptedIOException
+wss://relay.mostr.pub                ditto-relay 2.5.2  max_message_length=4000000 auth_required=false payment_required=false min_pow_difficulty=0
+wss://nostr.bitcoiner.social         strfry.git 1.1.3  max_message_length=131072
+wss://relay.nos.social               strfry.git 1.0.3  max_message_length=262144
+wss://relay.0xchat.com               UnknownHostException
+wss://relay.ditto.pub                ditto-relay 2.5.2  max_message_length=4000000 auth_required=false payment_required=false min_pow_difficulty=0
+wss://nostr.data.haus                strfry.git 1.1.3  max_message_length=131072
+wss://relay.coinos.io                strfry.git 1.1.0-beta5  max_message_length=2097152
+wss://yabu.me                        strfry.git 1.0.4  max_message_length=1310720
+wss://nostr.einundzwanzig.space      nostr-rs-relay 0.10.0  payment_required=false restricted_writes=true
+wss://theforest.nostr1.com           strfry.git strfry v315-3cff8c9  max_message_length=262200 max_content_length=262140 auth_required=false payment_required=true min_pow_difficulty=0
+wss://nostr21.com                    strfry.git strfry v315-3cff8c9  max_message_length=262200 max_content_length=262140 auth_required=false payment_required=true min_pow_difficulty=0
+wss://relay.fountain.fm              ?   
+wss://relay.noswhere.com             InterruptedIOException
+wss://nostr.wine                     nostr.wine 0.3.3  max_message_length=524288 auth_required=false payment_required=true restricted_writes=true min_pow_difficulty=0
+wss://nostr.land                     InterruptedIOException
+
+
+--- Load, round 1 (this round did not yet stop at the first refusal) ---
+
+# load, 2026-12-01T11:59:39.542215628Z
+== wss://relay.damus.io
+FAILED: does not connect
+
+== wss://nos.lol
+open and subscribe: 607 ms
+steady    sent  20  ok  20  delivered  20  p50    43 ms  p95    49 ms  max    50 ms
+large     sent   1  ok   1  delivered   1  p50    87 ms  p95    87 ms  max    87 ms
+huge      sent   1  ok   1  delivered   1  p50   143 ms  p95   143 ms  max   143 ms
+bursts    sent  60  ok  60  delivered  60  p50    56 ms  p95    94 ms  max   115 ms
+sustained sent  80  ok  80  delivered  80  p50    43 ms  p95    65 ms  max   198 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.primal.net
+open and subscribe: 587 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+kept by the relay: 0 of the events above
+
+== wss://nostr.oxtr.dev
+FAILED: does not connect
+
+== wss://purplerelay.com
+open and subscribe: 413 ms
+steady    sent  20  ok  20  delivered  20  p50   140 ms  p95   187 ms  max   211 ms
+large     sent   1  ok   1  delivered   1  p50   156 ms  p95   156 ms  max   156 ms
+huge      sent   1  ok   1  delivered   1  p50   133 ms  p95   133 ms  max   133 ms
+bursts    sent  60  ok  60  delivered  60  p50   144 ms  p95   186 ms  max   190 ms
+sustained sent  80  ok  80  delivered  80  p50   141 ms  p95   164 ms  max   165 ms
+kept by the relay: 162 of the events above
+
+== wss://nostr.mom
+open and subscribe: 453 ms
+steady    sent  20  ok  20  delivered  20  p50    39 ms  p95    42 ms  max    42 ms
+large     sent   1  ok   1  delivered   1  p50    81 ms  p95    81 ms  max    81 ms
+huge      sent   1  ok   1  delivered   1  p50   125 ms  p95   125 ms  max   125 ms
+bursts    sent  60  ok  60  delivered  60  p50    45 ms  p95    77 ms  max    80 ms
+sustained sent  80  ok  80  delivered  80  p50    41 ms  p95    43 ms  max    46 ms
+kept by the relay: 162 of the events above
+
+== wss://offchain.pub
+open and subscribe: 1360 ms
+steady    sent  20  ok  15  delivered  15  p50   250 ms  p95   299 ms  max   362 ms  refused: Policy violated and pubkey is not in our web of trust.
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+kept by the relay: 15 of the events above
+
+== wss://relay.snort.social
+open and subscribe: 528 ms
+steady    sent  20  ok  20  delivered  20  p50    58 ms  p95    87 ms  max    87 ms
+large     sent   1  ok   1  delivered   1  p50   133 ms  p95   133 ms  max   133 ms
+huge      sent   1  ok   1  delivered   1  p50   236 ms  p95   236 ms  max   236 ms
+bursts    sent  60  ok  60  delivered  60  p50    87 ms  p95   121 ms  max   159 ms
+sustained sent  80  ok  80  delivered  80  p50    69 ms  p95   123 ms  max   129 ms
+kept by the relay: 0 of the events above
+
+== wss://relay.nostr.net
+open and subscribe: 553 ms
+steady    sent  20  ok  20  delivered  20  p50   150 ms  p95   185 ms  max   209 ms
+large     sent   1  ok   1  delivered   1  p50   508 ms  p95   508 ms  max   508 ms
+huge      sent   1  ok   1  delivered   1  p50   215 ms  p95   215 ms  max   215 ms
+bursts    sent  60  ok  38  delivered  38  p50   145 ms  p95   212 ms  max   248 ms  refused: rate-limited: too many events from this key (60/60s)
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: rate-limited: too many events from this key (60/60s) | rate-limited: too many events from your IP (120/60s)
+kept by the relay: 60 of the events above
+
+== wss://nostr-pub.wellorder.net
+FAILED: does not connect
+
+== wss://relay.nostr.band
+FAILED: does not connect
+
+== wss://relay.mostr.pub
+FAILED: does not connect
+
+== wss://nostr.bitcoiner.social
+open and subscribe: 1724 ms
+steady    sent  20  ok  15  delivered  15  p50   296 ms  p95   344 ms  max   436 ms  refused: Policy violated and pubkey is not in our web of trust.
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: Policy violated and pubkey is not in our web of trust.
+kept by the relay: 15 of the events above
+
+== wss://relay.nos.social
+open and subscribe: 1098 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: kind not allowed
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: kind not allowed
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: kind not allowed
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: kind not allowed
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: kind not allowed
+kept by the relay: 0 of the events above
+
+== wss://relay.0xchat.com
+FAILED: does not connect
+
+== wss://relay.ditto.pub
+open and subscribe: 1338 ms
+steady    sent  20  ok  20  delivered  20  p50   178 ms  p95   185 ms  max   189 ms
+large     sent   1  ok   1  delivered   1  p50   199 ms  p95   199 ms  max   199 ms
+huge      sent   1  ok   1  delivered   1  p50   251 ms  p95   251 ms  max   251 ms
+bursts    sent  60  ok  60  delivered  60  p50   186 ms  p95   197 ms  max   200 ms
+sustained sent  80  ok  80  delivered  80  p50   180 ms  p95   213 ms  max   253 ms
+kept by the relay: 0 of the events above
+
+== wss://nostr.data.haus
+open and subscribe: 693 ms
+steady    sent  20  ok  20  delivered  20  p50   162 ms  p95   273 ms  max   461 ms
+large     sent   1  ok   1  delivered   1  p50   205 ms  p95   205 ms  max   205 ms
+huge      sent   1  ok   1  delivered   1  p50   452 ms  p95   452 ms  max   452 ms
+bursts    sent  60  ok  60  delivered  60  p50   205 ms  p95  1687 ms  max  1695 ms
+sustained sent  80  ok  80  delivered  80  p50   158 ms  p95   993 ms  max  1462 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.coinos.io
+open and subscribe: 1457 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: temp-banned <address> | blocked: kind 24041 not allowed
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: temp-banned <address>
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: temp-banned <address>
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: temp-banned <address>
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: temp-banned <address>
+kept by the relay: 0 of the events above
+
+== wss://yabu.me
+open and subscribe: 2341 ms
+steady    sent  20  ok  20  delivered  20  p50   347 ms  p95   402 ms  max   545 ms
+large     sent   1  ok   1  delivered   1  p50   595 ms  p95   595 ms  max   595 ms
+huge      sent   1  ok   1  delivered   1  p50   859 ms  p95   859 ms  max   859 ms
+bursts    sent  60  ok  60  delivered  60  p50   387 ms  p95   539 ms  max   600 ms
+sustained sent  80  ok  18  delivered  18  p50   402 ms  p95   474 ms  max   504 ms  refused: blocked: pubkey <key>
+kept by the relay: 100 of the events above
+
+== wss://nostr.einundzwanzig.space
+open and subscribe: 437 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: NIP-05 verification needed to publish events
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: NIP-05 verification needed to publish events
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: NIP-05 verification needed to publish events
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: NIP-05 verification needed to publish events
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: NIP-05 verification needed to publish events
+kept by the relay: 0 of the events above
+
+== wss://theforest.nostr1.com
+open and subscribe: 1383 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: 
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: 
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: 
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: 
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: 
+kept by the relay: 0 of the events above
+
+== wss://nostr21.com
+FAILED: does not connect
+
+== wss://relay.fountain.fm
+FAILED: no end of stored events CLOSED kinds not supported
+
+== wss://relay.noswhere.com
+FAILED: does not connect
+
+== wss://nostr.wine
+open and subscribe: 756 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: restricted: sign up at https://nostr.wine to write events to this relay
+large     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: restricted: sign up at https://nostr.wine to write events to this relay
+huge      sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: restricted: sign up at https://nostr.wine to write events to this relay
+bursts    sent  60  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: restricted: sign up at https://nostr.wine to write events to this relay
+sustained sent  80  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: restricted: sign up at https://nostr.wine to write events to this relay
+kept by the relay: 0 of the events above
+
+== wss://nostr.land
+FAILED: does not connect
+
+
+--- Load, more candidates ---
+
+# load, 2026-12-01T12:04:32.412704429Z
+== wss://nostrue.com
+FAILED: does not connect
+
+== wss://relay.nostrcheck.me
+open and subscribe: 2119 ms
+steady    sent  20  ok  20  delivered  20  p50    36 ms  p95    71 ms  max    77 ms
+large     sent   1  ok   1  delivered   1  p50    49 ms  p95    49 ms  max    49 ms
+huge      sent   1  ok   1  delivered   1  p50    69 ms  p95    69 ms  max    69 ms
+bursts    sent  60  ok  28  delivered  28  p50    57 ms  p95    81 ms  max   110 ms
+sustained sent  80  ok  32  delivered  32  p50    34 ms  p95    63 ms  max    71 ms
+kept by the relay: 0 of the events above
+said: rate-limited: too many messages
+
+== wss://nostr.vulpem.com
+FAILED: does not connect
+
+== wss://relay.siamstr.com
+FAILED: does not connect
+
+== wss://nostr.sathoarder.com
+open and subscribe: 1239 ms
+steady    sent  20  ok  20  delivered  20  p50   100 ms  p95   165 ms  max   208 ms
+large     sent   1  ok   1  delivered   1  p50   163 ms  p95   163 ms  max   163 ms
+huge      sent   1  ok   1  delivered   1  p50   220 ms  p95   220 ms  max   220 ms
+bursts    sent  60  ok  60  delivered  60  p50   134 ms  p95   227 ms  max   291 ms
+sustained sent  80  ok  80  delivered  80  p50   125 ms  p95   161 ms  max   285 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.minibits.cash
+open and subscribe: 426 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: the event doesn't match the allowed filters
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+
+== wss://relay.nsec.app
+FAILED: does not connect
+
+== wss://nostr-01.yakihonne.com
+open and subscribe: 2371 ms
+steady    sent  20  ok  20  delivered  20  p50   397 ms  p95   446 ms  max   454 ms
+large     sent   1  ok   1  delivered   1  p50   680 ms  p95   680 ms  max   680 ms
+huge      sent   1  ok   1  delivered   1  p50   867 ms  p95   867 ms  max   867 ms
+bursts    sent  60  ok  60  delivered  60  p50   376 ms  p95   574 ms  max   630 ms
+sustained sent  80  ok  80  delivered  80  p50   450 ms  p95   499 ms  max   514 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.lumina.rocks
+FAILED: does not connect
+
+== wss://nostr.satstralia.com
+FAILED: does not connect
+
+== wss://relay.westernbtc.com
+FAILED: does not connect
+
+== wss://temp.iris.to
+open and subscribe: 761 ms
+steady    sent  20  ok  20  delivered  20  p50   168 ms  p95   183 ms  max   194 ms
+large     sent   1  ok   1  delivered   1  p50   185 ms  p95   185 ms  max   185 ms
+huge      sent   1  ok   1  delivered   1  p50   176 ms  p95   176 ms  max   176 ms
+bursts    sent  60  ok  60  delivered  60  p50   169 ms  p95   215 ms  max   231 ms
+sustained sent  80  ok  80  delivered  80  p50   168 ms  p95   179 ms  max   204 ms
+kept by the relay: 162 of the events above
+
+== wss://strfry.iris.to
+FAILED: does not connect
+
+== wss://relay.freeplace.nl
+open and subscribe: 1542 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: pubkey <key>
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+
+== wss://relay.nostrplebs.com
+open and subscribe: 637 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: you do not have a Nostr Plebs NIP-05.
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+
+== wss://nostr.liberty.fans
+open and subscribe: 1655 ms
+steady    sent  20  ok  20  delivered  20  p50   253 ms  p95   302 ms  max   400 ms
+large     sent   1  ok   1  delivered   1  p50   394 ms  p95   394 ms  max   394 ms
+huge      sent   1  ok   1  delivered   1  p50   567 ms  p95   567 ms  max   567 ms
+bursts    sent  60  ok  60  delivered  60  p50   285 ms  p95   413 ms  max   493 ms
+sustained sent  80  ok  80  delivered  80  p50   371 ms  p95   529 ms  max   728 ms
+kept by the relay: 162 of the events above
+
+== wss://bucket.coracle.social
+open and subscribe: 2150 ms
+steady    sent  20  ok  20  delivered  20  p50   203 ms  p95   245 ms  max   250 ms
+large     sent   1  ok   1  delivered   1  p50   387 ms  p95   387 ms  max   387 ms
+huge      sent   1  ok   1  delivered   1  p50   407 ms  p95   407 ms  max   407 ms
+bursts    sent  60  ok  60  delivered  60  p50   253 ms  p95   389 ms  max   535 ms
+sustained sent  80  ok  38  delivered  38  p50   305 ms  p95  1011 ms  max  1135 ms
+kept by the relay: 0 of the events above
+DROPPED the connection during the test
+
+== wss://relay.olas.app
+FAILED: does not connect
+
+== wss://nostr.hekster.org
+FAILED: does not connect
+
+== wss://relay.nostr.wirednet.jp
+open and subscribe: 2839 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: blocked: Blocked event by ephemeral kind range: 24041
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+DROPPED the connection during the test
+
+
+--- Load, round 2 ---
+
+# load, 2026-12-01T12:06:03.154351702Z
+== wss://nos.lol
+open and subscribe: 651 ms
+steady    sent  20  ok  20  delivered  20  p50    46 ms  p95    52 ms  max   142 ms
+large     sent   1  ok   1  delivered   1  p50    92 ms  p95    92 ms  max    92 ms
+huge      sent   1  ok   1  delivered   1  p50   175 ms  p95   175 ms  max   175 ms
+bursts    sent  60  ok  60  delivered  60  p50    66 ms  p95    99 ms  max   123 ms
+sustained sent  80  ok  80  delivered  80  p50    46 ms  p95    82 ms  max   113 ms
+kept by the relay: 162 of the events above
+
+== wss://nostr.mom
+open and subscribe: 650 ms
+steady    sent  20  ok  20  delivered  20  p50    45 ms  p95    48 ms  max    49 ms
+large     sent   1  ok   1  delivered   1  p50    91 ms  p95    91 ms  max    91 ms
+huge      sent   1  ok   1  delivered   1  p50   140 ms  p95   140 ms  max   140 ms
+bursts    sent  60  ok  60  delivered  60  p50    56 ms  p95    83 ms  max    86 ms
+sustained sent  80  ok  80  delivered  80  p50    46 ms  p95    50 ms  max   121 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.snort.social
+open and subscribe: 657 ms
+steady    sent  20  ok  20  delivered  20  p50    53 ms  p95    77 ms  max   105 ms
+large     sent   1  ok   1  delivered   1  p50   146 ms  p95   146 ms  max   146 ms
+huge      sent   1  ok   1  delivered   1  p50   193 ms  p95   193 ms  max   193 ms
+bursts    sent  60  ok  60  delivered  60  p50    71 ms  p95   106 ms  max   141 ms
+sustained sent  80  ok  80  delivered  80  p50    59 ms  p95    96 ms  max   103 ms
+kept by the relay: 0 of the events above
+
+== wss://purplerelay.com
+open and subscribe: 651 ms
+steady    sent  20  ok  20  delivered  20  p50   143 ms  p95   183 ms  max   200 ms
+large     sent   1  ok   1  delivered   1  p50   166 ms  p95   166 ms  max   166 ms
+huge      sent   1  ok   1  delivered   1  p50   196 ms  p95   196 ms  max   196 ms
+bursts    sent  60  ok  60  delivered  60  p50   147 ms  p95   185 ms  max   189 ms
+sustained sent  80  ok  80  delivered  80  p50   145 ms  p95   163 ms  max   193 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.ditto.pub
+open and subscribe: 1283 ms
+steady    sent  20  ok  20  delivered  20  p50   168 ms  p95   181 ms  max   184 ms
+large     sent   1  ok   1  delivered   1  p50   186 ms  p95   186 ms  max   186 ms
+huge      sent   1  ok   1  delivered   1  p50   241 ms  p95   241 ms  max   241 ms
+bursts    sent  60  ok  60  delivered  60  p50   177 ms  p95  1031 ms  max  1036 ms
+sustained sent  80  ok  80  delivered  80  p50   171 ms  p95   190 ms  max   267 ms
+kept by the relay: 0 of the events above
+
+== wss://nostr.sathoarder.com
+open and subscribe: 365 ms
+steady    sent  20  ok  20  delivered  20  p50   134 ms  p95   148 ms  max   150 ms
+large     sent   1  ok   1  delivered   1  p50   168 ms  p95   168 ms  max   168 ms
+huge      sent   1  ok   1  delivered   1  p50   126 ms  p95   126 ms  max   126 ms
+bursts    sent  60  ok  60  delivered  60  p50   137 ms  p95   173 ms  max   219 ms
+sustained sent  80  ok  80  delivered  80  p50   148 ms  p95   151 ms  max   231 ms
+kept by the relay: 162 of the events above
+
+== wss://temp.iris.to
+open and subscribe: 670 ms
+steady    sent  20  ok  20  delivered  20  p50   148 ms  p95   177 ms  max   179 ms
+large     sent   1  ok   1  delivered   1  p50   183 ms  p95   183 ms  max   183 ms
+huge      sent   1  ok   1  delivered   1  p50   229 ms  p95   229 ms  max   229 ms
+bursts    sent  60  ok  60  delivered  60  p50   131 ms  p95   201 ms  max   226 ms
+sustained sent  80  ok  80  delivered  80  p50   168 ms  p95   176 ms  max   177 ms
+kept by the relay: 162 of the events above
+
+== wss://nostr.data.haus
+open and subscribe: 698 ms
+steady    sent  20  ok  19  delivered  19  p50   168 ms  p95  6580 ms  max  6865 ms
+large     sent   1  ok   1  delivered   1  p50   418 ms  p95   418 ms  max   418 ms
+huge      sent   1  ok   1  delivered   1  p50   186 ms  p95   186 ms  max   186 ms
+bursts    sent  60  ok  60  delivered  60  p50   202 ms  p95   707 ms  max   739 ms
+sustained sent  80  ok  80  delivered  80  p50   155 ms  p95   408 ms  max   786 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.damus.io
+open and subscribe: 1365 ms
+steady    sent  20  ok   6  delivered   6  p50   287 ms  p95   292 ms  max   297 ms  refused: banned: too many rate-limit violations, try again later | rate-limited: you are noting too much
+STOPPED: nothing more was sent
+kept by the relay: 6 of the events above
+
+== wss://relay.primal.net
+open and subscribe: 444 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+
+
+--- Load, round 3 ---
+
+# load, 2026-12-01T12:13:43.111792326Z
+== wss://nos.lol
+open and subscribe: 610 ms
+steady    sent  20  ok  20  delivered  20  p50    47 ms  p95    89 ms  max   100 ms
+large     sent   1  ok   1  delivered   1  p50   112 ms  p95   112 ms  max   112 ms
+huge      sent   1  ok   1  delivered   1  p50   147 ms  p95   147 ms  max   147 ms
+bursts    sent  60  ok  60  delivered  60  p50    61 ms  p95   160 ms  max   192 ms
+sustained sent  80  ok  80  delivered  80  p50    47 ms  p95   113 ms  max   149 ms
+kept by the relay: 162 of the events above
+
+== wss://nostr.mom
+open and subscribe: 599 ms
+steady    sent  20  ok  20  delivered  20  p50    44 ms  p95    48 ms  max    50 ms
+large     sent   1  ok   1  delivered   1  p50    86 ms  p95    86 ms  max    86 ms
+huge      sent   1  ok   1  delivered   1  p50   134 ms  p95   134 ms  max   134 ms
+bursts    sent  60  ok  60  delivered  60  p50    51 ms  p95    76 ms  max    83 ms
+sustained sent  80  ok  80  delivered  80  p50    43 ms  p95    46 ms  max    48 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.snort.social
+open and subscribe: 645 ms
+steady    sent  20  ok  20  delivered  20  p50    47 ms  p95    49 ms  max    51 ms
+large     sent   1  ok   1  delivered   1  p50   133 ms  p95   133 ms  max   133 ms
+huge      sent   1  ok   1  delivered   1  p50   179 ms  p95   179 ms  max   179 ms
+bursts    sent  60  ok  60  delivered  60  p50    67 ms  p95   102 ms  max   105 ms
+sustained sent  80  ok  80  delivered  80  p50    52 ms  p95    55 ms  max    59 ms
+kept by the relay: 0 of the events above
+
+== wss://purplerelay.com
+open and subscribe: 597 ms
+steady    sent  20  ok  20  delivered  20  p50   142 ms  p95   181 ms  max   191 ms
+large     sent   1  ok   1  delivered   1  p50   186 ms  p95   186 ms  max   186 ms
+huge      sent   1  ok   1  delivered   1  p50   186 ms  p95   186 ms  max   186 ms
+bursts    sent  60  ok  60  delivered  60  p50   145 ms  p95   152 ms  max   174 ms
+sustained sent  80  ok  80  delivered  80  p50   142 ms  p95   146 ms  max   165 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.ditto.pub
+open and subscribe: 1356 ms
+steady    sent  20  ok  20  delivered  20  p50   178 ms  p95   202 ms  max   204 ms
+large     sent   1  ok   1  delivered   1  p50   217 ms  p95   217 ms  max   217 ms
+huge      sent   1  ok   1  delivered   1  p50   266 ms  p95   266 ms  max   266 ms
+bursts    sent  60  ok  60  delivered  60  p50   189 ms  p95   202 ms  max   219 ms
+sustained sent  80  ok  80  delivered  80  p50   181 ms  p95   571 ms  max  1066 ms
+kept by the relay: 0 of the events above
+
+== wss://nostr.sathoarder.com
+open and subscribe: 323 ms
+steady    sent  20  ok  20  delivered  20  p50   127 ms  p95   153 ms  max   225 ms
+large     sent   1  ok   1  delivered   1  p50   112 ms  p95   112 ms  max   112 ms
+huge      sent   1  ok   1  delivered   1  p50   217 ms  p95   217 ms  max   217 ms
+bursts    sent  60  ok  60  delivered  60  p50   119 ms  p95   149 ms  max   171 ms
+sustained sent  80  ok  80  delivered  80  p50   127 ms  p95   142 ms  max   240 ms
+kept by the relay: 162 of the events above
+
+== wss://temp.iris.to
+open and subscribe: 728 ms
+steady    sent  20  ok  20  delivered  20  p50   166 ms  p95   177 ms  max   205 ms
+large     sent   1  ok   1  delivered   1  p50   162 ms  p95   162 ms  max   162 ms
+huge      sent   1  ok   1  delivered   1  p50   233 ms  p95   233 ms  max   233 ms
+bursts    sent  60  ok  60  delivered  60  p50   171 ms  p95   220 ms  max   239 ms
+sustained sent  80  ok  80  delivered  80  p50   166 ms  p95   199 ms  max   204 ms
+kept by the relay: 162 of the events above
+
+== wss://nostr.data.haus
+open and subscribe: 907 ms
+steady    sent  20  ok  20  delivered  20  p50   145 ms  p95   731 ms  max   998 ms
+large     sent   1  ok   1  delivered   1  p50   203 ms  p95   203 ms  max   203 ms
+huge      sent   1  ok   1  delivered   1  p50   231 ms  p95   231 ms  max   231 ms
+bursts    sent  60  ok  60  delivered  60  p50   179 ms  p95   561 ms  max   624 ms
+sustained sent  80  ok  80  delivered  80  p50   157 ms  p95  1147 ms  max  1663 ms
+kept by the relay: 162 of the events above
+
+== wss://relay.damus.io
+FAILED: does not connect
+
+== wss://relay.primal.net
+open and subscribe: 453 ms
+steady    sent  20  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms
+STOPPED: nothing more was sent
+kept by the relay: 0 of the events above
+
+
+--- Six minutes without traffic, first try (here relay.snort.social had closed a connection with no subscription) ---
+
+# idle, 2026-12-01T12:07:33.300695057Z
+wss://nos.lol                        after     sent   1  ok   1  delivered   1  p50    54 ms  p95    54 ms  max    54 ms
+wss://nostr.mom                      after     sent   1  ok   1  delivered   1  p50    54 ms  p95    54 ms  max    54 ms
+wss://relay.snort.social             DROPPED while idle
+wss://purplerelay.com                after     sent   1  ok   1  delivered   1  p50    66 ms  p95    66 ms  max    66 ms
+wss://relay.ditto.pub                after     sent   1  ok   1  delivered   1  p50   188 ms  p95   188 ms  max   188 ms
+wss://nostr.sathoarder.com           after     sent   1  ok   1  delivered   1  p50   127 ms  p95   127 ms  max   127 ms
+wss://temp.iris.to                   after     sent   1  ok   1  delivered   1  p50   126 ms  p95   126 ms  max   126 ms
+wss://nostr.data.haus                FAILED: no end of stored events
+
+
+--- Six minutes without traffic, subscribed connections only ---
+
+# idle, 2026-12-01T12:38:47.531807623Z
+wss://nos.lol                        after     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: rate-limited: slow down matey
+wss://nostr.mom                      after     sent   1  ok   0  delivered   0  p50    -1 ms  p95    -1 ms  max    -1 ms  refused: rate-limited: slow down matey
+wss://relay.snort.social             after     sent   1  ok   1  delivered   1  p50    50 ms  p95    50 ms  max    50 ms
+wss://relay.ditto.pub                after     sent   1  ok   1  delivered   1  p50   194 ms  p95   194 ms  max   194 ms
+wss://purplerelay.com                after     sent   1  ok   1  delivered   1  p50   168 ms  p95   168 ms  max   168 ms
+
+
+--- Messages dated wrong ---
+
+# clock, 2026-12-01T12:20:02.667890561Z
+wss://nos.lol                        -900 s LOST invalid: ephemeral event expired; -120 s LOST invalid: ephemeral event expired; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+wss://nostr.mom                      -900 s LOST invalid: ephemeral event expired; -120 s LOST invalid: ephemeral event expired; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+wss://relay.snort.social             -900 s arrives; -120 s arrives; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+wss://purplerelay.com                -900 s LOST invalid: ephemeral event expired; -120 s LOST invalid: ephemeral event expired; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+wss://relay.ditto.pub                -900 s arrives; -120 s arrives; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+wss://nostr.sathoarder.com           -900 s LOST invalid: created_at too early; -120 s LOST invalid: created_at too early; -45 s arrives; +45 s arrives; +120 s arrives; +900 s arrives
+
+
+--- Games, other candidates and four together ---
+
+# game, 2026-12-01T12:47:08.649368319Z
+== briscola, 2 seats, relay.snort.social
+seated in 532 ms, 40 moves, until everybody saw one: p50 127 ms, p95 159 ms, max 179 ms; moves that had to be repeated: 0
+== briscola, 4 seats, relay.snort.social
+seated in 513 ms, 40 moves, until everybody saw one: p50 177 ms, p95 220 ms, max 247 ms; moves that had to be repeated: 0
+== briscola, 2 seats, relay.ditto.pub
+seated in 1309 ms, 40 moves, until everybody saw one: p50 259 ms, p95 406 ms, max 1103 ms; moves that had to be repeated: 0
+== briscola, 4 seats, relay.ditto.pub
+seated in 980 ms, 40 moves, until everybody saw one: p50 372 ms, p95 389 ms, max 537 ms; moves that had to be repeated: 0
+== briscola, 2 seats, purplerelay.com
+seated in 482 ms, 40 moves, until everybody saw one: p50 234 ms, p95 419 ms, max 537 ms; moves that had to be repeated: 0
+== briscola, 4 seats, purplerelay.com
+seated in 529 ms, 40 moves, until everybody saw one: p50 302 ms, p95 379 ms, max 537 ms; moves that had to be repeated: 0
+== briscola, 2 seats, nostr.sathoarder.com
+seated in 484 ms, 40 moves, until everybody saw one: p50 228 ms, p95 345 ms, max 986 ms; moves that had to be repeated: 0
+== briscola, 4 seats, nostr.sathoarder.com
+seated in 461 ms, 40 moves, until everybody saw one: p50 248 ms, p95 498 ms, max 743 ms; moves that had to be repeated: 0
+== briscola, 2 seats, temp.iris.to
+seated in 643 ms, 40 moves, until everybody saw one: p50 282 ms, p95 413 ms, max 429 ms; moves that had to be repeated: 0
+== briscola, 4 seats, temp.iris.to
+seated in 636 ms, 40 moves, until everybody saw one: p50 330 ms, p95 361 ms, max 393 ms; moves that had to be repeated: 0
+== briscola, 2 seats, relay.snort.social relay.ditto.pub purplerelay.com nostr.sathoarder.com
+seated in 397 ms, 40 moves, until everybody saw one: p50 116 ms, p95 137 ms, max 158 ms; moves that had to be repeated: 0
+== briscola, 4 seats, relay.snort.social relay.ditto.pub purplerelay.com nostr.sathoarder.com
+seated in 423 ms, 40 moves, until everybody saw one: p50 156 ms, p95 176 ms, max 197 ms; moves that had to be repeated: 0
+
+
+--- Games, the chosen four together ---
+
+# together, 2026-12-01T13:02:56Z
+== briscola, 2 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 367 ms, 40 moves, until everybody saw one: p50 116 ms, p95 158 ms, max 166 ms; moves that had to be repeated: 0
+== briscola, 4 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 439 ms, 40 moves, until everybody saw one: p50 149 ms, p95 182 ms, max 878 ms; moves that had to be repeated: 0
+
+
+--- Seven seats ---
+
+# seven, 2026-12-01T13:05:00Z
+== texas, 7 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 593 ms, 60 moves, until everybody saw one: p50 166 ms, p95 170 ms, max 207 ms; moves that had to be repeated: 0

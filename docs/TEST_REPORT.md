@@ -87,7 +87,7 @@ Android 14, 1080 × 2340, temporary x86_64 emulator.
 - How much the poker level 7 can be exploited by an opponent who studies it.
 - No physical device.
 - **Amber and a real bunker**: both sign-ins have only met stand-ins in tests.
-- **Playing online**: no table has ever been opened on a public relay, and no screen creates one.
+- **Playing online**: no screen creates a table. Tables have been played on public relays only by `tools/relay-probe`, from one computer on one day, never between phones on mobile networks ([measurements](benchmarks/relays-2026-12-01.txt)).
 - Opening a real Lightning wallet from the donation button.
 - TalkBack not tried with speech synthesis: only the presence of descriptions and actions is checked.
 - Very large system fonts, tablets, foldables.

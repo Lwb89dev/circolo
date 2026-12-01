@@ -33,6 +33,7 @@ Who may attack: the host, another guest, a stranger who knows a public key or an
 | Impersonating a player or the host | claims bind session key, table and host; messages are signed; guests listen only to the host key of the invite | the invite itself must reach the guest unaltered |
 | Replaying messages or claims | event ids remembered; `seq` and action ids; claims name one session key, and a guest's expires after 15 minutes | — |
 | A relay reads | NIP-44 between session keys; account keys never appear | relays see which session keys talk, when and how much; IP addresses link them to a person; NIP-44 has no forward secrecy |
+| A relay keeps the messages | nothing that depends on it not doing so: they are encrypted and the keys last one table | several public relays keep ephemeral events for a while and give them to anyone who asks for the kind, so session keys, times and sizes are not private to the relay |
 | A relay drops, delays, reorders or invents | whole states, repeats, `sync`, several relays; signatures verified | if every relay of the table misbehaves, there is no game |
 | Flooding | sizes and nesting bounded; only seated keys are heard beyond `join` | no rate limit: whoever knows the host's session key can make it spend time verifying |
 | The host goes away | — | the table is lost |

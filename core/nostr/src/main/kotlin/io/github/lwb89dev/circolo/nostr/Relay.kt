@@ -101,8 +101,17 @@ object Frames {
 /** Only encrypted relay connections are accepted. */
 fun isSecureRelay(url: String): Boolean = url.startsWith("wss://") && url.length <= 256 && url.none { it.isWhitespace() }
 
-/** Relays used when the user has not chosen any: general-purpose public ones. */
-val DEFAULT_RELAYS = listOf("wss://relay.damus.io", "wss://nos.lol", "wss://relay.primal.net")
+/**
+ * Relays used when the user has not chosen any. Chosen by trying them (docs/benchmarks/relays-2026-12-01.txt), with
+ * two different behaviours on purpose: the first and the third accept messages from a phone whose clock is wrong.
+ * Four is also the most an invite carries.
+ */
+val DEFAULT_RELAYS = listOf(
+    "wss://relay.snort.social",
+    "wss://purplerelay.com",
+    "wss://relay.ditto.pub",
+    "wss://nostr.sathoarder.com",
+)
 
 /** WebSocket connections to relays, over TLS only. */
 class OkHttpRelayConnector(private val client: OkHttpClient = defaultClient()) : RelayConnector {

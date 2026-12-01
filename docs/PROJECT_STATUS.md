@@ -42,7 +42,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Hand: sorting, reordering, drag and drop | ✅ in Scala Quaranta and Burraco | by suit or rank, drag or arrows |
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
-| Nostr multiplayer | ◐ **not playable** | protocol draft, host and guest in `core/multiplayer`, tested with relays in memory; no screens, never run on public relays (see PROTOCOL.md) |
+| Nostr multiplayer | ◐ **not playable** | protocol draft, host and guest in `core/multiplayer`, tested with relays in memory and tried on public ones with `tools/relay-probe`; four default relays chosen; no screens (see PROTOCOL.md) |
 | Distribution (signing, reproducibility, SBOM, Zapstore) | ✗ | |
 
 ## Cards

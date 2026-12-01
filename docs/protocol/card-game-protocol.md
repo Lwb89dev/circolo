@@ -1,6 +1,6 @@
 # Card tables over Nostr — protocol, draft 1
 
-**Status: a proposal of this project, not a NIP.** It is implemented in `core/multiplayer` and tested against relays that live in memory. It has never been run on a public relay, no screen of the app uses it yet, and nothing about it has been published to any external registry.
+**Status: a proposal of this project, not a NIP.** It is implemented in `core/multiplayer`, tested against relays that live in memory and, since 2026-12-01, tried on public relays with a program (see "Relays" below). No screen of the app uses it yet, and nothing about it has been published to any external registry.
 
 ## What it is for
 
@@ -16,7 +16,7 @@ NIP-01, 11, 17, 19, 42, 44, 46, 55, 59, 65, the NIP list of kinds and the [regis
 
 - No NIP covers a live card game or a game with hidden information. NIP-64 stores finished chess games; other game protocols found are about chess, where everything is public.
 - NIP-59 offers the ephemeral gift wrap (kind 21059), which names real-time gaming as a use. It was not chosen: it hides the sender behind a one-time key, but here the sender is already a key made for one table and linked to no account in clear, and some relays ask NIP-42 authentication for gift wraps. It costs two more layers of encryption and signature per message. This can be revisited.
-- `wss://relay.damus.io`, `wss://nos.lol` and `wss://relay.primal.net` declare a `max_message_length` of at least 131 072 bytes. **Whether they pass on these ephemeral kinds was not tried**: it needs publishing on them.
+- What a relay declares (NIP-11) says little about whether it passes these messages on: it has to be tried.
 
 ## Keys
 
@@ -32,9 +32,25 @@ So a signer app is asked once per table, relays never see an account key, and a 
 | Kind | Name | On relays |
 |---|---|---|
 | 24040 | Seat claim | **never**: it travels inside encrypted messages |
-| 24041 | Table message | ephemeral, relays do not keep it |
+| 24041 | Table message | ephemeral kind: relays are not meant to keep it, several do for a while |
 
 Neither number appears in the registry. They are provisional.
+
+## Relays
+
+A client publishes every message to all the table's relays and takes the first copy that arrives. The defaults, chosen by trying 46 public relays ([measurements](../benchmarks/relays-2026-12-01.txt)):
+
+- `wss://relay.snort.social`
+- `wss://purplerelay.com`
+- `wss://relay.ditto.pub`
+- `wss://nostr.sathoarder.com`
+
+With the four together, a move at a table of seven was seen by everybody in 166 ms (median). What the trials showed, and a client has to live with:
+
+- **Several relays keep ephemeral events** and hand them to whoever subscribes later (of the defaults, `purplerelay.com` and `nostr.sathoarder.com`). The content stays encrypted, but anyone can ask for kind 24041 and see session keys, times and sizes. After a reconnection a client can get old messages again: it already has to ignore them.
+- **A wrong clock matters.** Those same two refuse an event dated two minutes in the past; `relay.snort.social` and `relay.ditto.pub` accept it. A phone with a slow clock plays through half of the relays.
+- **Relays limit how much one address publishes**, some with penalties that outlast the game. A host sends one message per guest for every move.
+- Relays change: these are observations of one day, from one place.
 
 ## Invite
 
@@ -141,5 +157,6 @@ id        33de2acf0a15410030b047286a4a5fd62943ae5501dadae6b4a71ac8f61d9393
 - Surviving the loss of the host.
 - Finding opponents: there are no lobbies and no announcements, only invites.
 - NIP-42 authentication: relays that require it will not work.
+- Telling the user that the phone's clock is wrong, when relays refuse its messages for it.
 - Protection against flooding of a host whose session key is known.
 - Computer players in empty seats, spectators, chat.

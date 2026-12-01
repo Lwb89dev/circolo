@@ -95,7 +95,7 @@ English is the default (`res/values`), Italian is in `res/values-it`. Game names
 
 It all lives in one preference file, `nostr_account`, which the backup rules exclude. Signing in publishes no profile or note; a bunker login talks to the relays named in the link.
 
-`core/nostr` is plain Kotlin. Its tests run against `InMemoryRelay` (test fixtures), which speaks the real NIP-01 frames, and one of them against a TLS WebSocket server on the same machine: no test touches a public relay.
+`core/nostr` is plain Kotlin. Its tests run against `InMemoryRelay` (test fixtures), which speaks the real NIP-01 frames, and one of them against a TLS WebSocket server on the same machine: no test touches a public relay. `tools/relay-probe` is the one thing that does, when run by hand: it is how the default relays were chosen.
 
 ## Tables over Nostr
 
