@@ -41,5 +41,5 @@
     <string name="share_invite_text">Giochiamo a carte su Circolo 40. Apri l’app, scegli «Gioca online» e incolla tutto questo messaggio.\n\n%1$s</string>
     <string name="table_service_channel">Tavolo aperto</string>
     <string name="table_service_title">Il tuo tavolo è aperto</string>
-    <string name="table_service_text">La partita gira su questo telefono. Tocca per tornarci.</string>
+    <string name="table_service_text">La partita gira su questo dispositivo. Tocca per tornarci.</string>
 </resources>

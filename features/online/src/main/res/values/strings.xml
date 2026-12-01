@@ -2,7 +2,7 @@
 <resources>
     <string name="online_title">Play online</string>
     <string name="online_intro">A table with people you know, over Nostr relays. One of you opens it and sends the invite; the empty seats can be taken by the computer.</string>
-    <string name="online_trust">The phone that opens the table deals and could see every card: play with people you trust. Relays carry only encrypted messages.</string>
+    <string name="online_trust">The device that opens the table deals and could see every card: play with people you trust. Relays carry only encrypted messages.</string>
     <string name="online_sign_in_why">Sign in with your Nostr account so the others know who sits down. Nothing is published: the account only signs a seat at the table.</string>
     <string name="online_sign_in">Sign in with Nostr</string>
     <string name="online_working">One moment…</string>
@@ -29,7 +29,7 @@
     <string name="online_add_computer">Computer</string>
     <string name="online_fill">Fill the free seats with the computer</string>
     <string name="online_start">Start the game</string>
-    <string name="online_keep_open">The game runs on this phone. You can use other apps: a notification keeps the table open. Do not switch the phone off or swipe Circolo 40 away.</string>
+    <string name="online_keep_open">The game runs on this device. You can use other apps: a notification keeps the table open. Do not switch it off or swipe Circolo 40 away.</string>
     <string name="online_waiting_host">Waiting for the host to start the game.</string>
     <string name="online_close">Close the table</string>
     <string name="online_leave">Leave the table</string>
@@ -47,7 +47,7 @@
     <string name="online_refused_started">The game has already started.</string>
     <string name="online_refused_other">The host did not give you a seat.</string>
     <string name="online_closed">The host closed the table.</string>
-    <string name="online_clock">This phone’s clock is wrong: set date and time to automatic.</string>
+    <string name="online_clock">This device’s clock is wrong: set date and time to automatic.</string>
     <string name="online_host_silent">The host is not answering. Waiting…</string>
     <string name="online_player_away">%1$s is not answering.</string>
     <string name="online_take_over">Let the computer play</string>

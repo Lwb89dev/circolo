@@ -231,7 +231,10 @@ private fun KeepScreenOn() {
 private fun AskToNotify() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
     val context = LocalContext.current
-    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        // The notification posted before the answer was dropped by the system: it is posted again.
+        if (granted) TableService.start(context.applicationContext)
+    }
     LaunchedEffect(Unit) {
         if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             ask.launch(Manifest.permission.POST_NOTIFICATIONS)

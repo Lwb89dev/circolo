@@ -2,7 +2,7 @@
 
 Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 
-**311 automated tests, 0 failed, 0 skipped** (added: poker level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play). Lint: 0 errors, 32 warnings (23 on plurals; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
+**317 automated tests, 0 failed, 0 skipped** (added since the poker was finished: level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play, the service that keeps a hosted table reachable, the tags at the poker table, the names of computer players). Lint: 0 errors, 32 warnings (23 on plurals; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
 
 | Game or module | Engine | AI | UI | What they cover |
 |---|---:|---:|---:|---|
@@ -26,7 +26,7 @@ Property tests play random games checking at every move that no card is duplicat
 
 The card generator has its own check (`npm run validate`): 538 files checked.
 
-APK: unsigned release 26.6 MB, debug 43.2 MB; about 4 MB are the poker strategies and networks.
+APK: release about 28.4 MB signed; about 4 MB are the poker strategies and networks, and the Trevisane and Siciliane added about 2 MB.
 
 ## Emulator checks (Scopa, earlier phase)
 
@@ -67,9 +67,19 @@ Android 14, 1080 × 2340, temporary x86_64 emulator.
 
 `tools/relay-probe` played through the app's own host and guest (protocol draft 2) on the four default relays, from one computer: briscola with 2 and 4 seats and Texas with 7, 140 moves in all. Nothing refused, no move repeated; everybody had seen a move within 129–158 ms at the median, 239 ms at worst ([output](benchmarks/relays-draft2-2026-12-01.txt)). This is the protocol and the network code, **not** the app's screens on a phone.
 
-## Not run
+## Online play on an emulator (2026-12-01)
 
-A game between two emulators with the release build was being prepared and was **not run**: the system stopped the emulators for lack of memory. So the optimised (R8) build of online play has been built, never started.
+One Android 14 emulator running the optimised (R8) build, against `tools/relay-probe` (the app's own host and guest, on the computer), over the four default relays. Not two devices: two emulators did not fit in the memory of the machine.
+
+- **The app hosting** Briscola: sign-in with a throwaway key, table opened, invite read, the computer-side player seated, game started.
+- **In the background**, with the screen off, the battery "unplugged" and deep Doze forced: the host answered the other player's move in **176 ms**; the wake lock was held.
+- Closing the table: service stopped, notification gone, the guest told. No crash.
+- **The app as guest**: the invite link opened the app on the join page; seated, several moves played both ways.
+- Found: the notification of the open table was posted before the permission was given, so Android dropped it until the app came back to the front. Fixed by posting it again when the permission is granted, and checked again: it appears right after the answer.
+
+## Tables on a tablet and on a phone (2026-12-01)
+
+Same emulator, set to 1600 × 2560 at 320 dpi (about 10 inches) in both orientations, and at its phone size: Texas and Italian poker with seven seats, Briscola with two and four, Scopa, Burraco, the online pages. Found and fixed: names at the side seats cut short; the lit seat of an opponent stretched across the whole tablet; poker controls stuck at the top in landscape.
 
 ## Defects found with these checks and fixed
 
@@ -96,7 +106,7 @@ A game between two emulators with the release build was being prepared and was *
 - How much the poker level 7 can be exploited by an opponent who studies it, heads-up or at larger tables; it has not played against people.
 - No physical device.
 - **Amber and a real bunker**: both sign-ins have only met stand-ins in tests.
-- **Playing online on devices**: never run on two phones or emulators, never on mobile networks. Opening an invite link from another app, the share sheet and the screen staying on are untried outside tests.
+- **Playing online between two devices**: never between two phones or two emulators, never on mobile networks. Hosting in the background has only met the emulator's Doze, not a real maker's battery restrictions. The share sheet is untried.
 - Opening a real Lightning wallet from the donation button.
 - TalkBack not tried with speech synthesis: only the presence of descriptions and actions is checked.
 - Very large system fonts, tablets, foldables.

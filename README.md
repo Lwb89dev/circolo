@@ -29,6 +29,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 - Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
 - Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
 - Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
+- At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the computer takes a person's time to move and goes by a common name from the European Union, China, Japan or Russia.
 - A collection of the 16 regional decks plus the French one, with records based on sources.
 - English and Italian.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.

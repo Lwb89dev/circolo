@@ -351,7 +351,9 @@ private fun run(mode: String, urls: List<String>) = runBlocking(Dispatchers.IO) 
             }
         }
         "seven" -> println(playTexas(connector, urls.take(4)))
-        else -> println("modes: info, load, trace, idle, drops, clock, game, together, seven")
+        "join" -> counterpartJoin(connector, urls[0], urls.getOrNull(1)?.toLongOrNull() ?: 5)
+        "host" -> counterpartHost(connector, urls[0], urls[1].toInt(), urls.getOrNull(2)?.toLongOrNull() ?: 5)
+        else -> println("modes: info, load, trace, idle, drops, clock, game, together, seven, join, host")
     }
 }
 

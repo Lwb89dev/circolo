@@ -43,5 +43,5 @@
     <string name="share_invite_text">Play cards with me on Circolo 40. Open the app, choose “Play online” and paste this whole message.\n\n%1$s</string>
     <string name="table_service_channel">Open table</string>
     <string name="table_service_title">Your table is open</string>
-    <string name="table_service_text">The game runs on this phone. Tap to go back to it.</string>
+    <string name="table_service_text">The game runs on this device. Tap to go back to it.</string>
 </resources>

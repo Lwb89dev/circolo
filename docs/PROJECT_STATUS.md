@@ -35,14 +35,16 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Table settings | ✅ 4 | the Caffè one should be improved |
 | English and Italian | ✅ | a few plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |
-| Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations; poker also on a small phone. **Not tried on a real tablet or a foldable** |
+| Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations; poker also on a small phone; the online pages and the turn and role tags checked on the same tablet. **Not tried on a real tablet or a foldable** |
+| Whose turn it is, and who is what | ✅ | the seat and one's own turn lit up; tags for dealer, small and big blind, bank, opener and partner. Seen on an emulator for Briscola, Scopa, Burraco and both pokers |
+| Computer players | ✅ | they pause like a person (never the same twice, longer for the first move of a turn) and are called by one of 3000 common names (100 each for the 27 EU countries, China, Japan and Russia), drawn for every game. Names are not checked by native speakers |
 | End-of-hand count | ✅ | points counted one by one, a tap shows everything |
 | Home | ✅ | games and fans open on entry, parallax header |
 | Animations | ✅ | deal, spinning throw, draw, trick going to the winner, discards and melds; celebrations for scopa, burraco, sette e mezzo, napoletana, going out and strong poker hands; chips flying to the pot; screen transitions. They respect "reduce animations". Smoothness **not measured on a phone** |
 | Hand: sorting, reordering, drag and drop | ✅ in Scala Quaranta and Burraco | by suit or rank, drag or arrows |
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
-| Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again. Tested with relays in memory; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
+| Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again, a hosting phone that stays reachable in the background. Tested with relays in memory and, on 2026-12-01, between an emulator and a computer over the default public relays; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
 | Distribution (signing, reproducibility, SBOM, Zapstore) | ✗ | |
 
 ## Cards

@@ -2,7 +2,7 @@
 <resources>
     <string name="online_title">Gioca online</string>
     <string name="online_intro">Un tavolo con persone che conosci, attraverso i relay Nostr. Uno lo apre e manda l’invito; i posti vuoti li può prendere il computer.</string>
-    <string name="online_trust">Il telefono che apre il tavolo distribuisce le carte e potrebbe vederle tutte: gioca con persone di cui ti fidi. I relay trasportano solo messaggi cifrati.</string>
+    <string name="online_trust">Il dispositivo che apre il tavolo distribuisce le carte e potrebbe vederle tutte: gioca con persone di cui ti fidi. I relay trasportano solo messaggi cifrati.</string>
     <string name="online_sign_in_why">Accedi con il tuo account Nostr, così gli altri sanno chi si siede. Non viene pubblicato nulla: l’account firma solo il posto al tavolo.</string>
     <string name="online_sign_in">Accedi con Nostr</string>
     <string name="online_working">Un momento…</string>
@@ -29,7 +29,7 @@
     <string name="online_add_computer">Computer</string>
     <string name="online_fill">Riempi i posti liberi con il computer</string>
     <string name="online_start">Inizia la partita</string>
-    <string name="online_keep_open">La partita gira su questo telefono. Puoi usare altre app: una notifica tiene aperto il tavolo. Non spegnere il telefono e non chiudere Circolo 40 dalle app recenti.</string>
+    <string name="online_keep_open">La partita gira su questo dispositivo. Puoi usare altre app: una notifica tiene aperto il tavolo. Non spegnerlo e non chiudere Circolo 40 dalle app recenti.</string>
     <string name="online_waiting_host">Aspetto che l’host inizi la partita.</string>
     <string name="online_close">Chiudi il tavolo</string>
     <string name="online_leave">Lascia il tavolo</string>
@@ -47,7 +47,7 @@
     <string name="online_refused_started">La partita è già iniziata.</string>
     <string name="online_refused_other">L’host non ti ha dato un posto.</string>
     <string name="online_closed">L’host ha chiuso il tavolo.</string>
-    <string name="online_clock">L’orologio di questo telefono è sbagliato: metti data e ora automatiche.</string>
+    <string name="online_clock">L’orologio di questo dispositivo è sbagliato: metti data e ora automatiche.</string>
     <string name="online_host_silent">L’host non risponde. Aspetto…</string>
     <string name="online_player_away">%1$s non risponde.</string>
     <string name="online_take_over">Fai giocare il computer</string>

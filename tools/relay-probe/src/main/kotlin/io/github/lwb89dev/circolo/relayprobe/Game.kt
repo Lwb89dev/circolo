@@ -39,7 +39,7 @@ class Played<S : Any, A : Any, E : Any, O : Any>(
     val move: (O) -> A,
 )
 
-private fun briscola(players: Int) = Played(
+internal fun briscola(players: Int) = Played(
     "briscola",
     OnlineGame(BriscolaRules, BriscolaAction.serializer(), BriscolaEvent.serializer(), BriscolaObservation.serializer()),
     BriscolaRules.newGame(BriscolaConfig(players)),
@@ -49,7 +49,7 @@ private fun briscola(players: Int) = Played(
 )
 
 /** The largest table of the app: every move is told to six guests. Everybody just calls. */
-private fun texasForSeven() = Played(
+internal fun texasForSeven() = Played(
     "texas",
     OnlineGame(TexasRules, PokerAction.serializer(), PokerEvent.serializer(), PokerObservation.serializer()),
     TexasRules.newGame(PokerConfig(PokerVariant.TEXAS, players = 7, refill = true)),
