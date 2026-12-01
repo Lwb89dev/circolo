@@ -173,24 +173,24 @@ Heads-up at 100 blinds every level beats the one before with the whole interval 
 | 2 vs 1 | +1021.6 | +970.7 … +1072.5 | +612.2 | +592.9 … +631.6 |
 | 4 vs 2 | +266.4 | +242.7 … +290.2 | +291.8 | +270.5 … +313.1 |
 | 6 vs 4 | +98.1 | +85.8 … +110.4 | +122.3 | +109.0 … +135.6 |
-| 7 vs 6 | +221.4 | +189.9 … +252.9 | +78.5 | +65.2 … +91.8 |
-| 6 vs 7 | −150.8 | −168.6 … −133.0 | −64.8 | −75.9 … −53.7 |
-| 7 vs 4 | +97.8 | +84.4 … +111.3 | +220.9 | +202.4 … +239.4 |
-| 4 vs 7 | −83.8 | −96.1 … −71.5 | −190.7 | −205.3 … −176.1 |
+| 7 vs 6 | +268.7 | +242.2 … +295.3 | +120.0 | +103.4 … +136.6 |
+| 6 vs 7 | −196.2 | −215.3 … −177.0 | −94.4 | −108.9 … −79.9 |
+| 7 vs 4 | +109.7 | +96.4 … +123.0 | +381.7 | +351.5 … +411.9 |
+| 4 vs 7 | −87.8 | −101.8 … −73.9 | −323.1 | −351.2 … −295.1 |
 
 ### Seven-handed, a full table (A in one seat, B in the other six)
 
-100 sessions of 100 hands (40 for the Italian rows after the first of level 7).
+100 sessions of 100 hands (40 for the Italian rows of level 7).
 
 | A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
 |---|---:|---|---:|---|
 | 2 vs 1 | +1962.0 | +1887.0 … +2037.1 | +1890.9 | +1839.3 … +1942.5 |
 | 4 vs 2 | +451.4 | +424.6 … +478.1 | +754.5 | +685.5 … +823.5 |
 | 6 vs 4 | +94.2 | +80.4 … +107.9 | +78.3 | +67.4 … +89.2 |
-| 7 vs 6 | +666.5 | +606.9 … +726.1 | +95.1 | +81.7 … +108.4 |
-| 6 vs 7 | −391.3 | −421.3 … −361.2 | −115.2 | −139.1 … −91.3 |
-| 7 vs 4 | +88.4 | +71.4 … +105.3 | +206.0 | +181.6 … +230.4 |
-| 4 vs 7 | −110.2 | −124.0 … −96.4 | −266.7 | −293.8 … −239.7 |
+| 7 vs 6 | +651.3 | +593.8 … +708.8 | +128.9 | +108.9 … +148.9 |
+| 6 vs 7 | −396.8 | −423.2 … −370.4 | −153.8 | −174.4 … −133.1 |
+| 7 vs 4 | +128.8 | +112.6 … +144.9 | +317.5 | +286.4 … +348.6 |
+| 4 vs 7 | −131.4 | −145.1 … −117.7 | −453.6 | −494.4 … −412.9 |
 
 Mean decision time at levels 6 and 7 is under 10 ms on the PC.
 
@@ -200,13 +200,13 @@ A in one seat, B in all the others; every interval is above zero. Raw output: `t
 
 | Players | Texas: 7 vs 6 | Texas: 7 vs 4 | Italian: 7 vs 6 | Italian: 7 vs 4 |
 |---:|---:|---:|---:|---:|
-| 3 | +107.1 | +88.1 | +67.7 | +187.8 |
-| 4 | +221.4 | +97.8 | +78.5 | +220.9 |
-| 5 | +356.9 | +99.2 | +82.0 | +202.9 |
-| 6 | +556.2 | +93.3 | +82.7 | +197.5 |
-| 7 | +666.5 | +88.4 | +95.1 | +206.0 |
+| 3 | +177.4 | +79.4 | +79.5 | +298.0 |
+| 4 | +268.7 | +109.7 | +120.0 | +381.7 |
+| 5 | +405.5 | +124.8 | +127.5 | +358.1 |
+| 6 | +553.5 | +124.7 | +113.0 | +352.5 |
+| 7 | +651.3 | +128.8 | +128.9 | +317.5 |
 
-**How to read the large numbers against level 6.** The network was trained partly against levels 6 and 4 and learned where they give way; against a table of level 4 it earns about what level 6 earns there (Texas) or far more (Italian). +666 against a table of sixes says level 6 has habits that can be punished, not that level 7 is that much better against everyone.
+**How to read the large numbers against level 6.** The network was trained partly against levels 6 and 4 and learned where they give way; against a table of level 4 it earns about what level 6 earns there (Texas) or far more (Italian). +651 against a table of sixes says level 6 has habits that can be punished, not that level 7 is that much better against everyone.
 
 ### Against extreme styles
 
@@ -226,9 +226,11 @@ At larger tables, against probes in every other seat (Texas seven-handed, Italia
 
 | Opponent | Texas: 6 | Texas: 7 | Italian: 6 | Italian: 7 |
 |---|---:|---:|---:|---:|
-| maniac | +793.4 | +683.9 | +2216.4 | +2457.8 |
-| bettor | +163.3 | +517.2 | +716.9 | +2653.5 |
-| caller | +2551.8 | +6088.2 | +2129.5 | +2604.9 |
+| maniac | +793.4 | +386.5 | +2216.4 | +2588.6 |
+| bettor | +163.3 | +789.9 | +716.9 | +2672.0 |
+| caller | +2551.8 | +5939.1 | +2129.5 | +2516.3 |
+
+Against "maniac" seven-handed in Texas, level 6 earns about twice what level 7 does: the longer training that improved level 7 against the other levels cost it there (it earned +683.9 before it).
 
 How much an opponent who studies level 7 could exploit it **has not been measured**, heads-up or at larger tables.
 
