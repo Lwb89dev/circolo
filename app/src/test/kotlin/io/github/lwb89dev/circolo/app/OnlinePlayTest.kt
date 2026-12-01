@@ -2,7 +2,9 @@
 
 package io.github.lwb89dev.circolo.app
 
+import android.app.Notification
 import android.content.Context
+import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.lwb89dev.circolo.ai.ThinkingBudget
@@ -39,6 +41,7 @@ import io.github.lwb89dev.circolo.tressette.ui.TressetteGame
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
@@ -51,6 +54,8 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Where a test keeps tables: as the app does, without a Keystore. */
@@ -320,6 +325,46 @@ class OnlinePlayTest {
         assertEquals("secret", tried.state.value.refusal)
         assertEquals(before, other.saved())
         assertTrue(own.invite.isNotEmpty())
+    }
+
+    @Test
+    fun onlyAHostedTableNeedsThePhoneToStayAwake() = runTest {
+        val setup = game(BriscolaGame.gameId, 2, BriscolaGame.encode(BriscolaConfig()))
+        val host = phone(5, "Anna")
+        val guest = phone(101, "Bruno")
+        var hostStarts = 0
+        var guestStarts = 0
+        backgroundScope.launch { whileHosting(host.current) { hostStarts++ } }
+        backgroundScope.launch { whileHosting(guest.current) { guestStarts++ } }
+        runCurrent()
+        assertEquals(0, hostStarts)
+
+        val first = (host.host(BriscolaGame.gameId, setup) as OpenResult.Opened).session
+        guest.join(first.invite, deck)
+        pass(2_000)
+
+        assertEquals(1, hostStarts)
+        assertEquals(0, guestStarts)
+
+        host.leave()
+        host.host(BriscolaGame.gameId, setup)
+        runCurrent()
+        assertEquals(2, hostStarts)
+    }
+
+    @Test
+    fun theServiceShowsItsNotificationAndEndsByItselfWithoutATable() {
+        val service = Robolectric.buildService(TableService::class.java).create()
+        service.startCommand(0, 1)
+        shadowOf(Looper.getMainLooper()).idle()
+
+        val shadow = shadowOf(service.get())
+        // The notification comes first, even when there is nothing to keep open any more.
+        val notification = shadow.lastForegroundNotification
+        assertNotNull(notification)
+        assertEquals("Your table is open", notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertTrue(shadow.isStoppedBySelf)
+        service.destroy()
     }
 
     @Test

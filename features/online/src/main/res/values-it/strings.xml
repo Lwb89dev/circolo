@@ -29,7 +29,7 @@
     <string name="online_add_computer">Computer</string>
     <string name="online_fill">Riempi i posti liberi con il computer</string>
     <string name="online_start">Inizia la partita</string>
-    <string name="online_keep_open">Tieni il telefono acceso e l’app aperta: la partita gira qui.</string>
+    <string name="online_keep_open">La partita gira su questo telefono. Puoi usare altre app: una notifica tiene aperto il tavolo. Non spegnere il telefono e non chiudere Circolo 40 dalle app recenti.</string>
     <string name="online_waiting_host">Aspetto che l’host inizi la partita.</string>
     <string name="online_close">Chiudi il tavolo</string>
     <string name="online_leave">Lascia il tavolo</string>

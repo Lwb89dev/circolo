@@ -3,10 +3,19 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        The only permission. Games on the device need no network: it is used only for a Nostr account signed in
-        through a remote signer, and to play with other people through relays.
+        Games on the device need no network: it is used only for a Nostr account signed in through a remote signer,
+        and to play with other people through relays.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+        Only for whoever opens a table: the game runs on their phone, which has to keep answering the others while
+        they use something else. A service with a visible notification, awake while the table moves.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <application
         android:name=".app.CircoloApp"
@@ -40,5 +49,13 @@
                     android:scheme="circolo40" />
             </intent-filter>
         </activity>
+        <service
+            android:name=".app.TableService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps a card table hosted on this phone reachable by the other players while the app is in the background" />
+        </service>
     </application>
 </manifest>

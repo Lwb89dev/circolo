@@ -112,7 +112,9 @@ It all lives in one preference file, `nostr_account`, which the backup rules exc
 
 ## Privacy and network
 
-The manifest declares one permission, `INTERNET`, with clear-text traffic disabled and relays accepted only as `wss://`. Games against the computer are played entirely on the device. Nothing opens a connection until a Nostr account is used through a remote signer or a table is opened or joined.
+The manifest declares `INTERNET`, with clear-text traffic disabled and relays accepted only as `wss://`, and what a hosted table needs: `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_SPECIAL_USE`, `POST_NOTIFICATIONS` and `WAKE_LOCK`. Games against the computer are played entirely on the device. Nothing opens a connection until a Nostr account is used through a remote signer or a table is opened or joined.
+
+`app/TableService.kt` runs only while this phone hosts a table. It holds a partial wake lock renewed at every move (lapsing after 15 minutes of silence), ends by itself when the table is closed, and ends if the app is swiped away from the recent apps; the table stays saved.
 
 ## Adding a game
 

@@ -37,6 +37,7 @@ Who may attack: the host, another guest, a stranger who knows a public key or an
 | A relay drops, delays, reorders or invents | whole states, repeats, `sync`, several relays; signatures verified | if every relay of the table misbehaves, there is no game |
 | Flooding | sizes and nesting bounded; only seated keys are heard beyond `join` | no rate limit: whoever knows the host's session key can make it spend time verifying |
 | The host goes away | the host can carry on after its app was closed; guests wait | a lost or broken host phone loses the table |
+| A table drains the host's battery | the wake lock lapses after 15 minutes with nothing happening; the notification says the table is open; swiping the app away ends it | guests who keep moving keep the host awake until the host closes the table |
 | What the host keeps on disk | the table (deck included) is sealed with a Keystore key and kept out of backups; removed when the table is closed or left | code running as the app, or a rooted device, can open it |
 | A hostile host crashes a guest | states that name impossible seats or another seat's view are ignored; sizes and nesting bounded | other malformed observations could still be shown wrongly |
 | An invite opened from a web page or message (`circolo40://join`) | the app shows it in the join field and does nothing until the person taps | the person can still be talked into joining a stranger's table |

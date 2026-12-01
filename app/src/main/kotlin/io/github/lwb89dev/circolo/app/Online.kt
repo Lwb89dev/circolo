@@ -1,9 +1,14 @@
 package io.github.lwb89dev.circolo.app
 
+import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -218,6 +223,22 @@ private fun KeepScreenOn() {
     }
 }
 
+/**
+ * Asks to show the notification of a table kept open. Without it the table stays reachable all the same; only the
+ * reminder is missing.
+ */
+@Composable
+private fun AskToNotify() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    val context = LocalContext.current
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(Unit) {
+        if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            ask.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+}
+
 @Composable
 fun LobbyRouteScreen(tables: TableSessions, onTable: () -> Unit, onGone: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -231,6 +252,7 @@ fun LobbyRouteScreen(tables: TableSessions, onTable: () -> Unit, onGone: () -> U
     val room by session.state.collectAsStateWithLifecycle()
     LaunchedEffect(room.started) { if (room.started) onTable() }
     KeepScreenOn()
+    if (session.role == SharedRole.HOST) AskToNotify()
 
     LobbyScreen(
         title = onlineTitle(session.spec.gameId),

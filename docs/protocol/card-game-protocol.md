@@ -134,6 +134,7 @@ Relays may drop, delay, reorder and repeat messages; a client publishes to all t
 - A guest that lost its session key (app restarted) joins again with a new claim by the same account: the host moves the seat to the new key.
 - A guest that has heard nothing for a while also repeats `join`; the host accepts an old claim only from the key that already sits, and never lets an older `join` replace the key given by a newer one.
 - If the host goes away, guests wait. A host whose app was closed can carry the table on; one whose phone is lost cannot.
+- A client that hosts has to keep answering when its app is not on screen (this app uses a foreground service).
 
 ## Test vectors
 
@@ -175,4 +176,3 @@ id        33de2acf0a15410030b047286a4a5fd62943ae5501dadae6b4a71ac8f61d9393
 - Telling the user that the phone's clock is wrong, when relays refuse its messages for it.
 - Protection against flooding of a host whose session key is known.
 - Spectators, chat.
-- Keeping a host's connections alive while its app is in the background: the host has to stay on screen or come back.

@@ -6,6 +6,7 @@ import io.github.lwb89dev.circolo.account.AccountRepository
 import io.github.lwb89dev.circolo.account.KeystoreSecretBox
 import io.github.lwb89dev.circolo.audio.SoundBoard
 import io.github.lwb89dev.circolo.design.DeckLibrary
+import io.github.lwb89dev.circolo.feature.online.HostSession
 import io.github.lwb89dev.circolo.feature.online.KeptTables
 import io.github.lwb89dev.circolo.feature.online.TableSessions
 import io.github.lwb89dev.circolo.multiplayer.TableProtocol
@@ -14,7 +15,9 @@ import io.github.lwb89dev.circolo.nostr.OkHttpRelayConnector
 import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.SettingsRepository
+import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 
 /** The app's few dependencies, wired by hand (no DI framework needed). */
 class AppContainer(context: Context) {
@@ -41,13 +44,19 @@ class AppContainer(context: Context) {
         )
     }
 
+    private val appContext = context
+    private val onMain = MainScope()
+
     private val tablesWhenNeeded = lazy {
         TableSessions(
             specs = ONLINE_GAMES,
             signer = { account.signer { address -> context.openAddress(address) } },
             connector = relays,
             kept = KeptTables(KeptTables.preferences(context), KeystoreVault()),
-        )
+        ).also { sessions ->
+            // A table hosted here must keep answering when the app is not on screen.
+            onMain.launch { whileHosting(sessions.current) { TableService.start(appContext) } }
+        }
     }
 
     /** The table the app is at, shared with other people. */
@@ -58,7 +67,10 @@ class AppContainer(context: Context) {
 
     /** The app is back on screen. */
     fun cameBack() {
-        if (tablesWhenNeeded.isInitialized()) tables.refresh()
+        if (!tablesWhenNeeded.isInitialized()) return
+        tables.refresh()
+        // In case it was stopped, or could not start while the app was away.
+        if (tables.current.value is HostSession<*, *, *, *>) TableService.start(appContext)
     }
 }
 

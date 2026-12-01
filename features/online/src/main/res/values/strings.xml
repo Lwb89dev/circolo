@@ -29,7 +29,7 @@
     <string name="online_add_computer">Computer</string>
     <string name="online_fill">Fill the free seats with the computer</string>
     <string name="online_start">Start the game</string>
-    <string name="online_keep_open">Keep this phone on and the app open: the game runs here.</string>
+    <string name="online_keep_open">The game runs on this phone. You can use other apps: a notification keeps the table open. Do not switch the phone off or swipe Circolo 40 away.</string>
     <string name="online_waiting_host">Waiting for the host to start the game.</string>
     <string name="online_close">Close the table</string>
     <string name="online_leave">Leave the table</string>

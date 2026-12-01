@@ -21,5 +21,5 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 4. Deal and trick animations, audio.
 5. Move Scopa to the shared table (`core/table`).
 6. Artwork for the other 11 regional decks: sources that allow reuse are needed (or own scans).
-7. Play online between two real phones, on mobile networks, with Amber and a bunker; keep a host's connections alive in the background; deck commitment.
+7. Play online between two real phones, on mobile networks, with Amber and a bunker; check on real phones that a host in the background stays reachable (some makers stop apps more eagerly); deck commitment.
 8. Signing and publication on Zapstore.
