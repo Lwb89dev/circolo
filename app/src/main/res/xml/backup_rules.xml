@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older. Games and settings are backed up; the Nostr account and its secrets are not. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="nostr_account.xml" />
+</full-backup-content>

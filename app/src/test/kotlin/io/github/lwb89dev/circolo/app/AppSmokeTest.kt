@@ -16,6 +16,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -183,6 +185,18 @@ class AppSmokeTest {
         compose.waitUntil(20_000) {
             compose.onAllNodes(hasTestTag("deck-choice-napoletane") and isSelected()).fetchSemanticsNodes().isNotEmpty()
         }
+    }
+
+    @Test
+    fun `the account screen is reached from the settings and refuses what is not a key`() {
+        enterHome()
+        compose.onNodeWithTag("home-settings").performScrollTo().performClick()
+        waitFor("settings-account")
+        compose.onNodeWithTag("settings-account").performScrollTo().performClick()
+        waitFor("account-key")
+        compose.onNodeWithTag("account-key").performScrollTo().performTextInput("npub1nonsense")
+        compose.onNodeWithTag("account-key-button").performScrollTo().performClick()
+        compose.waitUntilAtLeastOneExists(hasText("This is not an nsec private key."), timeoutMillis = 20_000)
     }
 
     private fun openAndPlayPoker(game: String) {

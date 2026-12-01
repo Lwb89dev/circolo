@@ -36,6 +36,7 @@ dependencies {
     implementation(project(":core:design"))
     implementation(project(":core:audio"))
     implementation(project(":core:persistence"))
+    implementation(project(":core:account"))
     implementation(project(":games:scopa:ui"))
     implementation(project(":games:briscola:ui"))
     implementation(project(":games:tressette:ui"))

@@ -41,6 +41,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Animations | ✅ | deal, spinning throw, draw, trick going to the winner, discards and melds; celebrations for scopa, burraco, sette e mezzo, napoletana, going out and strong poker hands; chips flying to the pot; screen transitions. They respect "reduce animations". Smoothness **not measured on a phone** |
 | Hand: sorting, reordering, drag and drop | ✅ in Scala Quaranta and Burraco | by suit or rank, drag or arrows |
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
+| Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
 | Nostr multiplayer | ✗ | see PROTOCOL.md |
 | Distribution (signing, reproducibility, SBOM, Zapstore) | ✗ | |
 

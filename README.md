@@ -1,8 +1,8 @@
 # Circolo 40
 
-Traditional Italian card games for Android: native, offline, no accounts, no ads and no money at stake (poker is played with play chips only). Working title.
+Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
 
-Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Multiplayer over Nostr is planned. Site: <https://lwb89dev.github.io/circolo/>.
+Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Multiplayer over Nostr is planned; signing in with a Nostr account is already there, and is optional. Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -30,7 +30,8 @@ In development. **Not a version to distribute.** The full picture, including wha
 - Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
 - A collection of the 16 regional decks plus the French one, with records based on sources.
 - English and Italian.
-- No Internet permission; no money, purchases or prizes. Poker chips are play chips and cannot be bought.
+- Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
+- One permission, Internet access: today it is used only for a Nostr account signed in through a remote signer. No telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
 
 ## Building
 

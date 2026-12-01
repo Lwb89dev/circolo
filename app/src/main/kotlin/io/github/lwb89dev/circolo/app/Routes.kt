@@ -21,6 +21,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SettingsRoute
 
+@Serializable data object AccountRoute
+
 /** The table: resumes the saved game or starts one with these settings. */
 @Serializable
 data class TableRoute(

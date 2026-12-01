@@ -63,7 +63,11 @@ data class SettingsActions(
     val import: (android.net.Uri) -> Unit,
     val clearStatistics: () -> Unit,
     val dismissMessage: () -> Unit,
+    val openAccount: () -> Unit,
 )
+
+/** Enough of an `npub` to recognise it. */
+private fun shortKey(npub: String): String = if (npub.length > 20) "${npub.take(12)}…${npub.takeLast(6)}" else npub
 
 /** Three cards of the deck and its name; the chosen one is framed and ticked. */
 @Composable
@@ -107,6 +111,8 @@ fun SettingsScreen(
     version: String,
     message: DataMessage?,
     decks: List<DeckOption>,
+    /** The signed-in account's public key, or `null`. */
+    account: String?,
     actions: SettingsActions,
     onBack: () -> Unit,
 ) {
@@ -210,6 +216,17 @@ fun SettingsScreen(
             settings.assistant,
             { value -> update { it.copy(assistant = value) } },
             detail = stringResource(R.string.settings_assistant_detail),
+        )
+
+        SectionTitle(stringResource(R.string.settings_online))
+        Text(
+            account?.let(::shortKey) ?: stringResource(R.string.settings_account_none),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        CircoloOutlinedButton(
+            stringResource(R.string.settings_account),
+            actions.openAccount,
+            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("settings-account"),
         )
 
         SectionTitle(stringResource(R.string.settings_data))

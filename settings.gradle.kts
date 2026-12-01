@@ -26,6 +26,8 @@ include(":core:design")
 include(":core:audio")
 include(":core:persistence")
 include(":core:table")
+include(":core:nostr")
+include(":core:account")
 
 include(":games:scopa:engine")
 include(":games:scopa:ai")

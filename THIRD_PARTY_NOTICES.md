@@ -8,6 +8,9 @@ The project's original code is under the MIT licence (see `LICENSE`). The materi
 |---|---|
 | Kotlin standard library, kotlinx.coroutines, kotlinx.serialization (JetBrains) | Apache 2.0 |
 | AndroidX: Compose, Material 3, Activity, Lifecycle, Navigation, Room, DataStore, Core, SplashScreen (Google) | Apache 2.0 |
+| OkHttp and Okio (Square) | Apache 2.0 |
+| Bouncy Castle (secp256k1 arithmetic, ChaCha20) | Bouncy Castle Licence, MIT-style (<https://www.bouncycastle.org/about/license/>) |
+| Nostr code (BIP-340, NIP-19, NIP-44, NIP-46) adapted from Roadstr, © 2026 Roadstr contributors; the adapted files say so | MIT (`third-party-licenses/MIT-Roadstr.txt`) |
 | EB Garamond — © 2017 The EB Garamond Project Authors | SIL OFL 1.1 (`third-party-licenses/OFL-EBGaramond.txt`) |
 | Source Sans 3 — © 2010-2020 Adobe | SIL OFL 1.1 (`third-party-licenses/OFL-SourceSans3.txt`) |
 | Napoletane card images (Luigi Pignalosa, 19th century), from Wikimedia Commons | Public domain according to Commons; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions. See `docs/CARD_SOURCES.md` |
@@ -29,4 +32,6 @@ No Google Play Services, Firebase, advertising or telemetry components.
 | JUnit 4 | EPL 1.0 |
 | Kotest property | Apache 2.0 |
 | Robolectric | MIT |
+| OkHttp MockWebServer and okhttp-tls | Apache 2.0 |
+| Test vectors in `core/nostr`: BIP-340 (bitcoin/bips), NIP-44 (paulmillr/nip44), NIP-19, as collected by Roadstr | MIT and the licences of their sources |
 | sharp (with precompiled libvips) | Apache 2.0 (libvips: LGPL 2.1+) |

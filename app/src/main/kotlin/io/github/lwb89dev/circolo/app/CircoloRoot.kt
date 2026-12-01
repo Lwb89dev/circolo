@@ -404,8 +404,12 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 onBack = { navigation.popBackStack() },
             )
         }
+        composable<AccountRoute> {
+            AccountRouteScreen(container.account, onBack = { navigation.popBackStack() })
+        }
         composable<SettingsRoute> {
             val context = LocalContext.current
+            val account by container.account.account.collectAsStateWithLifecycle()
             var message by remember { mutableStateOf<DataMessage?>(null) }
 
             fun export(uri: Uri) {
@@ -449,12 +453,14 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 version = BuildConfig.VERSION_NAME,
                 message = message,
                 decks = library.manifests.filter { it.assets != null }.map { DeckOption(it.id, it.name) },
+                account = account?.npub,
                 actions = SettingsActions(
                     update = update,
                     export = ::export,
                     import = ::import,
                     clearStatistics = { scope.launch { container.store.clearStatistics() } },
                     dismissMessage = { message = null },
+                    openAccount = { navigation.navigate(AccountRoute) },
                 ),
                 onBack = { navigation.popBackStack() },
             )
