@@ -97,11 +97,11 @@ The same seven names apply to Texas Hold'em and to Italian poker (the two extra 
 | 4 | Master | win probability simulated against random hands | simulates opposing hands |
 | 5 | Champion | weighs each opponent's 1,326 possible hands by how they bet; bluffs and semi-bluffs | takes into account how many cards they changed and the betting |
 | 6 | Grandmaster | like 5, and studies the opponent's habits (how often they enter, raise, fold) | also rebuilds what is compatible with the opening and the first round |
-| 7 | Extreme | trained strategy (below) | trained strategy (below) |
+| 7 | Extreme | heads-up a computed strategy, at larger tables a trained network (below) | the same |
 
 In Italian poker level 6 does **not** use the studied habits: in the benchmark they made it play worse.
 
-### Level 7
+### Level 7, heads-up
 
 A strategy computed in advance with **external-sampling Monte Carlo CFR** and linear discounting, which plays the game against itself and reduces regrets step by step. The technique is known from the literature (Zinkevich et al. 2007; Lanctot et al. 2009; Brown and Sandholm 2019); the implementation is the project's own (`tools/poker-trainer`).
 
@@ -129,7 +129,25 @@ Threads update the tables without locks: two training runs **do not produce iden
 
 **What it is not.** It is not an optimal strategy of real poker: it is approximate on the reduced game, and nobody has measured how much an opponent who studies it could exploit it. Opposing bets of a different size are mapped to the closest one; if the hand leaves the reduced game anyway (for instance with a raise beyond the cap), level 7 falls back to level 6 play, with more simulations.
 
-**With three or more players** the strategy is not used: level 7 plays like level 6, with more simulations. In Texas it comes back into use when two players remain; in Italian poker only in games that started with two, because the deck changes with the number of players.
+It is used when two players are left in Texas, and in Italian poker only in games that started with two, because the deck changes with the number of players.
+
+### Level 7 at larger tables
+
+A small **neural network** (two layers of 128 units, about 24,000 weights, under 100 KB for each game) chooses the bet. It is code of the project (`poker/ai/table`, `tools/poker-trainer`), with no library.
+
+- **What it sees**, all from the seat's own observation: position, stacks, pot and bets; the street and what was raised; its chance of winning against random hands and against the hands the others' moves suggest (estimated by simulation); the shape of hand and board (Italian: category, draws, how many cards each changed); the others' habits.
+- **What it answers:** fold, check or call, three sizes of raise and, in Texas, the all-in. The answer is a probability for each: it plays a mixed strategy.
+- **The card change** of Italian poker is not learned: it is the computed one of level 6.
+- **Training:** proximal policy optimisation (Schulman et al. 2017) by playing tables of 3 to 7 with stacks of 15 to 200 big blinds against itself, its earlier selves, levels 2 to 6 and extreme styles. The part that scores decisions during training (the critic) is told the true cards, to learn from less noise; **the network that plays is never told them**, and an automated test only feeds it observations.
+- **How long:** on a Ryzen 9 8940HX, 14 threads per game: about 59 million decisions for Texas (about 25 million, then another 34 million with more play against levels 4 and 5, which the first run had left it weak against) and 26 million for the Italian game. **The last run of each game was cut short** by the system for lack of memory (Texas after 33 of 75 minutes, Italian after 57 of 100); what ships is the last saved checkpoint, which is what was measured. More training might change the numbers.
+
+```bash
+./gradlew :tools:poker-trainer:run --args="--mode=table --game=texas --minutes=90 --work=/tmp/texas --out=$PWD/games/poker/ai/src/main/resources/poker/texas-table.bin"
+```
+
+Threads and sampling make two runs differ.
+
+**What it is not.** It learned against the opponents listed above, not against people. Nobody has measured how much a player who studies it could exploit it, and it may have habits a person would find. The measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md).
 
 ## Budget
 

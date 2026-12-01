@@ -1,3 +1,5 @@
+Levels up to six (not changed since this run):
+
 poker-italiano, 7 players, 100 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
 
 | A | B | A's bb/100 | 95% CI | A mean ms | Violations |
@@ -5,4 +7,18 @@ poker-italiano, 7 players, 100 sessions of 100 hands per comparison, replayed fr
 | 2 | 1 | +1890.9 | +1839.3 … +1942.5 | 0.03 | 0 |
 | 4 | 2 | +754.5 | +685.5 … +823.5 | 0.71 | 0 |
 | 6 | 4 | +78.3 | +67.4 … +89.2 | 4.55 | 0 |
-| 7 | 6 | -0.6 | -7.4 … +6.1 | 5.70 | 0 |
+
+poker-italiano, 7 players, 100 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | 6 | +95.1 | +81.7 … +108.4 | 6.95 | 0 |
+
+poker-italiano, 7 players, 40 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 6 | 7 | -115.2 | -139.1 … -91.3 | 6.86 | 0 |
+| 7 | 5 | +114.6 | +94.5 … +134.7 | 7.05 | 0 |
+| 7 | 4 | +206.0 | +181.6 … +230.4 | 7.27 | 0 |
+| 4 | 7 | -266.7 | -293.8 … -239.7 | 0.41 | 0 |

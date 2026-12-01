@@ -1,3 +1,5 @@
+Levels up to six (not changed since this run):
+
 poker-italiano, 4 players, 100 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
 
 | A | B | A's bb/100 | 95% CI | A mean ms | Violations |
@@ -5,4 +7,24 @@ poker-italiano, 4 players, 100 sessions of 100 hands per comparison, replayed fr
 | 2 | 1 | +612.2 | +592.9 … +631.6 | 0.08 | 0 |
 | 4 | 2 | +291.8 | +270.5 … +313.1 | 0.61 | 0 |
 | 6 | 4 | +122.3 | +109.0 … +135.6 | 3.66 | 0 |
-| 7 | 6 | -7.8 | -15.9 … +0.2 | 4.96 | 0 |
+
+poker-italiano, 4 players, 100 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | 6 | +78.5 | +65.2 … +91.8 | 5.45 | 0 |
+| 6 | 7 | -64.8 | -75.9 … -53.7 | 5.76 | 0 |
+| 7 | 5 | +113.4 | +102.5 … +124.4 | 5.31 | 0 |
+| 7 | 4 | +220.9 | +202.4 … +239.4 | 5.32 | 0 |
+| 4 | 7 | -190.7 | -205.3 … -176.1 | 0.44 | 0 |
+
+poker-italiano, 4 players, 60 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | maniac | +2457.8 | +2249.3 … +2666.3 | 8.34 | 0 |
+| 7 | bettor | +2653.5 | +2508.4 … +2798.5 | 9.03 | 0 |
+| 7 | caller | +2604.9 | +2396.3 … +2813.5 | 7.58 | 0 |
+| 6 | maniac | +2216.4 | +2088.1 … +2344.8 | 3.62 | 0 |
+| 6 | bettor | +716.9 | +658.1 … +775.8 | 9.25 | 0 |
+| 6 | caller | +2129.5 | +1996.9 … +2262.0 | 12.76 | 0 |

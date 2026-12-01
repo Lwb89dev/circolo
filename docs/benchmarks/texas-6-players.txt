@@ -1,0 +1,6 @@
+texas, 6 players, 60 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | 6 | +556.2 | +479.8 … +632.6 | 0.66 | 0 |
+| 7 | 4 | +93.3 | +74.1 … +112.5 | 0.57 | 0 |

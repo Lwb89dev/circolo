@@ -1,3 +1,5 @@
+Levels up to six (not changed since this run):
+
 texas, 4 players, 100 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
 
 | A | B | A's bb/100 | 95% CI | A mean ms | Violations |
@@ -5,4 +7,17 @@ texas, 4 players, 100 sessions of 100 hands per comparison, replayed from every 
 | 2 | 1 | +1021.6 | +970.7 … +1072.5 | 0.04 | 0 |
 | 4 | 2 | +266.4 | +242.7 … +290.2 | 0.29 | 0 |
 | 6 | 4 | +98.1 | +85.8 … +110.4 | 0.91 | 0 |
-| 7 | 6 | +1.8 | -6.1 … +9.6 | 0.97 | 0 |
+
+texas, 4 players, 150 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 100 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | 6 | +221.4 | +189.9 … +252.9 | 0.55 | 0 |
+| 6 | 7 | -150.8 | -168.6 … -133.0 | 0.85 | 0 |
+| 7 | 5 | +214.5 | +185.4 … +243.6 | 0.48 | 0 |
+| 7 | 4 | +97.8 | +84.4 … +111.3 | 0.50 | 0 |
+| 4 | 7 | -83.8 | -96.1 … -71.5 | 0.13 | 0 |
+| 7 | 1 | +2849.9 | +2797.5 … +2902.4 | 0.75 | 0 |
+| 7 | maniac | +1050.1 | +991.2 … +1108.9 | 0.65 | 0 |
+| 7 | bettor | +749.0 | +711.3 … +786.6 | 0.58 | 0 |
+| 7 | caller | +4654.2 | +4610.4 … +4698.0 | 0.82 | 0 |

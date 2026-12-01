@@ -316,6 +316,8 @@ private class Trainer(val game: AbstractGame) {
 
 fun main(args: Array<String>) {
     val options = args.associate { it.removePrefix("--").substringBefore('=') to it.substringAfter('=') }
+    // Two trainers in one: the heads-up strategy below, or the network for larger tables.
+    if (options["mode"] == "table") return trainTable(options)
     val variant = if (options["game"] == "italiano") PokerVariant.ITALIAN else PokerVariant.TEXAS
     val stack = (options["stack"] ?: "100").toInt()
     val minutes = (options["minutes"] ?: "1").toDouble()

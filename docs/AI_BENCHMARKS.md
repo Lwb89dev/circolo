@@ -141,7 +141,7 @@ Measured on 2026-12-01. Unit: **bb/100**, big blinds (or antes) won by A per 100
 # probes: --pairs=6:maniac,7:maniac,6:bettor,7:bettor,6:caller,7:caller
 ```
 
-Heads-up at 100 blinds every level beats the one before with the whole interval above zero, in both pokers. The margin of 7 over 6 is clear in Texas (+30.6), smaller in the Italian game (+10.8).
+Heads-up at 100 blinds every level beats the one before with the whole interval above zero, in both pokers. The margin of 7 over 6 is clear in Texas (+30.6), smaller in the Italian game (+10.8). Heads-up, level 7 is a different player from the one at larger tables: a strategy computed in advance (see [AI_DESIGN.md](AI_DESIGN.md)).
 
 ### Heads-up, 100 blinds
 
@@ -173,26 +173,46 @@ Heads-up at 100 blinds every level beats the one before with the whole interval 
 | 2 vs 1 | +1021.6 | +970.7 … +1072.5 | +612.2 | +592.9 … +631.6 |
 | 4 vs 2 | +266.4 | +242.7 … +290.2 | +291.8 | +270.5 … +313.1 |
 | 6 vs 4 | +98.1 | +85.8 … +110.4 | +122.3 | +109.0 … +135.6 |
-| 7 vs 6 | +1.8 | −6.1 … +9.6 | −7.8 | −15.9 … +0.2 |
+| 7 vs 6 | +221.4 | +189.9 … +252.9 | +78.5 | +65.2 … +91.8 |
+| 6 vs 7 | −150.8 | −168.6 … −133.0 | −64.8 | −75.9 … −53.7 |
+| 7 vs 4 | +97.8 | +84.4 … +111.3 | +220.9 | +202.4 … +239.4 |
+| 4 vs 7 | −83.8 | −96.1 … −71.5 | −190.7 | −205.3 … −176.1 |
 
 ### Seven-handed, a full table (A in one seat, B in the other six)
 
-100 sessions of 100 hands. Raw output: [`texas-7-players.txt`](benchmarks/texas-7-players.txt), [`poker-italiano-7-players.txt`](benchmarks/poker-italiano-7-players.txt).
+100 sessions of 100 hands (40 for the Italian rows after the first of level 7).
 
 | A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
 |---|---:|---|---:|---|
 | 2 vs 1 | +1962.0 | +1887.0 … +2037.1 | +1890.9 | +1839.3 … +1942.5 |
 | 4 vs 2 | +451.4 | +424.6 … +478.1 | +754.5 | +685.5 … +823.5 |
 | 6 vs 4 | +94.2 | +80.4 … +107.9 | +78.3 | +67.4 … +89.2 |
-| 7 vs 6 | +3.6 | −6.2 … +13.5 | −0.6 | −7.4 … +6.1 |
+| 7 vs 6 | +666.5 | +606.9 … +726.1 | +95.1 | +81.7 … +108.4 |
+| 6 vs 7 | −391.3 | −421.3 … −361.2 | −115.2 | −139.1 … −91.3 |
+| 7 vs 4 | +88.4 | +71.4 … +105.3 | +206.0 | +181.6 … +230.4 |
+| 4 vs 7 | −110.2 | −124.0 … −96.4 | −266.7 | −293.8 … −239.7 |
 
-Mean decision time at levels 6 and 7 is under 6 ms on the PC.
+Mean decision time at levels 6 and 7 is under 10 ms on the PC.
 
-With four or seven players, level 7 is **not stronger than level 6**: the trained strategy is heads-up only.
+### Level 7 at every size of table
+
+A in one seat, B in all the others; every interval is above zero. Raw output: `texas-N-players.txt` and `poker-italiano-N-players.txt` in [`benchmarks/`](benchmarks/).
+
+| Players | Texas: 7 vs 6 | Texas: 7 vs 4 | Italian: 7 vs 6 | Italian: 7 vs 4 |
+|---:|---:|---:|---:|---:|
+| 3 | +107.1 | +88.1 | +67.7 | +187.8 |
+| 4 | +221.4 | +97.8 | +78.5 | +220.9 |
+| 5 | +356.9 | +99.2 | +82.0 | +202.9 |
+| 6 | +556.2 | +93.3 | +82.7 | +197.5 |
+| 7 | +666.5 | +88.4 | +95.1 | +206.0 |
+
+**How to read the large numbers against level 6.** The network was trained partly against levels 6 and 4 and learned where they give way; against a table of level 4 it earns about what level 6 earns there (Texas) or far more (Italian). +666 against a table of sixes says level 6 has habits that can be punished, not that level 7 is that much better against everyone.
 
 ### Against extreme styles
 
 Three predictable "probes": **maniac** (raises the pot six times out of ten, never folds), **bettor** (attacks when able to act first, folds to a counter-attack without a pair), **caller** (never raises and never folds).
+
+Heads-up:
 
 | Opponent | Texas: 6 | Texas: 7 | Italian: 6 | Italian: 7 |
 |---|---:|---:|---:|---:|
@@ -200,7 +220,17 @@ Three predictable "probes": **maniac** (raises the pot six times out of ten, nev
 | bettor | +37.3 | +119.5 | +99.7 | +63.6 |
 | caller | +479.8 | +162.8 | +791.5 | +196.7 |
 
-Neither loses here (all intervals are above zero). Against players who never fold, **level 6 earns far more than level 7**; against "bettor" the same happens in the Italian game, while in Texas it is level 7 that earns more. Level 7 follows a fixed strategy that does not change with the opponent: it is built not to be exploited rather than to squeeze. How much an opponent who studies it could exploit it **has not been measured**.
+Neither loses here (all intervals are above zero). Against players who never fold, **level 6 earns far more than level 7** heads-up; against "bettor" the same happens in the Italian game, while in Texas it is level 7 that earns more. Heads-up level 7 follows a fixed strategy that does not change with the opponent: it is built not to be exploited rather than to squeeze.
+
+At larger tables, against probes in every other seat (Texas seven-handed, Italian four-handed):
+
+| Opponent | Texas: 6 | Texas: 7 | Italian: 6 | Italian: 7 |
+|---|---:|---:|---:|---:|
+| maniac | +793.4 | +683.9 | +2216.4 | +2457.8 |
+| bettor | +163.3 | +517.2 | +716.9 | +2653.5 |
+| caller | +2551.8 | +6088.2 | +2129.5 | +2604.9 |
+
+How much an opponent who studies level 7 could exploit it **has not been measured**, heads-up or at larger tables.
 
 ### A flaw found by the benchmark
 

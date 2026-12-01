@@ -316,7 +316,8 @@ internal class DrawPlayer(
         }
     }
 
-    private fun equity(): Double {
+    /** The chance of winning at showdown, against hands compatible with what the others did. */
+    fun equity(): Double {
         val pool = deck.filter { code -> hand.none { it == code } && view.discarded.none { encode(it) == code } }.toIntArray()
         val mine = evaluator.evaluate(hand)
         var won = 0.0
