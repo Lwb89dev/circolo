@@ -104,17 +104,44 @@ Small cards (204 × 376 px, the resolution of the scan), no back. The rounded co
 
 ## Searched for and not found
 
-Searched again on 2026-12-01 (Wikimedia Commons, museum scans there, web search; Gallica refuses automated requests). For these eleven decks there is still no usable source; their records are in the app, without images.
+Searched twice on 2026-12-01: first Wikimedia Commons and the web, then museum and library collections too, including those that claim rights on their reproductions (the owner does not accept such claims on faithful reproductions of old, public-domain cards). **Access restrictions were respected**: a site that refuses programs was not read by program.
+
+None of the eleven missing decks could be added.
 
 | Deck | What was found, and why it is not used |
 |---|---|
-| Trevisane | A complete 52-card Venetian-type pack at the British Museum (1896,0501.145): only about 90 × 160 px per card, too small. An 18th-century Venetian deck of the Museo Correr: small and with the museum's watermark across the cards |
-| Trentine, Triestine, Sarde, Siciliane | Only photos and scans of modern commercial decks (some show the maker's name). The uploader's licence covers the photo, not the drawings |
-| Bolognesi | Only an incomplete and very small picture (38 of 40 cards) |
-| Piemontesi, Milanesi, Genovesi, Toscane | Only a few tiny photos of modern decks |
-| Salisburghesi | Historical single cards of 66 to 188 px, too small and incomplete |
+| Trevisane | Commons: modern commercial decks; a complete 52-card pack of the British Museum (1896,0501.145) at about 90 × 160 px per card; an 18th-century deck of the Museo Correr, small and watermarked. **The British Museum's catalogue lists complete packs of the type** (below) |
+| Bolognesi | An incomplete, very small picture. Columbia: 24 cards of Germano Natali's pack (about 1800), very good quality, incomplete. **The British Museum's catalogue lists complete packs** (below) |
+| Trentine, Triestine | Only modern commercial decks (Dal Negro, Modiano). The British Museum's catalogue lists Trentine packs of 36 cards, too few for the 40-card games |
+| Sarde, Siciliane | Only modern commercial decks. A photograph of the swords of Manuel Alegre's Spanish deck of 1811 (one suit). No scan of José Martínez de Castro's deck of 1810, the model of the Sardinian pattern |
+| Piemontesi, Milanesi, Genovesi, Toscane | A few tiny photographs of modern decks |
+| Salisburghesi | **A complete set of 36 cards** (Anton Fuchs, Salzburg, 19th century; scans by Wolfgang Altfahrt on Commons, public domain), but only about 100 × 190 px per card. German suits: no game of the app uses them, and the app has no composition for them yet |
 
-Ways forward, all needing the owner's decision: own scans of old decks; permission from a maker; new original drawings in each regional style (as for the app icon).
+### Collections that were not read, and why
+
+| Collection | Why |
+|---|---|
+| British Museum | bot challenge on its pages, and `robots.txt` bars `ClaudeBot` and `anthropic-ai` by name |
+| Yale (Cary Collection) | bot challenge on the catalogue; `robots.txt` bars the image manifests |
+| Gallica (Bibliothèque nationale de France) | refuses automated requests |
+
+A person can browse all three and download by hand; the images can then be processed as the others were.
+
+### What to download by hand, if wanted
+
+From the printed catalogue of the Schreiber bequest to the British Museum (1901, [Internet Archive](https://archive.org/details/aen4312.0001.001.umich.edu)), Italian section; the museum's own numbers still have to be looked up, and whether they are photographed was not checked:
+
+| Deck | Entry | As the catalogue describes it |
+|---|---|---|
+| Trevisane | 99 | Venice, Antonio Moro, 1847: complete, Venetian type, double-headed courts |
+| Trevisane | 96, 91 | Padua "all'Aquila Coronata"; Bologna "al Mondo": complete, Venetian type |
+| Bolognesi | 67, 115 | Bologna "al Soldato", 19th and 18th century: complete |
+
+### Columbia University (Albert Field Collection of Playing Cards)
+
+Open to programs (10 seconds between requests, as asked); marked "No Copyright - United States"; sheets of about 7000 × 8700 px. Of the old Italian decks only the mounted part is photographed, 16 to 24 cards, the others being stored. The library takes reproduction orders: ordering the stored cards of a deck is a way to complete it. Records seen: Germano Natali, Bologna, about 1800 (`cul:r2280gb76d`); Bassano, 1758 (`cul:7h44j0zqxz`); G. B. Bocciardi, about 1780 (`cul:2bvq83bmsr`); P. Bosio, about 1790 (`cul:qjq2bvq9q7`); a Salzburg or Bavarian German-suited deck, about 1800 (`cul:h70rxwdd9c`).
+
+Other ways forward, all needing the owner's decision: own scans of old decks; permission from a maker; new original drawings in each regional style (as for the app icon).
 
 ## Excluded, with reasons
 
