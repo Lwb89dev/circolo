@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d 位玩家 · 至 %3$d 分</string>
+    <string name="resume_open_cards">明牌引导对局</string>
+    <string name="resume_players">%1$s · %2$d 位玩家</string>
+    <string name="players_two_or_pairs">2 人，或 4 人组队</string>
+    <string name="scopa_description">从桌上收牌，追逐七金牌，能清桌时就清桌。</string>
+    <string name="stats_sweeps">完成的清桌次数</string>
+    <string name="stats_settebelli">赢得的七金牌</string>
+    <string name="stats_primiere">赢得的普里米耶拉</string>
+    <string name="stats_rounds">局数</string>
+    <string name="players_four_or_two">4 人组队，或 2 人</string>
+    <string name="tressette_description">跟花色，用三称王，并用“busso”与搭档沟通。</string>
+    <string name="stats_hands">已打的手数</string>
+    <string name="stats_napoletane">已宣告的那不勒斯组合</string>
+    <string name="stats_declaration_points">宣告得分</string>
+    <string name="stats_last_tricks">赢得的最后一墩</string>
+    <string name="players_two_to_six">2 至 6 人对庄家</string>
+    <string name="sette_description">再要一张，还是停牌？不超过七点半，尽量接近，无需下注。</string>
+    <string name="stats_hands_banker">担任庄家的手数</string>
+    <string name="stats_reali">皇家七点半</string>
+    <string name="stats_busts">爆牌次数</string>
+    <string name="players_two_to_four">2 至 4 人</string>
+    <string name="scala_description">两副法式牌：40 分开牌，补牌，赎回百搭牌，抢先出完手牌。</string>
+    <string name="stats_closed">已走完的手数</string>
+    <string name="stats_penalty">罚分</string>
+    <string name="burraco_description">两副牌和百搭牌：摆出顺子和组合，做布拉科，拿波泽托，然后走完。</string>
+    <string name="stats_burraco_clean">纯净布拉科</string>
+    <string name="stats_burraco_other">半纯净与不纯净布拉科</string>
+    <string name="briscola_description">带将牌的吃墩游戏：收下 A 和 3，别浪费将牌。</string>
+    <string name="stats_hands_won">赢的手数</string>
+    <string name="stats_hands_lost">输的手数</string>
+    <string name="stats_hands_drawn">平局手数</string>
+    <string name="stats_best_hand">最佳手牌（得分）</string>
+    <string name="players_two_to_seven_poker">2 至 7 人，游戏筹码</string>
+    <string name="texas_description">自己的两张牌加五张公共牌：下注、加注，或及时弃牌。</string>
+    <string name="poker_description">意大利家庭游戏：开牌、换牌和短牌组，同花胜葫芦。</string>
+    <string name="share_invite">发送邀请</string>
+    <string name="share_invite_text">来 Circolo 40 和我一起打牌吧。打开应用，选择“在线游戏”，然后粘贴这整条消息。\n\n%1$s</string>
+    <string name="table_service_channel">开放牌桌</string>
+    <string name="table_service_title">你的牌桌已开放</string>
+    <string name="table_service_text">游戏正在这台设备上运行。点按即可返回。</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Στατιστικά</string>
+    <string name="stats_empty">Δεν υπάρχουν ακόμη ολοκληρωμένα παιχνίδια. Οι καθοδηγούμενες παρτίδες δεν μετρούν.</string>
+    <string name="stats_played">Παιχνίδια που παίχτηκαν</string>
+    <string name="stats_won">Νίκες</string>
+    <string name="stats_lost">Ήττες</string>
+    <string name="stats_drawn">Ισοπαλίες</string>
+    <string name="stats_rate">Ποσοστό νικών</string>
+    <string name="stats_average_score">Μέσο σκορ</string>
+    <string name="stats_best_score">Καλύτερο σκορ</string>
+    <string name="stats_average_time">Μέση διάρκεια</string>
+    <string name="stats_total_time">Χρόνος στο τραπέζι</string>
+    <string name="stats_by_difficulty">Ανά αντίπαλο</string>
+    <string name="stats_by_deck">Ανά τράπουλα</string>
+    <string name="stats_online_missing">Τα παιχνίδια με άλλους δεν μετρούν εδώ.</string>
+    <string name="stats_tally">Παίχτηκαν %1$d, κερδήθηκαν %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d λεπτά</string>
+    <string name="stats_hours">%1$d ω %2$d λεπτά</string>
+</resources>

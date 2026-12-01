@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Spil</string>
+    <string name="home_start">Spil</string>
+    <string name="home_rules">Regler</string>
+    <string name="home_collection">Kortsamling</string>
+    <string name="home_tagline">Et bord, et spil kort og et parti uden hast.</string>
+    <string name="home_resume">Igangværende spil</string>
+    <string name="home_resume_button">Genoptag spillet</string>
+    <string name="home_club">Klubben</string>
+    <string name="home_learn">Lær</string>
+    <string name="home_statistics">Statistik</string>
+    <string name="home_settings">Indstillinger</string>
+    <string name="home_with_friends">Med andre</string>
+    <string name="home_online">Spil online</string>
+</resources>

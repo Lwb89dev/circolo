@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Zbirka kompletov</string>
+    <string name="collection_intro">Kompleti s polnimi ilustracijami: %1$d od %2$d. Drugi imajo kartico z opisom in čakajo na zveste, proste slike.</string>
+    <string name="collection_ready">Pripravljeni za igro</string>
+    <string name="family_italian">Italijanske barve</string>
+    <string name="family_spanish">Španske barve</string>
+    <string name="family_french">Francoske barve</string>
+    <string name="family_german">Nemške barve</string>
+    <string name="deck_ready">Popoln</string>
+    <string name="deck_missing">Slik še ni</string>
+    <string name="deck_favorite">Tvoj komplet</string>
+    <string name="deck_family">Barve</string>
+    <string name="deck_regions">Regije</string>
+    <string name="deck_cards">Karte</string>
+    <string name="deck_courts">Slikovne karte</string>
+    <string name="deck_size">Mere</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Zgodovina</string>
+    <string name="deck_curiosities">Zanimivosti</string>
+    <string name="deck_games">Primerne igre</string>
+    <string name="deck_all_cards">Vse karte</string>
+    <string name="deck_set_favorite">Uporabi ta komplet</string>
+    <string name="deck_is_favorite">Komplet v uporabi</string>
+    <string name="deck_provenance">Od kod so slike</string>
+    <string name="deck_author">Avtor</string>
+    <string name="deck_license">Licenca</string>
+    <string name="deck_pending_review">Kakovost ilustracij čaka na potrditev.</string>
+    <string name="deck_open_questions">Za preverjanje</string>
+    <string name="deck_sources">Viri</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Italijanski poker</string>
+    <string name="compat_authentic">Da</string>
+    <string name="compat_adapted">S prilagoditvijo</string>
+    <string name="compat_unverified">Za preverjanje</string>
+    <string name="compat_no">Ne</string>
+</resources>

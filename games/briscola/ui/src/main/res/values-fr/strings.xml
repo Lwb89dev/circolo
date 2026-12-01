@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Manches gagnées</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Plis avec une couleur d’atout. Il faut plus de 60 des 120 points.</string>
+    <string name="briscola_setup_length">Durée</string>
+    <string name="briscola_length_single">Une seule manche</string>
+    <string name="briscola_length_three">Au meilleur des trois manches</string>
+    <string name="briscola_length_five">Au meilleur des cinq manches</string>
+    <string name="briscola_level_1_detail">Ne prend que les plis les plus riches</string>
+    <string name="briscola_level_2_detail">Regarde le pli, ne compte pas les cartes</string>
+    <string name="briscola_level_3_detail">Retient les cartes jouées et garde ses atouts</string>
+    <string name="briscola_level_4_detail">Raisonne sur les cartes que vous pouvez avoir</string>
+    <string name="briscola_level_5_detail">Simule de nombreuses manches et résout la fin. Ne voit jamais vos cartes.</string>
+    <string name="briscola_trump_line">Atout : %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">au meilleur des %1$d</string>
+    <string name="briscola_stock_count">Pioche : %1$d</string>
+    <string name="briscola_stock_description">Pioche de %1$d cartes, avec %2$s en dessous</string>
+    <string name="briscola_trump_taken_description">Pioche épuisée. L’atout retourné était : %1$s</string>
+    <string name="briscola_taken_line">cartes gagnées %1$d, adversaires %2$d</string>
+    <string name="briscola_trick_taken">%1$s remporte le pli (%2$d points)</string>
+    <string name="briscola_played">%1$s joue %2$s</string>
+    <string name="briscola_trump_drawn">%1$s pioche l’atout retourné. À vous.</string>
+    <string name="briscola_advice_play">jouez %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">prenez les points sur la table</string>
+    <string name="briscola_advice_takes_cheaply">gagnez le pli à moindres frais</string>
+    <string name="briscola_advice_trump">cela vaut un coup d’atout</string>
+    <string name="briscola_advice_partner">chargez votre partenaire, qui gagne le pli</string>
+    <string name="briscola_advice_discard">défaussez une petite carte</string>
+    <string name="briscola_advice_lead_low">attaquez d’une petite carte</string>
+    <string name="briscola_advice_lead_high">aucune carte cachée ne peut la battre</string>
+    <string name="briscola_advice_keep_trumps">gardez l’atout pour un meilleur pli</string>
+    <string name="briscola_hand_won">Manche gagnée</string>
+    <string name="briscola_hand_lost">Manche perdue</string>
+    <string name="briscola_hand_drawn">Soixante partout</string>
+    <string name="briscola_points">Points</string>
+    <string name="briscola_total_points_note">Chaque manche compte 120 points : il en faut au moins 61.</string>
+    <string name="briscola_rules_title">Règles de la Briscola</string>
+    <string name="briscola_rules_goal_title">But</string>
+    <string name="briscola_rules_goal">Remportez plus de 60 des 120 points des cartes dans les plis. À 60 chacun, la manche est nulle.</string>
+    <string name="briscola_rules_values_title">Points et force des cartes</string>
+    <string name="briscola_rules_values">As 11, trois 10, roi 4, cavalier (ou dame) 3, valet 2 ; les autres ne valent rien. De la plus forte à la plus faible : as, trois, roi, cavalier, valet, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Donne et pioche</string>
+    <string name="briscola_rules_deal">Trois cartes chacun ; la suivante est retournée sous la pioche et sa couleur est l’atout. Après chaque pli, tous piochent, en commençant par le gagnant. La carte retournée est piochée en dernier.</string>
+    <string name="briscola_rules_trick_title">Le pli</string>
+    <string name="briscola_rules_trick">Une carte chacun, sans obligation de fournir. L’atout le plus fort gagne ; sans atout, la plus forte carte de la couleur demandée. Le gagnant entame.</string>
+    <string name="briscola_rules_match_title">Équipes et parties longues</string>
+    <string name="briscola_rules_match">À quatre, les partenaires sont face à face et ne peuvent pas parler. On joue une manche ou au meilleur des trois ou cinq : les manches nulles ne comptent pas.</string>
+    <string name="briscola_trick_taken_you">Vous remportez le pli (%1$d points)</string>
+    <string name="briscola_played_you">Vous jouez %1$s</string>
+    <string name="briscola_trump_drawn_you">Vous avez pioché l’atout retourné. À vous.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistika</string>
+    <string name="stats_empty">Pabeigtu spēļu vēl nav. Pavadītās spēles neskaitās.</string>
+    <string name="stats_played">Izspēlētās spēles</string>
+    <string name="stats_won">Uzvaras</string>
+    <string name="stats_lost">Zaudējumi</string>
+    <string name="stats_drawn">Neizšķirti</string>
+    <string name="stats_rate">Uzvaru īpatsvars</string>
+    <string name="stats_average_score">Vidējais rezultāts</string>
+    <string name="stats_best_score">Labākais rezultāts</string>
+    <string name="stats_average_time">Vidējais ilgums</string>
+    <string name="stats_total_time">Laiks pie galda</string>
+    <string name="stats_by_difficulty">Pēc pretinieka</string>
+    <string name="stats_by_deck">Pēc kavas</string>
+    <string name="stats_online_missing">Spēles ar citiem šeit netiek skaitītas.</string>
+    <string name="stats_tally">Izspēlētas %1$d, uzvarētas %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

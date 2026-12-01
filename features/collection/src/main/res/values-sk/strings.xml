@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Zbierka balíčkov</string>
+    <string name="collection_intro">Balíčky s úplnými ilustráciami: %1$d z %2$d. Ostatné majú kartu s popisom a čakajú na verné, voľné obrázky.</string>
+    <string name="collection_ready">Pripravené na hru</string>
+    <string name="family_italian">Talianske farby</string>
+    <string name="family_spanish">Španielske farby</string>
+    <string name="family_french">Francúzske farby</string>
+    <string name="family_german">Nemecké farby</string>
+    <string name="deck_ready">Úplný</string>
+    <string name="deck_missing">Obrázky zatiaľ nie sú k dispozícii</string>
+    <string name="deck_favorite">Váš balíček</string>
+    <string name="deck_family">Farby</string>
+    <string name="deck_regions">Oblasti</string>
+    <string name="deck_cards">Karty</string>
+    <string name="deck_courts">Figúry</string>
+    <string name="deck_size">Rozmery</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">História</string>
+    <string name="deck_curiosities">Zaujímavosti</string>
+    <string name="deck_games">Vhodné hry</string>
+    <string name="deck_all_cards">Všetky karty</string>
+    <string name="deck_set_favorite">Použiť tento balíček</string>
+    <string name="deck_is_favorite">Používaný balíček</string>
+    <string name="deck_provenance">Odkiaľ sú obrázky</string>
+    <string name="deck_author">Autor</string>
+    <string name="deck_license">Licencia</string>
+    <string name="deck_pending_review">Kvalita ilustrácií čaká na schválenie.</string>
+    <string name="deck_open_questions">Na overenie</string>
+    <string name="deck_sources">Zdroje</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Taliansky poker</string>
+    <string name="compat_authentic">Áno</string>
+    <string name="compat_adapted">S úpravou</string>
+    <string name="compat_unverified">Na overenie</string>
+    <string name="compat_no">Nie</string>
+</resources>

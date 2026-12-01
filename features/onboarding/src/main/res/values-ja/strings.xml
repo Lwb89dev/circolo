@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">スキップ</string>
+    <string name="onboarding_next">次へ</string>
+    <string name="onboarding_play">スコパを覚えましょう</string>
+    <string name="onboarding_look_around">少し見て回らせてください</string>
+    <string name="onboarding_position">%2$dページ中%1$dページ</string>
+    <string name="onboarding_welcome_title">クラブへようこそ</string>
+    <string name="onboarding_welcome_body">イタリアの村のクラブでの午後：一杯のコーヒー、木のテーブル、使い込まれたカード、そして急がない一勝負。</string>
+    <string name="onboarding_traditions_title">土地ごとに、それぞれのカード</string>
+    <string name="onboarding_traditions_body">イタリアのデッキは地域ごとに異なります。スート、絵札、プロポーションが違います。ナポリ、ピアチェンツァ、ロマーニャ、ブレシア、フランスのデッキはすでに揃っています。ほかは、忠実で自由に使えるイラストが見つかり次第追加されます。</string>
+    <string name="onboarding_table_title">あなたのテーブル</string>
+    <string name="onboarding_table_body">接続もアカウントもなしで遊べます。広告も、課金も、データ収集もありません。</string>
+    <string name="onboarding_together_title">一緒に遊ぶ</string>
+    <string name="onboarding_together_body">ゲームサーバーのないオープンネットワーク、Nostrで知り合いと遊べます。1台の電話がテーブルを開いて招待を送り、コンピュータが空席を埋められます。これまで通り任意です。</string>
+    <string name="onboarding_first_title">最初のゲーム</string>
+    <string name="onboarding_first_body">スコパと、オープンカードのガイド付きゲームから始めましょう。ホーム画面にはブリスコラ、トレセッテ、セッテ・エ・メッツォ、スカラ・クアランタ、ブラーコ、イタリアン・ポーカー、テキサス・ホールデムもあります。</string>
+</resources>

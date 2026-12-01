@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d jugadores · a %3$d puntos</string>
+    <string name="resume_open_cards">Partida guiada con cartas descubiertas</string>
+    <string name="resume_players">%1$s · %2$d jugadores</string>
+    <string name="players_two_or_pairs">2 jugadores, o 4 en parejas</string>
+    <string name="scopa_description">Captura cartas de la mesa, persigue el settebello y limpia la mesa cuando puedas.</string>
+    <string name="stats_sweeps">Escobas hechas</string>
+    <string name="stats_settebelli">Settebello ganados</string>
+    <string name="stats_primiere">Primiera ganadas</string>
+    <string name="stats_rounds">Rondas</string>
+    <string name="players_four_or_two">4 en parejas, o 2 jugadores</string>
+    <string name="tressette_description">Sigue el palo, manda con el tres y habla con tu compañero con un «busso».</string>
+    <string name="stats_hands">Manos jugadas</string>
+    <string name="stats_napoletane">Napoletane cantadas</string>
+    <string name="stats_declaration_points">Puntos de cantes</string>
+    <string name="stats_last_tricks">Últimas bazas ganadas</string>
+    <string name="players_two_to_six">De 2 a 6 contra la banca</string>
+    <string name="sette_description">¿Carta o te plantas? Acércate a siete y medio sin pasarte, sin apostar nada.</string>
+    <string name="stats_hands_banker">Manos como banca</string>
+    <string name="stats_reali">Siete y medio reales</string>
+    <string name="stats_busts">Veces pasado</string>
+    <string name="players_two_to_four">De 2 a 4 jugadores</string>
+    <string name="scala_description">Dos barajas francesas: abre con 40, añade cartas, recupera comodines y quédate sin cartas primero.</string>
+    <string name="stats_closed">Manos cerradas</string>
+    <string name="stats_penalty">Puntos de penalización</string>
+    <string name="burraco_description">Dos barajas y comodines: baja escaleras y grupos, haz burracos, toma el pozzetto y cierra.</string>
+    <string name="stats_burraco_clean">Burracos limpios</string>
+    <string name="stats_burraco_other">Burracos semilimpios y sucios</string>
+    <string name="briscola_description">Bazas con triunfo: llévate los ases y los treses y no malgastes tus triunfos.</string>
+    <string name="stats_hands_won">Manos ganadas</string>
+    <string name="stats_hands_lost">Manos perdidas</string>
+    <string name="stats_hands_drawn">Manos empatadas</string>
+    <string name="stats_best_hand">Mejor mano (puntos)</string>
+    <string name="players_two_to_seven_poker">De 2 a 7 jugadores, fichas de juego</string>
+    <string name="texas_description">Dos cartas tuyas y cinco comunes: apuesta, sube o retírate a tiempo.</string>
+    <string name="poker_description">El juego de casa italiano: aperturas, un descarte y un mazo corto donde el color gana al full.</string>
+    <string name="share_invite">Enviar la invitación</string>
+    <string name="share_invite_text">Juega a las cartas conmigo en Circolo 40. Abre la app, elige «Jugar en línea» y pega este mensaje entero.\n\n%1$s</string>
+    <string name="table_service_channel">Mesa abierta</string>
+    <string name="table_service_title">Tu mesa está abierta</string>
+    <string name="table_service_text">La partida se juega en este dispositivo. Toca para volver.</string>
+</resources>

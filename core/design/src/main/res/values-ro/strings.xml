@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Carte cu fața în jos</string>
+    <string name="card_joker">Joker</string>
+    <string name="suit_coins">monede</string>
+    <string name="suit_cups">cupe</string>
+    <string name="suit_swords">săbii</string>
+    <string name="suit_clubs">bastoane</string>
+    <string name="rank_ace">As</string>
+    <string name="rank_2">Doi</string>
+    <string name="rank_3">Trei</string>
+    <string name="rank_4">Patru</string>
+    <string name="rank_5">Cinci</string>
+    <string name="rank_6">Șase</string>
+    <string name="rank_7">Șapte</string>
+    <string name="rank_8">Opt</string>
+    <string name="rank_9">Nouă</string>
+    <string name="rank_10">Zece</string>
+    <string name="rank_jack">Valet</string>
+    <string name="rank_knight">Cavaler</string>
+    <string name="rank_queen">Damă</string>
+    <string name="rank_king">Rege</string>
+    <string name="action_back">Înapoi</string>
+    <string name="action_close">Închide</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">A</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">V</string>
+    <string name="short_knight">C</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">R</string>
+    <string name="short_coins">mon</string>
+    <string name="short_cups">cup</string>
+    <string name="short_swords">săb</string>
+    <string name="short_clubs">bas</string>
+    <string name="suit_french_coins">caro</string>
+    <string name="suit_french_cups">cupă</string>
+    <string name="suit_french_swords">pică</string>
+    <string name="suit_french_clubs">treflă</string>
+    <string name="short_french_coins">car</string>
+    <string name="short_french_cups">cup</string>
+    <string name="short_french_swords">pic</string>
+    <string name="short_french_clubs">tre</string>
+</resources>

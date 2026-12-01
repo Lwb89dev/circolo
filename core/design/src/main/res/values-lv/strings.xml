@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Aizklāta kārts</string>
+    <string name="card_joker">Džokeris</string>
+    <string name="suit_coins">monētas</string>
+    <string name="suit_cups">kausi</string>
+    <string name="suit_swords">zobeni</string>
+    <string name="suit_clubs">nūjas</string>
+    <string name="rank_ace">Dūzis</string>
+    <string name="rank_2">Divnieks</string>
+    <string name="rank_3">Trijnieks</string>
+    <string name="rank_4">Četrinieks</string>
+    <string name="rank_5">Piecinieks</string>
+    <string name="rank_6">Sešinieks</string>
+    <string name="rank_7">Septiņnieks</string>
+    <string name="rank_8">Astotnieks</string>
+    <string name="rank_9">Devītnieks</string>
+    <string name="rank_10">Desmitnieks</string>
+    <string name="rank_jack">Kalps</string>
+    <string name="rank_knight">Jātnieks</string>
+    <string name="rank_queen">Dāma</string>
+    <string name="rank_king">Kungs</string>
+    <string name="action_back">Atpakaļ</string>
+    <string name="action_close">Aizvērt</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">D</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">Kl</string>
+    <string name="short_knight">J</string>
+    <string name="short_queen">Dm</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">mon</string>
+    <string name="short_cups">kau</string>
+    <string name="short_swords">zob</string>
+    <string name="short_clubs">nūj</string>
+    <string name="suit_french_coins">kāravi</string>
+    <string name="suit_french_cups">ercens</string>
+    <string name="suit_french_swords">pīķis</string>
+    <string name="suit_french_clubs">kreicis</string>
+    <string name="short_french_coins">kār</string>
+    <string name="short_french_cups">erc</string>
+    <string name="short_french_swords">pīķ</string>
+    <string name="short_french_clubs">kre</string>
+</resources>

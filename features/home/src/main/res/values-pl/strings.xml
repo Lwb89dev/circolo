@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Zagraj</string>
+    <string name="home_start">Zagraj</string>
+    <string name="home_rules">Zasady</string>
+    <string name="home_collection">Kolekcja talii</string>
+    <string name="home_tagline">Stół, talia kart i gra bez pośpiechu.</string>
+    <string name="home_resume">Gra w toku</string>
+    <string name="home_resume_button">Wznów grę</string>
+    <string name="home_club">Klub</string>
+    <string name="home_learn">Nauka</string>
+    <string name="home_statistics">Statystyki</string>
+    <string name="home_settings">Ustawienia</string>
+    <string name="home_with_friends">Z innymi</string>
+    <string name="home_online">Graj online</string>
+</resources>

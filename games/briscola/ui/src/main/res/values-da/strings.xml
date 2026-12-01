@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Vundne omgange</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Stik med en trumffarve. Du skal have mere end 60 af 120 point.</string>
+    <string name="briscola_setup_length">Længde</string>
+    <string name="briscola_length_single">En enkelt omgang</string>
+    <string name="briscola_length_three">Bedst af tre omgange</string>
+    <string name="briscola_length_five">Bedst af fem omgange</string>
+    <string name="briscola_level_1_detail">Tager kun de fedeste stik</string>
+    <string name="briscola_level_2_detail">Ser på stikket, tæller ikke kort</string>
+    <string name="briscola_level_3_detail">Husker spillede kort og gemmer trumfer</string>
+    <string name="briscola_level_4_detail">Ræsonnerer om, hvilke kort du kan have</string>
+    <string name="briscola_level_5_detail">Simulerer mange omgange og løser slutningen. Ser aldrig dine kort.</string>
+    <string name="briscola_trump_line">Trumf: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">bedst af %1$d</string>
+    <string name="briscola_stock_count">Bunke: %1$d</string>
+    <string name="briscola_stock_description">Bunke med %1$d kort, med %2$s nederst</string>
+    <string name="briscola_trump_taken_description">Bunken er tom. Den åbne trumf var %1$s</string>
+    <string name="briscola_taken_line">egne kort %1$d, modstandernes %2$d</string>
+    <string name="briscola_trick_taken">%1$s tager stikket (%2$d point)</string>
+    <string name="briscola_played">%1$s spiller %2$s</string>
+    <string name="briscola_trump_drawn">%1$s trækker den åbne trumf. Din tur.</string>
+    <string name="briscola_advice_play">spil %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">tag pointene på bordet</string>
+    <string name="briscola_advice_takes_cheaply">vind det billigt</string>
+    <string name="briscola_advice_trump">værd at stikke med trumf</string>
+    <string name="briscola_advice_partner">giv point til din makker, der fører</string>
+    <string name="briscola_advice_discard">smid et billigt kort</string>
+    <string name="briscola_advice_lead_low">spil lavt ud</string>
+    <string name="briscola_advice_lead_high">intet skjult kort kan slå det</string>
+    <string name="briscola_advice_keep_trumps">gem trumfen til et bedre stik</string>
+    <string name="briscola_hand_won">Omgang vundet</string>
+    <string name="briscola_hand_lost">Omgang tabt</string>
+    <string name="briscola_hand_drawn">Tres-tres</string>
+    <string name="briscola_points">Point</string>
+    <string name="briscola_total_points_note">Hver omgang har 120 point: du skal have mindst 61.</string>
+    <string name="briscola_rules_title">Regler for Briscola</string>
+    <string name="briscola_rules_goal_title">Mål</string>
+    <string name="briscola_rules_goal">Tag mere end 60 af 120 kortpoint i stik. Ved 60 hver er omgangen uafgjort.</string>
+    <string name="briscola_rules_values_title">Point og kortenes styrke</string>
+    <string name="briscola_rules_values">Es 11, treer 10, konge 4, rytter (eller dame) 3, knægt 2; resten tæller intet. Fra stærkest: es, treer, konge, rytter, knægt, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Givning og træk</string>
+    <string name="briscola_rules_deal">Tre kort til hver; det næste lægges åbent under bunken, og dets farve er trumf. Efter hvert stik trækker alle, vinderen først. Det åbne kort trækkes sidst.</string>
+    <string name="briscola_rules_trick_title">Stikket</string>
+    <string name="briscola_rules_trick">Et kort hver, uden bekendepligt. Højeste trumf vinder; uden trumf det højeste kort i udspillet farve. Vinderen spiller ud.</string>
+    <string name="briscola_rules_match_title">Par og længere partier</string>
+    <string name="briscola_rules_match">Med fire sidder makkere over for hinanden og må ikke tale. En omgang eller bedst af tre eller fem: uafgjorte tæller ikke.</string>
+    <string name="briscola_trick_taken_you">Du tager stikket (%1$d point)</string>
+    <string name="briscola_played_you">Du spiller %1$s</string>
+    <string name="briscola_trump_drawn_you">Du trak den åbne trumf. Din tur.</string>
+</resources>

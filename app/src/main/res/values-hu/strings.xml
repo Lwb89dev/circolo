@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d játékos · %3$d pontig</string>
+    <string name="resume_open_cards">Vezetett játszma nyílt lapokkal</string>
+    <string name="resume_players">%1$s · %2$d játékos</string>
+    <string name="players_two_or_pairs">2 játékos, vagy 4 párokban</string>
+    <string name="scopa_description">Vigyél el lapokat az asztalról, vadászd a settebellót, és ha tudod, söpörd le az asztalt.</string>
+    <string name="stats_sweeps">Csinált scopák</string>
+    <string name="stats_settebelli">Nyert settebellók</string>
+    <string name="stats_primiere">Nyert primierák</string>
+    <string name="stats_rounds">Osztások</string>
+    <string name="players_four_or_two">4 párokban, vagy 2 játékos</string>
+    <string name="tressette_description">Színt vallj, uralkodj a hármassal, és „busso”-val beszélj a társaddal.</string>
+    <string name="stats_hands">Lejátszott menetek</string>
+    <string name="stats_napoletane">Bejelentett napoletanák</string>
+    <string name="stats_declaration_points">Bejelentési pontok</string>
+    <string name="stats_last_tricks">Nyert utolsó ütések</string>
+    <string name="players_two_to_six">2–6 játékos a bank ellen</string>
+    <string name="sette_description">Lapot kérsz, vagy megállsz? Közelítsd meg a hét és felet túllépés nélkül, tét nélkül.</string>
+    <string name="stats_hands_banker">Menetek bankként</string>
+    <string name="stats_reali">Királyi hét és fél</string>
+    <string name="stats_busts">Túllépések</string>
+    <string name="players_two_to_four">2–4 játékos</string>
+    <string name="scala_description">Két francia pakli: nyiss 40 ponttal, rakj hozzá, váltsd vissza a dzsókereket, és szabadulj meg elsőként a lapoktól.</string>
+    <string name="stats_closed">Lezárt menetek</string>
+    <string name="stats_penalty">Büntetőpontok</string>
+    <string name="burraco_description">Két pakli és dzsókerek: rakj ki sorokat és csoportokat, csinálj burracót, vedd fel a pozzettót, és zárj.</string>
+    <string name="stats_burraco_clean">Tiszta burracók</string>
+    <string name="stats_burraco_other">Félig tiszta és piszkos burracók</string>
+    <string name="briscola_description">Adus ütések: vidd haza az ászokat és a hármasokat, és ne pazarold az adukat.</string>
+    <string name="stats_hands_won">Nyert menetek</string>
+    <string name="stats_hands_lost">Elvesztett menetek</string>
+    <string name="stats_hands_drawn">Döntetlen menetek</string>
+    <string name="stats_best_hand">Legjobb menet (pont)</string>
+    <string name="players_two_to_seven_poker">2–7 játékos, játékzsetonok</string>
+    <string name="texas_description">Két saját és öt közös lap: tegyél tétet, emelj, vagy időben dobd el.</string>
+    <string name="poker_description">Az olasz házi játék: nyitások, lapcsere és egy rövid pakli, ahol a szín veri a fullt.</string>
+    <string name="share_invite">Meghívó küldése</string>
+    <string name="share_invite_text">Játssz velem kártyázni a Circolo 40-ben. Nyisd meg az appot, válaszd a „Játék online” lehetőséget, és illeszd be ezt az egész üzenetet.\n\n%1$s</string>
+    <string name="table_service_channel">Nyitott asztal</string>
+    <string name="table_service_title">Az asztalod nyitva van</string>
+    <string name="table_service_text">A játék ezen az eszközön fut. Koppints a visszatéréshez.</string>
+</resources>

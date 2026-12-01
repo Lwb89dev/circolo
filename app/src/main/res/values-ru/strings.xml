@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · игроков: %2$d · до %3$d очков</string>
+    <string name="resume_open_cards">Игра с подсказками и открытыми картами</string>
+    <string name="resume_players">%1$s · игроков: %2$d</string>
+    <string name="players_two_or_pairs">2 игрока или 4 в парах</string>
+    <string name="scopa_description">Берите карты со стола, охотьтесь за сеттебелло и очищайте стол, когда получится.</string>
+    <string name="stats_sweeps">Сделано скоп</string>
+    <string name="stats_settebelli">Выиграно сеттебелло</string>
+    <string name="stats_primiere">Выиграно примьер</string>
+    <string name="stats_rounds">Раздачи</string>
+    <string name="players_four_or_two">4 в парах или 2 игрока</string>
+    <string name="tressette_description">Отвечайте в масть, правьте тройкой и общайтесь с партнёром словом «буссо».</string>
+    <string name="stats_hands">Сыграно партий</string>
+    <string name="stats_napoletane">Объявлено наполетан</string>
+    <string name="stats_declaration_points">Очки за объявления</string>
+    <string name="stats_last_tricks">Выиграно последних взяток</string>
+    <string name="players_two_to_six">От 2 до 6 игроков против банка</string>
+    <string name="sette_description">Карту или хватит? Подойдите к семи с половиной, не перебрав, без всяких ставок.</string>
+    <string name="stats_hands_banker">Партий в роли банка</string>
+    <string name="stats_reali">Королевские семь с половиной</string>
+    <string name="stats_busts">Перебор</string>
+    <string name="players_two_to_four">От 2 до 4 игроков</string>
+    <string name="scala_description">Две французские колоды: откройтесь с 40, добавляйте, возвращайте джокеры и первым избавьтесь от карт.</string>
+    <string name="stats_closed">Закрыто партий</string>
+    <string name="stats_penalty">Штрафные очки</string>
+    <string name="burraco_description">Две колоды и джокеры: выкладывайте последовательности и группы, собирайте бурако, берите поццетто и закрывайтесь.</string>
+    <string name="stats_burraco_clean">Чистые бурако</string>
+    <string name="stats_burraco_other">Получистые и грязные бурако</string>
+    <string name="briscola_description">Взятки с козырем: забирайте тузы и тройки и не тратьте козыри зря.</string>
+    <string name="stats_hands_won">Выиграно раздач</string>
+    <string name="stats_hands_lost">Проиграно раздач</string>
+    <string name="stats_hands_drawn">Ничьих раздач</string>
+    <string name="stats_best_hand">Лучшая раздача (очки)</string>
+    <string name="players_two_to_seven_poker">От 2 до 7 игроков, игровые фишки</string>
+    <string name="texas_description">Две свои и пять общих карт: ставьте, повышайте или вовремя сбрасывайте.</string>
+    <string name="poker_description">Итальянская домашняя игра: открытия, обмен карт и короткая колода, где флеш бьёт фул-хаус.</string>
+    <string name="share_invite">Отправить приглашение</string>
+    <string name="share_invite_text">Сыграй со мной в карты в Circolo 40. Открой приложение, выбери «Играть онлайн» и вставь это сообщение целиком.\n\n%1$s</string>
+    <string name="table_service_channel">Открытый стол</string>
+    <string name="table_service_title">Ваш стол открыт</string>
+    <string name="table_service_text">Игра идёт на этом устройстве. Нажмите, чтобы вернуться.</string>
+</resources>

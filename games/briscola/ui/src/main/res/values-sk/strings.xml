@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Vyhraté partie</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Štichová hra s tromfovou farbou. Potrebujete viac ako 60 zo 120 bodov.</string>
+    <string name="briscola_setup_length">Dĺžka</string>
+    <string name="briscola_length_single">Jedna partia</string>
+    <string name="briscola_length_three">Najlepšie z troch partií</string>
+    <string name="briscola_length_five">Najlepšie z piatich partií</string>
+    <string name="briscola_level_1_detail">Berie len najtučnejšie štichy</string>
+    <string name="briscola_level_2_detail">Pozerá na štich, karty nepočíta</string>
+    <string name="briscola_level_3_detail">Pamätá si zahrané karty a šetrí tromfy</string>
+    <string name="briscola_level_4_detail">Usudzuje, aké karty môžete mať</string>
+    <string name="briscola_level_5_detail">Simuluje veľa partií a rieši záver. Vaše karty nikdy nevidí.</string>
+    <string name="briscola_trump_line">Tromf: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">najlepšie z %1$d</string>
+    <string name="briscola_stock_count">Talón: %1$d</string>
+    <string name="briscola_stock_description">V talóne kariet: %1$d, dole %2$s</string>
+    <string name="briscola_trump_taken_description">Talón došiel. Odkrytý tromf bol %1$s</string>
+    <string name="briscola_taken_line">vlastné karty %1$d, súperov %2$d</string>
+    <string name="briscola_trick_taken">%1$s berie štich (body: %2$d)</string>
+    <string name="briscola_played">%1$s hrá: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s ťahá odkrytý tromf. Ste na ťahu.</string>
+    <string name="briscola_advice_play">zahrajte %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">vezmite body na stole</string>
+    <string name="briscola_advice_takes_cheaply">vyhrajte lacno</string>
+    <string name="briscola_advice_trump">oplatí sa prebiť tromfom</string>
+    <string name="briscola_advice_partner">dajte body spoluhráčovi, ktorý vedie</string>
+    <string name="briscola_advice_discard">zahoďte lacnú kartu</string>
+    <string name="briscola_advice_lead_low">vynášajte nízkou kartou</string>
+    <string name="briscola_advice_lead_high">žiadna skrytá karta ju neprebije</string>
+    <string name="briscola_advice_keep_trumps">šetrite tromf na lepší štich</string>
+    <string name="briscola_hand_won">Partia vyhratá</string>
+    <string name="briscola_hand_lost">Partia prehratá</string>
+    <string name="briscola_hand_drawn">Šesťdesiat na šesťdesiat</string>
+    <string name="briscola_points">Body</string>
+    <string name="briscola_total_points_note">Každá partia má 120 bodov: potrebujete aspoň 61.</string>
+    <string name="briscola_rules_title">Pravidlá Briscoly</string>
+    <string name="briscola_rules_goal_title">Cieľ</string>
+    <string name="briscola_rules_goal">Získajte v štichoch viac ako 60 zo 120 bodov kariet. Pri 60 : 60 je remíza.</string>
+    <string name="briscola_rules_values_title">Body a sila kariet</string>
+    <string name="briscola_rules_values">Eso 11, trojka 10, kráľ 4, jazdec (alebo dáma) 3, dolník 2; ostatné nič nehodnotia. Od najsilnejšej: eso, trojka, kráľ, jazdec, dolník, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Rozdávanie a ťahanie</string>
+    <string name="briscola_rules_deal">Každý tri karty; ďalšia sa odkryje pod talónom a jej farba je tromf. Po každom štichu ťahajú všetci, víťaz prvý. Odkrytá karta sa ťahá ako posledná.</string>
+    <string name="briscola_rules_trick_title">Štich</string>
+    <string name="briscola_rules_trick">Každý jednu kartu, bez povinnosti priznať farbu. Vyhráva najvyšší tromf; bez tromfov najvyššia karta vynesenej farby. Víťaz vynáša.</string>
+    <string name="briscola_rules_match_title">Páry a dlhšie zápasy</string>
+    <string name="briscola_rules_match">Vo štyroch sedia spoluhráči oproti sebe a nesmú sa rozprávať. Jedna partia, alebo najlepšie z troch či piatich: remízy sa nepočítajú.</string>
+    <string name="briscola_trick_taken_you">Beriete štich (body: %1$d)</string>
+    <string name="briscola_played_you">Hráte: %1$s</string>
+    <string name="briscola_trump_drawn_you">Ťahali ste odkrytý tromf. Ste na ťahu.</string>
+</resources>

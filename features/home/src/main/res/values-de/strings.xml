@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Spielen</string>
+    <string name="home_start">Spielen</string>
+    <string name="home_rules">Regeln</string>
+    <string name="home_collection">Kartensammlung</string>
+    <string name="home_tagline">Ein Tisch, ein Deck und eine Partie ohne Eile.</string>
+    <string name="home_resume">Laufendes Spiel</string>
+    <string name="home_resume_button">Spiel fortsetzen</string>
+    <string name="home_club">Der Klub</string>
+    <string name="home_learn">Lernen</string>
+    <string name="home_statistics">Statistik</string>
+    <string name="home_settings">Einstellungen</string>
+    <string name="home_with_friends">Mit anderen</string>
+    <string name="home_online">Online spielen</string>
+</resources>

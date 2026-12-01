@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Omite</string>
+    <string name="onboarding_next">Înainte</string>
+    <string name="onboarding_play">Să învățăm Scopa</string>
+    <string name="onboarding_look_around">Lasă-mă să mă uit în jur</string>
+    <string name="onboarding_position">Pagina %1$d din %2$d</string>
+    <string name="onboarding_welcome_title">Bun venit la club</string>
+    <string name="onboarding_welcome_body">O după-amiază într-un club de sat italian: o ceașcă de cafea, o masă de lemn, cărți uzate și o partidă fără grabă.</string>
+    <string name="onboarding_traditions_title">Fiecare ținut cu cărțile lui</string>
+    <string name="onboarding_traditions_body">Pachetele italiene diferă de la o regiune la alta: culori, figuri și proporții. Cel napolitan, piacentin, romagnol, brescian și cel francez sunt deja aici; celelalte vin când există ilustrații fidele și liber utilizabile.</string>
+    <string name="onboarding_table_title">Masa ta</string>
+    <string name="onboarding_table_body">Joacă fără conexiune și fără cont. Fără reclame, achiziții sau colectare de date.</string>
+    <string name="onboarding_together_title">Să jucăm împreună</string>
+    <string name="onboarding_together_body">Joacă cu cunoscuții prin Nostr, o rețea deschisă fără server de joc: un telefon deschide masa și trimite invitația, calculatorul poate ocupa locurile libere. Rămâne opțional.</string>
+    <string name="onboarding_first_title">Prima ta partidă</string>
+    <string name="onboarding_first_body">Începe cu Scopa și o partidă ghidată cu cărți descoperite. Pe ecranul de start sunt și Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, pokerul italian și Texas Hold\'em.</string>
+</resources>

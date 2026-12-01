@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Kortsamling</string>
+    <string name="collection_intro">Spil med fulde illustrationer: %1$d af %2$d. De andre har et opslag og venter på tro, frie billeder.</string>
+    <string name="collection_ready">Klar til at spille</string>
+    <string name="family_italian">Italienske farver</string>
+    <string name="family_spanish">Spanske farver</string>
+    <string name="family_french">Franske farver</string>
+    <string name="family_german">Tyske farver</string>
+    <string name="deck_ready">Komplet</string>
+    <string name="deck_missing">Billeder findes ikke endnu</string>
+    <string name="deck_favorite">Dit spil</string>
+    <string name="deck_family">Farver</string>
+    <string name="deck_regions">Regioner</string>
+    <string name="deck_cards">Kort</string>
+    <string name="deck_courts">Billedkort</string>
+    <string name="deck_size">Mål</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Historie</string>
+    <string name="deck_curiosities">Kuriosa</string>
+    <string name="deck_games">Egnede spil</string>
+    <string name="deck_all_cards">Alle kort</string>
+    <string name="deck_set_favorite">Brug dette spil</string>
+    <string name="deck_is_favorite">Spil i brug</string>
+    <string name="deck_provenance">Hvor billederne kommer fra</string>
+    <string name="deck_author">Ophav</string>
+    <string name="deck_license">Licens</string>
+    <string name="deck_pending_review">Illustrationernes kvalitet venter på godkendelse.</string>
+    <string name="deck_open_questions">Skal kontrolleres</string>
+    <string name="deck_sources">Kilder</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Italiensk poker</string>
+    <string name="compat_authentic">Ja</string>
+    <string name="compat_adapted">Med tilpasning</string>
+    <string name="compat_unverified">Skal kontrolleres</string>
+    <string name="compat_no">Nej</string>
+</resources>

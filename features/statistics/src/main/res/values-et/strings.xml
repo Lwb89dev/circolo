@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistika</string>
+    <string name="stats_empty">Lõpetatud mänge veel pole. Juhendatud mänge ei loeta.</string>
+    <string name="stats_played">Mängitud mängud</string>
+    <string name="stats_won">Võidud</string>
+    <string name="stats_lost">Kaotused</string>
+    <string name="stats_drawn">Viigid</string>
+    <string name="stats_rate">Võiduprotsent</string>
+    <string name="stats_average_score">Keskmine tulemus</string>
+    <string name="stats_best_score">Parim tulemus</string>
+    <string name="stats_average_time">Keskmine kestus</string>
+    <string name="stats_total_time">Aeg lauas</string>
+    <string name="stats_by_difficulty">Vastaste kaupa</string>
+    <string name="stats_by_deck">Pakkide kaupa</string>
+    <string name="stats_online_missing">Teistega mängitud mänge siia ei loeta.</string>
+    <string name="stats_tally">Mängitud %1$d, võidetud %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d t %2$d min</string>
+</resources>

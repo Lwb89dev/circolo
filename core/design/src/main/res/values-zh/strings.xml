@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%2$s%1$s</string>
+    <string name="card_back">背面朝上的牌</string>
+    <string name="card_joker">百搭牌</string>
+    <string name="suit_coins">金币</string>
+    <string name="suit_cups">圣杯</string>
+    <string name="suit_swords">宝剑</string>
+    <string name="suit_clubs">权杖</string>
+    <string name="rank_ace">A</string>
+    <string name="rank_2">2</string>
+    <string name="rank_3">3</string>
+    <string name="rank_4">4</string>
+    <string name="rank_5">5</string>
+    <string name="rank_6">6</string>
+    <string name="rank_7">7</string>
+    <string name="rank_8">8</string>
+    <string name="rank_9">9</string>
+    <string name="rank_10">10</string>
+    <string name="rank_jack">J</string>
+    <string name="rank_knight">骑士</string>
+    <string name="rank_queen">Q</string>
+    <string name="rank_king">K</string>
+    <string name="action_back">返回</string>
+    <string name="action_close">关闭</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">A</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">J</string>
+    <string name="short_knight">骑</string>
+    <string name="short_queen">Q</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">币</string>
+    <string name="short_cups">杯</string>
+    <string name="short_swords">剑</string>
+    <string name="short_clubs">杖</string>
+    <string name="suit_french_coins">方块</string>
+    <string name="suit_french_cups">红桃</string>
+    <string name="suit_french_swords">黑桃</string>
+    <string name="suit_french_clubs">梅花</string>
+    <string name="short_french_coins">方</string>
+    <string name="short_french_cups">红</string>
+    <string name="short_french_swords">黑</string>
+    <string name="short_french_clubs">梅</string>
+</resources>

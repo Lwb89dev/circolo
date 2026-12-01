@@ -33,7 +33,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Deck collection | ◐ | 17 records, artwork for 8; no tuck boxes |
 | Settings | ✅ | preferred deck and donation over Lightning included |
 | Table settings | ✅ 4 | the Caffè one should be improved |
-| English and Italian | ✅ | a few plurals to fix |
+| Languages | ◐ | Italian and English, plus 23 more (EU languages except Maltese and Irish, Chinese, Japanese, Russian), deck texts included. The 23 are **machine translations, not read by native speakers**; not yet looked at on a device in every script. A few Italian plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |
 | Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations; poker also on a small phone; the online pages and the turn and role tags checked on the same tablet. **Not tried on a real tablet or a foldable** |
 | Whose turn it is, and who is what | ✅ | the seat and one's own turn lit up; tags for dealer, small and big blind, bank, opener and partner. Seen on an emulator for Briscola, Scopa, Burraco and both pokers |

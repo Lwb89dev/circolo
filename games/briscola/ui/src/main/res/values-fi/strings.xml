@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Voitetut erät</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Tikkipeli valttimaalla. Tarvitset yli 60 pistettä 120:stä.</string>
+    <string name="briscola_setup_length">Pituus</string>
+    <string name="briscola_length_single">Yksi erä</string>
+    <string name="briscola_length_three">Paras kolmesta erästä</string>
+    <string name="briscola_length_five">Paras viidestä erästä</string>
+    <string name="briscola_level_1_detail">Ottaa vain lihavimmat tikit</string>
+    <string name="briscola_level_2_detail">Katsoo tikkiä, ei laske kortteja</string>
+    <string name="briscola_level_3_detail">Muistaa pelatut kortit ja säästää valtteja</string>
+    <string name="briscola_level_4_detail">Päättelee, mitä kortteja sinulla voi olla</string>
+    <string name="briscola_level_5_detail">Simuloi monta erää ja ratkaisee lopun. Ei koskaan näe korttejasi.</string>
+    <string name="briscola_trump_line">Valtti: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">paras %1$d erästä</string>
+    <string name="briscola_stock_count">Pakka: %1$d</string>
+    <string name="briscola_stock_description">Pakassa %1$d korttia, alimmaisena %2$s</string>
+    <string name="briscola_trump_taken_description">Pakka loppui. Avoin valtti oli %1$s</string>
+    <string name="briscola_taken_line">omat kortit %1$d, vastustajien %2$d</string>
+    <string name="briscola_trick_taken">%1$s voittaa tikin (%2$d pistettä)</string>
+    <string name="briscola_played">%1$s pelaa: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s nostaa avoimen valtin. Sinun vuorosi.</string>
+    <string name="briscola_advice_play">pelaa %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">ota pöydän pisteet</string>
+    <string name="briscola_advice_takes_cheaply">voita se halvalla</string>
+    <string name="briscola_advice_trump">kannattaa lyödä valtilla</string>
+    <string name="briscola_advice_partner">anna pisteitä johtavalle parillesi</string>
+    <string name="briscola_advice_discard">pane pois halpa kortti</string>
+    <string name="briscola_advice_lead_low">aloita pienellä kortilla</string>
+    <string name="briscola_advice_lead_high">mikään piilossa oleva kortti ei voita sitä</string>
+    <string name="briscola_advice_keep_trumps">säästä valtti parempaan tikkiin</string>
+    <string name="briscola_hand_won">Erä voitettu</string>
+    <string name="briscola_hand_lost">Erä hävitty</string>
+    <string name="briscola_hand_drawn">Kuusikymmentä tasan</string>
+    <string name="briscola_points">Pisteet</string>
+    <string name="briscola_total_points_note">Jokaisessa erässä on 120 pistettä: tarvitset vähintään 61.</string>
+    <string name="briscola_rules_title">Briscolan säännöt</string>
+    <string name="briscola_rules_goal_title">Tavoite</string>
+    <string name="briscola_rules_goal">Voita tikeissä yli 60 korttien 120 pisteestä. Tasan 60–60 on tasapeli.</string>
+    <string name="briscola_rules_values_title">Korttien pisteet ja vahvuus</string>
+    <string name="briscola_rules_values">Ässä 11, kolmonen 10, kuningas 4, ratsumies (tai rouva) 3, sotilas 2; muut eivät ole minkään arvoisia. Vahvimmasta: ässä, kolmonen, kuningas, ratsumies, sotilas, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Jako ja nosto</string>
+    <string name="briscola_rules_deal">Kolme korttia kullekin; seuraava käännetään avoimeksi pakan alle ja sen maa on valtti. Jokaisen tikin jälkeen kaikki nostavat, voittaja ensin. Avoin kortti nostetaan viimeisenä.</string>
+    <string name="briscola_rules_trick_title">Tikki</string>
+    <string name="briscola_rules_trick">Kortti kultakin, ei maantunnustuspakkoa. Korkein valtti voittaa; ilman valttia aloitetun maan korkein kortti. Voittaja aloittaa.</string>
+    <string name="briscola_rules_match_title">Parit ja pidemmät ottelut</string>
+    <string name="briscola_rules_match">Neljällä parit istuvat vastakkain eivätkä saa puhua. Yksi erä tai paras kolmesta tai viidestä: tasaeriä ei lasketa.</string>
+    <string name="briscola_trick_taken_you">Voitat tikin (%1$d pistettä)</string>
+    <string name="briscola_played_you">Pelaat: %1$s</string>
+    <string name="briscola_trump_drawn_you">Nostit avoimen valtin. Sinun vuorosi.</string>
+</resources>

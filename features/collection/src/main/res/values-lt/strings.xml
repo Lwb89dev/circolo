@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Kaladžių kolekcija</string>
+    <string name="collection_intro">Kaladės su visomis iliustracijomis: %1$d iš %2$d. Kitos turi aprašą ir laukia tikslių, laisvų vaizdų.</string>
+    <string name="collection_ready">Paruoštos žaisti</string>
+    <string name="family_italian">Itališkos rūšys</string>
+    <string name="family_spanish">Ispaniškos rūšys</string>
+    <string name="family_french">Prancūziškos rūšys</string>
+    <string name="family_german">Vokiškos rūšys</string>
+    <string name="deck_ready">Pilna</string>
+    <string name="deck_missing">Vaizdų dar nėra</string>
+    <string name="deck_favorite">Jūsų kaladė</string>
+    <string name="deck_family">Rūšys</string>
+    <string name="deck_regions">Regionai</string>
+    <string name="deck_cards">Kortos</string>
+    <string name="deck_courts">Figūros</string>
+    <string name="deck_size">Matmenys</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Istorija</string>
+    <string name="deck_curiosities">Įdomybės</string>
+    <string name="deck_games">Tinkami žaidimai</string>
+    <string name="deck_all_cards">Visos kortos</string>
+    <string name="deck_set_favorite">Naudoti šią kaladę</string>
+    <string name="deck_is_favorite">Naudojama kaladė</string>
+    <string name="deck_provenance">Iš kur vaizdai</string>
+    <string name="deck_author">Autorius</string>
+    <string name="deck_license">Licencija</string>
+    <string name="deck_pending_review">Iliustracijų kokybė laukia patvirtinimo.</string>
+    <string name="deck_open_questions">Reikia patikrinti</string>
+    <string name="deck_sources">Šaltiniai</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Itališkas pokeris</string>
+    <string name="compat_authentic">Taip</string>
+    <string name="compat_adapted">Pritaikius</string>
+    <string name="compat_unverified">Reikia patikrinti</string>
+    <string name="compat_no">Ne</string>
+</resources>

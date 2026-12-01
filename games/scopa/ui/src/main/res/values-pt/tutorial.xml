@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Saltar</string>
+    <string name="tutorial_next">Seguinte</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Partida guiada</string>
+    <string name="tutorial_step">Passo %1$d de %2$d</string>
+    <string name="tutorial_previous">Passo anterior</string>
+    <string name="tutorial_retry">Repetir este passo</string>
+    <string name="tutorial_try">É a sua vez: escolha uma carta em baixo, depois as que quer apanhar.</string>
+    <string name="tutorial_opponent_cards">Cartas do adversário, à vista</string>
+    <string name="tutorial_table_label">Na mesa</string>
+    <string name="tutorial_hand_label">A sua mão</string>
+    <string name="tutorial_open_match">Jogar com cartas à vista</string>
+    <string name="tutorial_real_match">Desafiar o Principiante</string>
+    <string name="tutorial_goal_title">O objetivo</string>
+    <string name="tutorial_goal_body">À vez, joga uma carta para apanhar cartas da mesa. Após cada ronda contam-se cartas, ouros, settebello, primiera e scopas. Aqui vê também as cartas do adversário, para aprender.</string>
+    <string name="tutorial_sum_title">Apanhar por soma</string>
+    <string name="tutorial_sum_body">Tem um sete. Na mesa há um três, um quatro e um dois: que cartas somam sete?</string>
+    <string name="tutorial_sum_done">Certo: três mais quatro são sete. As três cartas vão para o seu monte.</string>
+    <string name="tutorial_single_title">A carta igual vem primeiro</string>
+    <string name="tutorial_single_body">Agora há também um sete na mesa. Ainda tem o seu sete: o que pode apanhar?</string>
+    <string name="tutorial_single_done">Havendo uma carta igual, apanha-a, e não uma soma. O três e o quatro ficam.</string>
+    <string name="tutorial_choice_title">Mais de uma captura</string>
+    <string name="tutorial_choice_body">O cavalo vale nove. Há duas maneiras de fazer nove: escolha uma.</string>
+    <string name="tutorial_choice_three">Ás, três e cinco: três cartas de uma vez. Quatro mais cinco também valia: escolha o que precisa.</string>
+    <string name="tutorial_choice_two">Quatro mais cinco é válido. Também havia ás, três e cinco: mais cartas.</string>
+    <string name="tutorial_forced_title">Se pode apanhar, tem de o fazer</string>
+    <string name="tutorial_forced_body">Não se pode só pousar uma carta que pode apanhar. Experimente: escolha uma carta e jogue-a.</string>
+    <string name="tutorial_forced_done">O seis apanha o quatro e o dois. E limpa a mesa: é uma scopa.</string>
+    <string name="tutorial_forced_king">O rei não apanha nada, pode pousá-lo. Mas veja o que o seis consegue.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Apanhar todas as cartas da mesa é uma scopa e vale um ponto. Que carta o faz?</string>
+    <string name="tutorial_sweep_done">Scopa! Um ponto. A última jogada de uma ronda nunca conta.</string>
+    <string name="tutorial_sweep_retry">Captura válida, mas fica uma carta. O cinco apanha tudo.</string>
+    <string name="tutorial_settebello_title">O settebello</string>
+    <string name="tutorial_settebello_body">O sete de ouros vale um ponto por si só. Há dois setes: qual apanha?</string>
+    <string name="tutorial_settebello_done">O settebello é seu. Também ajuda nos ouros e na primiera.</string>
+    <string name="tutorial_settebello_retry">É permitido, mas deixou o settebello ao adversário. Tente outra vez.</string>
+    <string name="tutorial_defence_title">Não ofereça scopas</string>
+    <string name="tutorial_defence_body">Há um dois na mesa e o adversário tem um cinco. O que pousa?</string>
+    <string name="tutorial_defence_done">Com o dois e o rei na mesa, a soma passa de dez: nenhuma carta apanha tudo.</string>
+    <string name="tutorial_defence_retry">Dois mais três são cinco: o adversário apanha tudo e faz scopa. Quando puder, mantenha a soma acima de dez.</string>
+    <string name="tutorial_primiera_body">Tome a melhor carta de cada naipe: sete 21, seis 18, ás 16, depois cinco, quatro, três, dois; figuras 10. Estas quatro fazem 21 + 18 + 16 + 10 = 65. Sem um naipe não concorre. Os outros três pontos vão para mais cartas, mais ouros e o settebello.</string>
+    <string name="tutorial_end_title">Está pronto</string>
+    <string name="tutorial_end_body">Após uma ronda, as cartas na mesa vão para quem apanhou por último. Joga-se até 11. Pode jogar com cartas à vista e conselhos, ou desafiar o Principiante; os jogos com cartas à vista não contam nas estatísticas.</string>
+</resources>

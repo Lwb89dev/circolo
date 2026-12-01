@@ -47,6 +47,7 @@ Modules planned by the project that do not exist yet (`core/testing`, `multiplay
 - **Observation:** `observe(state, seat)` returns only what that seat may know. It is the AI's only input.
 - **Invariants:** every physical card has an id; `zones(state)` lets us check that none is duplicated or disappears.
 - The engine exposes codes, never text: translations live in the UI.
+- Translations: every module keeps its texts in `values-<code>/strings.xml` for each of the 25 languages (lint fails when one is missing); the deck texts, which are data and not Android resources, are in `core/cards/src/main/resources/i18n/<code>.json`, keyed by the English text, and a test checks that every text exists in every language. The 23 languages added after English and Italian are machine translations that no native speaker has read yet. Wording rules used: no gendered past tenses for the person playing or for a seat (names can belong to anyone), card names written as "rank (suit)" where grammar would otherwise bend them, and the Italian names of the games kept in Latin scripts and written phonetically in Cyrillic, Greek, Japanese and Chinese.
 
 ## Persistence
 

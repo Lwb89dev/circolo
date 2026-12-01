@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Κλειστό χαρτί</string>
+    <string name="card_joker">Τζόκερ</string>
+    <string name="suit_coins">νομίσματα</string>
+    <string name="suit_cups">κύπελλα</string>
+    <string name="suit_swords">ξίφη</string>
+    <string name="suit_clubs">ράβδοι</string>
+    <string name="rank_ace">Άσος</string>
+    <string name="rank_2">Δύο</string>
+    <string name="rank_3">Τρία</string>
+    <string name="rank_4">Τέσσερα</string>
+    <string name="rank_5">Πέντε</string>
+    <string name="rank_6">Έξι</string>
+    <string name="rank_7">Επτά</string>
+    <string name="rank_8">Οκτώ</string>
+    <string name="rank_9">Εννιά</string>
+    <string name="rank_10">Δέκα</string>
+    <string name="rank_jack">Βαλές</string>
+    <string name="rank_knight">Καβαλάρης</string>
+    <string name="rank_queen">Ντάμα</string>
+    <string name="rank_king">Ρήγας</string>
+    <string name="action_back">Πίσω</string>
+    <string name="action_close">Κλείσιμο</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">Α</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">Β</string>
+    <string name="short_knight">Κ</string>
+    <string name="short_queen">Ν</string>
+    <string name="short_king">Ρ</string>
+    <string name="short_coins">νομ</string>
+    <string name="short_cups">κύπ</string>
+    <string name="short_swords">ξίφ</string>
+    <string name="short_clubs">ράβ</string>
+    <string name="suit_french_coins">καρό</string>
+    <string name="suit_french_cups">κούπα</string>
+    <string name="suit_french_swords">μπαστούνι</string>
+    <string name="suit_french_clubs">σπαθί</string>
+    <string name="short_french_coins">καρ</string>
+    <string name="short_french_cups">κουπ</string>
+    <string name="short_french_swords">μπαστ</string>
+    <string name="short_french_clubs">σπαθ</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Tagurpidi kaart</string>
+    <string name="card_joker">Jokker</string>
+    <string name="suit_coins">mündid</string>
+    <string name="suit_cups">karikad</string>
+    <string name="suit_swords">mõõgad</string>
+    <string name="suit_clubs">kepid</string>
+    <string name="rank_ace">Äss</string>
+    <string name="rank_2">Kaks</string>
+    <string name="rank_3">Kolm</string>
+    <string name="rank_4">Neli</string>
+    <string name="rank_5">Viis</string>
+    <string name="rank_6">Kuus</string>
+    <string name="rank_7">Seitse</string>
+    <string name="rank_8">Kaheksa</string>
+    <string name="rank_9">Üheksa</string>
+    <string name="rank_10">Kümme</string>
+    <string name="rank_jack">Soldat</string>
+    <string name="rank_knight">Ratsanik</string>
+    <string name="rank_queen">Emand</string>
+    <string name="rank_king">Kuningas</string>
+    <string name="action_back">Tagasi</string>
+    <string name="action_close">Sulge</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">Ä</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">S</string>
+    <string name="short_knight">R</string>
+    <string name="short_queen">E</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">mün</string>
+    <string name="short_cups">kar</string>
+    <string name="short_swords">mõõ</string>
+    <string name="short_clubs">kep</string>
+    <string name="suit_french_coins">ruutu</string>
+    <string name="suit_french_cups">ärtu</string>
+    <string name="suit_french_swords">poti</string>
+    <string name="suit_french_clubs">risti</string>
+    <string name="short_french_coins">ruu</string>
+    <string name="short_french_cups">ärt</string>
+    <string name="short_french_swords">pot</string>
+    <string name="short_french_clubs">ris</string>
+</resources>

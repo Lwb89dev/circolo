@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%2$sの%1$s</string>
+    <string name="card_back">伏せたカード</string>
+    <string name="card_joker">ジョーカー</string>
+    <string name="suit_coins">コイン</string>
+    <string name="suit_cups">カップ</string>
+    <string name="suit_swords">ソード</string>
+    <string name="suit_clubs">バトン</string>
+    <string name="rank_ace">エース</string>
+    <string name="rank_2">2</string>
+    <string name="rank_3">3</string>
+    <string name="rank_4">4</string>
+    <string name="rank_5">5</string>
+    <string name="rank_6">6</string>
+    <string name="rank_7">7</string>
+    <string name="rank_8">8</string>
+    <string name="rank_9">9</string>
+    <string name="rank_10">10</string>
+    <string name="rank_jack">ジャック</string>
+    <string name="rank_knight">ナイト</string>
+    <string name="rank_queen">クイーン</string>
+    <string name="rank_king">キング</string>
+    <string name="action_back">戻る</string>
+    <string name="action_close">閉じる</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">A</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">J</string>
+    <string name="short_knight">N</string>
+    <string name="short_queen">Q</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">コ</string>
+    <string name="short_cups">カ</string>
+    <string name="short_swords">ソ</string>
+    <string name="short_clubs">バ</string>
+    <string name="suit_french_coins">ダイヤ</string>
+    <string name="suit_french_cups">ハート</string>
+    <string name="suit_french_swords">スペード</string>
+    <string name="suit_french_clubs">クラブ</string>
+    <string name="short_french_coins">ダ</string>
+    <string name="short_french_cups">ハ</string>
+    <string name="short_french_swords">ス</string>
+    <string name="short_french_clubs">ク</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Spelen</string>
+    <string name="home_start">Spelen</string>
+    <string name="home_rules">Regels</string>
+    <string name="home_collection">Kaartverzameling</string>
+    <string name="home_tagline">Een tafel, een kaartspel en een potje zonder haast.</string>
+    <string name="home_resume">Lopend spel</string>
+    <string name="home_resume_button">Spel hervatten</string>
+    <string name="home_club">De club</string>
+    <string name="home_learn">Leren</string>
+    <string name="home_statistics">Statistieken</string>
+    <string name="home_settings">Instellingen</string>
+    <string name="home_with_friends">Met anderen</string>
+    <string name="home_online">Online spelen</string>
+</resources>

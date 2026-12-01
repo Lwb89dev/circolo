@@ -31,7 +31,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 - Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
 - At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the computer takes a person's time to move and goes by a common name from the European Union, China, Japan or Russia.
 - A collection of the 16 regional decks plus the French one, with records based on sources.
-- English and Italian.
+- Twenty-five languages: Italian and English, plus the other languages of the European Union (all but Maltese and Irish), Chinese, Japanese and Russian. **The 23 added translations are machine-made and no native speaker has read them yet**; every new text has to be added in all of them.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
 - Tables with others: one phone opens the table and sends an invite link, the others join; the computer takes the empty seats, stands in for whoever drops out, and a closed app can take its table up again. **The phone that opens the table deals and could see every card**: it is a game among people who trust each other.
 - Internet access is used only for a Nostr account signed in through a remote signer and for tables with others. Whoever opens a table also needs it to stay reachable while using other apps: a foreground service with a visible notification (which Android asks permission to show) and a wake lock while the table moves. No other permission, no telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.

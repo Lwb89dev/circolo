@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statisztika</string>
+    <string name="stats_empty">Még nincs befejezett játék. A vezetett játszmák nem számítanak.</string>
+    <string name="stats_played">Lejátszott játékok</string>
+    <string name="stats_won">Győzelmek</string>
+    <string name="stats_lost">Vereségek</string>
+    <string name="stats_drawn">Döntetlenek</string>
+    <string name="stats_rate">Győzelmi arány</string>
+    <string name="stats_average_score">Átlagos pontszám</string>
+    <string name="stats_best_score">Legjobb pontszám</string>
+    <string name="stats_average_time">Átlagos időtartam</string>
+    <string name="stats_total_time">Idő az asztalnál</string>
+    <string name="stats_by_difficulty">Ellenfelenként</string>
+    <string name="stats_by_deck">Paklinként</string>
+    <string name="stats_online_missing">A másokkal játszott játékok itt nem számítanak.</string>
+    <string name="stats_tally">%1$d lejátszva, %2$d megnyerve (%3$d%%)</string>
+    <string name="stats_minutes">%1$d perc</string>
+    <string name="stats_hours">%1$d óra %2$d perc</string>
+</resources>

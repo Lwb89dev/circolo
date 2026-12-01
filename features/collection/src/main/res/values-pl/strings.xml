@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Kolekcja talii</string>
+    <string name="collection_intro">Talie z pełnymi ilustracjami: %1$d z %2$d. Pozostałe mają kartę opisu i czekają na wierne, wolne obrazy.</string>
+    <string name="collection_ready">Gotowe do gry</string>
+    <string name="family_italian">Kolory włoskie</string>
+    <string name="family_spanish">Kolory hiszpańskie</string>
+    <string name="family_french">Kolory francuskie</string>
+    <string name="family_german">Kolory niemieckie</string>
+    <string name="deck_ready">Kompletna</string>
+    <string name="deck_missing">Obrazów jeszcze brak</string>
+    <string name="deck_favorite">Twoja talia</string>
+    <string name="deck_family">Kolory</string>
+    <string name="deck_regions">Regiony</string>
+    <string name="deck_cards">Karty</string>
+    <string name="deck_courts">Figury</string>
+    <string name="deck_size">Wymiary</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Historia</string>
+    <string name="deck_curiosities">Ciekawostki</string>
+    <string name="deck_games">Pasujące gry</string>
+    <string name="deck_all_cards">Wszystkie karty</string>
+    <string name="deck_set_favorite">Użyj tej talii</string>
+    <string name="deck_is_favorite">Talia w użyciu</string>
+    <string name="deck_provenance">Skąd pochodzą obrazy</string>
+    <string name="deck_author">Autor</string>
+    <string name="deck_license">Licencja</string>
+    <string name="deck_pending_review">Jakość ilustracji czeka na zatwierdzenie.</string>
+    <string name="deck_open_questions">Do sprawdzenia</string>
+    <string name="deck_sources">Źródła</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Poker włoski</string>
+    <string name="compat_authentic">Tak</string>
+    <string name="compat_adapted">Z dostosowaniem</string>
+    <string name="compat_unverified">Do sprawdzenia</string>
+    <string name="compat_no">Nie</string>
+</resources>

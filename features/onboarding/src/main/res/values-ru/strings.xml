@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_next">Далее</string>
+    <string name="onboarding_play">Давайте выучим Скопу</string>
+    <string name="onboarding_look_around">Дайте мне осмотреться</string>
+    <string name="onboarding_position">Страница %1$d из %2$d</string>
+    <string name="onboarding_welcome_title">Добро пожаловать в клуб</string>
+    <string name="onboarding_welcome_body">Вечер в итальянском деревенском клубе: чашка кофе, деревянный стол, потрёпанные карты и партия без спешки.</string>
+    <string name="onboarding_traditions_title">У каждого края свои карты</string>
+    <string name="onboarding_traditions_body">Итальянские колоды различаются по регионам: масти, фигуры и пропорции. Неаполитанская, пьяченцская, романьольская, брешианская и французская уже здесь; остальные появятся, когда будут верные и свободные иллюстрации.</string>
+    <string name="onboarding_table_title">Ваш стол</string>
+    <string name="onboarding_table_body">Играйте без связи и без аккаунта. Без рекламы, покупок и сбора данных.</string>
+    <string name="onboarding_together_title">Играем вместе</string>
+    <string name="onboarding_together_body">Играйте со знакомыми через Nostr, открытую сеть без игрового сервера: один телефон открывает стол и отправляет приглашение, компьютер может занять свободные места. Это по-прежнему необязательно.</string>
+    <string name="onboarding_first_title">Ваша первая партия</string>
+    <string name="onboarding_first_body">Начните со Скопы и игры с подсказками и открытыми картами. На главном экране есть также Брискола, Трессетте, Сетте э меццо, Скала Куаранта, Бурако, итальянский покер и Техасский холдем.</string>
+</resources>

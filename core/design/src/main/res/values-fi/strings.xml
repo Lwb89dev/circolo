@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Selin oleva kortti</string>
+    <string name="card_joker">Jokeri</string>
+    <string name="suit_coins">kolikot</string>
+    <string name="suit_cups">maljat</string>
+    <string name="suit_swords">miekat</string>
+    <string name="suit_clubs">sauvat</string>
+    <string name="rank_ace">Ässä</string>
+    <string name="rank_2">Kakkonen</string>
+    <string name="rank_3">Kolmonen</string>
+    <string name="rank_4">Nelonen</string>
+    <string name="rank_5">Viitonen</string>
+    <string name="rank_6">Kuutonen</string>
+    <string name="rank_7">Seiska</string>
+    <string name="rank_8">Kasi</string>
+    <string name="rank_9">Ysi</string>
+    <string name="rank_10">Kymppi</string>
+    <string name="rank_jack">Sotilas</string>
+    <string name="rank_knight">Ratsumies</string>
+    <string name="rank_queen">Rouva</string>
+    <string name="rank_king">Kuningas</string>
+    <string name="action_back">Takaisin</string>
+    <string name="action_close">Sulje</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">Ä</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">S</string>
+    <string name="short_knight">R</string>
+    <string name="short_queen">Q</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">kol</string>
+    <string name="short_cups">mal</string>
+    <string name="short_swords">mie</string>
+    <string name="short_clubs">sau</string>
+    <string name="suit_french_coins">ruutu</string>
+    <string name="suit_french_cups">hertta</string>
+    <string name="suit_french_swords">pata</string>
+    <string name="suit_french_clubs">risti</string>
+    <string name="short_french_coins">ruu</string>
+    <string name="short_french_cups">her</string>
+    <string name="short_french_swords">pat</string>
+    <string name="short_french_clubs">ris</string>
+</resources>

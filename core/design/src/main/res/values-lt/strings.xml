@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Užversta korta</string>
+    <string name="card_joker">Džokeris</string>
+    <string name="suit_coins">monetos</string>
+    <string name="suit_cups">taurės</string>
+    <string name="suit_swords">kardai</string>
+    <string name="suit_clubs">lazdos</string>
+    <string name="rank_ace">Tūzas</string>
+    <string name="rank_2">Dviakė</string>
+    <string name="rank_3">Triakė</string>
+    <string name="rank_4">Keturakė</string>
+    <string name="rank_5">Penkakė</string>
+    <string name="rank_6">Šešakė</string>
+    <string name="rank_7">Septynakė</string>
+    <string name="rank_8">Aštuonakė</string>
+    <string name="rank_9">Devynakė</string>
+    <string name="rank_10">Dešimtakė</string>
+    <string name="rank_jack">Valetas</string>
+    <string name="rank_knight">Raitelis</string>
+    <string name="rank_queen">Dama</string>
+    <string name="rank_king">Karalius</string>
+    <string name="action_back">Atgal</string>
+    <string name="action_close">Užverti</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">T</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">V</string>
+    <string name="short_knight">R</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">mon</string>
+    <string name="short_cups">tau</string>
+    <string name="short_swords">kar</string>
+    <string name="short_clubs">laz</string>
+    <string name="suit_french_coins">būgnai</string>
+    <string name="suit_french_cups">širdys</string>
+    <string name="suit_french_swords">vynai</string>
+    <string name="suit_french_clubs">kryžiai</string>
+    <string name="short_french_coins">būg</string>
+    <string name="short_french_cups">šir</string>
+    <string name="short_french_swords">vyn</string>
+    <string name="short_french_clubs">kry</string>
+</resources>

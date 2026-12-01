@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Preskoči</string>
+    <string name="tutorial_next">Dalje</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Vođena igra</string>
+    <string name="tutorial_step">Korak %1$d od %2$d</string>
+    <string name="tutorial_previous">Prethodni korak</string>
+    <string name="tutorial_retry">Ponovi ovaj korak</string>
+    <string name="tutorial_try">Tvoj red: dolje odaberi kartu, zatim karte za uzimanje.</string>
+    <string name="tutorial_opponent_cards">Karte protivnika, otkrivene</string>
+    <string name="tutorial_table_label">Na stolu</string>
+    <string name="tutorial_hand_label">Tvoja ruka</string>
+    <string name="tutorial_open_match">Igraj s otkrivenim kartama</string>
+    <string name="tutorial_real_match">Izazovi Početnika</string>
+    <string name="tutorial_goal_title">Cilj</string>
+    <string name="tutorial_goal_body">Naizmjence igraš kartu da uzmeš karte sa stola. Nakon svakog dijeljenja računa se: karte, novci, settebello, primiera i scope. Ovdje radi učenja vidiš i karte protivnika.</string>
+    <string name="tutorial_sum_title">Uzimanje zbrojem</string>
+    <string name="tutorial_sum_body">Imaš sedmicu. Na stolu su trica, četvorka i dvojka: koje karte daju sedam?</string>
+    <string name="tutorial_sum_done">Točno: tri plus četiri je sedam. Sve tri karte idu na tvoju hrpicu.</string>
+    <string name="tutorial_single_title">Ista karta ima prednost</string>
+    <string name="tutorial_single_body">Sada je na stolu i sedmica. Svoju sedmicu još imaš: što možeš uzeti?</string>
+    <string name="tutorial_single_done">Ako postoji ista karta, uzimaš nju, a ne zbroj. Trica i četvorka ostaju.</string>
+    <string name="tutorial_choice_title">Više od jednog uzimanja</string>
+    <string name="tutorial_choice_body">Konj vrijedi devet. Devet se može složiti na dva načina: odaberi jedan.</string>
+    <string name="tutorial_choice_three">As, trica i petica: tri karte odjednom. Četiri plus pet također je pasalo: odaberi što trebaš.</string>
+    <string name="tutorial_choice_two">Četiri plus pet vrijedi. Bili su i as, tri i pet: više karata.</string>
+    <string name="tutorial_forced_title">Ako možeš uzimati, moraš</string>
+    <string name="tutorial_forced_body">Kartu koja može uzimati ne smiješ samo staviti. Pokušaj: odaberi kartu i odigraj je.</string>
+    <string name="tutorial_forced_done">Šestica uzima četvorku i dvojku. Ujedno čisti stol: to je scopa.</string>
+    <string name="tutorial_forced_king">Kralj ništa ne uzima pa ga smiješ staviti. Ali pogledaj što može šestica.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Uzeti sve karte sa stola je scopa, vrijedna jedan bod. Koja karta to čini?</string>
+    <string name="tutorial_sweep_done">Scopa! Jedan bod. Posljednji potez dijeljenja nikad se ne računa.</string>
+    <string name="tutorial_sweep_retry">Valjano, ali jedna karta ostaje. Petica uzima sve.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Sedmica novaca sama je po sebi vrijedna boda. Sedmice su dvije: koju uzimaš?</string>
+    <string name="tutorial_settebello_done">Settebello je tvoj. Pomaže i kod novaca i primiere.</string>
+    <string name="tutorial_settebello_retry">Dopušteno, ali settebello ide protivniku. Pokušaj ponovno.</string>
+    <string name="tutorial_defence_title">Ne poklanjaj scope</string>
+    <string name="tutorial_defence_body">Na stolu je dvojka, a protivnik ima peticu. Što stavljaš?</string>
+    <string name="tutorial_defence_done">S dvojkom i kraljem na stolu zbroj je iznad deset: nijedna karta ne uzima sve.</string>
+    <string name="tutorial_defence_retry">Dva plus tri je pet: protivnik uzima sve i radi scopu. Kad možeš, drži zbroj iznad deset.</string>
+    <string name="tutorial_primiera_body">Uzmi svoju najbolju kartu iz svake boje: sedmica 21, šestica 18, as 16, zatim petica, četvorka, trica, dvojka; figure 10. Ove četiri daju 21 + 18 + 16 + 10 = 65. Bez neke boje ne sudjeluješ. Ostala tri boda idu za najviše karata, najviše novaca i settebello.</string>
+    <string name="tutorial_end_title">Sve je spremno</string>
+    <string name="tutorial_end_body">Nakon dijeljenja karte sa stola dobiva onaj tko je zadnji uzimao. Igra se do 11. Možeš igrati s otkrivenim kartama i savjetima ili izazvati Početnika; igre s otkrivenim kartama ne ulaze u statistiku.</string>
+</resources>

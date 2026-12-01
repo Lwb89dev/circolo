@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Carte face cachée</string>
+    <string name="card_joker">Joker</string>
+    <string name="suit_coins">deniers</string>
+    <string name="suit_cups">coupes</string>
+    <string name="suit_swords">épées</string>
+    <string name="suit_clubs">bâtons</string>
+    <string name="rank_ace">As</string>
+    <string name="rank_2">Deux</string>
+    <string name="rank_3">Trois</string>
+    <string name="rank_4">Quatre</string>
+    <string name="rank_5">Cinq</string>
+    <string name="rank_6">Six</string>
+    <string name="rank_7">Sept</string>
+    <string name="rank_8">Huit</string>
+    <string name="rank_9">Neuf</string>
+    <string name="rank_10">Dix</string>
+    <string name="rank_jack">Valet</string>
+    <string name="rank_knight">Cavalier</string>
+    <string name="rank_queen">Dame</string>
+    <string name="rank_king">Roi</string>
+    <string name="action_back">Retour</string>
+    <string name="action_close">Fermer</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">A</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">V</string>
+    <string name="short_knight">C</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">R</string>
+    <string name="short_coins">den</string>
+    <string name="short_cups">coup</string>
+    <string name="short_swords">épée</string>
+    <string name="short_clubs">bât</string>
+    <string name="suit_french_coins">carreaux</string>
+    <string name="suit_french_cups">cœurs</string>
+    <string name="suit_french_swords">piques</string>
+    <string name="suit_french_clubs">trèfles</string>
+    <string name="short_french_coins">car</string>
+    <string name="short_french_cups">cœu</string>
+    <string name="short_french_swords">piq</string>
+    <string name="short_french_clubs">trè</string>
+</resources>

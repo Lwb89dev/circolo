@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d Spieler · bis %3$d Punkte</string>
+    <string name="resume_open_cards">Geführte Partie mit offenen Karten</string>
+    <string name="resume_players">%1$s · %2$d Spieler</string>
+    <string name="players_two_or_pairs">2 Spieler oder 4 in Teams</string>
+    <string name="scopa_description">Stich Karten vom Tisch, jag den Settebello und räume den Tisch ab, wenn du kannst.</string>
+    <string name="stats_sweeps">Scopas erzielt</string>
+    <string name="stats_settebelli">Settebello gewonnen</string>
+    <string name="stats_primiere">Primiera gewonnen</string>
+    <string name="stats_rounds">Runden</string>
+    <string name="players_four_or_two">4 in Teams oder 2 Spieler</string>
+    <string name="tressette_description">Bediene die Farbe, herrsche mit der Drei und sprich mit deinem Partner mit einem „Busso“.</string>
+    <string name="stats_hands">Gespielte Runden</string>
+    <string name="stats_napoletane">Napoletane angesagt</string>
+    <string name="stats_declaration_points">Ansagepunkte</string>
+    <string name="stats_last_tricks">Letzte Stiche gewonnen</string>
+    <string name="players_two_to_six">2 bis 6 gegen die Bank</string>
+    <string name="sette_description">Karte oder halten? Komm so nah wie möglich an siebeneinhalb, ohne Einsatz.</string>
+    <string name="stats_hands_banker">Runden als Bankhalter</string>
+    <string name="stats_reali">Königliche Siebeneinhalb</string>
+    <string name="stats_busts">Mal überkauft</string>
+    <string name="players_two_to_four">2 bis 4 Spieler</string>
+    <string name="scala_description">Zwei französische Decks: mit 40 herauskommen, anlegen, Joker zurückholen und zuerst fertig werden.</string>
+    <string name="stats_closed">Runden ausgemacht</string>
+    <string name="stats_penalty">Strafpunkte</string>
+    <string name="burraco_description">Zwei Decks und Joker: Folgen und Sätze auslegen, Burracos bilden, den Pozzetto nehmen und ausmachen.</string>
+    <string name="stats_burraco_clean">Reine Burracos</string>
+    <string name="stats_burraco_other">Halbreine und unreine Burracos</string>
+    <string name="briscola_description">Trumpfstiche: hol die Asse und Dreien und verschwende deine Trümpfe nicht.</string>
+    <string name="stats_hands_won">Gewonnene Runden</string>
+    <string name="stats_hands_lost">Verlorene Runden</string>
+    <string name="stats_hands_drawn">Unentschiedene Runden</string>
+    <string name="stats_best_hand">Beste Runde (Punkte)</string>
+    <string name="players_two_to_seven_poker">2 bis 7 Spieler, Spielchips</string>
+    <string name="texas_description">Zwei eigene Karten und fünf gemeinsame: setzen, erhöhen oder rechtzeitig passen.</string>
+    <string name="poker_description">Das italienische Hausspiel: Eröffnen, Kartentausch und ein kurzes Deck, in dem ein Flush ein Full House schlägt.</string>
+    <string name="share_invite">Einladung senden</string>
+    <string name="share_invite_text">Spiel mit mir Karten bei Circolo 40. Öffne die App, wähle „Online spielen“ und füge diese ganze Nachricht ein.\n\n%1$s</string>
+    <string name="table_service_channel">Offener Tisch</string>
+    <string name="table_service_title">Dein Tisch ist offen</string>
+    <string name="table_service_text">Das Spiel läuft auf diesem Gerät. Tippe, um zurückzukehren.</string>
+</resources>

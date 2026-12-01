@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Omite</string>
+    <string name="tutorial_next">Înainte</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Partidă ghidată</string>
+    <string name="tutorial_step">Pasul %1$d din %2$d</string>
+    <string name="tutorial_previous">Pasul anterior</string>
+    <string name="tutorial_retry">Repetă acest pas</string>
+    <string name="tutorial_try">Rândul tău: alege jos o carte, apoi cărțile de luat.</string>
+    <string name="tutorial_opponent_cards">Cărțile adversarului, descoperite</string>
+    <string name="tutorial_table_label">Pe masă</string>
+    <string name="tutorial_hand_label">Mâna ta</string>
+    <string name="tutorial_open_match">Joacă cu cărți descoperite</string>
+    <string name="tutorial_real_match">Provoacă Începătorul</string>
+    <string name="tutorial_goal_title">Scopul</string>
+    <string name="tutorial_goal_body">Pe rând joci o carte pentru a lua cărți de pe masă. După fiecare mână se numără: cărți, monede, settebello, primiera și scope. Aici, pentru învățare, vezi și cărțile adversarului.</string>
+    <string name="tutorial_sum_title">Luare cu sumă</string>
+    <string name="tutorial_sum_body">Ai un șapte. Pe masă sunt un trei, un patru și un doi: ce cărți fac șapte?</string>
+    <string name="tutorial_sum_done">Corect: trei plus patru fac șapte. Toate cele trei cărți merg în grămada ta.</string>
+    <string name="tutorial_single_title">Cartea egală are prioritate</string>
+    <string name="tutorial_single_body">Acum pe masă e și un șapte. Încă ai șaptele tău: ce poți lua?</string>
+    <string name="tutorial_single_done">Dacă există o carte egală, o iei pe ea, nu o sumă. Treiul și patrul rămân.</string>
+    <string name="tutorial_choice_title">Mai mult de o luare</string>
+    <string name="tutorial_choice_body">Cavalerul valorează nouă. Nouă se poate face în două feluri: alege unul.</string>
+    <string name="tutorial_choice_three">As, trei și cinci: trei cărți odată. Patru plus cinci mergea și el: alege ce ai nevoie.</string>
+    <string name="tutorial_choice_two">Patru plus cinci e valabil. Mai erau și asul, treiul și cincele: mai multe cărți.</string>
+    <string name="tutorial_forced_title">Dacă poți lua, trebuie</string>
+    <string name="tutorial_forced_body">O carte care poate lua nu poate fi pur și simplu pusă jos. Încearcă: alege o carte și joac-o.</string>
+    <string name="tutorial_forced_done">Șasele ia patrul și doiul. Curăță și masa: asta e scopa.</string>
+    <string name="tutorial_forced_king">Regele nu ia nimic, deci poate fi pus jos. Dar vezi ce poate șasele.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Să iei toate cărțile de pe masă este o scopa, care valorează un punct. Care carte face asta?</string>
+    <string name="tutorial_sweep_done">Scopa! Un punct. Ultima mutare a unei mâini nu contează niciodată.</string>
+    <string name="tutorial_sweep_retry">Valabil, dar rămâne o carte. Cincele ia tot.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Șaptele de monede valorează un punct prin el însuși. Sunt două șapte: pe care îl iei?</string>
+    <string name="tutorial_settebello_done">Settebello e al tău. Ajută și la monede, și la primiera.</string>
+    <string name="tutorial_settebello_retry">Permis, dar ai lăsat settebello adversarului. Încearcă din nou.</string>
+    <string name="tutorial_defence_title">Nu oferi scope</string>
+    <string name="tutorial_defence_body">Pe masă e un doi, iar adversarul are un cinci. Ce pui jos?</string>
+    <string name="tutorial_defence_done">Cu doiul și regele pe masă suma trece de zece: nicio carte nu ia tot.</string>
+    <string name="tutorial_defence_retry">Doi plus trei fac cinci: adversarul ia tot și face scopa. Când poți, ține suma peste zece.</string>
+    <string name="tutorial_primiera_body">Ia cea mai bună carte a ta din fiecare culoare: șapte 21, șase 18, as 16, apoi cinci, patru, trei, doi; figuri 10. Aceste patru fac 21 + 18 + 16 + 10 = 65. Fără o culoare nu participi. Celelalte trei puncte merg pentru cele mai multe cărți, cele mai multe monede și settebello.</string>
+    <string name="tutorial_end_title">Ești gata</string>
+    <string name="tutorial_end_body">După o mână, cărțile de pe masă merg la cel care a luat ultimul. Se joacă până la 11. Poți juca cu cărți descoperite și sfaturi sau poți provoca Începătorul; jocurile cu cărți descoperite nu intră în statistici.</string>
+</resources>

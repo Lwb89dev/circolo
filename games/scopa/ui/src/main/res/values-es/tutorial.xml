@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Saltar</string>
+    <string name="tutorial_next">Siguiente</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Partida guiada</string>
+    <string name="tutorial_step">Paso %1$d de %2$d</string>
+    <string name="tutorial_previous">Paso anterior</string>
+    <string name="tutorial_retry">Repetir este paso</string>
+    <string name="tutorial_try">Tu turno: elige abajo una carta y luego las que quieres coger.</string>
+    <string name="tutorial_opponent_cards">Cartas del rival, descubiertas</string>
+    <string name="tutorial_table_label">En la mesa</string>
+    <string name="tutorial_hand_label">Tu mano</string>
+    <string name="tutorial_open_match">Jugar con cartas descubiertas</string>
+    <string name="tutorial_real_match">Reta al Principiante</string>
+    <string name="tutorial_goal_title">El objetivo</string>
+    <string name="tutorial_goal_body">Por turnos, juegas una carta para capturar cartas de la mesa. Tras cada ronda se puntúa: cartas, oros, settebello, primiera y escobas. Aquí ves también las cartas del rival, para aprender.</string>
+    <string name="tutorial_sum_title">Captura por suma</string>
+    <string name="tutorial_sum_body">Tienes un siete. En la mesa hay un tres, un cuatro y un dos: ¿qué cartas suman siete?</string>
+    <string name="tutorial_sum_done">Correcto: tres más cuatro son siete. Las tres cartas van a tu montón.</string>
+    <string name="tutorial_single_title">Una carta igual va primero</string>
+    <string name="tutorial_single_body">Ahora hay además un siete en la mesa. Sigues teniendo tu siete: ¿qué puedes coger?</string>
+    <string name="tutorial_single_done">Cuando hay una carta igual, coges esa y no una suma. El tres y el cuatro se quedan.</string>
+    <string name="tutorial_choice_title">Más de una captura</string>
+    <string name="tutorial_choice_body">El caballo vale nueve. Hay dos formas de hacer nueve: elige una.</string>
+    <string name="tutorial_choice_three">As, tres y cinco: tres cartas de golpe. Cuatro más cinco también valía: elige lo que necesites.</string>
+    <string name="tutorial_choice_two">Cuatro más cinco es válido. También estaba as, tres y cinco: más cartas.</string>
+    <string name="tutorial_forced_title">Si puedes capturar, debes</string>
+    <string name="tutorial_forced_body">No puedes dejar sin más una carta que puede capturar. Prueba: elige una carta y juégala.</string>
+    <string name="tutorial_forced_done">El seis coge el cuatro y el dos. Además limpia la mesa: eso es una scopa.</string>
+    <string name="tutorial_forced_king">El rey no coge nada, así que puedes dejarlo. Pero mira lo que puede hacer el seis.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Coger todas las cartas de la mesa es una scopa y vale un punto. ¿Qué carta lo consigue?</string>
+    <string name="tutorial_sweep_done">¡Scopa! Un punto. La última jugada de una ronda nunca cuenta.</string>
+    <string name="tutorial_sweep_retry">Captura válida, pero queda una carta. El cinco lo coge todo.</string>
+    <string name="tutorial_settebello_title">El settebello</string>
+    <string name="tutorial_settebello_body">El siete de oros vale un punto por sí solo. Hay dos sietes: ¿cuál coges?</string>
+    <string name="tutorial_settebello_done">El settebello es tuyo. Además ayuda con los oros y la primiera.</string>
+    <string name="tutorial_settebello_retry">Es legal, pero le has dejado el settebello al rival. Inténtalo otra vez.</string>
+    <string name="tutorial_defence_title">No regales escobas</string>
+    <string name="tutorial_defence_body">En la mesa hay un dos y el rival tiene un cinco. ¿Qué dejas?</string>
+    <string name="tutorial_defence_done">Con el dos y el rey en la mesa la suma pasa de diez: ninguna carta puede cogerlo todo.</string>
+    <string name="tutorial_defence_retry">Dos más tres son cinco: el rival lo coge todo y hace scopa. Cuando puedas, mantén la suma por encima de diez.</string>
+    <string name="tutorial_primiera_body">Toma tu mejor carta de cada palo: siete 21, seis 18, as 16, luego cinco, cuatro, tres, dos; figuras 10. Estas cuatro suman 21 + 18 + 16 + 10 = 65. Sin un palo no puedes competir. Los otros tres puntos son para quien tenga más cartas, más oros y el settebello.</string>
+    <string name="tutorial_end_title">Ya estás listo</string>
+    <string name="tutorial_end_body">Tras una ronda, las cartas que quedan en la mesa van a quien capturó por último. La partida se juega a 11. Puedes jugar con cartas descubiertas y consejos, o retar al Principiante; las partidas con cartas descubiertas no cuentan en las estadísticas.</string>
+</resources>

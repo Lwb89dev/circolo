@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Mängi</string>
+    <string name="home_start">Mängi</string>
+    <string name="home_rules">Reeglid</string>
+    <string name="home_collection">Pakkide kogu</string>
+    <string name="home_tagline">Laud, kaardipakk ja kiirustamata mäng.</string>
+    <string name="home_resume">Pooleliolev mäng</string>
+    <string name="home_resume_button">Jätka mängu</string>
+    <string name="home_club">Klubi</string>
+    <string name="home_learn">Õpi</string>
+    <string name="home_statistics">Statistika</string>
+    <string name="home_settings">Seaded</string>
+    <string name="home_with_friends">Teistega</string>
+    <string name="home_online">Mängi võrgus</string>
+</resources>

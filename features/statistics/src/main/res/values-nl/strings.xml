@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistieken</string>
+    <string name="stats_empty">Nog geen afgeronde spellen. Begeleide spellen tellen niet mee.</string>
+    <string name="stats_played">Gespeelde spellen</string>
+    <string name="stats_won">Gewonnen</string>
+    <string name="stats_lost">Verloren</string>
+    <string name="stats_drawn">Gelijk</string>
+    <string name="stats_rate">Winstpercentage</string>
+    <string name="stats_average_score">Gemiddelde score</string>
+    <string name="stats_best_score">Beste score</string>
+    <string name="stats_average_time">Gemiddelde duur</string>
+    <string name="stats_total_time">Tijd aan tafel</string>
+    <string name="stats_by_difficulty">Per tegenstander</string>
+    <string name="stats_by_deck">Per kaartspel</string>
+    <string name="stats_online_missing">Spellen met anderen worden hier niet geteld.</string>
+    <string name="stats_tally">%1$d gespeeld, %2$d gewonnen (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d u %2$d min</string>
+</resources>

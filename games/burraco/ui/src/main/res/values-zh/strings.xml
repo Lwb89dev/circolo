@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="burraco_you">你</string>
+    <string name="burraco_opponent">对手</string>
+    <string name="burraco_name">布拉科</string>
+    <string name="burraco_rules_burraco_title">布拉科</string>
+    <string name="burraco_rules_score_title">分数</string>
+    <string name="burraco_rules_goal_title">目标</string>
+    <string name="burraco_tagline">七张牌成一个布拉科：拿下波泽托，抢先走完。</string>
+    <string name="burraco_setup_players">牌桌</string>
+    <string name="burraco_pairs">组队</string>
+    <string name="burraco_head_to_head">一对一</string>
+    <string name="burraco_setup_target">打到</string>
+    <string name="burraco_target_full">经典赛</string>
+    <string name="burraco_target_short">短赛</string>
+    <string name="burraco_level_1">很少拿弃牌堆，不怎么思考就弃牌</string>
+    <string name="burraco_level_2">摆出最长的组合，并保留相邻的牌</string>
+    <string name="burraco_level_3">权衡每次摆牌，不送出有用的牌</string>
+    <string name="burraco_level_4">与熟手相似，但更善于读弃牌堆和百搭牌</string>
+    <string name="burraco_score_pairs">我方 %1$d · 对方 %2$d</string>
+    <string name="burraco_score_two">你 %1$d · 对手 %2$d</string>
+    <string name="burraco_us">我方</string>
+    <string name="burraco_them">对方</string>
+    <string name="burraco_seat_left">左</string>
+    <string name="burraco_seat_right">右</string>
+    <string name="burraco_hand_number">第 %1$d 手</string>
+    <string name="burraco_stock">牌堆：%1$d</string>
+    <string name="burraco_pozzetto_taken">波泽托已拿走</string>
+    <string name="burraco_pozzetto_waiting">波泽托待取</string>
+    <string name="burraco_no_melds">尚无摆出的组合</string>
+    <string name="burraco_draw">从牌堆摸牌</string>
+    <string name="burraco_look_pile">牌堆（%1$d）</string>
+    <string name="burraco_pile_title">弃牌堆：%1$d</string>
+    <string name="burraco_meld_description">组合：%1$s</string>
+    <string name="burraco_clean">纯净</string>
+    <string name="burraco_semi">半纯净</string>
+    <string name="burraco_dirty">不纯净</string>
+    <string name="burraco_sort_suit">按花色</string>
+    <string name="burraco_sort_rank">按点数</string>
+    <string name="burraco_move_left">左移</string>
+    <string name="burraco_move_right">右移</string>
+    <string name="burraco_lay">新组合</string>
+    <string name="burraco_discard">弃牌</string>
+    <string name="burraco_draw_or_take">从牌堆摸牌，或拿走弃牌堆</string>
+    <string name="burraco_play_then_discard">摆牌，或点按你的组合来补牌，然后弃牌</string>
+    <string name="burraco_last_turn">最后一轮：牌堆已空</string>
+    <string name="burraco_drew">%1$s 摸牌</string>
+    <string name="burraco_drew_last">%1$s 摸牌：最后一轮</string>
+    <string name="burraco_took_pozzetto">%1$s 拿走波泽托</string>
+    <string name="burraco_lays">%1$s 开始一个组合</string>
+    <string name="burraco_discards">%1$s 弃牌：%2$s</string>
+    <string name="burraco_advice_stock">从牌堆摸牌</string>
+    <string name="burraco_advice_pile">拿走弃牌堆</string>
+    <string name="burraco_advice_lay">摆出高亮的牌</string>
+    <string name="burraco_advice_attach">补上高亮的牌</string>
+    <string name="burraco_advice_discard">弃掉 %1$s</string>
+    <string name="burraco_error_meld">这些牌既不构成组合，也不构成顺子。</string>
+    <string name="burraco_error_attach">这些牌与该组合不匹配。</string>
+    <string name="burraco_error_duplicate">你已有这个点数的组合：请补到它上面。</string>
+    <string name="burraco_error_keep">拿走波泽托后，必须留一张牌用于弃牌。</string>
+    <string name="burraco_error_taken">刚刚单独拿到的牌不能弃掉。</string>
+    <string name="burraco_error_no_burraco">没有布拉科时，不能只剩一张牌。</string>
+    <string name="burraco_error_wild">不能通过弃百搭牌来走完。</string>
+    <string name="burraco_error_other">不允许这样出牌。</string>
+    <string name="burraco_closed_by">%1$s 走完</string>
+    <string name="burraco_stalemate">僵局：本手结束</string>
+    <string name="burraco_stock_out">牌堆已空</string>
+    <string name="burraco_row_table">已摆出的牌</string>
+    <string name="burraco_row_burraco">布拉科</string>
+    <string name="burraco_row_closing">走完</string>
+    <string name="burraco_rules_close_title">走完</string>
+    <string name="burraco_row_hand">手牌</string>
+    <string name="burraco_row_pozzetto">波泽托</string>
+    <string name="burraco_rules_pozzetto_title">波泽托</string>
+    <string name="burraco_row_total">手</string>
+    <string name="burraco_row_score">比分</string>
+    <string name="burraco_target_note">从 %1$d 分起，最高分获胜。</string>
+    <string name="burraco_rules_title">布拉科规则</string>
+    <string name="burraco_rules_goal">通过摆出组合得分，尤其是布拉科。可组队或一对一，使用两副法式牌和百搭牌。</string>
+    <string name="burraco_rules_turn_title">回合</string>
+    <string name="burraco_rules_turn">从牌堆摸牌，或拿走整个弃牌堆，想摆什么就摆什么，然后弃牌。从弃牌堆单独拿到的一张牌不能立刻弃掉。</string>
+    <string name="burraco_rules_melds_title">组合</string>
+    <string name="burraco_rules_melds">相同点数的组合（不含 2），或同一花色的顺子，三张及以上。百搭牌和 2 是万能牌，每个组合一张；某花色的 2 在自己的位置上算自然牌。万能牌会一直留着，直到它代替的那张牌到来。</string>
+    <string name="burraco_rules_burraco">七张或更多。纯净（无万能牌）：200。半纯净（七张自然牌连续加一张万能牌）：150。不纯净：100。</string>
+    <string name="burraco_rules_pozzetto">一方第一个出完手牌的人拿下该方的波泽托：如果全部摆出，则立即拿；如果弃掉最后一张，则下一回合拿。</string>
+    <string name="burraco_rules_close">需要波泽托、至少一个布拉科，以及一张不是万能牌的最后弃牌。价值 100 分。牌堆的最后两张不打。</string>
+    <string name="burraco_rules_score">百搭牌 30，2 为 20，A 为 15，K 到 8 各 10，7 到 3 各 5。把组合相加，减去手中的牌；如果别人拿了波泽托而你没有，则减 100。</string>
+    <string name="burraco_you_pozzetto">你拿走了自己的波泽托！</string>
+    <string name="burraco_you_draw">你摸牌</string>
+    <string name="burraco_you_draw_last">你摸牌：最后一轮</string>
+    <string name="burraco_you_lay">你开始一个组合</string>
+    <string name="burraco_you_discard">你弃牌：%1$s</string>
+    <string name="burraco_you_closed">你走完了！</string>
+    <string name="burraco_cheer_clean">纯净布拉科！</string>
+    <string name="burraco_cheer_semi">半纯净布拉科！</string>
+    <string name="burraco_cheer_dirty">布拉科！</string>
+    <string name="burraco_cheer_closed">走完！</string>
+    <plurals name="burraco_seat_cards">
+        <item quantity="other">%1$d 张牌</item>
+    </plurals>
+    <plurals name="burraco_pile_description">
+        <item quantity="other">牌堆：最上面是 %1$s，共 %2$d 张。点按拿取</item>
+    </plurals>
+    <plurals name="burraco_took_pile">
+        <item quantity="other">%1$s 收了 %2$d 张牌</item>
+    </plurals>
+    <plurals name="burraco_attaches">
+        <item quantity="other">%1$s 补上 %2$d 张牌</item>
+    </plurals>
+    <plurals name="burraco_you_take_pile">
+        <item quantity="other">你收 %1$d 张牌</item>
+    </plurals>
+    <plurals name="burraco_you_attach">
+        <item quantity="other">你补上 %1$d 张牌</item>
+    </plurals>
+</resources>

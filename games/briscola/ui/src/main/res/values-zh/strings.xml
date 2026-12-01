@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">赢的手数</string>
+    <string name="briscola_name">布里斯科拉</string>
+    <string name="briscola_tagline">带将牌花色的吃墩游戏。120 分中需要超过 60 分。</string>
+    <string name="briscola_setup_length">时长</string>
+    <string name="briscola_length_single">只打一手</string>
+    <string name="briscola_length_three">三手两胜</string>
+    <string name="briscola_length_five">五手三胜</string>
+    <string name="briscola_level_1_detail">只吃最肥的墩</string>
+    <string name="briscola_level_2_detail">看当前这一墩，不记牌</string>
+    <string name="briscola_level_3_detail">记住已出的牌并保留将牌</string>
+    <string name="briscola_level_4_detail">推断你可能有哪些牌</string>
+    <string name="briscola_level_5_detail">模拟大量手牌并解算残局。从不看你的牌。</string>
+    <string name="briscola_trump_line">将牌：%1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">%1$d 手中胜出者</string>
+    <string name="briscola_stock_count">牌堆：%1$d</string>
+    <string name="briscola_stock_description">牌堆 %1$d 张，底牌为 %2$s</string>
+    <string name="briscola_trump_taken_description">牌堆已空。明示的将牌是 %1$s</string>
+    <string name="briscola_taken_line">己方的牌 %1$d，对手 %2$d</string>
+    <string name="briscola_trick_taken">%1$s 吃下这一墩（%2$d 分）</string>
+    <string name="briscola_played">%1$s 出牌：%2$s</string>
+    <string name="briscola_trump_drawn">%1$s 摸起明示的将牌。轮到你了。</string>
+    <string name="briscola_advice_play">打出 %1$s，%2$s</string>
+    <string name="briscola_advice_takes_points">收下桌上的分数</string>
+    <string name="briscola_advice_takes_cheaply">廉价取胜</string>
+    <string name="briscola_advice_trump">值得用将牌吃</string>
+    <string name="briscola_advice_partner">给领先的搭档送分</string>
+    <string name="briscola_advice_discard">丢一张廉价的牌</string>
+    <string name="briscola_advice_lead_low">出小牌领出</string>
+    <string name="briscola_advice_lead_high">没有任何暗牌能压过它</string>
+    <string name="briscola_advice_keep_trumps">把将牌留给更好的一墩</string>
+    <string name="briscola_hand_won">赢下这一手</string>
+    <string name="briscola_hand_lost">输掉这一手</string>
+    <string name="briscola_hand_drawn">六十对六十</string>
+    <string name="briscola_points">分数</string>
+    <string name="briscola_total_points_note">每手共 120 分：你至少需要 61 分。</string>
+    <string name="briscola_rules_title">布里斯科拉规则</string>
+    <string name="briscola_rules_goal_title">目标</string>
+    <string name="briscola_rules_goal">在各墩中赢得牌面 120 分中的 60 分以上。60 对 60 为平局。</string>
+    <string name="briscola_rules_values_title">牌的点数与大小</string>
+    <string name="briscola_rules_values">A 为 11，3 为 10，K 为 4，骑士（或 Q）为 3，J 为 2；其余牌不计分。从大到小：A、3、K、骑士、J、7、6、5、4、2。</string>
+    <string name="briscola_rules_deal_title">发牌与摸牌</string>
+    <string name="briscola_rules_deal">每人 3 张；下一张翻开放在牌堆底下，其花色即为将牌。每一墩后所有人摸牌，赢家先摸。明示的牌最后摸。</string>
+    <string name="briscola_rules_trick_title">一墩</string>
+    <string name="briscola_rules_trick">每人出一张，不必跟花色。最大的将牌获胜；没有将牌时，领出花色中最大的牌获胜。赢家领出。</string>
+    <string name="briscola_rules_match_title">组队与更长的比赛</string>
+    <string name="briscola_rules_match">四人时，搭档对坐，不得交谈。一手定胜负，或三手、五手取胜：平局不算。</string>
+    <string name="briscola_trick_taken_you">你吃下这一墩（%1$d 分）</string>
+    <string name="briscola_played_you">你打出 %1$s</string>
+    <string name="briscola_trump_drawn_you">你摸到了明示的将牌。轮到你了。</string>
+</resources>

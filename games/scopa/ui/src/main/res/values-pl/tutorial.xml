@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Pomiń</string>
+    <string name="tutorial_next">Dalej</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Gra z przewodnikiem</string>
+    <string name="tutorial_step">Krok %1$d z %2$d</string>
+    <string name="tutorial_previous">Poprzedni krok</string>
+    <string name="tutorial_retry">Powtórz ten krok</string>
+    <string name="tutorial_try">Twoja kolej: wybierz na dole kartę, potem karty do zebrania.</string>
+    <string name="tutorial_opponent_cards">Karty przeciwnika, odkryte</string>
+    <string name="tutorial_table_label">Na stole</string>
+    <string name="tutorial_hand_label">Twoja ręka</string>
+    <string name="tutorial_open_match">Graj z odkrytymi kartami</string>
+    <string name="tutorial_real_match">Rzuć wyzwanie Początkującemu</string>
+    <string name="tutorial_goal_title">Cel</string>
+    <string name="tutorial_goal_body">Na zmianę zagrywasz kartę, aby zebrać karty ze stołu. Po każdym rozdaniu liczy się: karty, monety, settebello, primierę i scopy. Tu dla nauki widzisz też karty przeciwnika.</string>
+    <string name="tutorial_sum_title">Zbieranie sumą</string>
+    <string name="tutorial_sum_body">Masz siódemkę. Na stole leżą trójka, czwórka i dwójka: które karty dają siedem?</string>
+    <string name="tutorial_sum_done">Dobrze: trzy plus cztery to siedem. Wszystkie trzy karty idą do twojego stosu.</string>
+    <string name="tutorial_single_title">Równa karta ma pierwszeństwo</string>
+    <string name="tutorial_single_body">Teraz na stole jest też siódemka. Masz jeszcze swoją siódemkę: co możesz zebrać?</string>
+    <string name="tutorial_single_done">Gdy jest równa karta, zbierasz ją, a nie sumę. Trójka i czwórka zostają.</string>
+    <string name="tutorial_choice_title">Więcej niż jedno zebranie</string>
+    <string name="tutorial_choice_body">Rycerz jest wart dziewięć. Dziewięć można zrobić na dwa sposoby: wybierz jeden.</string>
+    <string name="tutorial_choice_three">As, trójka i piątka: trzy karty naraz. Cztery plus pięć też pasowało: wybierz, co potrzebujesz.</string>
+    <string name="tutorial_choice_two">Cztery plus pięć jest dozwolone. Był też as, trzy i pięć: więcej kart.</string>
+    <string name="tutorial_forced_title">Jeśli możesz zbierać, musisz</string>
+    <string name="tutorial_forced_body">Karty, która może zbierać, nie wolno po prostu położyć. Spróbuj: wybierz kartę i zagraj.</string>
+    <string name="tutorial_forced_done">Szóstka zbiera czwórkę i dwójkę. Czyści też stół: to scopa.</string>
+    <string name="tutorial_forced_king">Król niczego nie zbiera, więc można go położyć. Ale zobacz, co potrafi szóstka.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Zebranie wszystkich kart ze stołu to scopa, warta punkt. Która karta to robi?</string>
+    <string name="tutorial_sweep_done">Scopa! Jeden punkt. Sam ostatni ruch rozdania się nie liczy.</string>
+    <string name="tutorial_sweep_retry">Dozwolone, ale jedna karta zostaje. Piątka zbiera wszystko.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Siódemka monet jest warta punkt sama w sobie. Siódemki są dwie: którą weźmiesz?</string>
+    <string name="tutorial_settebello_done">Settebello jest twoje. Pomaga też w monetach i primierze.</string>
+    <string name="tutorial_settebello_retry">Dozwolone, ale zostawiłeś settebello przeciwnikowi. Spróbuj jeszcze raz.</string>
+    <string name="tutorial_defence_title">Nie oddawaj scop</string>
+    <string name="tutorial_defence_body">Na stole leży dwójka, a przeciwnik ma piątkę. Co kładziesz?</string>
+    <string name="tutorial_defence_done">Przy dwójce i królu na stole suma przekracza dziesięć: żadna karta nie zbierze wszystkiego.</string>
+    <string name="tutorial_defence_retry">Dwa plus trzy to pięć: przeciwnik zbiera wszystko i robi scopę. Gdy możesz, trzymaj sumę powyżej dziesięciu.</string>
+    <string name="tutorial_primiera_body">Weź swoją najlepszą kartę z każdego koloru: siódemka 21, szóstka 18, as 16, potem piątka, czwórka, trójka, dwójka; figury 10. Te cztery dają 21 + 18 + 16 + 10 = 65. Bez któregoś koloru nie bierzesz udziału. Pozostałe trzy punkty idą za najwięcej kart, najwięcej monet i settebello.</string>
+    <string name="tutorial_end_title">Jesteś gotowy</string>
+    <string name="tutorial_end_body">Po rozdaniu karty ze stołu dostaje ten, kto zbierał ostatni. Gra się do 11. Możesz grać z odkrytymi kartami i radami albo rzucić wyzwanie Początkującemu; gry z odkrytymi kartami nie liczą się do statystyk.</string>
+</resources>

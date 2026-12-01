@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Nyert menetek</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Ütésjáték adu színnel. A 120 pontból több mint 60 kell.</string>
+    <string name="briscola_setup_length">Hossz</string>
+    <string name="briscola_length_single">Egyetlen menet</string>
+    <string name="briscola_length_three">A három menetből a jobb</string>
+    <string name="briscola_length_five">Az öt menetből a jobb</string>
+    <string name="briscola_level_1_detail">Csak a legzsírosabb ütéseket viszi</string>
+    <string name="briscola_level_2_detail">Az ütést nézi, a lapokat nem számolja</string>
+    <string name="briscola_level_3_detail">Emlékszik a kijátszott lapokra, és spórol az aduval</string>
+    <string name="briscola_level_4_detail">Következtet arra, hogy milyen lapjaid lehetnek</string>
+    <string name="briscola_level_5_detail">Sok menetet szimulál, és megoldja a végjátékot. Soha nem látja a lapjaidat.</string>
+    <string name="briscola_trump_line">Adu: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">a %1$d-ből a legjobb</string>
+    <string name="briscola_stock_count">Talon: %1$d</string>
+    <string name="briscola_stock_description">%1$d lapos talon, alul %2$s</string>
+    <string name="briscola_trump_taken_description">A talon elfogyott. A felfordított adu %1$s volt</string>
+    <string name="briscola_taken_line">saját lapok %1$d, ellenfeleké %2$d</string>
+    <string name="briscola_trick_taken">%1$s viszi az ütést (pont: %2$d)</string>
+    <string name="briscola_played">%1$s játssza: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s húzza a felfordított adut. Te jössz.</string>
+    <string name="briscola_advice_play">játszd ki: %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">vidd el az asztalon lévő pontokat</string>
+    <string name="briscola_advice_takes_cheaply">nyerd meg olcsón</string>
+    <string name="briscola_advice_trump">megéri aduval ütni</string>
+    <string name="briscola_advice_partner">adj pontot a társadnak, aki vezet</string>
+    <string name="briscola_advice_discard">dobj el egy olcsó lapot</string>
+    <string name="briscola_advice_lead_low">alacsony lappal indíts</string>
+    <string name="briscola_advice_lead_high">egyetlen rejtett lap sem üti meg</string>
+    <string name="briscola_advice_keep_trumps">tartogasd az adut egy jobb ütésre</string>
+    <string name="briscola_hand_won">Menet megnyerve</string>
+    <string name="briscola_hand_lost">Menet elvesztve</string>
+    <string name="briscola_hand_drawn">Hatvan–hatvan</string>
+    <string name="briscola_points">Pontok</string>
+    <string name="briscola_total_points_note">Minden menet 120 pont: legalább 61 kell.</string>
+    <string name="briscola_rules_title">A Briscola szabályai</string>
+    <string name="briscola_rules_goal_title">Cél</string>
+    <string name="briscola_rules_goal">Szerezz az ütésekben a lapok 120 pontjából 60-nál többet. 60–60-nál döntetlen.</string>
+    <string name="briscola_rules_values_title">A lapok pontjai és ereje</string>
+    <string name="briscola_rules_values">Ász 11, hármas 10, király 4, lovas (vagy dáma) 3, alsó 2; a többi semmit nem ér. A legerősebbtől: ász, hármas, király, lovas, alsó, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Osztás és húzás</string>
+    <string name="briscola_rules_deal">Mindenki három lapot kap; a következő felfordítva kerül a talon alá, és a színe az adu. Minden ütés után mindenki húz, a nyertes elsőként. A felfordított lapot húzzák utoljára.</string>
+    <string name="briscola_rules_trick_title">Az ütés</string>
+    <string name="briscola_rules_trick">Mindenki egy lapot ad, színvallási kötelezettség nélkül. A legmagasabb adu nyer; adu nélkül a kijátszott szín legmagasabb lapja. A nyertes indít.</string>
+    <string name="briscola_rules_match_title">Párok és hosszabb mérkőzések</string>
+    <string name="briscola_rules_match">Négyen a társak egymással szemben ülnek, és nem beszélhetnek. Egy menet, vagy a háromból vagy ötből a jobb: a döntetlenek nem számítanak.</string>
+    <string name="briscola_trick_taken_you">Viszed az ütést (pont: %1$d)</string>
+    <string name="briscola_played_you">Kijátszod: %1$s</string>
+    <string name="briscola_trump_drawn_you">A felfordított adu a tied. Te jössz.</string>
+</resources>

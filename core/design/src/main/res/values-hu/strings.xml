@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Lefordított lap</string>
+    <string name="card_joker">Dzsóker</string>
+    <string name="suit_coins">érmék</string>
+    <string name="suit_cups">kupák</string>
+    <string name="suit_swords">kardok</string>
+    <string name="suit_clubs">botok</string>
+    <string name="rank_ace">Ász</string>
+    <string name="rank_2">Kettes</string>
+    <string name="rank_3">Hármas</string>
+    <string name="rank_4">Négyes</string>
+    <string name="rank_5">Ötös</string>
+    <string name="rank_6">Hatos</string>
+    <string name="rank_7">Hetes</string>
+    <string name="rank_8">Nyolcas</string>
+    <string name="rank_9">Kilences</string>
+    <string name="rank_10">Tízes</string>
+    <string name="rank_jack">Alsó</string>
+    <string name="rank_knight">Lovas</string>
+    <string name="rank_queen">Dáma</string>
+    <string name="rank_king">Király</string>
+    <string name="action_back">Vissza</string>
+    <string name="action_close">Bezárás</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">Á</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">A</string>
+    <string name="short_knight">L</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">ér</string>
+    <string name="short_cups">ku</string>
+    <string name="short_swords">kar</string>
+    <string name="short_clubs">bot</string>
+    <string name="suit_french_coins">káró</string>
+    <string name="suit_french_cups">kőr</string>
+    <string name="suit_french_swords">pikk</string>
+    <string name="suit_french_clubs">treff</string>
+    <string name="short_french_coins">kár</string>
+    <string name="short_french_cups">kő</string>
+    <string name="short_french_swords">pik</string>
+    <string name="short_french_clubs">tre</string>
+</resources>

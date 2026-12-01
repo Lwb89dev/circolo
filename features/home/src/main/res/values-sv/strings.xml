@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Spela</string>
+    <string name="home_start">Spela</string>
+    <string name="home_rules">Regler</string>
+    <string name="home_collection">Kortlekssamling</string>
+    <string name="home_tagline">Ett bord, en kortlek och ett parti utan brådska.</string>
+    <string name="home_resume">Pågående spel</string>
+    <string name="home_resume_button">Återuppta spelet</string>
+    <string name="home_club">Klubben</string>
+    <string name="home_learn">Lär dig</string>
+    <string name="home_statistics">Statistik</string>
+    <string name="home_settings">Inställningar</string>
+    <string name="home_with_friends">Med andra</string>
+    <string name="home_online">Spela online</string>
+</resources>

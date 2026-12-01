@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Wygrane partie</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Lewy z kolorem atutowym. Potrzebujesz ponad 60 punktów ze 120.</string>
+    <string name="briscola_setup_length">Długość</string>
+    <string name="briscola_length_single">Jedna partia</string>
+    <string name="briscola_length_three">Najlepszy z trzech partii</string>
+    <string name="briscola_length_five">Najlepszy z pięciu partii</string>
+    <string name="briscola_level_1_detail">Bierze tylko najtłustsze lewy</string>
+    <string name="briscola_level_2_detail">Patrzy na lewę, nie liczy kart</string>
+    <string name="briscola_level_3_detail">Pamięta zagrane karty i oszczędza atuty</string>
+    <string name="briscola_level_4_detail">Wnioskuje, jakie karty możesz mieć</string>
+    <string name="briscola_level_5_detail">Symuluje wiele partii i rozwiązuje końcówkę. Nigdy nie widzi twoich kart.</string>
+    <string name="briscola_trump_line">Atut: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">najlepszy z %1$d</string>
+    <string name="briscola_stock_count">Talia: %1$d</string>
+    <string name="briscola_stock_description">Talia: %1$d kart, na spodzie %2$s</string>
+    <string name="briscola_trump_taken_description">Talia wyczerpana. Odkryty atut to %1$s</string>
+    <string name="briscola_taken_line">własne karty %1$d, przeciwników %2$d</string>
+    <string name="briscola_trick_taken">%1$s bierze lewę (punkty: %2$d)</string>
+    <string name="briscola_played">%1$s gra: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s bierze odkryty atut. Twoja kolej.</string>
+    <string name="briscola_advice_play">zagraj %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">weź punkty ze stołu</string>
+    <string name="briscola_advice_takes_cheaply">wygraj tanio</string>
+    <string name="briscola_advice_trump">warto przebić atutem</string>
+    <string name="briscola_advice_partner">daj punkty partnerowi, który prowadzi</string>
+    <string name="briscola_advice_discard">wyrzuć tanią kartę</string>
+    <string name="briscola_advice_lead_low">wyjdź niską kartą</string>
+    <string name="briscola_advice_lead_high">żadna ukryta karta jej nie pobije</string>
+    <string name="briscola_advice_keep_trumps">oszczędź atut na lepszą lewę</string>
+    <string name="briscola_hand_won">Partia wygrana</string>
+    <string name="briscola_hand_lost">Partia przegrana</string>
+    <string name="briscola_hand_drawn">Sześćdziesiąt do sześćdziesięciu</string>
+    <string name="briscola_points">Punkty</string>
+    <string name="briscola_total_points_note">Każda partia ma 120 punktów: potrzebujesz co najmniej 61.</string>
+    <string name="briscola_rules_title">Zasady Briscoli</string>
+    <string name="briscola_rules_goal_title">Cel</string>
+    <string name="briscola_rules_goal">Zdobądź w lewach ponad 60 ze 120 punktów kart. Przy 60 do 60 jest remis.</string>
+    <string name="briscola_rules_values_title">Punkty i siła kart</string>
+    <string name="briscola_rules_values">As 11, trójka 10, król 4, rycerz (lub dama) 3, walet 2; reszta nic nie warta. Od najsilniejszej: as, trójka, król, rycerz, walet, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Rozdawanie i dobieranie</string>
+    <string name="briscola_rules_deal">Po trzy karty; następna jest odkryta pod talią, a jej kolor to atut. Po każdej lewie wszyscy dobierają, zwycięzca pierwszy. Odkrytą kartę dobiera się ostatnią.</string>
+    <string name="briscola_rules_trick_title">Lewa</string>
+    <string name="briscola_rules_trick">Po jednej karcie, bez obowiązku dokładania do koloru. Wygrywa najwyższy atut; bez atutów — najwyższa karta wywołanego koloru. Zwycięzca wychodzi.</string>
+    <string name="briscola_rules_match_title">Pary i dłuższe mecze</string>
+    <string name="briscola_rules_match">We czterech partnerzy siedzą naprzeciw siebie i nie mogą rozmawiać. Jedna partia albo najlepszy z trzech lub pięciu: remisów się nie liczy.</string>
+    <string name="briscola_trick_taken_you">Bierzesz lewę (punkty: %1$d)</string>
+    <string name="briscola_played_you">Grasz: %1$s</string>
+    <string name="briscola_trump_drawn_you">Wzięto odkryty atut. Twoja kolej.</string>
+</resources>

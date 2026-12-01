@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Igraj</string>
+    <string name="home_start">Igraj</string>
+    <string name="home_rules">Pravila</string>
+    <string name="home_collection">Zbirka kompletov</string>
+    <string name="home_tagline">Miza, komplet kart in igra brez naglice.</string>
+    <string name="home_resume">Igra v teku</string>
+    <string name="home_resume_button">Nadaljuj igro</string>
+    <string name="home_club">Klub</string>
+    <string name="home_learn">Učenje</string>
+    <string name="home_statistics">Statistika</string>
+    <string name="home_settings">Nastavitve</string>
+    <string name="home_with_friends">Z drugimi</string>
+    <string name="home_online">Igraj prek spleta</string>
+</resources>

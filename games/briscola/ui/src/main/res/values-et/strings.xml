@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Võidetud partiid</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Tihimäng trumbimastiga. Vajad üle 60 punkti 120-st.</string>
+    <string name="briscola_setup_length">Pikkus</string>
+    <string name="briscola_length_single">Üks partii</string>
+    <string name="briscola_length_three">Parim kolmest partiist</string>
+    <string name="briscola_length_five">Parim viiest partiist</string>
+    <string name="briscola_level_1_detail">Võtab vaid rammusamaid tihisid</string>
+    <string name="briscola_level_2_detail">Vaatab tihi, kaarte ei loe</string>
+    <string name="briscola_level_3_detail">Mäletab mängitud kaarte ja hoiab trumpe</string>
+    <string name="briscola_level_4_detail">Arutleb, millised kaardid sul olla võivad</string>
+    <string name="briscola_level_5_detail">Simuleerib palju partiisid ja lahendab lõpu. Ei näe kunagi sinu kaarte.</string>
+    <string name="briscola_trump_line">Trump: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">parim %1$d-st</string>
+    <string name="briscola_stock_count">Pakk: %1$d</string>
+    <string name="briscola_stock_description">Pakis %1$d kaarti, all %2$s</string>
+    <string name="briscola_trump_taken_description">Pakk on otsas. Avatud trump oli %1$s</string>
+    <string name="briscola_taken_line">oma kaardid %1$d, vastaste %2$d</string>
+    <string name="briscola_trick_taken">%1$s võtab tihi (%2$d punkti)</string>
+    <string name="briscola_played">%1$s käib: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s tõmbab avatud trumbi. Sinu kord.</string>
+    <string name="briscola_advice_play">käi %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">võta laual olevad punktid</string>
+    <string name="briscola_advice_takes_cheaply">võida see odavalt</string>
+    <string name="briscola_advice_trump">tasub trumbiga lüüa</string>
+    <string name="briscola_advice_partner">anna punkte juhtivale paarilisele</string>
+    <string name="briscola_advice_discard">vabane odavast kaardist</string>
+    <string name="briscola_advice_lead_low">käi madala kaardiga</string>
+    <string name="briscola_advice_lead_high">ükski peidetud kaart ei löö seda</string>
+    <string name="briscola_advice_keep_trumps">hoia trump parema tihi jaoks</string>
+    <string name="briscola_hand_won">Partii võidetud</string>
+    <string name="briscola_hand_lost">Partii kaotatud</string>
+    <string name="briscola_hand_drawn">Kuuskümmend kuuekümne vastu</string>
+    <string name="briscola_points">Punktid</string>
+    <string name="briscola_total_points_note">Igas partiis on 120 punkti: vajad vähemalt 61.</string>
+    <string name="briscola_rules_title">Briscola reeglid</string>
+    <string name="briscola_rules_goal_title">Eesmärk</string>
+    <string name="briscola_rules_goal">Kogu tihides üle 60 kaartide 120 punktist. Kui mõlemal on 60, on viik.</string>
+    <string name="briscola_rules_values_title">Kaartide punktid ja tugevus</string>
+    <string name="briscola_rules_values">Äss 11, kolm 10, kuningas 4, ratsanik (või emand) 3, soldat 2; ülejäänud ei loe. Tugevamast: äss, kolm, kuningas, ratsanik, soldat, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Jagamine ja tõmbamine</string>
+    <string name="briscola_rules_deal">Kolm kaarti igaühele; järgmine pannakse avatult paki alla ja selle mast on trump. Pärast iga tihi tõmbavad kõik, võitja esimesena. Avatud kaart tõmmatakse viimasena.</string>
+    <string name="briscola_rules_trick_title">Tihi</string>
+    <string name="briscola_rules_trick">Igaühelt kaart, mastikohustust pole. Kõrgeim trump võidab; trumbita käidud masti kõrgeim kaart. Võitja käib välja.</string>
+    <string name="briscola_rules_match_title">Paarid ja pikemad matšid</string>
+    <string name="briscola_rules_match">Neljakesi istuvad paarilised vastakuti ega tohi rääkida. Üks partii või parim kolmest või viiest: viike ei loeta.</string>
+    <string name="briscola_trick_taken_you">Võtad tihi (%1$d punkti)</string>
+    <string name="briscola_played_you">Käid: %1$s</string>
+    <string name="briscola_trump_drawn_you">Tõmbasid avatud trumbi. Sinu kord.</string>
+</resources>

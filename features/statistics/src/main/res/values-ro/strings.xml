@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistici</string>
+    <string name="stats_empty">Încă nu există jocuri terminate. Partidele ghidate nu se numără.</string>
+    <string name="stats_played">Jocuri jucate</string>
+    <string name="stats_won">Victorii</string>
+    <string name="stats_lost">Înfrângeri</string>
+    <string name="stats_drawn">Egalități</string>
+    <string name="stats_rate">Rata de victorii</string>
+    <string name="stats_average_score">Scor mediu</string>
+    <string name="stats_best_score">Cel mai bun scor</string>
+    <string name="stats_average_time">Durată medie</string>
+    <string name="stats_total_time">Timp la masă</string>
+    <string name="stats_by_difficulty">După adversar</string>
+    <string name="stats_by_deck">După pachet</string>
+    <string name="stats_online_missing">Jocurile cu alții nu se numără aici.</string>
+    <string name="stats_tally">Jucate %1$d, câștigate %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

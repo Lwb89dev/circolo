@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Gewonnene Runden</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Stiche mit einer Trumpffarbe. Du brauchst mehr als 60 der 120 Punkte.</string>
+    <string name="briscola_setup_length">Länge</string>
+    <string name="briscola_length_single">Eine einzige Runde</string>
+    <string name="briscola_length_three">Best of drei Runden</string>
+    <string name="briscola_length_five">Best of fünf Runden</string>
+    <string name="briscola_level_1_detail">Greift nur die saftigsten Stiche</string>
+    <string name="briscola_level_2_detail">Sieht auf den Stich, zählt keine Karten</string>
+    <string name="briscola_level_3_detail">Merkt sich gespielte Karten und spart Trümpfe</string>
+    <string name="briscola_level_4_detail">Überlegt, welche Karten du haben könntest</string>
+    <string name="briscola_level_5_detail">Simuliert viele Runden und löst das Endspiel. Sieht nie deine Karten.</string>
+    <string name="briscola_trump_line">Trumpf: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">Best of %1$d</string>
+    <string name="briscola_stock_count">Stapel: %1$d</string>
+    <string name="briscola_stock_description">Stapel mit %1$d Karten, darunter %2$s</string>
+    <string name="briscola_trump_taken_description">Stapel aufgebraucht. Der offene Trumpf war %1$s</string>
+    <string name="briscola_taken_line">eigene Karten %1$d, Gegner %2$d</string>
+    <string name="briscola_trick_taken">%1$s macht den Stich (%2$d Punkte)</string>
+    <string name="briscola_played">%1$s spielt %2$s</string>
+    <string name="briscola_trump_drawn">%1$s zieht den offenen Trumpf. Du bist dran.</string>
+    <string name="briscola_advice_play">spiele %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">hol die Punkte vom Tisch</string>
+    <string name="briscola_advice_takes_cheaply">gewinne ihn billig</string>
+    <string name="briscola_advice_trump">ein Trumpf lohnt sich</string>
+    <string name="briscola_advice_partner">schmiere deinem Partner, der gerade gewinnt</string>
+    <string name="briscola_advice_discard">wirf eine billige Karte ab</string>
+    <string name="briscola_advice_lead_low">spiele niedrig an</string>
+    <string name="briscola_advice_lead_high">keine verdeckte Karte kann sie schlagen</string>
+    <string name="briscola_advice_keep_trumps">heb den Trumpf für einen besseren Stich auf</string>
+    <string name="briscola_hand_won">Runde gewonnen</string>
+    <string name="briscola_hand_lost">Runde verloren</string>
+    <string name="briscola_hand_drawn">Sechzig beide</string>
+    <string name="briscola_points">Punkte</string>
+    <string name="briscola_total_points_note">Jede Runde hat 120 Punkte: Du brauchst mindestens 61.</string>
+    <string name="briscola_rules_title">Briscola-Regeln</string>
+    <string name="briscola_rules_goal_title">Ziel</string>
+    <string name="briscola_rules_goal">Hol mit Stichen mehr als 60 der 120 Kartenpunkte. Bei je 60 ist die Runde unentschieden.</string>
+    <string name="briscola_rules_values_title">Punkte und Kartenstärke</string>
+    <string name="briscola_rules_values">Ass 11, Drei 10, König 4, Reiter (oder Dame) 3, Bube 2; der Rest zählt nichts. Von stark nach schwach: Ass, Drei, König, Reiter, Bube, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Geben und Ziehen</string>
+    <string name="briscola_rules_deal">Je drei Karten; die nächste wird offen unter den Stapel gelegt, ihre Farbe ist Trumpf. Nach jedem Stich ziehen alle, der Gewinner zuerst. Die offene Karte wird zuletzt gezogen.</string>
+    <string name="briscola_rules_trick_title">Der Stich</string>
+    <string name="briscola_rules_trick">Jeder eine Karte, ohne Bedienpflicht. Der höchste Trumpf gewinnt; ohne Trumpf die höchste Karte der angespielten Farbe. Der Gewinner spielt an.</string>
+    <string name="briscola_rules_match_title">Teams und längere Spiele</string>
+    <string name="briscola_rules_match">Zu viert sitzen Partner gegenüber und dürfen nicht reden. Eine Runde oder Best of drei oder fünf: Unentschiedene zählen nicht.</string>
+    <string name="briscola_trick_taken_you">Du machst den Stich (%1$d Punkte)</string>
+    <string name="briscola_played_you">Du spielst %1$s</string>
+    <string name="briscola_trump_drawn_you">Du hast den offenen Trumpf gezogen. Du bist dran.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">出牌</string>
+    <string name="home_start">出牌</string>
+    <string name="home_rules">规则</string>
+    <string name="home_collection">牌组收藏</string>
+    <string name="home_tagline">一张桌子，一副牌，一局不赶时间的游戏。</string>
+    <string name="home_resume">进行中的游戏</string>
+    <string name="home_resume_button">继续游戏</string>
+    <string name="home_club">俱乐部</string>
+    <string name="home_learn">学习</string>
+    <string name="home_statistics">统计</string>
+    <string name="home_settings">设置</string>
+    <string name="home_with_friends">与他人</string>
+    <string name="home_online">在线游戏</string>
+</resources>

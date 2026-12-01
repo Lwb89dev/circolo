@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="burraco_you">あなた</string>
+    <string name="burraco_opponent">対戦相手</string>
+    <string name="burraco_name">ブラーコ</string>
+    <string name="burraco_rules_burraco_title">ブラーコ</string>
+    <string name="burraco_rules_score_title">得点</string>
+    <string name="burraco_rules_goal_title">目的</string>
+    <string name="burraco_tagline">7枚でブラーコ：ポッツェットを取り、先に上がりましょう。</string>
+    <string name="burraco_setup_players">テーブル</string>
+    <string name="burraco_pairs">ペア</string>
+    <string name="burraco_head_to_head">1対1</string>
+    <string name="burraco_setup_target">ここまで遊ぶ</string>
+    <string name="burraco_target_full">クラシックマッチ</string>
+    <string name="burraco_target_short">ショートマッチ</string>
+    <string name="burraco_level_1">捨て札の山をほとんど取らず、あまり考えずに捨てる</string>
+    <string name="burraco_level_2">最長の組み合わせを出し、隣り合うカードを残す</string>
+    <string name="burraco_level_3">出す手を吟味し、有用なカードを渡さない</string>
+    <string name="burraco_level_4">熟練者と同様だが、捨て札の山とジョーカーの読みがより優れている</string>
+    <string name="burraco_score_pairs">味方%1$d · 相手%2$d</string>
+    <string name="burraco_score_two">あなた%1$d · 相手%2$d</string>
+    <string name="burraco_us">味方</string>
+    <string name="burraco_them">相手</string>
+    <string name="burraco_seat_left">左</string>
+    <string name="burraco_seat_right">右</string>
+    <string name="burraco_hand_number">ハンド%1$d</string>
+    <string name="burraco_stock">山札：%1$d</string>
+    <string name="burraco_pozzetto_taken">ポッツェット取得済み</string>
+    <string name="burraco_pozzetto_waiting">ポッツェット待機中</string>
+    <string name="burraco_no_melds">出した組み合わせなし</string>
+    <string name="burraco_draw">山札から引く</string>
+    <string name="burraco_look_pile">山（%1$d）</string>
+    <string name="burraco_pile_title">捨て札の山：%1$d</string>
+    <string name="burraco_meld_description">組み合わせ：%1$s</string>
+    <string name="burraco_clean">クリーン</string>
+    <string name="burraco_semi">セミクリーン</string>
+    <string name="burraco_dirty">ダーティ</string>
+    <string name="burraco_sort_suit">スート順</string>
+    <string name="burraco_sort_rank">数字順</string>
+    <string name="burraco_move_left">左へ移動</string>
+    <string name="burraco_move_right">右へ移動</string>
+    <string name="burraco_lay">新しい組み合わせ</string>
+    <string name="burraco_discard">捨てる</string>
+    <string name="burraco_draw_or_take">山札から引くか、山を取ります</string>
+    <string name="burraco_play_then_discard">出す、または自分の組み合わせをタップして加えてから、捨てます</string>
+    <string name="burraco_last_turn">最終ターン：山札が尽きました</string>
+    <string name="burraco_drew">%1$sが引く</string>
+    <string name="burraco_drew_last">%1$sが引く：最終ターン</string>
+    <string name="burraco_took_pozzetto">%1$sがポッツェットを取る</string>
+    <string name="burraco_lays">%1$sが組み合わせを始める</string>
+    <string name="burraco_discards">%1$sが捨てる：%2$s</string>
+    <string name="burraco_advice_stock">山札から引く</string>
+    <string name="burraco_advice_pile">山を取る</string>
+    <string name="burraco_advice_lay">ハイライトしたカードを出す</string>
+    <string name="burraco_advice_attach">ハイライトしたカードを加える</string>
+    <string name="burraco_advice_discard">%1$sを捨てる</string>
+    <string name="burraco_error_meld">これらのカードはグループにも順子にもなりません。</string>
+    <string name="burraco_error_attach">それらのカードはその組み合わせに合いません。</string>
+    <string name="burraco_error_duplicate">その数字のグループはすでにあります。そちらに加えてください。</string>
+    <string name="burraco_error_keep">ポッツェットのあとは、捨てるカードを1枚残す必要があります。</string>
+    <string name="burraco_error_taken">今1枚だけ取ったカードは捨てられません。</string>
+    <string name="burraco_error_no_burraco">ブラーコなしでは、1枚だけ残して上がることはできません。</string>
+    <string name="burraco_error_wild">ジョーカーを捨てて上がることはできません。</string>
+    <string name="burraco_error_other">その手は許可されていません。</string>
+    <string name="burraco_closed_by">%1$sが上がる</string>
+    <string name="burraco_stalemate">行き詰まり：ハンド終了</string>
+    <string name="burraco_stock_out">山札が尽きました</string>
+    <string name="burraco_row_table">出したカード</string>
+    <string name="burraco_row_burraco">ブラーコ</string>
+    <string name="burraco_row_closing">上がり</string>
+    <string name="burraco_rules_close_title">上がり</string>
+    <string name="burraco_row_hand">手札</string>
+    <string name="burraco_row_pozzetto">ポッツェット</string>
+    <string name="burraco_rules_pozzetto_title">ポッツェット</string>
+    <string name="burraco_row_total">ハンド</string>
+    <string name="burraco_row_score">スコア</string>
+    <string name="burraco_target_note">%1$d点以上で最高スコアの人が勝ちです。</string>
+    <string name="burraco_rules_title">ブラーコのルール</string>
+    <string name="burraco_rules_goal">組み合わせ、とくにブラーコを出して得点を重ねます。ペア戦または1対1、フランス式デッキ2組とジョーカーで遊びます。</string>
+    <string name="burraco_rules_turn_title">ターン</string>
+    <string name="burraco_rules_turn">山札から引くか、山全体を取り、好きなだけ出して、捨てます。山から1枚だけ取ったカードは、すぐには捨てられません。</string>
+    <string name="burraco_rules_melds_title">組み合わせ</string>
+    <string name="burraco_rules_melds">同じ数字のグループ（2を除く）、または同じスートの順子で、3枚以上。ジョーカーと2はワイルドで、1つの組み合わせに1枚まで。そのスートの2が本来の位置にあれば自然札として扱います。ワイルドは、代わりを務めるカードが来るまで残ります。</string>
+    <string name="burraco_rules_burraco">7枚以上。クリーン（ワイルドなし）：200。セミクリーン（自然札7枚連続とワイルド1枚）：150。ダーティ：100。</string>
+    <string name="burraco_rules_pozzetto">チームで最初に手札がなくなった人がチームのポッツェットを取ります。すべて出したなら直後に、最後を捨てたなら次のターンに取ります。</string>
+    <string name="burraco_rules_close">ポッツェット、少なくとも1つのブラーコ、そしてワイルド以外の最後の捨て札が必要です。100点の価値があります。山札の最後の2枚は使いません。</string>
+    <string name="burraco_rules_score">ジョーカー30、2は20、エース15、キングから8までは各10、7から3までは各5。組み合わせを合計し、手札を引きます。相手がポッツェットを取ったのに自分は取れなければマイナス100。</string>
+    <string name="burraco_you_pozzetto">ポッツェットを取ります！</string>
+    <string name="burraco_you_draw">引きます</string>
+    <string name="burraco_you_draw_last">引きます：最終ターン</string>
+    <string name="burraco_you_lay">組み合わせを始めます</string>
+    <string name="burraco_you_discard">%1$sを捨てます</string>
+    <string name="burraco_you_closed">上がりました！</string>
+    <string name="burraco_cheer_clean">クリーン・ブラーコ！</string>
+    <string name="burraco_cheer_semi">セミクリーン・ブラーコ！</string>
+    <string name="burraco_cheer_dirty">ブラーコ！</string>
+    <string name="burraco_cheer_closed">上がり！</string>
+    <plurals name="burraco_seat_cards">
+        <item quantity="other">%1$d枚</item>
+    </plurals>
+    <plurals name="burraco_pile_description">
+        <item quantity="other">山：一番上は%1$s、%2$d枚。タップして取ります</item>
+    </plurals>
+    <plurals name="burraco_took_pile">
+        <item quantity="other">%1$sが%2$d枚を取る</item>
+    </plurals>
+    <plurals name="burraco_attaches">
+        <item quantity="other">%1$sが%2$d枚を加える</item>
+    </plurals>
+    <plurals name="burraco_you_take_pile">
+        <item quantity="other">%1$d枚を取ります</item>
+    </plurals>
+    <plurals name="burraco_you_attach">
+        <item quantity="other">%1$d枚を加えます</item>
+    </plurals>
+</resources>

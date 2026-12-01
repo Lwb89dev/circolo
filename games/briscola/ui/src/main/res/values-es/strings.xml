@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Manos ganadas</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Bazas con un palo de triunfo. Necesitas más de 60 de los 120 puntos.</string>
+    <string name="briscola_setup_length">Duración</string>
+    <string name="briscola_length_single">Una sola mano</string>
+    <string name="briscola_length_three">Al mejor de tres manos</string>
+    <string name="briscola_length_five">Al mejor de cinco manos</string>
+    <string name="briscola_level_1_detail">Solo recoge las bazas más jugosas</string>
+    <string name="briscola_level_2_detail">Mira la baza, no cuenta las cartas</string>
+    <string name="briscola_level_3_detail">Recuerda las cartas jugadas y guarda triunfos</string>
+    <string name="briscola_level_4_detail">Razona sobre las cartas que puedes tener</string>
+    <string name="briscola_level_5_detail">Simula muchas manos y resuelve el final. Nunca ve tus cartas.</string>
+    <string name="briscola_trump_line">Triunfo: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">al mejor de %1$d</string>
+    <string name="briscola_stock_count">Mazo: %1$d</string>
+    <string name="briscola_stock_description">Mazo de %1$d cartas, con %2$s debajo</string>
+    <string name="briscola_trump_taken_description">Mazo agotado. El triunfo descubierto era %1$s</string>
+    <string name="briscola_taken_line">cartas ganadas %1$d, rivales %2$d</string>
+    <string name="briscola_trick_taken">%1$s gana la baza (%2$d puntos)</string>
+    <string name="briscola_played">%1$s juega %2$s</string>
+    <string name="briscola_trump_drawn">%1$s roba el triunfo descubierto. Tu turno.</string>
+    <string name="briscola_advice_play">juega %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">llévate los puntos de la mesa</string>
+    <string name="briscola_advice_takes_cheaply">gana la baza gastando poco</string>
+    <string name="briscola_advice_trump">merece la pena fallar con triunfo</string>
+    <string name="briscola_advice_partner">carga puntos a tu compañero, que va ganando</string>
+    <string name="briscola_advice_discard">suelta una carta sin valor</string>
+    <string name="briscola_advice_lead_low">sal con una carta baja</string>
+    <string name="briscola_advice_lead_high">ninguna carta oculta puede superarla</string>
+    <string name="briscola_advice_keep_trumps">guarda el triunfo para una baza mejor</string>
+    <string name="briscola_hand_won">Mano ganada</string>
+    <string name="briscola_hand_lost">Mano perdida</string>
+    <string name="briscola_hand_drawn">Sesenta a sesenta</string>
+    <string name="briscola_points">Puntos</string>
+    <string name="briscola_total_points_note">Cada mano tiene 120 puntos: necesitas al menos 61.</string>
+    <string name="briscola_rules_title">Reglas de la Briscola</string>
+    <string name="briscola_rules_goal_title">Objetivo</string>
+    <string name="briscola_rules_goal">Gana más de 60 de los 120 puntos de las cartas en las bazas. A 60 cada uno la mano queda empatada.</string>
+    <string name="briscola_rules_values_title">Puntos y fuerza de las cartas</string>
+    <string name="briscola_rules_values">As 11, tres 10, rey 4, caballo (o reina) 3, sota 2; las demás no valen nada. De mayor a menor: as, tres, rey, caballo, sota, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Reparto y robo</string>
+    <string name="briscola_rules_deal">Tres cartas a cada uno; la siguiente se pone boca arriba bajo el mazo y su palo es el triunfo. Tras cada baza todos roban, empezando por quien la ganó. La carta descubierta se roba la última.</string>
+    <string name="briscola_rules_trick_title">La baza</string>
+    <string name="briscola_rules_trick">Una carta cada uno, sin obligación de seguir el palo. Gana el triunfo más alto; sin triunfos, la carta más alta del palo de salida. Quien gana sale.</string>
+    <string name="briscola_rules_match_title">Parejas y partidas largas</string>
+    <string name="briscola_rules_match">Con cuatro jugadores los compañeros se sientan enfrente y no pueden hablar. Se juega una mano o al mejor de tres o cinco: las empatadas no cuentan.</string>
+    <string name="briscola_trick_taken_you">Ganas la baza (%1$d puntos)</string>
+    <string name="briscola_played_you">Juegas %1$s</string>
+    <string name="briscola_trump_drawn_you">Has robado el triunfo descubierto. Tu turno.</string>
+</resources>

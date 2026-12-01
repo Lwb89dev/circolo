@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · graczy: %2$d · do %3$d pkt</string>
+    <string name="resume_open_cards">Gra z przewodnikiem, karty odkryte</string>
+    <string name="resume_players">%1$s · graczy: %2$d</string>
+    <string name="players_two_or_pairs">2 graczy lub 4 w parach</string>
+    <string name="scopa_description">Zbieraj karty ze stołu, poluj na settebello i czyść stół, kiedy się da.</string>
+    <string name="stats_sweeps">Zrobione scopy</string>
+    <string name="stats_settebelli">Wygrane settebello</string>
+    <string name="stats_primiere">Wygrane primiery</string>
+    <string name="stats_rounds">Rozdania</string>
+    <string name="players_four_or_two">4 w parach lub 2 graczy</string>
+    <string name="tressette_description">Dokładaj do koloru, rządź trójką i rozmawiaj z partnerem za pomocą „busso”.</string>
+    <string name="stats_hands">Rozegrane partie</string>
+    <string name="stats_napoletane">Zgłoszone napoletany</string>
+    <string name="stats_declaration_points">Punkty za zgłoszenia</string>
+    <string name="stats_last_tricks">Wygrane ostatnie lewy</string>
+    <string name="players_two_to_six">Od 2 do 6 graczy przeciw bankowi</string>
+    <string name="sette_description">Karta czy pas? Zbliż się do siedmiu i pół, nie przekraczając, bez żadnych stawek.</string>
+    <string name="stats_hands_banker">Partie jako bank</string>
+    <string name="stats_reali">Królewskie siedem i pół</string>
+    <string name="stats_busts">Przekroczenia</string>
+    <string name="players_two_to_four">Od 2 do 4 graczy</string>
+    <string name="scala_description">Dwie talie francuskie: otwórz 40 punktami, dokładaj, odzyskuj jokery i pierwszy pozbądź się kart.</string>
+    <string name="stats_closed">Zakończone partie</string>
+    <string name="stats_penalty">Punkty karne</string>
+    <string name="burraco_description">Dwie talie i jokery: wykładaj sekwensy i komplety, rób burraco, weź pozzetto i zamknij.</string>
+    <string name="stats_burraco_clean">Czyste burraco</string>
+    <string name="stats_burraco_other">Półczyste i brudne burraco</string>
+    <string name="briscola_description">Lewy z atutem: zbieraj asy i trójki i nie marnuj atutów.</string>
+    <string name="stats_hands_won">Wygrane partie</string>
+    <string name="stats_hands_lost">Przegrane partie</string>
+    <string name="stats_hands_drawn">Remisowe partie</string>
+    <string name="stats_best_hand">Najlepsza partia (punkty)</string>
+    <string name="players_two_to_seven_poker">Od 2 do 7 graczy, żetony do zabawy</string>
+    <string name="texas_description">Dwie własne i pięć wspólnych kart: stawiaj, podbijaj albo w porę spasuj.</string>
+    <string name="poker_description">Włoska gra domowa: otwarcia, wymiana kart i krótka talia, w której kolor bije fula.</string>
+    <string name="share_invite">Wyślij zaproszenie</string>
+    <string name="share_invite_text">Zagraj ze mną w karty w Circolo 40. Otwórz aplikację, wybierz „Graj online” i wklej całą tę wiadomość.\n\n%1$s</string>
+    <string name="table_service_channel">Otwarty stół</string>
+    <string name="table_service_title">Twój stół jest otwarty</string>
+    <string name="table_service_text">Gra działa na tym urządzeniu. Dotknij, aby wrócić.</string>
+</resources>

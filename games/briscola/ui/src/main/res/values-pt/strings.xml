@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Mãos ganhas</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Vazas com um naipe de trunfo. Precisa de mais de 60 dos 120 pontos.</string>
+    <string name="briscola_setup_length">Duração</string>
+    <string name="briscola_length_single">Uma só mão</string>
+    <string name="briscola_length_three">À melhor de três mãos</string>
+    <string name="briscola_length_five">À melhor de cinco mãos</string>
+    <string name="briscola_level_1_detail">Só apanha as vazas mais gordas</string>
+    <string name="briscola_level_2_detail">Olha para a vaza, não conta cartas</string>
+    <string name="briscola_level_3_detail">Lembra-se das cartas jogadas e guarda trunfos</string>
+    <string name="briscola_level_4_detail">Raciocina sobre as cartas que pode ter</string>
+    <string name="briscola_level_5_detail">Simula muitas mãos e resolve o final. Nunca vê as suas cartas.</string>
+    <string name="briscola_trump_line">Trunfo: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">à melhor de %1$d</string>
+    <string name="briscola_stock_count">Monte: %1$d</string>
+    <string name="briscola_stock_description">Monte de %1$d cartas, com %2$s por baixo</string>
+    <string name="briscola_trump_taken_description">Monte esgotado. O trunfo à vista era %1$s</string>
+    <string name="briscola_taken_line">cartas ganhas %1$d, adversários %2$d</string>
+    <string name="briscola_trick_taken">%1$s ganha a vaza (%2$d pontos)</string>
+    <string name="briscola_played">%1$s joga %2$s</string>
+    <string name="briscola_trump_drawn">%1$s tira o trunfo à vista. É a sua vez.</string>
+    <string name="briscola_advice_play">jogue %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">apanhe os pontos da mesa</string>
+    <string name="briscola_advice_takes_cheaply">ganhe a vaza barato</string>
+    <string name="briscola_advice_trump">vale a pena cortar com trunfo</string>
+    <string name="briscola_advice_partner">dê pontos ao parceiro, que está a ganhar</string>
+    <string name="briscola_advice_discard">largue uma carta sem valor</string>
+    <string name="briscola_advice_lead_low">saia com uma carta baixa</string>
+    <string name="briscola_advice_lead_high">nenhuma carta escondida a pode bater</string>
+    <string name="briscola_advice_keep_trumps">guarde o trunfo para uma vaza melhor</string>
+    <string name="briscola_hand_won">Mão ganha</string>
+    <string name="briscola_hand_lost">Mão perdida</string>
+    <string name="briscola_hand_drawn">Sessenta a sessenta</string>
+    <string name="briscola_points">Pontos</string>
+    <string name="briscola_total_points_note">Cada mão tem 120 pontos: precisa de pelo menos 61.</string>
+    <string name="briscola_rules_title">Regras da Briscola</string>
+    <string name="briscola_rules_goal_title">Objetivo</string>
+    <string name="briscola_rules_goal">Ganhe mais de 60 dos 120 pontos das cartas nas vazas. Com 60 cada, a mão empata.</string>
+    <string name="briscola_rules_values_title">Pontos e força das cartas</string>
+    <string name="briscola_rules_values">Ás 11, três 10, rei 4, cavalo (ou dama) 3, valete 2; as outras não valem nada. Da mais forte à mais fraca: ás, três, rei, cavalo, valete, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Dar e tirar</string>
+    <string name="briscola_rules_deal">Três cartas a cada um; a seguinte fica virada para cima sob o monte e o seu naipe é o trunfo. Depois de cada vaza todos tiram, começando por quem ganhou. A carta à vista é a última a ser tirada.</string>
+    <string name="briscola_rules_trick_title">A vaza</string>
+    <string name="briscola_rules_trick">Uma carta cada, sem obrigação de seguir o naipe. Ganha o trunfo mais alto; sem trunfos, a carta mais alta do naipe de saída. Quem ganha sai.</string>
+    <string name="briscola_rules_match_title">Parelhas e jogos longos</string>
+    <string name="briscola_rules_match">Com quatro jogadores os parceiros sentam-se frente a frente e não podem falar. Joga-se uma mão ou à melhor de três ou cinco: os empates não contam.</string>
+    <string name="briscola_trick_taken_you">Ganha a vaza (%1$d pontos)</string>
+    <string name="briscola_played_you">Joga %1$s</string>
+    <string name="briscola_trump_drawn_you">Tirou o trunfo à vista. É a sua vez.</string>
+</resources>

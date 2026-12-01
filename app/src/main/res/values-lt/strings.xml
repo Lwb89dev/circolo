@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · žaidėjų: %2$d · iki %3$d taškų</string>
+    <string name="resume_open_cards">Vedamas žaidimas atverstomis kortomis</string>
+    <string name="resume_players">%1$s · žaidėjų: %2$d</string>
+    <string name="players_two_or_pairs">2 žaidėjai arba 4 poromis</string>
+    <string name="scopa_description">Imkite kortas nuo stalo, medžiokite settebello ir, kai galite, nušluokite stalą.</string>
+    <string name="stats_sweeps">Padarytos scopos</string>
+    <string name="stats_settebelli">Laimėti settebello</string>
+    <string name="stats_primiere">Laimėtos primieros</string>
+    <string name="stats_rounds">Dalijimai</string>
+    <string name="players_four_or_two">4 poromis arba 2 žaidėjai</string>
+    <string name="tressette_description">Atsakykite rūšimi, valdykite trimis ir kalbėkite su porininku sakydami „busso“.</string>
+    <string name="stats_hands">Sužaistos partijos</string>
+    <string name="stats_napoletane">Paskelbtos napoletanos</string>
+    <string name="stats_declaration_points">Skelbimų taškai</string>
+    <string name="stats_last_tricks">Laimėti paskutiniai kirčiai</string>
+    <string name="players_two_to_six">2–6 žaidėjai prieš banką</string>
+    <string name="sette_description">Korta ar gana? Priartėkite prie septynių su puse neperžengdami, be jokių statymų.</string>
+    <string name="stats_hands_banker">Partijos bankininku</string>
+    <string name="stats_reali">Karališki septyni su puse</string>
+    <string name="stats_busts">Perviršiai</string>
+    <string name="players_two_to_four">2–4 žaidėjai</string>
+    <string name="scala_description">Dvi prancūziškos kaladės: atverkite su 40, pridėkite, atsiimkite džokerius ir pirmi atsikratykite kortų.</string>
+    <string name="stats_closed">Jūsų užbaigtos partijos</string>
+    <string name="stats_penalty">Baudos taškai</string>
+    <string name="burraco_description">Dvi kaladės ir džokeriai: dėkite sekas ir grupes, darykite burraco, imkite pozzetto ir baikite.</string>
+    <string name="stats_burraco_clean">Švarūs burraco</string>
+    <string name="stats_burraco_other">Pusiau švarūs ir nešvarūs burraco</string>
+    <string name="briscola_description">Kirčiai su koziriu: parsineškite tūzus ir trejetus ir nešvaistykite kozirių.</string>
+    <string name="stats_hands_won">Laimėtos partijos</string>
+    <string name="stats_hands_lost">Pralaimėtos partijos</string>
+    <string name="stats_hands_drawn">Lygiosios partijos</string>
+    <string name="stats_best_hand">Geriausia partija (taškai)</string>
+    <string name="players_two_to_seven_poker">2–7 žaidėjai, žaidimo žetonai</string>
+    <string name="texas_description">Dvi savos ir penkios bendros kortos: statykite, kelkite arba laiku meskite.</string>
+    <string name="poker_description">Itališkas namų žaidimas: atidarymai, kortų keitimas ir trumpa kaladė, kurioje flešas muša pilną namą.</string>
+    <string name="share_invite">Siųsti kvietimą</string>
+    <string name="share_invite_text">Žaiskite su manimi kortomis programėlėje „Circolo 40“. Atverkite programėlę, pasirinkite „Žaisti internete“ ir įklijuokite visą šią žinutę.\n\n%1$s</string>
+    <string name="table_service_channel">Atviras stalas</string>
+    <string name="table_service_title">Jūsų stalas atviras</string>
+    <string name="table_service_text">Žaidimas vyksta šiame įrenginyje. Palieskite, kad grįžtumėte.</string>
+</resources>

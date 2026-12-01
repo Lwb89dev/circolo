@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s i %2$s</string>
+    <string name="card_back">Skjult kort</string>
+    <string name="card_joker">Joker</string>
+    <string name="suit_coins">mønter</string>
+    <string name="suit_cups">bægre</string>
+    <string name="suit_swords">sværd</string>
+    <string name="suit_clubs">stave</string>
+    <string name="rank_ace">Es</string>
+    <string name="rank_2">To</string>
+    <string name="rank_3">Tre</string>
+    <string name="rank_4">Fire</string>
+    <string name="rank_5">Fem</string>
+    <string name="rank_6">Seks</string>
+    <string name="rank_7">Syv</string>
+    <string name="rank_8">Otte</string>
+    <string name="rank_9">Ni</string>
+    <string name="rank_10">Ti</string>
+    <string name="rank_jack">Knægt</string>
+    <string name="rank_knight">Rytter</string>
+    <string name="rank_queen">Dame</string>
+    <string name="rank_king">Konge</string>
+    <string name="action_back">Tilbage</string>
+    <string name="action_close">Luk</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">E</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">Kn</string>
+    <string name="short_knight">R</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">mønt</string>
+    <string name="short_cups">bæg</string>
+    <string name="short_swords">svær</string>
+    <string name="short_clubs">stav</string>
+    <string name="suit_french_coins">ruder</string>
+    <string name="suit_french_cups">hjerter</string>
+    <string name="suit_french_swords">spar</string>
+    <string name="suit_french_clubs">klør</string>
+    <string name="short_french_coins">rud</string>
+    <string name="short_french_cups">hje</string>
+    <string name="short_french_swords">spa</string>
+    <string name="short_french_clubs">klø</string>
+</resources>

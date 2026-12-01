@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Jäta vahele</string>
+    <string name="tutorial_next">Edasi</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Juhendatud mäng</string>
+    <string name="tutorial_step">Samm %1$d / %2$d</string>
+    <string name="tutorial_previous">Eelmine samm</string>
+    <string name="tutorial_retry">Korda seda sammu</string>
+    <string name="tutorial_try">Sinu kord: vali alt kaart, siis võetavad kaardid.</string>
+    <string name="tutorial_opponent_cards">Vastase kaardid, avatult</string>
+    <string name="tutorial_table_label">Laual</string>
+    <string name="tutorial_hand_label">Sinu käsi</string>
+    <string name="tutorial_open_match">Mängi avatud kaartidega</string>
+    <string name="tutorial_real_match">Kutsu välja Algaja</string>
+    <string name="tutorial_goal_title">Eesmärk</string>
+    <string name="tutorial_goal_body">Kordamööda mängid kaardi, et laualt kaarte võtta. Pärast iga jagamist loetakse: kaardid, mündid, settebello, primiera ja scopad. Siin näed õppimiseks ka vastase kaarte.</string>
+    <string name="tutorial_sum_title">Võtmine summaga</string>
+    <string name="tutorial_sum_body">Sul on seitse. Laual on kolm, neli ja kaks: millised kaardid annavad seitse?</string>
+    <string name="tutorial_sum_done">Õige: kolm pluss neli on seitse. Kõik kolm kaarti lähevad sinu hunnikusse.</string>
+    <string name="tutorial_single_title">Võrdne kaart on eespool</string>
+    <string name="tutorial_single_body">Nüüd on laual ka seitse. Sinu seitse on veel alles: mida saad võtta?</string>
+    <string name="tutorial_single_done">Kui on võrdne kaart, võtad selle, mitte summa. Kolm ja neli jäävad.</string>
+    <string name="tutorial_choice_title">Mitu võtuvõimalust</string>
+    <string name="tutorial_choice_body">Ratsanik on üheksa väärt. Üheksa saab kahel viisil: vali üks.</string>
+    <string name="tutorial_choice_three">Äss, kolm ja viis: kolm kaarti korraga. Neli pluss viis sobinuks samuti: vali, mida vajad.</string>
+    <string name="tutorial_choice_two">Neli pluss viis kehtib. Ka äss, kolm ja viis olid: rohkem kaarte.</string>
+    <string name="tutorial_forced_title">Kui saad võtta, pead</string>
+    <string name="tutorial_forced_body">Võtta suutvat kaarti ei tohi lihtsalt lauale panna. Proovi: vali kaart ja mängi.</string>
+    <string name="tutorial_forced_done">Kuus võtab nelja ja kahe. Ta tühjendab ka laua: see on scopa.</string>
+    <string name="tutorial_forced_king">Kuningas ei võta midagi, seega võid selle lauale panna. Aga vaata, mida kuus suudab.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Kõigi lauakaartide võtmine on scopa, väärt ühe punkti. Milline kaart seda teeb?</string>
+    <string name="tutorial_sweep_done">Scopa! Üks punkt. Jagamise päris viimane käik ei loe kunagi.</string>
+    <string name="tutorial_sweep_retry">Kehtiv, kuid üks kaart jääb. Viis võtab kõik.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Müntide seitse on juba iseenesest punkti väärt. Seitsmeid on kaks: kumma võtad?</string>
+    <string name="tutorial_settebello_done">Settebello on sinu. See aitab ka müntide ja primiera juures.</string>
+    <string name="tutorial_settebello_retry">Lubatud, aga jätsid settebello vastasele. Proovi uuesti.</string>
+    <string name="tutorial_defence_title">Ära kingi scopasid</string>
+    <string name="tutorial_defence_body">Laual on kaks ja vastasel on viis. Mida sa lauale paned?</string>
+    <string name="tutorial_defence_done">Kahe ja kuningaga laual on summa üle kümne: ükski kaart ei võta kõike.</string>
+    <string name="tutorial_defence_retry">Kaks pluss kolm on viis: vastane võtab kõik ja saab scopa. Võimalusel hoia summa üle kümne.</string>
+    <string name="tutorial_primiera_body">Võta igast mastist oma parim kaart: seitse 21, kuus 18, äss 16, siis viis, neli, kolm, kaks; pildikaardid 10. Need neli annavad 21 + 18 + 16 + 10 = 65. Ilma mõne mastita sa ei osale. Ülejäänud kolm punkti lähevad kaartide enamusele, müntide enamusele ja settebellole.</string>
+    <string name="tutorial_end_title">Oled valmis</string>
+    <string name="tutorial_end_body">Pärast jagamist saab lauakaardid viimasena võtnu. Mängitakse 11 punktini. Võid mängida avatud kaartide ja nõuannetega või kutsuda välja Algaja; avatud kaartidega mängud statistikasse ei lähe.</string>
+</resources>

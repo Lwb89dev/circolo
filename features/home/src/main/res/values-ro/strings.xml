@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Joacă</string>
+    <string name="home_start">Joacă</string>
+    <string name="home_rules">Reguli</string>
+    <string name="home_collection">Colecția de pachete</string>
+    <string name="home_tagline">O masă, un pachet de cărți și o partidă fără grabă.</string>
+    <string name="home_resume">Joc în desfășurare</string>
+    <string name="home_resume_button">Reia jocul</string>
+    <string name="home_club">Clubul</string>
+    <string name="home_learn">Învață</string>
+    <string name="home_statistics">Statistici</string>
+    <string name="home_settings">Setări</string>
+    <string name="home_with_friends">Cu alții</string>
+    <string name="home_online">Joacă online</string>
+</resources>

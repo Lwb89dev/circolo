@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Tilastot</string>
+    <string name="stats_empty">Ei vielä päättyneitä pelejä. Opastettuja pelejä ei lasketa.</string>
+    <string name="stats_played">Pelatut pelit</string>
+    <string name="stats_won">Voitot</string>
+    <string name="stats_lost">Tappiot</string>
+    <string name="stats_drawn">Tasapelit</string>
+    <string name="stats_rate">Voittoprosentti</string>
+    <string name="stats_average_score">Keskipisteet</string>
+    <string name="stats_best_score">Parhaat pisteet</string>
+    <string name="stats_average_time">Keskikesto</string>
+    <string name="stats_total_time">Aika pöydässä</string>
+    <string name="stats_by_difficulty">Vastustajittain</string>
+    <string name="stats_by_deck">Pakoittain</string>
+    <string name="stats_online_missing">Muiden kanssa pelattuja pelejä ei lasketa tähän.</string>
+    <string name="stats_tally">Pelattu %1$d, voitettu %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

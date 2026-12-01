@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Pelaa</string>
+    <string name="home_start">Pelaa</string>
+    <string name="home_rules">Säännöt</string>
+    <string name="home_collection">Pakkakokoelma</string>
+    <string name="home_tagline">Pöytä, korttipakka ja peli ilman kiirettä.</string>
+    <string name="home_resume">Keskeneräinen peli</string>
+    <string name="home_resume_button">Jatka peliä</string>
+    <string name="home_club">Kerho</string>
+    <string name="home_learn">Opi</string>
+    <string name="home_statistics">Tilastot</string>
+    <string name="home_settings">Asetukset</string>
+    <string name="home_with_friends">Muiden kanssa</string>
+    <string name="home_online">Pelaa verkossa</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Gewonnen potjes</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Slagen met een troefkleur. Je hebt meer dan 60 van de 120 punten nodig.</string>
+    <string name="briscola_setup_length">Lengte</string>
+    <string name="briscola_length_single">Eén potje</string>
+    <string name="briscola_length_three">Beste van drie potjes</string>
+    <string name="briscola_length_five">Beste van vijf potjes</string>
+    <string name="briscola_level_1_detail">Pakt alleen de sappigste slagen</string>
+    <string name="briscola_level_2_detail">Kijkt naar de slag, telt geen kaarten</string>
+    <string name="briscola_level_3_detail">Onthoudt gespeelde kaarten en spaart troeven</string>
+    <string name="briscola_level_4_detail">Redeneert over de kaarten die je kunt hebben</string>
+    <string name="briscola_level_5_detail">Simuleert veel potjes en lost het slot op. Ziet nooit je kaarten.</string>
+    <string name="briscola_trump_line">Troef: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">beste van %1$d</string>
+    <string name="briscola_stock_count">Stapel: %1$d</string>
+    <string name="briscola_stock_description">Stapel van %1$d kaarten, met %2$s eronder</string>
+    <string name="briscola_trump_taken_description">Stapel op. De open troef was %1$s</string>
+    <string name="briscola_taken_line">eigen kaarten %1$d, tegenstanders %2$d</string>
+    <string name="briscola_trick_taken">%1$s wint de slag (%2$d punten)</string>
+    <string name="briscola_played">%1$s speelt %2$s</string>
+    <string name="briscola_trump_drawn">%1$s trekt de open troef. Jij bent.</string>
+    <string name="briscola_advice_play">speel %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">pak de punten op tafel</string>
+    <string name="briscola_advice_takes_cheaply">win hem goedkoop</string>
+    <string name="briscola_advice_trump">een troef is het waard</string>
+    <string name="briscola_advice_partner">geef punten aan je maat, die aan het winnen is</string>
+    <string name="briscola_advice_discard">gooi een goedkope kaart weg</string>
+    <string name="briscola_advice_lead_low">kom met een lage kaart uit</string>
+    <string name="briscola_advice_lead_high">geen verborgen kaart kan hem slaan</string>
+    <string name="briscola_advice_keep_trumps">bewaar je troef voor een betere slag</string>
+    <string name="briscola_hand_won">Potje gewonnen</string>
+    <string name="briscola_hand_lost">Potje verloren</string>
+    <string name="briscola_hand_drawn">Zestig gelijk</string>
+    <string name="briscola_points">Punten</string>
+    <string name="briscola_total_points_note">Elk potje telt 120 punten: je hebt er minstens 61 nodig.</string>
+    <string name="briscola_rules_title">Regels van Briscola</string>
+    <string name="briscola_rules_goal_title">Doel</string>
+    <string name="briscola_rules_goal">Haal meer dan 60 van de 120 kaartpunten in slagen. Bij 60 elk is het potje gelijk.</string>
+    <string name="briscola_rules_values_title">Punten en sterkte van de kaarten</string>
+    <string name="briscola_rules_values">Aas 11, drie 10, heer 4, ruiter (of vrouw) 3, boer 2; de rest telt niet. Van sterk naar zwak: aas, drie, heer, ruiter, boer, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Delen en trekken</string>
+    <string name="briscola_rules_deal">Elk drie kaarten; de volgende komt open onder de stapel en zijn kleur is troef. Na elke slag trekt iedereen, de winnaar eerst. De open kaart wordt als laatste getrokken.</string>
+    <string name="briscola_rules_trick_title">De slag</string>
+    <string name="briscola_rules_trick">Elk een kaart, zonder bekenplicht. De hoogste troef wint; zonder troef de hoogste van de gevraagde kleur. De winnaar komt uit.</string>
+    <string name="briscola_rules_match_title">Paren en langere partijen</string>
+    <string name="briscola_rules_match">Met vier zitten maten tegenover elkaar en mogen niet praten. Eén potje of beste van drie of vijf: gelijke tellen niet.</string>
+    <string name="briscola_trick_taken_you">Je wint de slag (%1$d punten)</string>
+    <string name="briscola_played_you">Je speelt %1$s</string>
+    <string name="briscola_trump_drawn_you">Je trok de open troef. Jij bent.</string>
+</resources>

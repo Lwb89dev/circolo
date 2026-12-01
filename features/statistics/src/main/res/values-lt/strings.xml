@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistika</string>
+    <string name="stats_empty">Baigtų žaidimų dar nėra. Vedami žaidimai neskaičiuojami.</string>
+    <string name="stats_played">Sužaisti žaidimai</string>
+    <string name="stats_won">Pergalės</string>
+    <string name="stats_lost">Pralaimėjimai</string>
+    <string name="stats_drawn">Lygiosios</string>
+    <string name="stats_rate">Pergalių dalis</string>
+    <string name="stats_average_score">Vidutinis rezultatas</string>
+    <string name="stats_best_score">Geriausias rezultatas</string>
+    <string name="stats_average_time">Vidutinė trukmė</string>
+    <string name="stats_total_time">Laikas prie stalo</string>
+    <string name="stats_by_difficulty">Pagal priešininką</string>
+    <string name="stats_by_deck">Pagal kaladę</string>
+    <string name="stats_online_missing">Žaidimai su kitais čia neskaičiuojami.</string>
+    <string name="stats_tally">Sužaista %1$d, laimėta %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min.</string>
+    <string name="stats_hours">%1$d val. %2$d min.</string>
+</resources>

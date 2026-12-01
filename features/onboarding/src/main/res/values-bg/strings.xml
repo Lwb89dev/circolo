@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Пропусни</string>
+    <string name="onboarding_next">Напред</string>
+    <string name="onboarding_play">Да научим Скопа</string>
+    <string name="onboarding_look_around">Остави ме да се огледам</string>
+    <string name="onboarding_position">Страница %1$d от %2$d</string>
+    <string name="onboarding_welcome_title">Добре дошли в клуба</string>
+    <string name="onboarding_welcome_body">Един следобед в италиански селски клуб: чаша кафе, дървена маса, изтрити карти и игра без бързане.</string>
+    <string name="onboarding_traditions_title">Всеки край със своите карти</string>
+    <string name="onboarding_traditions_body">Италианските тестета се различават по региони: бои, фигури и пропорции. Неаполитанското, пиаченцинското, романьолското, брешианското и френското вече са тук; останалите идват, когато има верни и свободно използваеми илюстрации.</string>
+    <string name="onboarding_table_title">Твоята маса</string>
+    <string name="onboarding_table_body">Играй без връзка и без акаунт. Без реклами, покупки и събиране на данни.</string>
+    <string name="onboarding_together_title">Да играем заедно</string>
+    <string name="onboarding_together_body">Играй с познати през Nostr, отворена мрежа без игрови сървър: един телефон отваря масата и изпраща поканата, компютърът може да заеме свободните места. Остава по желание.</string>
+    <string name="onboarding_first_title">Първата ти игра</string>
+    <string name="onboarding_first_body">Започни със Скопа и водена игра с открити карти. На началния екран има още Брискола, Тресете, Сете е Мецо, Скала Куаранта, Бурако, италиански покер и Тексас Холдем.</string>
+</resources>

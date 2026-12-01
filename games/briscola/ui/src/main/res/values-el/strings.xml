@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Παρτίδες που κερδήθηκαν</string>
+    <string name="briscola_name">Μπρίσκολα</string>
+    <string name="briscola_tagline">Παιχνίδι με μπάζες και ατού. Χρειάζεσαι περισσότερους από 60 από τους 120 πόντους.</string>
+    <string name="briscola_setup_length">Διάρκεια</string>
+    <string name="briscola_length_single">Ένα χέρι</string>
+    <string name="briscola_length_three">Καλύτερο από τρία χέρια</string>
+    <string name="briscola_length_five">Καλύτερο από πέντε χέρια</string>
+    <string name="briscola_level_1_detail">Παίρνει μόνο τις πιο παχιές μπάζες</string>
+    <string name="briscola_level_2_detail">Κοιτά τη μπάζα, δεν μετρά χαρτιά</string>
+    <string name="briscola_level_3_detail">Θυμάται τα χαρτιά που παίχτηκαν και κρατά ατού</string>
+    <string name="briscola_level_4_detail">Συλλογίζεται ποια χαρτιά μπορεί να έχεις</string>
+    <string name="briscola_level_5_detail">Προσομοιώνει πολλά χέρια και λύνει το φινάλε. Δεν βλέπει ποτέ τα χαρτιά σου.</string>
+    <string name="briscola_trump_line">Ατού: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">καλύτερο από %1$d</string>
+    <string name="briscola_stock_count">Τράπουλα: %1$d</string>
+    <string name="briscola_stock_description">Τράπουλα με %1$d χαρτιά, με %2$s από κάτω</string>
+    <string name="briscola_trump_taken_description">Η τράπουλα τελείωσε. Το ανοιχτό ατού ήταν %1$s</string>
+    <string name="briscola_taken_line">δικά σου χαρτιά %1$d, αντιπάλων %2$d</string>
+    <string name="briscola_trick_taken">%1$s παίρνει τη μπάζα (πόντοι: %2$d)</string>
+    <string name="briscola_played">%1$s παίζει: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s τραβά το ανοιχτό ατού. Η σειρά σου.</string>
+    <string name="briscola_advice_play">παίξε %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">πάρε τους πόντους του τραπεζιού</string>
+    <string name="briscola_advice_takes_cheaply">κέρδισέ το φτηνά</string>
+    <string name="briscola_advice_trump">αξίζει να κόψεις με ατού</string>
+    <string name="briscola_advice_partner">δώσε πόντους στον σύντροφο που προηγείται</string>
+    <string name="briscola_advice_discard">ρίξε ένα φτηνό χαρτί</string>
+    <string name="briscola_advice_lead_low">ξεκίνα με χαμηλό χαρτί</string>
+    <string name="briscola_advice_lead_high">κανένα κρυμμένο χαρτί δεν το νικά</string>
+    <string name="briscola_advice_keep_trumps">κράτα το ατού για καλύτερη μπάζα</string>
+    <string name="briscola_hand_won">Κερδισμένο χέρι</string>
+    <string name="briscola_hand_lost">Χαμένο χέρι</string>
+    <string name="briscola_hand_drawn">Εξήντα με εξήντα</string>
+    <string name="briscola_points">Πόντοι</string>
+    <string name="briscola_total_points_note">Κάθε χέρι έχει 120 πόντους: χρειάζεσαι τουλάχιστον 61.</string>
+    <string name="briscola_rules_title">Κανόνες της Μπρίσκολα</string>
+    <string name="briscola_rules_goal_title">Στόχος</string>
+    <string name="briscola_rules_goal">Κέρδισε στις μπάζες πάνω από 60 από τους 120 πόντους των χαρτιών. Με 60 προς 60 είναι ισοπαλία.</string>
+    <string name="briscola_rules_values_title">Πόντοι και δύναμη των χαρτιών</string>
+    <string name="briscola_rules_values">Άσος 11, τρία 10, ρήγας 4, καβαλάρης (ή ντάμα) 3, βαλές 2· τα υπόλοιπα δεν αξίζουν τίποτα. Από το ισχυρότερο: άσος, τρία, ρήγας, καβαλάρης, βαλές, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Μοίρασμα και τράβηγμα</string>
+    <string name="briscola_rules_deal">Τρία χαρτιά στον καθένα· το επόμενο γυρίζει ανοιχτό κάτω από την τράπουλα και το χρώμα του είναι το ατού. Μετά από κάθε μπάζα τραβούν όλοι, πρώτος ο νικητής. Το ανοιχτό χαρτί τραβιέται τελευταίο.</string>
+    <string name="briscola_rules_trick_title">Η μπάζα</string>
+    <string name="briscola_rules_trick">Ένα χαρτί ο καθένας, χωρίς υποχρέωση απάντησης στο χρώμα. Κερδίζει το ψηλότερο ατού· χωρίς ατού, το ψηλότερο χαρτί του χρώματος που παίχτηκε. Ο νικητής ξεκινά.</string>
+    <string name="briscola_rules_match_title">Ζευγάρια και μεγαλύτεροι αγώνες</string>
+    <string name="briscola_rules_match">Με τέσσερις, οι σύντροφοι κάθονται απέναντι και δεν επιτρέπεται να μιλούν. Ένα χέρι ή καλύτερο από τρία ή πέντε: οι ισοπαλίες δεν μετρούν.</string>
+    <string name="briscola_trick_taken_you">Παίρνεις τη μπάζα (πόντοι: %1$d)</string>
+    <string name="briscola_played_you">Παίζεις: %1$s</string>
+    <string name="briscola_trump_drawn_you">Το ανοιχτό ατού είναι δικό σου. Η σειρά σου.</string>
+</resources>

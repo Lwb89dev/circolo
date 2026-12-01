@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Spring over</string>
+    <string name="onboarding_next">Næste</string>
+    <string name="onboarding_play">Lad os lære Scopa</string>
+    <string name="onboarding_look_around">Lad mig kigge mig om</string>
+    <string name="onboarding_position">Side %1$d af %2$d</string>
+    <string name="onboarding_welcome_title">Velkommen i klubben</string>
+    <string name="onboarding_welcome_body">En eftermiddag i en italiensk landsbyklub: en kop kaffe, et træbord, slidte kort og et parti uden hast.</string>
+    <string name="onboarding_traditions_title">Hver egn har sine kort</string>
+    <string name="onboarding_traditions_body">Italienske kortspil skifter fra region til region: farver, billedkort og proportioner. De napolitanske, piacentinske, romagnolske, bresciske og franske er her allerede; resten kommer, når der findes tro, frie illustrationer.</string>
+    <string name="onboarding_table_title">Dit bord</string>
+    <string name="onboarding_table_body">Spil uden forbindelse og uden konto. Ingen reklamer, køb eller dataindsamling.</string>
+    <string name="onboarding_together_title">Spil sammen</string>
+    <string name="onboarding_together_body">Spil med folk, du kender, over Nostr, et åbent netværk uden spilserver: en telefon åbner bordet og sender invitationen, computeren kan tage de ledige pladser. Det er stadig valgfrit.</string>
+    <string name="onboarding_first_title">Dit første parti</string>
+    <string name="onboarding_first_body">Begynd med Scopa og et guidet spil med åbne kort. På startskærmen finder du også Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, italiensk poker og Texas Hold\'em.</string>
+</resources>

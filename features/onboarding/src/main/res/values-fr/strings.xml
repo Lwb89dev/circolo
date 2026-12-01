@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Passer</string>
+    <string name="onboarding_next">Suivant</string>
+    <string name="onboarding_play">Apprenons la Scopa</string>
+    <string name="onboarding_look_around">Laissez-moi regarder</string>
+    <string name="onboarding_position">Page %1$d sur %2$d</string>
+    <string name="onboarding_welcome_title">Bienvenue au cercle</string>
+    <string name="onboarding_welcome_body">Un après-midi dans un cercle de village italien : un café, une table en bois, des cartes usées et une partie sans se presser.</string>
+    <string name="onboarding_traditions_title">À chaque région ses cartes</string>
+    <string name="onboarding_traditions_body">Les jeux italiens changent d’une région à l’autre : enseignes, figures et proportions. Les jeux napolitain, placentin, romagnol, brescian et français sont déjà là ; les autres viendront quand il existera des illustrations fidèles et libres.</string>
+    <string name="onboarding_table_title">Votre table</string>
+    <string name="onboarding_table_body">Jouez sans connexion et sans compte. Ni publicité, ni achats, ni collecte de données.</string>
+    <string name="onboarding_together_title">Jouer ensemble</string>
+    <string name="onboarding_together_body">Jouez avec vos proches via Nostr, un réseau ouvert sans serveur de jeu : un téléphone ouvre la table et envoie l’invitation, l’ordinateur peut occuper les places libres. Cela reste facultatif.</string>
+    <string name="onboarding_first_title">Votre première partie</string>
+    <string name="onboarding_first_body">Commencez par la Scopa et une partie guidée à cartes ouvertes. L’écran d’accueil propose aussi la Briscola, le Tressette, le Sette e Mezzo, la Scala Quaranta, le Burraco, le poker italien et le Texas Hold\'em.</string>
+</resources>

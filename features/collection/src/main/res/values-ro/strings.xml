@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Colecția de pachete</string>
+    <string name="collection_intro">Pachete cu ilustrații complete: %1$d din %2$d. Celelalte au fișa lor și așteaptă imagini fidele și libere.</string>
+    <string name="collection_ready">Gata de joc</string>
+    <string name="family_italian">Culori italiene</string>
+    <string name="family_spanish">Culori spaniole</string>
+    <string name="family_french">Culori franceze</string>
+    <string name="family_german">Culori germane</string>
+    <string name="deck_ready">Complet</string>
+    <string name="deck_missing">Imaginile nu sunt încă disponibile</string>
+    <string name="deck_favorite">Pachetul tău</string>
+    <string name="deck_family">Culori</string>
+    <string name="deck_regions">Regiuni</string>
+    <string name="deck_cards">Cărți</string>
+    <string name="deck_courts">Figuri</string>
+    <string name="deck_size">Dimensiuni</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Istorie</string>
+    <string name="deck_curiosities">Curiozități</string>
+    <string name="deck_games">Jocuri potrivite</string>
+    <string name="deck_all_cards">Toate cărțile</string>
+    <string name="deck_set_favorite">Folosește acest pachet</string>
+    <string name="deck_is_favorite">Pachet în uz</string>
+    <string name="deck_provenance">De unde vin imaginile</string>
+    <string name="deck_author">Autor</string>
+    <string name="deck_license">Licență</string>
+    <string name="deck_pending_review">Calitatea ilustrațiilor așteaptă aprobare.</string>
+    <string name="deck_open_questions">De verificat</string>
+    <string name="deck_sources">Surse</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Poker italian</string>
+    <string name="compat_authentic">Da</string>
+    <string name="compat_adapted">Cu adaptare</string>
+    <string name="compat_unverified">De verificat</string>
+    <string name="compat_no">Nu</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Pakkide kogu</string>
+    <string name="collection_intro">Täielike piltidega pakke: %1$d / %2$d. Teistel on tutvustusleht ja nad ootavad truid, vabu pilte.</string>
+    <string name="collection_ready">Mänguks valmis</string>
+    <string name="family_italian">Itaalia mastid</string>
+    <string name="family_spanish">Hispaania mastid</string>
+    <string name="family_french">Prantsuse mastid</string>
+    <string name="family_german">Saksa mastid</string>
+    <string name="deck_ready">Täielik</string>
+    <string name="deck_missing">Pilte veel pole</string>
+    <string name="deck_favorite">Sinu pakk</string>
+    <string name="deck_family">Mastid</string>
+    <string name="deck_regions">Piirkonnad</string>
+    <string name="deck_cards">Kaardid</string>
+    <string name="deck_courts">Pildikaardid</string>
+    <string name="deck_size">Mõõdud</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Ajalugu</string>
+    <string name="deck_curiosities">Huvitavat</string>
+    <string name="deck_games">Sobivad mängud</string>
+    <string name="deck_all_cards">Kõik kaardid</string>
+    <string name="deck_set_favorite">Kasuta seda pakki</string>
+    <string name="deck_is_favorite">Kasutusel pakk</string>
+    <string name="deck_provenance">Kust pildid pärinevad</string>
+    <string name="deck_author">Autor</string>
+    <string name="deck_license">Litsents</string>
+    <string name="deck_pending_review">Piltide kvaliteet ootab heakskiitu.</string>
+    <string name="deck_open_questions">Vajab kontrollimist</string>
+    <string name="deck_sources">Allikad</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Itaalia pokker</string>
+    <string name="compat_authentic">Jah</string>
+    <string name="compat_adapted">Kohandusega</string>
+    <string name="compat_unverified">Vajab kontrollimist</string>
+    <string name="compat_no">Ei</string>
+</resources>

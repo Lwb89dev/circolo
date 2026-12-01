@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Partide câștigate</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Joc de levate cu o culoare de atu. Ai nevoie de peste 60 din 120 de puncte.</string>
+    <string name="briscola_setup_length">Durată</string>
+    <string name="briscola_length_single">O singură partidă</string>
+    <string name="briscola_length_three">Cel mai bun din trei partide</string>
+    <string name="briscola_length_five">Cel mai bun din cinci partide</string>
+    <string name="briscola_level_1_detail">Ia doar cele mai grase levate</string>
+    <string name="briscola_level_2_detail">Se uită la levată, nu numără cărțile</string>
+    <string name="briscola_level_3_detail">Ține minte cărțile jucate și economisește atuurile</string>
+    <string name="briscola_level_4_detail">Deduce ce cărți poți avea</string>
+    <string name="briscola_level_5_detail">Simulează multe partide și rezolvă finalul. Nu vede niciodată cărțile tale.</string>
+    <string name="briscola_trump_line">Atu: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">cel mai bun din %1$d</string>
+    <string name="briscola_stock_count">Talon: %1$d</string>
+    <string name="briscola_stock_description">Talon de %1$d cărți, cu %2$s dedesubt</string>
+    <string name="briscola_trump_taken_description">Talonul s-a terminat. Atuul descoperit era %1$s</string>
+    <string name="briscola_taken_line">cărți proprii %1$d, adversari %2$d</string>
+    <string name="briscola_trick_taken">%1$s ia levata (puncte: %2$d)</string>
+    <string name="briscola_played">%1$s joacă: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s trage atuul descoperit. Rândul tău.</string>
+    <string name="briscola_advice_play">joacă %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">ia punctele de pe masă</string>
+    <string name="briscola_advice_takes_cheaply">câștigă ieftin</string>
+    <string name="briscola_advice_trump">merită să tai cu atu</string>
+    <string name="briscola_advice_partner">dă puncte partenerului care conduce</string>
+    <string name="briscola_advice_discard">aruncă o carte ieftină</string>
+    <string name="briscola_advice_lead_low">ieși cu o carte mică</string>
+    <string name="briscola_advice_lead_high">nicio carte ascunsă nu o poate bate</string>
+    <string name="briscola_advice_keep_trumps">păstrează atuul pentru o levată mai bună</string>
+    <string name="briscola_hand_won">Partidă câștigată</string>
+    <string name="briscola_hand_lost">Partidă pierdută</string>
+    <string name="briscola_hand_drawn">Șaizeci la șaizeci</string>
+    <string name="briscola_points">Puncte</string>
+    <string name="briscola_total_points_note">Fiecare partidă are 120 de puncte: ai nevoie de cel puțin 61.</string>
+    <string name="briscola_rules_title">Regulile Briscolei</string>
+    <string name="briscola_rules_goal_title">Scop</string>
+    <string name="briscola_rules_goal">Câștigă în levate peste 60 din cele 120 de puncte ale cărților. La 60–60 e egalitate.</string>
+    <string name="briscola_rules_values_title">Puncte și puterea cărților</string>
+    <string name="briscola_rules_values">As 11, trei 10, rege 4, cavaler (sau damă) 3, valet 2; restul nu valorează nimic. De la cea mai tare: as, trei, rege, cavaler, valet, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Împărțire și tras</string>
+    <string name="briscola_rules_deal">Trei cărți fiecăruia; următoarea se descoperă sub talon și culoarea ei este atu. După fiecare levată trag toți, câștigătorul primul. Cartea descoperită se trage ultima.</string>
+    <string name="briscola_rules_trick_title">Levata</string>
+    <string name="briscola_rules_trick">Câte o carte fiecare, fără obligația de a da culoare. Câștigă cel mai mare atu; fără atuuri, cea mai mare carte din culoarea jucată. Câștigătorul iese.</string>
+    <string name="briscola_rules_match_title">Perechi și meciuri mai lungi</string>
+    <string name="briscola_rules_match">În patru, partenerii stau față în față și nu au voie să vorbească. O partidă sau cel mai bun din trei sau cinci: egalitățile nu se numără.</string>
+    <string name="briscola_trick_taken_you">Iei levata (puncte: %1$d)</string>
+    <string name="briscola_played_you">Joci: %1$s</string>
+    <string name="briscola_trump_drawn_you">Atuul descoperit este al tău. Rândul tău.</string>
+</resources>

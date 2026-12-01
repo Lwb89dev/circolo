@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Пропусни</string>
+    <string name="tutorial_next">Напред</string>
+    <string name="tutorial_primiera_title">Примиера</string>
+    <string name="tutorial_title">Водена игра</string>
+    <string name="tutorial_step">Стъпка %1$d от %2$d</string>
+    <string name="tutorial_previous">Предишна стъпка</string>
+    <string name="tutorial_retry">Повтори тази стъпка</string>
+    <string name="tutorial_try">Твой ред: избери отдолу карта, после картите за взимане.</string>
+    <string name="tutorial_opponent_cards">Картите на противника, открити</string>
+    <string name="tutorial_table_label">На масата</string>
+    <string name="tutorial_hand_label">Твоята ръка</string>
+    <string name="tutorial_open_match">Играй с открити карти</string>
+    <string name="tutorial_real_match">Предизвикай Начинаещия</string>
+    <string name="tutorial_goal_title">Целта</string>
+    <string name="tutorial_goal_body">Последователно играеш карта, за да вземеш карти от масата. След всяко раздаване се брои: карти, монети, сетебело, примиера и скопи. Тук за обучение виждаш и картите на противника.</string>
+    <string name="tutorial_sum_title">Взимане със сбор</string>
+    <string name="tutorial_sum_body">Имаш седмица. На масата има тройка, четворка и двойка: кои карти правят седем?</string>
+    <string name="tutorial_sum_done">Точно: три плюс четири е седем. И трите карти отиват в купчината ти.</string>
+    <string name="tutorial_single_title">Еднаква карта има предимство</string>
+    <string name="tutorial_single_body">Сега на масата има и седмица. Още имаш твоята седмица: какво можеш да вземеш?</string>
+    <string name="tutorial_single_done">Ако има еднаква карта, взимаш нея, а не сбор. Тройката и четворката остават.</string>
+    <string name="tutorial_choice_title">Повече от едно взимане</string>
+    <string name="tutorial_choice_body">Конникът струва девет. Девет може да се направи по два начина: избери един.</string>
+    <string name="tutorial_choice_three">Асо, тройка и петица: три карти наведнъж. Четири плюс пет също ставаше: избери каквото ти трябва.</string>
+    <string name="tutorial_choice_two">Четири плюс пет е валидно. Имаше и асо, три и пет: повече карти.</string>
+    <string name="tutorial_forced_title">Ако можеш да взимаш, трябва</string>
+    <string name="tutorial_forced_body">Карта, която може да взима, не може просто да се сложи. Опитай: избери карта и я изиграй.</string>
+    <string name="tutorial_forced_done">Шестицата взима четворката и двойката. И изчиства масата: това е скопа.</string>
+    <string name="tutorial_forced_king">Попът не взима нищо, затова може да се сложи. Но виж какво може шестицата.</string>
+    <string name="tutorial_sweep_title">Скопа</string>
+    <string name="tutorial_sweep_body">Да вземеш всички карти от масата е скопа, струва една точка. Коя карта го прави?</string>
+    <string name="tutorial_sweep_done">Скопа! Една точка. Най-последният ход на раздаването никога не се брои.</string>
+    <string name="tutorial_sweep_retry">Валидно, но една карта остава. Петицата взима всичко.</string>
+    <string name="tutorial_settebello_title">Сетебело</string>
+    <string name="tutorial_settebello_body">Седмицата монети сама по себе си струва точка. Седмиците са две: коя взимаш?</string>
+    <string name="tutorial_settebello_done">Сетебело е твое. Помага и за монетите, и за примиерата.</string>
+    <string name="tutorial_settebello_retry">Позволено, но остави сетебело на противника. Опитай пак.</string>
+    <string name="tutorial_defence_title">Не подарявай скопи</string>
+    <string name="tutorial_defence_body">На масата има двойка, а противникът има петица. Какво слагаш?</string>
+    <string name="tutorial_defence_done">С двойката и попа на масата сборът е над десет: никоя карта не взима всичко.</string>
+    <string name="tutorial_defence_retry">Две плюс три е пет: противникът взима всичко и прави скопа. Когато можеш, дръж сбора над десет.</string>
+    <string name="tutorial_primiera_body">Вземи най-добрата си карта от всяка боя: седмица 21, шестица 18, асо 16, после петица, четворка, тройка, двойка; фигури 10. Тези четири правят 21 + 18 + 16 + 10 = 65. Без някоя боя не участваш. Другите три точки са за най-много карти, най-много монети и сетебело.</string>
+    <string name="tutorial_end_title">Всичко е готово</string>
+    <string name="tutorial_end_body">След раздаване картите на масата отиват при този, който е взел последен. Играе се до 11. Можеш да играеш с открити карти и съвети или да предизвикаш Начинаещия; игрите с открити карти не се броят в статистиката.</string>
+</resources>

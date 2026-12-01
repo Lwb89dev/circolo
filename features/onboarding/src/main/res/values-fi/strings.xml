@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Ohita</string>
+    <string name="onboarding_next">Seuraava</string>
+    <string name="onboarding_play">Opetellaan Scopa</string>
+    <string name="onboarding_look_around">Anna minun katsella</string>
+    <string name="onboarding_position">Sivu %1$d / %2$d</string>
+    <string name="onboarding_welcome_title">Tervetuloa kerhoon</string>
+    <string name="onboarding_welcome_body">Iltapäivä italialaisen kylän kerholla: kahvikuppi, puupöytä, kuluneet kortit ja peli ilman kiirettä.</string>
+    <string name="onboarding_traditions_title">Jokaisella seudulla omat korttinsa</string>
+    <string name="onboarding_traditions_body">Italialaiset pakat vaihtelevat alueittain: maat, kuvakortit ja mittasuhteet. Napolilainen, piacenzalainen, romagnalainen, brescialainen ja ranskalainen ovat jo mukana; muut tulevat, kun saadaan uskolliset ja vapaasti käytettävät kuvat.</string>
+    <string name="onboarding_table_title">Sinun pöytäsi</string>
+    <string name="onboarding_table_body">Pelaa ilman yhteyttä ja tiliä. Ei mainoksia, ostoksia eikä tietojen keruuta.</string>
+    <string name="onboarding_together_title">Pelataan yhdessä</string>
+    <string name="onboarding_together_body">Pelaa tuttujen kanssa Nostrin kautta, avoimessa verkossa ilman pelipalvelinta: yksi puhelin avaa pöydän ja lähettää kutsun, tietokone voi täyttää vapaat paikat. Tämä on edelleen vapaaehtoista.</string>
+    <string name="onboarding_first_title">Ensimmäinen pelisi</string>
+    <string name="onboarding_first_body">Aloita Scopasta ja opastetusta pelistä avoimin kortein. Aloitusnäytöllä ovat myös Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, italialainen pokeri ja Texas Hold\'em.</string>
+</resources>

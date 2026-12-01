@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Coleção de baralhos</string>
+    <string name="collection_intro">Baralhos com ilustrações completas: %1$d de %2$d. Os outros têm a sua ficha, à espera de imagens fiéis e livres.</string>
+    <string name="collection_ready">Prontos a jogar</string>
+    <string name="family_italian">Naipes italianos</string>
+    <string name="family_spanish">Naipes espanhóis</string>
+    <string name="family_french">Naipes franceses</string>
+    <string name="family_german">Naipes alemães</string>
+    <string name="deck_ready">Completo</string>
+    <string name="deck_missing">Imagens ainda não disponíveis</string>
+    <string name="deck_favorite">O seu baralho</string>
+    <string name="deck_family">Naipes</string>
+    <string name="deck_regions">Regiões</string>
+    <string name="deck_cards">Cartas</string>
+    <string name="deck_courts">Figuras</string>
+    <string name="deck_size">Tamanho</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">História</string>
+    <string name="deck_curiosities">Curiosidades</string>
+    <string name="deck_games">Jogos compatíveis</string>
+    <string name="deck_all_cards">Todas as cartas</string>
+    <string name="deck_set_favorite">Usar este baralho</string>
+    <string name="deck_is_favorite">Baralho em uso</string>
+    <string name="deck_provenance">De onde vêm as imagens</string>
+    <string name="deck_author">Autor</string>
+    <string name="deck_license">Licença</string>
+    <string name="deck_pending_review">Qualidade das ilustrações à espera de aprovação.</string>
+    <string name="deck_open_questions">Por verificar</string>
+    <string name="deck_sources">Fontes</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Póquer italiano</string>
+    <string name="compat_authentic">Sim</string>
+    <string name="compat_adapted">Com adaptação</string>
+    <string name="compat_unverified">Por verificar</string>
+    <string name="compat_no">Não</string>
+</resources>

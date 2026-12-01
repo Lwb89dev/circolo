@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Igraj</string>
+    <string name="home_start">Igraj</string>
+    <string name="home_rules">Pravila</string>
+    <string name="home_collection">Zbirka špilova</string>
+    <string name="home_tagline">Stol, špil karata i igra bez žurbe.</string>
+    <string name="home_resume">Igra u tijeku</string>
+    <string name="home_resume_button">Nastavi igru</string>
+    <string name="home_club">Klub</string>
+    <string name="home_learn">Uči</string>
+    <string name="home_statistics">Statistika</string>
+    <string name="home_settings">Postavke</string>
+    <string name="home_with_friends">S drugima</string>
+    <string name="home_online">Igraj online</string>
+</resources>

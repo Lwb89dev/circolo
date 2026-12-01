@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d spillere · til %3$d point</string>
+    <string name="resume_open_cards">Guidet spil med åbne kort</string>
+    <string name="resume_players">%1$s · %2$d spillere</string>
+    <string name="players_two_or_pairs">2 spillere, eller 4 i par</string>
+    <string name="scopa_description">Tag kort fra bordet, jagt settebello og ryd bordet, når du kan.</string>
+    <string name="stats_sweeps">Scopaer lavet</string>
+    <string name="stats_settebelli">Vundne settebello</string>
+    <string name="stats_primiere">Vundne primiera</string>
+    <string name="stats_rounds">Givninger</string>
+    <string name="players_four_or_two">4 i par, eller 2 spillere</string>
+    <string name="tressette_description">Bekend farve, hersk med treeren og tal med din makker med et »busso«.</string>
+    <string name="stats_hands">Spillede omgange</string>
+    <string name="stats_napoletane">Meldte napoletane</string>
+    <string name="stats_declaration_points">Meldepoint</string>
+    <string name="stats_last_tricks">Vundne sidste stik</string>
+    <string name="players_two_to_six">2 til 6 mod banken</string>
+    <string name="sette_description">Kort eller stå? Kom tæt på syv og en halv uden at gå over, helt uden indsats.</string>
+    <string name="stats_hands_banker">Omgange som bank</string>
+    <string name="stats_reali">Kongelige syv og en halv</string>
+    <string name="stats_busts">Gange du gik død</string>
+    <string name="players_two_to_four">2 til 4 spillere</string>
+    <string name="scala_description">To franske spil: åbn med 40, byg på, hent jokere tilbage og gå ud først.</string>
+    <string name="stats_closed">Omgange hvor du gik ud</string>
+    <string name="stats_penalty">Strafpoint</string>
+    <string name="burraco_description">To spil og jokere: læg sekvenser og sæt ud, lav burracoer, tag pozzettoen og gå ud.</string>
+    <string name="stats_burraco_clean">Rene burracoer</string>
+    <string name="stats_burraco_other">Halvrene og urene burracoer</string>
+    <string name="briscola_description">Trumfstik: hent esser og treere hjem, og spild ikke dine trumfer.</string>
+    <string name="stats_hands_won">Vundne omgange</string>
+    <string name="stats_hands_lost">Tabte omgange</string>
+    <string name="stats_hands_drawn">Uafgjorte omgange</string>
+    <string name="stats_best_hand">Bedste omgang (point)</string>
+    <string name="players_two_to_seven_poker">2 til 7 spillere, spillejetoner</string>
+    <string name="texas_description">To egne kort og fem fælles: sats, hæv eller smid dig i tide.</string>
+    <string name="poker_description">Det italienske hjemmespil: åbninger, kortbytte og et kort spil, hvor farve slår fuldt hus.</string>
+    <string name="share_invite">Send invitationen</string>
+    <string name="share_invite_text">Spil kort med mig på Circolo 40. Åbn appen, vælg »Spil online« og indsæt hele denne besked.\n\n%1$s</string>
+    <string name="table_service_channel">Åbent bord</string>
+    <string name="table_service_title">Dit bord er åbent</string>
+    <string name="table_service_text">Spillet kører på denne enhed. Tryk for at vende tilbage.</string>
+</resources>

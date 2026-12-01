@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistik</string>
+    <string name="stats_empty">Inga avslutade spel än. Guidade partier räknas inte.</string>
+    <string name="stats_played">Spelade partier</string>
+    <string name="stats_won">Vunna</string>
+    <string name="stats_lost">Förlorade</string>
+    <string name="stats_drawn">Oavgjorda</string>
+    <string name="stats_rate">Vinstandel</string>
+    <string name="stats_average_score">Genomsnittlig poäng</string>
+    <string name="stats_best_score">Bästa poäng</string>
+    <string name="stats_average_time">Genomsnittlig längd</string>
+    <string name="stats_total_time">Tid vid bordet</string>
+    <string name="stats_by_difficulty">Per motståndare</string>
+    <string name="stats_by_deck">Per kortlek</string>
+    <string name="stats_online_missing">Spel med andra räknas inte här.</string>
+    <string name="stats_tally">%1$d spelade, %2$d vunna (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

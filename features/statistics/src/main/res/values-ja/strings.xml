@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">統計</string>
+    <string name="stats_empty">終了したゲームはまだありません。ガイド付きゲームは数えません。</string>
+    <string name="stats_played">プレイしたゲーム</string>
+    <string name="stats_won">勝ち</string>
+    <string name="stats_lost">負け</string>
+    <string name="stats_drawn">引き分け</string>
+    <string name="stats_rate">勝率</string>
+    <string name="stats_average_score">平均スコア</string>
+    <string name="stats_best_score">最高スコア</string>
+    <string name="stats_average_time">平均時間</string>
+    <string name="stats_total_time">テーブルでの時間</string>
+    <string name="stats_by_difficulty">対戦相手別</string>
+    <string name="stats_by_deck">デッキ別</string>
+    <string name="stats_online_missing">他の人との対戦はここには含まれません。</string>
+    <string name="stats_tally">%1$d回プレイ、%2$d回勝利（%3$d%%）</string>
+    <string name="stats_minutes">%1$d分</string>
+    <string name="stats_hours">%1$d時間%2$d分</string>
+</resources>

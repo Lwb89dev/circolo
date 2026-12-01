@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Vunna omgångar</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Stick med trumffärg. Du behöver mer än 60 av 120 poäng.</string>
+    <string name="briscola_setup_length">Längd</string>
+    <string name="briscola_length_single">En enda omgång</string>
+    <string name="briscola_length_three">Bäst av tre omgångar</string>
+    <string name="briscola_length_five">Bäst av fem omgångar</string>
+    <string name="briscola_level_1_detail">Tar bara de fetaste sticken</string>
+    <string name="briscola_level_2_detail">Ser på sticket, räknar inte kort</string>
+    <string name="briscola_level_3_detail">Minns spelade kort och sparar trumf</string>
+    <string name="briscola_level_4_detail">Resonerar om vilka kort du kan ha</string>
+    <string name="briscola_level_5_detail">Simulerar många omgångar och löser slutet. Ser aldrig dina kort.</string>
+    <string name="briscola_trump_line">Trumf: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">bäst av %1$d</string>
+    <string name="briscola_stock_count">Talong: %1$d</string>
+    <string name="briscola_stock_description">Talong med %1$d kort, med %2$s under</string>
+    <string name="briscola_trump_taken_description">Talongen slut. Den öppna trumfen var %1$s</string>
+    <string name="briscola_taken_line">egna kort %1$d, motståndarnas %2$d</string>
+    <string name="briscola_trick_taken">%1$s tar sticket (%2$d poäng)</string>
+    <string name="briscola_played">%1$s spelar %2$s</string>
+    <string name="briscola_trump_drawn">%1$s drar den öppna trumfen. Din tur.</string>
+    <string name="briscola_advice_play">spela %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">ta poängen på bordet</string>
+    <string name="briscola_advice_takes_cheaply">vinn det billigt</string>
+    <string name="briscola_advice_trump">värt att sticka med trumf</string>
+    <string name="briscola_advice_partner">ge poäng till din partner som leder</string>
+    <string name="briscola_advice_discard">släpp ett billigt kort</string>
+    <string name="briscola_advice_lead_low">spela ut lågt</string>
+    <string name="briscola_advice_lead_high">inget dolt kort kan slå det</string>
+    <string name="briscola_advice_keep_trumps">spara trumfen till ett bättre stick</string>
+    <string name="briscola_hand_won">Omgången vunnen</string>
+    <string name="briscola_hand_lost">Omgången förlorad</string>
+    <string name="briscola_hand_drawn">Sextio lika</string>
+    <string name="briscola_points">Poäng</string>
+    <string name="briscola_total_points_note">Varje omgång har 120 poäng: du behöver minst 61.</string>
+    <string name="briscola_rules_title">Regler för Briscola</string>
+    <string name="briscola_rules_goal_title">Mål</string>
+    <string name="briscola_rules_goal">Ta mer än 60 av 120 kortpoäng i stick. Vid 60 var är omgången oavgjord.</string>
+    <string name="briscola_rules_values_title">Poäng och kortens styrka</string>
+    <string name="briscola_rules_values">Ess 11, trea 10, kung 4, ryttare (eller dam) 3, knekt 2; resten är värda inget. Från starkast: ess, trea, kung, ryttare, knekt, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Giv och drag</string>
+    <string name="briscola_rules_deal">Tre kort var; nästa läggs öppet under talongen och dess färg är trumf. Efter varje stick drar alla, vinnaren först. Det öppna kortet dras sist.</string>
+    <string name="briscola_rules_trick_title">Sticket</string>
+    <string name="briscola_rules_trick">Ett kort var, utan färgtvång. Högsta trumf vinner; utan trumf högsta kortet i utspelad färg. Vinnaren spelar ut.</string>
+    <string name="briscola_rules_match_title">Par och längre partier</string>
+    <string name="briscola_rules_match">Med fyra sitter partner mitt emot och får inte prata. En omgång eller bäst av tre eller fem: oavgjorda räknas inte.</string>
+    <string name="briscola_trick_taken_you">Du tar sticket (%1$d poäng)</string>
+    <string name="briscola_played_you">Du spelar %1$s</string>
+    <string name="briscola_trump_drawn_you">Du drog den öppna trumfen. Din tur.</string>
+</resources>

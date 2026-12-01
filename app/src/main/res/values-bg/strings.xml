@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · играчи: %2$d · до %3$d точки</string>
+    <string name="resume_open_cards">Водена игра с открити карти</string>
+    <string name="resume_players">%1$s · играчи: %2$d</string>
+    <string name="players_two_or_pairs">2 играчи или 4 по двойки</string>
+    <string name="scopa_description">Взимай карти от масата, лови сетебело и почисти масата, когато можеш.</string>
+    <string name="stats_sweeps">Направени скопи</string>
+    <string name="stats_settebelli">Спечелени сетебела</string>
+    <string name="stats_primiere">Спечелени примиери</string>
+    <string name="stats_rounds">Раздавания</string>
+    <string name="players_four_or_two">4 по двойки или 2 играчи</string>
+    <string name="tressette_description">Давай боя, господствай с тройката и говори с партньора си с „буссо“.</string>
+    <string name="stats_hands">Изиграни партии</string>
+    <string name="stats_napoletane">Обявени наполетани</string>
+    <string name="stats_declaration_points">Точки от обявявания</string>
+    <string name="stats_last_tricks">Спечелени последни взятки</string>
+    <string name="players_two_to_six">От 2 до 6 играчи срещу банката</string>
+    <string name="sette_description">Карта или стига? Доближи седем и половина, без да минеш, без никакви залози.</string>
+    <string name="stats_hands_banker">Партии като банка</string>
+    <string name="stats_reali">Кралски седем и половина</string>
+    <string name="stats_busts">Преминавания</string>
+    <string name="players_two_to_four">От 2 до 4 играчи</string>
+    <string name="scala_description">Две френски тестета: отвори с 40, добавяй, върни жокерите и се отърви първи от картите.</string>
+    <string name="stats_closed">Приключени партии</string>
+    <string name="stats_penalty">Наказателни точки</string>
+    <string name="burraco_description">Две тестета и жокери: изкладай поредици и групи, прави бурако, вземи поцето и приключи.</string>
+    <string name="stats_burraco_clean">Чисти бурака</string>
+    <string name="stats_burraco_other">Получисти и мръсни бурака</string>
+    <string name="briscola_description">Взятки с коз: прибирай асовете и тройките и не пилей козовете.</string>
+    <string name="stats_hands_won">Спечелени ръце</string>
+    <string name="stats_hands_lost">Загубени ръце</string>
+    <string name="stats_hands_drawn">Равни ръце</string>
+    <string name="stats_best_hand">Най-добра ръка (точки)</string>
+    <string name="players_two_to_seven_poker">От 2 до 7 играчи, чипове за игра</string>
+    <string name="texas_description">Две свои и пет общи карти: залагай, вдигай или хвърляй навреме.</string>
+    <string name="poker_description">Италианската домашна игра: отваряния, смяна на карти и късо тесте, в което флъшът бие фул хауса.</string>
+    <string name="share_invite">Изпрати поканата</string>
+    <string name="share_invite_text">Играй карти с мен в Circolo 40. Отвори приложението, избери „Игра онлайн“ и постави цялото това съобщение.\n\n%1$s</string>
+    <string name="table_service_channel">Отворена маса</string>
+    <string name="table_service_title">Масата ти е отворена</string>
+    <string name="table_service_text">Играта върви на това устройство. Докосни, за да се върнеш.</string>
+</resources>

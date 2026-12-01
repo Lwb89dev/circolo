@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Jugar</string>
+    <string name="home_start">Jugar</string>
+    <string name="home_rules">Reglas</string>
+    <string name="home_collection">Colección de barajas</string>
+    <string name="home_tagline">Una mesa, una baraja y una partida sin prisa.</string>
+    <string name="home_resume">Partida en curso</string>
+    <string name="home_resume_button">Continuar partida</string>
+    <string name="home_club">El club</string>
+    <string name="home_learn">Aprender</string>
+    <string name="home_statistics">Estadísticas</string>
+    <string name="home_settings">Ajustes</string>
+    <string name="home_with_friends">Con otras personas</string>
+    <string name="home_online">Jugar en línea</string>
+</resources>

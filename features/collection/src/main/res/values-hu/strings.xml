@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Pakligyűjtemény</string>
+    <string name="collection_intro">Teljes illusztrációjú paklik: %1$d / %2$d. A többinek van adatlapja, és hű, szabad képekre vár.</string>
+    <string name="collection_ready">Játékra kész</string>
+    <string name="family_italian">Olasz színek</string>
+    <string name="family_spanish">Spanyol színek</string>
+    <string name="family_french">Francia színek</string>
+    <string name="family_german">Német színek</string>
+    <string name="deck_ready">Teljes</string>
+    <string name="deck_missing">Képek még nem állnak rendelkezésre</string>
+    <string name="deck_favorite">A te paklid</string>
+    <string name="deck_family">Színek</string>
+    <string name="deck_regions">Vidékek</string>
+    <string name="deck_cards">Lapok</string>
+    <string name="deck_courts">Figurák</string>
+    <string name="deck_size">Méret</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Történet</string>
+    <string name="deck_curiosities">Érdekességek</string>
+    <string name="deck_games">Illő játékok</string>
+    <string name="deck_all_cards">Az összes lap</string>
+    <string name="deck_set_favorite">Ezt a paklit használom</string>
+    <string name="deck_is_favorite">Használatban lévő pakli</string>
+    <string name="deck_provenance">Honnan származnak a képek</string>
+    <string name="deck_author">Szerző</string>
+    <string name="deck_license">Licenc</string>
+    <string name="deck_pending_review">Az illusztrációk minősége jóváhagyásra vár.</string>
+    <string name="deck_open_questions">Ellenőrizendő</string>
+    <string name="deck_sources">Források</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Olasz póker</string>
+    <string name="compat_authentic">Igen</string>
+    <string name="compat_adapted">Adaptációval</string>
+    <string name="compat_unverified">Ellenőrizendő</string>
+    <string name="compat_no">Nem</string>
+</resources>

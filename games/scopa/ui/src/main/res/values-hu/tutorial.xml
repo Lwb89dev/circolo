@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Kihagyás</string>
+    <string name="tutorial_next">Tovább</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Vezetett játszma</string>
+    <string name="tutorial_step">%1$d. lépés / %2$d</string>
+    <string name="tutorial_previous">Előző lépés</string>
+    <string name="tutorial_retry">Lépés ismétlése</string>
+    <string name="tutorial_try">Te jössz: alul válassz egy lapot, majd az elviendő lapokat.</string>
+    <string name="tutorial_opponent_cards">Az ellenfél lapjai, nyíltan</string>
+    <string name="tutorial_table_label">Az asztalon</string>
+    <string name="tutorial_hand_label">A kezed</string>
+    <string name="tutorial_open_match">Játék nyílt lapokkal</string>
+    <string name="tutorial_real_match">Hívd ki a Kezdőt</string>
+    <string name="tutorial_goal_title">A cél</string>
+    <string name="tutorial_goal_body">Felváltva kijátszol egy lapot, hogy lapokat vigyél az asztalról. Minden osztás után számolunk: lapok, érmék, settebello, primiera és scopák. Itt a tanulás kedvéért az ellenfél lapjait is látod.</string>
+    <string name="tutorial_sum_title">Elvitel összeggel</string>
+    <string name="tutorial_sum_body">Van egy hetesed. Az asztalon egy hármas, egy négyes és egy kettes van: mely lapok adnak hetet?</string>
+    <string name="tutorial_sum_done">Helyes: három meg négy az hét. Mindhárom lap a te kupacodba kerül.</string>
+    <string name="tutorial_single_title">Az azonos lap az első</string>
+    <string name="tutorial_single_body">Most az asztalon egy hetes is van. A hetesed még megvan: mit vihetsz el?</string>
+    <string name="tutorial_single_done">Ha van azonos lap, azt viszed el, nem összeget. A hármas és a négyes marad.</string>
+    <string name="tutorial_choice_title">Több mint egy elvitel</string>
+    <string name="tutorial_choice_body">A lovas kilencet ér. A kilencet kétféleképpen lehet kirakni: válassz egyet.</string>
+    <string name="tutorial_choice_three">Ász, hármas és ötös: három lap egyszerre. A négy meg öt is jó volt: válaszd, amire szükséged van.</string>
+    <string name="tutorial_choice_two">A négy meg öt érvényes. Az ász, hármas és ötös is megvolt: több lap.</string>
+    <string name="tutorial_forced_title">Ha vihetsz, kell is</string>
+    <string name="tutorial_forced_body">Egy olyan lapot, amely vihet, nem szabad csak úgy lerakni. Próbáld ki: válassz egy lapot, és játszd ki.</string>
+    <string name="tutorial_forced_done">A hatos viszi a négyest és a kettest. Le is söpri az asztalt: ez scopa.</string>
+    <string name="tutorial_forced_king">A király nem visz semmit, ezért le lehet rakni. De nézd meg, mit tud a hatos.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Az asztal összes lapját elvinni scopa, egy pontot ér. Melyik lap teszi ezt?</string>
+    <string name="tutorial_sweep_done">Scopa! Egy pont. Az osztás legutolsó lépése soha nem számít.</string>
+    <string name="tutorial_sweep_retry">Érvényes, de egy lap marad. Az ötös mindent visz.</string>
+    <string name="tutorial_settebello_title">A settebello</string>
+    <string name="tutorial_settebello_body">Az érmék hetese önmagában egy pontot ér. Két hetes van: melyiket viszed el?</string>
+    <string name="tutorial_settebello_done">A settebello a tiéd. Az érmékben és a primierában is segít.</string>
+    <string name="tutorial_settebello_retry">Megengedett, de a settebellót az ellenfélnek hagytad. Próbáld újra.</string>
+    <string name="tutorial_defence_title">Ne ajándékozz scopát</string>
+    <string name="tutorial_defence_body">Az asztalon egy kettes van, és az ellenfélnél egy ötös. Mit raksz le?</string>
+    <string name="tutorial_defence_done">A kettessel és a királlyal az asztalon az összeg tíz fölé megy: egyetlen lap sem visz mindent.</string>
+    <string name="tutorial_defence_retry">Kettő meg három az öt: az ellenfél mindent visz, és scopát csinál. Ha lehet, tartsd az összeget tíz fölött.</string>
+    <string name="tutorial_primiera_body">Vedd a legjobb lapodat minden színből: hetes 21, hatos 18, ász 16, aztán ötös, négyes, hármas, kettes; figurák 10. Ez a négy 21 + 18 + 16 + 10 = 65. Valamelyik szín nélkül nem veszel részt. A másik három pont a legtöbb lapért, a legtöbb érméért és a settebellóért jár.</string>
+    <string name="tutorial_end_title">Készen állsz</string>
+    <string name="tutorial_end_body">Egy osztás után az asztalon lévő lapokat az kapja, aki utoljára vitt. 11-ig játszunk. Játszhatsz nyílt lapokkal és tanácsokkal, vagy kihívhatod a Kezdőt; a nyílt lapos játszmák nem számítanak a statisztikába.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">跳过</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_play">来学斯科帕</string>
+    <string name="onboarding_look_around">让我先看看</string>
+    <string name="onboarding_position">第 %1$d 页，共 %2$d 页</string>
+    <string name="onboarding_welcome_title">欢迎来到俱乐部</string>
+    <string name="onboarding_welcome_body">意大利乡村俱乐部的一个下午：一杯咖啡、一张木桌、磨旧的纸牌，和一局不赶时间的游戏。</string>
+    <string name="onboarding_traditions_title">各地有各地的牌</string>
+    <string name="onboarding_traditions_body">意大利牌组因地区而异：花色、人头牌和比例各不相同。那不勒斯、皮亚琴察、罗马涅、布雷西亚和法式牌组已经收录；其余的会在找到忠实且可自由使用的插图后加入。</string>
+    <string name="onboarding_table_title">你的牌桌</string>
+    <string name="onboarding_table_body">无需联网，无需账号。没有广告、没有内购、不收集数据。</string>
+    <string name="onboarding_together_title">一起玩</string>
+    <string name="onboarding_together_body">通过 Nostr 与熟人同玩。Nostr 是没有游戏服务器的开放网络：一部手机开设牌桌并发出邀请，电脑可以补上空位。这仍然是可选的。</string>
+    <string name="onboarding_first_title">你的第一局</string>
+    <string name="onboarding_first_body">从斯科帕和明牌引导对局开始。主屏幕上还有布里斯科拉、特雷塞特、七点半、斯卡拉四十、布拉科、意大利扑克和德州扑克。</string>
+</resources>

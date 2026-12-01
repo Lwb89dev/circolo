@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Praleisti</string>
+    <string name="tutorial_next">Toliau</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Vedamas žaidimas</string>
+    <string name="tutorial_step">%1$d žingsnis iš %2$d</string>
+    <string name="tutorial_previous">Ankstesnis žingsnis</string>
+    <string name="tutorial_retry">Kartoti šį žingsnį</string>
+    <string name="tutorial_try">Jūsų eilė: apačioje pasirinkite kortą, paskui imamas kortas.</string>
+    <string name="tutorial_opponent_cards">Priešininko kortos, atverstos</string>
+    <string name="tutorial_table_label">Ant stalo</string>
+    <string name="tutorial_hand_label">Jūsų ranka</string>
+    <string name="tutorial_open_match">Žaisti atverstomis kortomis</string>
+    <string name="tutorial_real_match">Mesti iššūkį Pradedančiajam</string>
+    <string name="tutorial_goal_title">Tikslas</string>
+    <string name="tutorial_goal_body">Paeiliui žaidžiama korta, kad paimtumėte kortų nuo stalo. Po kiekvieno dalijimo skaičiuojama: kortos, monetos, settebello, primiera ir scopos. Čia mokymuisi matote ir priešininko kortas.</string>
+    <string name="tutorial_sum_title">Ėmimas pagal sumą</string>
+    <string name="tutorial_sum_body">Turite septynakę. Ant stalo triakė, keturakė ir dviakė: kurios kortos duoda septynis?</string>
+    <string name="tutorial_sum_done">Teisingai: trys ir keturi — septyni. Visos trys kortos keliauja į jūsų krūvelę.</string>
+    <string name="tutorial_single_title">Lygi korta pirmesnė</string>
+    <string name="tutorial_single_body">Dabar ant stalo yra ir septynakė. Jūsų septynakė dar rankoje: ką galite paimti?</string>
+    <string name="tutorial_single_done">Jei yra lygi korta, imate ją, o ne sumą. Triakė ir keturakė lieka.</string>
+    <string name="tutorial_choice_title">Ne vienas būdas paimti</string>
+    <string name="tutorial_choice_body">Raitelis vertas devynių. Devynis galima gauti dviem būdais: pasirinkite vieną.</string>
+    <string name="tutorial_choice_three">Tūzas, triakė ir penkakė: trys kortos iš karto. Tiko ir keturi plius penki: rinkitės, ko reikia.</string>
+    <string name="tutorial_choice_two">Keturi plius penki tinka. Buvo ir tūzas, trys bei penki: daugiau kortų.</string>
+    <string name="tutorial_forced_title">Jei galite imti, privalote</string>
+    <string name="tutorial_forced_body">Galinčios imti kortos negalima tiesiog padėti. Pabandykite: pasirinkite kortą ir sužaiskite.</string>
+    <string name="tutorial_forced_done">Šešakė paima keturakę ir dviakę. Ji ir ištuština stalą: tai scopa.</string>
+    <string name="tutorial_forced_king">Karalius nieko neima, tad jį galima padėti. Bet pažiūrėkite, ką gali šešakė.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Paimti visas stalo kortas — tai scopa, verta taško. Kuri korta tai padaro?</string>
+    <string name="tutorial_sweep_done">Scopa! Vienas taškas. Pats paskutinis dalijimo ėjimas nesiskaito.</string>
+    <string name="tutorial_sweep_retry">Galima, bet viena korta lieka. Penkakė paima viską.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Monetų septynakė pati savaime verta taško. Septynakės dvi: kurią imsite?</string>
+    <string name="tutorial_settebello_done">Settebello jūsų. Jis padeda ir monetoms, ir primierai.</string>
+    <string name="tutorial_settebello_retry">Leidžiama, bet settebello palikote priešininkui. Bandykite dar kartą.</string>
+    <string name="tutorial_defence_title">Nedovanokite scopų</string>
+    <string name="tutorial_defence_body">Ant stalo dviakė, o priešininkas turi penkakę. Ką dedate?</string>
+    <string name="tutorial_defence_done">Su dviake ir karaliumi ant stalo suma viršija dešimt: jokia korta nepaims visko.</string>
+    <string name="tutorial_defence_retry">Du plius trys — penki: priešininkas paima viską ir padaro scopa. Kai galite, laikykite sumą virš dešimties.</string>
+    <string name="tutorial_primiera_body">Iš kiekvienos rūšies imkite geriausią savo kortą: septynakė 21, šešakė 18, tūzas 16, paskui penki, keturi, trys, du; figūros 10. Šios keturios duoda 21 + 18 + 16 + 10 = 65. Be kurios nors rūšies nedalyvaujate. Kiti trys taškai — už kortų daugumą, monetų daugumą ir settebello.</string>
+    <string name="tutorial_end_title">Jūs pasiruošę</string>
+    <string name="tutorial_end_body">Po dalijimo stalo kortas gauna paskutinis ėmęs. Žaidžiama iki 11. Galite žaisti atverstomis kortomis su patarimais arba mesti iššūkį Pradedančiajam; žaidimai atverstomis kortomis į statistiką neįeina.</string>
+</resources>

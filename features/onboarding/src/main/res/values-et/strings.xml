@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Jäta vahele</string>
+    <string name="onboarding_next">Edasi</string>
+    <string name="onboarding_play">Õpime Scopat</string>
+    <string name="onboarding_look_around">Las ma vaatan ringi</string>
+    <string name="onboarding_position">Leht %1$d / %2$d</string>
+    <string name="onboarding_welcome_title">Tere tulemast klubisse</string>
+    <string name="onboarding_welcome_body">Pärastlõuna Itaalia külaklubis: tass kohvi, puulaud, kulunud kaardid ja kiirustamata mäng.</string>
+    <string name="onboarding_traditions_title">Igal kandil oma kaardid</string>
+    <string name="onboarding_traditions_body">Itaalia pakid erinevad piirkonniti: mastid, pildikaardid ja mõõdud. Napoli, Piacenza, Romagna, Brescia ja prantsuse pakid on juba olemas; ülejäänud tulevad, kui leidub truid ja vabalt kasutatavaid pilte.</string>
+    <string name="onboarding_table_title">Sinu laud</string>
+    <string name="onboarding_table_body">Mängi ilma ühenduse ja kontota. Ei reklaame, oste ega andmete kogumist.</string>
+    <string name="onboarding_together_title">Mängime koos</string>
+    <string name="onboarding_together_body">Mängi tuttavatega Nostri kaudu, avatud võrgus ilma mänguserverita: üks telefon avab laua ja saadab kutse, arvuti võib täita vabad kohad. See jääb vabatahtlikuks.</string>
+    <string name="onboarding_first_title">Sinu esimene mäng</string>
+    <string name="onboarding_first_body">Alusta Scopaga ja juhendatud mänguga avatud kaartidega. Avakuval on ka Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, itaalia pokker ja Texas Hold\'em.</string>
+</resources>

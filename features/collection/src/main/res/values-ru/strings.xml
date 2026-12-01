@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Коллекция колод</string>
+    <string name="collection_intro">Колоды с полной иллюстрацией: %1$d из %2$d. У остальных есть карточка и ожидание верных свободных изображений.</string>
+    <string name="collection_ready">Готовы к игре</string>
+    <string name="family_italian">Итальянские масти</string>
+    <string name="family_spanish">Испанские масти</string>
+    <string name="family_french">Французские масти</string>
+    <string name="family_german">Немецкие масти</string>
+    <string name="deck_ready">Полная</string>
+    <string name="deck_missing">Изображений пока нет</string>
+    <string name="deck_favorite">Ваша колода</string>
+    <string name="deck_family">Масти</string>
+    <string name="deck_regions">Регионы</string>
+    <string name="deck_cards">Карты</string>
+    <string name="deck_courts">Фигуры</string>
+    <string name="deck_size">Размер</string>
+    <string name="deck_size_value">%1$d × %2$d мм</string>
+    <string name="deck_history">История</string>
+    <string name="deck_curiosities">Любопытные факты</string>
+    <string name="deck_games">Подходящие игры</string>
+    <string name="deck_all_cards">Все карты</string>
+    <string name="deck_set_favorite">Использовать эту колоду</string>
+    <string name="deck_is_favorite">Колода используется</string>
+    <string name="deck_provenance">Откуда изображения</string>
+    <string name="deck_author">Автор</string>
+    <string name="deck_license">Лицензия</string>
+    <string name="deck_pending_review">Качество иллюстраций ожидает одобрения.</string>
+    <string name="deck_open_questions">Требует проверки</string>
+    <string name="deck_sources">Источники</string>
+    <string name="game_scopa">Скопа</string>
+    <string name="game_briscola">Брискола</string>
+    <string name="game_tressette">Трессетте</string>
+    <string name="game_setteemezzo">Сетте э меццо</string>
+    <string name="game_scala40">Скала Куаранта</string>
+    <string name="game_burraco">Бурако</string>
+    <string name="game_texas">Техасский холдем</string>
+    <string name="game_poker">Итальянский покер</string>
+    <string name="compat_authentic">Да</string>
+    <string name="compat_adapted">С адаптацией</string>
+    <string name="compat_unverified">Требует проверки</string>
+    <string name="compat_no">Нет</string>
+</resources>

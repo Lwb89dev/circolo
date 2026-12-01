@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">牌组收藏</string>
+    <string name="collection_intro">插图完整的牌组：%2$d 副中的 %1$d 副。其余的只有说明卡片，等待忠实且可自由使用的图像。</string>
+    <string name="collection_ready">可立即游戏</string>
+    <string name="family_italian">意大利花色</string>
+    <string name="family_spanish">西班牙花色</string>
+    <string name="family_french">法式花色</string>
+    <string name="family_german">德式花色</string>
+    <string name="deck_ready">完整</string>
+    <string name="deck_missing">暂无图像</string>
+    <string name="deck_favorite">你的牌组</string>
+    <string name="deck_family">花色</string>
+    <string name="deck_regions">地区</string>
+    <string name="deck_cards">卡牌</string>
+    <string name="deck_courts">人头牌</string>
+    <string name="deck_size">尺寸</string>
+    <string name="deck_size_value">%1$d × %2$d 毫米</string>
+    <string name="deck_history">历史</string>
+    <string name="deck_curiosities">趣闻</string>
+    <string name="deck_games">适用的游戏</string>
+    <string name="deck_all_cards">所有卡牌</string>
+    <string name="deck_set_favorite">使用此牌组</string>
+    <string name="deck_is_favorite">正在使用的牌组</string>
+    <string name="deck_provenance">图像来源</string>
+    <string name="deck_author">作者</string>
+    <string name="deck_license">许可</string>
+    <string name="deck_pending_review">插图质量等待批准。</string>
+    <string name="deck_open_questions">待核实</string>
+    <string name="deck_sources">来源</string>
+    <string name="game_scopa">斯科帕</string>
+    <string name="game_briscola">布里斯科拉</string>
+    <string name="game_tressette">特雷塞特</string>
+    <string name="game_setteemezzo">七点半</string>
+    <string name="game_scala40">斯卡拉四十</string>
+    <string name="game_burraco">布拉科</string>
+    <string name="game_texas">德州扑克</string>
+    <string name="game_poker">意大利扑克</string>
+    <string name="compat_authentic">是</string>
+    <string name="compat_adapted">经改编</string>
+    <string name="compat_unverified">待核实</string>
+    <string name="compat_no">否</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Preskoči</string>
+    <string name="onboarding_next">Dalje</string>
+    <string name="onboarding_play">Naučimo Scopu</string>
+    <string name="onboarding_look_around">Daj da se razgledam</string>
+    <string name="onboarding_position">Stranica %1$d od %2$d</string>
+    <string name="onboarding_welcome_title">Dobro došli u klub</string>
+    <string name="onboarding_welcome_body">Poslijepodne u talijanskom seoskom klubu: šalica kave, drveni stol, izlizane karte i igra bez žurbe.</string>
+    <string name="onboarding_traditions_title">Svaki kraj ima svoje karte</string>
+    <string name="onboarding_traditions_body">Talijanski špilovi razlikuju se od regije do regije: boje, figure i proporcije. Napuljski, piacenzanski, romanjolski, breščanski i francuski već su tu; ostali dolaze kad se pronađu vjerne i slobodno uporabljive ilustracije.</string>
+    <string name="onboarding_table_title">Tvoj stol</string>
+    <string name="onboarding_table_body">Igraj bez veze i bez računa. Bez reklama, kupnji i prikupljanja podataka.</string>
+    <string name="onboarding_together_title">Igrajmo zajedno</string>
+    <string name="onboarding_together_body">Igraj s poznanicima preko Nostra, otvorene mreže bez poslužitelja za igru: jedan telefon otvara stol i šalje pozivnicu, računalo može popuniti slobodna mjesta. I dalje je neobavezno.</string>
+    <string name="onboarding_first_title">Tvoja prva igra</string>
+    <string name="onboarding_first_body">Počni sa Scopom i vođenom igrom s otkrivenim kartama. Na početnom zaslonu su i Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, talijanski poker i Texas Hold\'em.</string>
+</resources>

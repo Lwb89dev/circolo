@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Estatísticas</string>
+    <string name="stats_empty">Ainda não há jogos terminados. As partidas guiadas não contam.</string>
+    <string name="stats_played">Jogos jogados</string>
+    <string name="stats_won">Ganhos</string>
+    <string name="stats_lost">Perdidos</string>
+    <string name="stats_drawn">Empatados</string>
+    <string name="stats_rate">Taxa de vitórias</string>
+    <string name="stats_average_score">Pontuação média</string>
+    <string name="stats_best_score">Melhor pontuação</string>
+    <string name="stats_average_time">Duração média</string>
+    <string name="stats_total_time">Tempo à mesa</string>
+    <string name="stats_by_difficulty">Por adversário</string>
+    <string name="stats_by_deck">Por baralho</string>
+    <string name="stats_online_missing">Os jogos com outras pessoas não contam aqui.</string>
+    <string name="stats_tally">%1$d jogados, %2$d ganhos (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

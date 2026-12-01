@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Играть</string>
+    <string name="home_start">Играть</string>
+    <string name="home_rules">Правила</string>
+    <string name="home_collection">Коллекция колод</string>
+    <string name="home_tagline">Стол, колода карт и партия без спешки.</string>
+    <string name="home_resume">Игра в процессе</string>
+    <string name="home_resume_button">Продолжить игру</string>
+    <string name="home_club">Клуб</string>
+    <string name="home_learn">Учиться</string>
+    <string name="home_statistics">Статистика</string>
+    <string name="home_settings">Настройки</string>
+    <string name="home_with_friends">С другими</string>
+    <string name="home_online">Играть онлайн</string>
+</resources>

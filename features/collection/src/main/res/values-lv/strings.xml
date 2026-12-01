@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Kavu kolekcija</string>
+    <string name="collection_intro">Kavas ar pilniem attēliem: %1$d no %2$d. Pārējām ir apraksts, un tās gaida precīzus, brīvus attēlus.</string>
+    <string name="collection_ready">Gatavas spēlei</string>
+    <string name="family_italian">Itāļu masti</string>
+    <string name="family_spanish">Spāņu masti</string>
+    <string name="family_french">Franču masti</string>
+    <string name="family_german">Vācu masti</string>
+    <string name="deck_ready">Pilna</string>
+    <string name="deck_missing">Attēlu vēl nav</string>
+    <string name="deck_favorite">Tava kava</string>
+    <string name="deck_family">Masti</string>
+    <string name="deck_regions">Reģioni</string>
+    <string name="deck_cards">Kārtis</string>
+    <string name="deck_courts">Figūras</string>
+    <string name="deck_size">Izmērs</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Vēsture</string>
+    <string name="deck_curiosities">Interesanti fakti</string>
+    <string name="deck_games">Piemērotās spēles</string>
+    <string name="deck_all_cards">Visas kārtis</string>
+    <string name="deck_set_favorite">Lietot šo kavu</string>
+    <string name="deck_is_favorite">Lietojamā kava</string>
+    <string name="deck_provenance">No kurienes attēli</string>
+    <string name="deck_author">Autors</string>
+    <string name="deck_license">Licence</string>
+    <string name="deck_pending_review">Ilustrāciju kvalitāte gaida apstiprinājumu.</string>
+    <string name="deck_open_questions">Jāpārbauda</string>
+    <string name="deck_sources">Avoti</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Itāļu pokers</string>
+    <string name="compat_authentic">Jā</string>
+    <string name="compat_adapted">Ar pielāgojumu</string>
+    <string name="compat_unverified">Jāpārbauda</string>
+    <string name="compat_no">Nē</string>
+</resources>

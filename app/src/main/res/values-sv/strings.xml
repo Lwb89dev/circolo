@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d spelare · till %3$d poäng</string>
+    <string name="resume_open_cards">Guidat parti med öppna kort</string>
+    <string name="resume_players">%1$s · %2$d spelare</string>
+    <string name="players_two_or_pairs">2 spelare, eller 4 i par</string>
+    <string name="scopa_description">Ta kort från bordet, jaga settebello och sopa bordet när du kan.</string>
+    <string name="stats_sweeps">Scopor gjorda</string>
+    <string name="stats_settebelli">Vunna settebello</string>
+    <string name="stats_primiere">Vunna primiera</string>
+    <string name="stats_rounds">Givar</string>
+    <string name="players_four_or_two">4 i par, eller 2 spelare</string>
+    <string name="tressette_description">Följ färg, härska med trean och tala med din partner med ett ”busso”.</string>
+    <string name="stats_hands">Spelade omgångar</string>
+    <string name="stats_napoletane">Meddelade napoletane</string>
+    <string name="stats_declaration_points">Meddelandepoäng</string>
+    <string name="stats_last_tricks">Vunna sista stick</string>
+    <string name="players_two_to_six">2 till 6 mot banken</string>
+    <string name="sette_description">Kort eller stanna? Kom nära sju och en halv utan att gå över, helt utan insats.</string>
+    <string name="stats_hands_banker">Omgångar som bank</string>
+    <string name="stats_reali">Kungliga sju och en halv</string>
+    <string name="stats_busts">Gånger du sprack</string>
+    <string name="players_two_to_four">2 till 4 spelare</string>
+    <string name="scala_description">Två franska lekar: öppna med 40, lägg till, ta tillbaka jokrar och gå ut först.</string>
+    <string name="stats_closed">Omgångar där du gick ut</string>
+    <string name="stats_penalty">Straffpoäng</string>
+    <string name="burraco_description">Två lekar och jokrar: lägg ut sviter och tretal, gör burracon, ta pozzetton och gå ut.</string>
+    <string name="stats_burraco_clean">Rena burracon</string>
+    <string name="stats_burraco_other">Halvrena och orena burracon</string>
+    <string name="briscola_description">Trumfstick: ta hem ess och treor, och slösa inte med trumfen.</string>
+    <string name="stats_hands_won">Vunna omgångar</string>
+    <string name="stats_hands_lost">Förlorade omgångar</string>
+    <string name="stats_hands_drawn">Oavgjorda omgångar</string>
+    <string name="stats_best_hand">Bästa omgång (poäng)</string>
+    <string name="players_two_to_seven_poker">2 till 7 spelare, spelmarker</string>
+    <string name="texas_description">Två egna kort och fem gemensamma: satsa, höj eller lägg dig i tid.</string>
+    <string name="poker_description">Det italienska hemmaspelet: öppningar, kortbyte och en kort lek där färg slår kåk.</string>
+    <string name="share_invite">Skicka inbjudan</string>
+    <string name="share_invite_text">Spela kort med mig på Circolo 40. Öppna appen, välj ”Spela online” och klistra in hela det här meddelandet.\n\n%1$s</string>
+    <string name="table_service_channel">Öppet bord</string>
+    <string name="table_service_title">Ditt bord är öppet</string>
+    <string name="table_service_text">Spelet körs på den här enheten. Tryck för att gå tillbaka.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d παίκτες · έως %3$d πόντους</string>
+    <string name="resume_open_cards">Καθοδηγούμενη παρτίδα με ανοιχτά χαρτιά</string>
+    <string name="resume_players">%1$s · %2$d παίκτες</string>
+    <string name="players_two_or_pairs">2 παίκτες ή 4 σε ζευγάρια</string>
+    <string name="scopa_description">Πάρε χαρτιά από το τραπέζι, κυνήγησε το settebello και καθάρισε το τραπέζι όταν μπορείς.</string>
+    <string name="stats_sweeps">Σκόπες που έγιναν</string>
+    <string name="stats_settebelli">Settebello που κερδήθηκαν</string>
+    <string name="stats_primiere">Primiera που κερδήθηκαν</string>
+    <string name="stats_rounds">Μοιράσματα</string>
+    <string name="players_four_or_two">4 σε ζευγάρια ή 2 παίκτες</string>
+    <string name="tressette_description">Απάντα στο χρώμα, κυριάρχησε με το τρία και μίλα στον σύντροφό σου με ένα «busso».</string>
+    <string name="stats_hands">Παρτίδες που παίχτηκαν</string>
+    <string name="stats_napoletane">Napoletana που δηλώθηκαν</string>
+    <string name="stats_declaration_points">Πόντοι δηλώσεων</string>
+    <string name="stats_last_tricks">Τελευταίες μπάζες που κερδήθηκαν</string>
+    <string name="players_two_to_six">Από 2 έως 6 παίκτες ενάντια στην τράπεζα</string>
+    <string name="sette_description">Κάρτα ή στάση; Πλησίασε το επτάμισι χωρίς να το ξεπεράσεις, χωρίς καθόλου στοιχήματα.</string>
+    <string name="stats_hands_banker">Παρτίδες ως τράπεζα</string>
+    <string name="stats_reali">Βασιλικό επτάμισι</string>
+    <string name="stats_busts">Φορές που ξεπέρασες</string>
+    <string name="players_two_to_four">Από 2 έως 4 παίκτες</string>
+    <string name="scala_description">Δύο γαλλικές τράπουλες: άνοιξε με 40, πρόσθεσε, πάρε πίσω τους τζόκερ και βγες πρώτος από τα χαρτιά.</string>
+    <string name="stats_closed">Παρτίδες που έκλεισες</string>
+    <string name="stats_penalty">Πόντοι ποινής</string>
+    <string name="burraco_description">Δύο τράπουλες και τζόκερ: κατέβασε σειρές και ομάδες, κάνε burraco, πάρε το pozzetto και κλείσε.</string>
+    <string name="stats_burraco_clean">Καθαρά burraco</string>
+    <string name="stats_burraco_other">Ημικαθαρά και βρώμικα burraco</string>
+    <string name="briscola_description">Μπάζες με ατού: μάζεψε τους άσους και τα τρία και μην σπαταλάς τα ατού.</string>
+    <string name="stats_hands_won">Παρτίδες που κερδήθηκαν</string>
+    <string name="stats_hands_lost">Παρτίδες που χάθηκαν</string>
+    <string name="stats_hands_drawn">Παρτίδες ισοπαλίας</string>
+    <string name="stats_best_hand">Καλύτερη παρτίδα (πόντοι)</string>
+    <string name="players_two_to_seven_poker">Από 2 έως 7 παίκτες, μάρκες για παιχνίδι</string>
+    <string name="texas_description">Δύο δικά σου και πέντε κοινά χαρτιά: πόνταρε, ανέβασε ή ρίξε εγκαίρως.</string>
+    <string name="poker_description">Το ιταλικό παιχνίδι του σπιτιού: ανοίγματα, αλλαγή χαρτιών και μια μικρή τράπουλα όπου το χρώμα νικά το φουλ.</string>
+    <string name="share_invite">Στείλε την πρόσκληση</string>
+    <string name="share_invite_text">Παίξε χαρτιά μαζί μου στο Circolo 40. Άνοιξε την εφαρμογή, διάλεξε «Παίξε online» και κόλλησε ολόκληρο αυτό το μήνυμα.\n\n%1$s</string>
+    <string name="table_service_channel">Ανοιχτό τραπέζι</string>
+    <string name="table_service_title">Το τραπέζι σου είναι ανοιχτό</string>
+    <string name="table_service_text">Το παιχνίδι τρέχει σε αυτή τη συσκευή. Άγγιξε για να επιστρέψεις.</string>
+</resources>

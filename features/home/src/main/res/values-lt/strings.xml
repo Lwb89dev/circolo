@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Žaisti</string>
+    <string name="home_start">Žaisti</string>
+    <string name="home_rules">Taisyklės</string>
+    <string name="home_collection">Kaladžių kolekcija</string>
+    <string name="home_tagline">Stalas, kortų kaladė ir neskubus žaidimas.</string>
+    <string name="home_resume">Pradėtas žaidimas</string>
+    <string name="home_resume_button">Tęsti žaidimą</string>
+    <string name="home_club">Klubas</string>
+    <string name="home_learn">Mokytis</string>
+    <string name="home_statistics">Statistika</string>
+    <string name="home_settings">Nustatymai</string>
+    <string name="home_with_friends">Su kitais</string>
+    <string name="home_online">Žaisti internete</string>
+</resources>

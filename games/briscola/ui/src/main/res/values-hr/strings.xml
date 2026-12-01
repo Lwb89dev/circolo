@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Osvojene partije</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Igra štihova s adutskom bojom. Treba ti više od 60 od 120 bodova.</string>
+    <string name="briscola_setup_length">Trajanje</string>
+    <string name="briscola_length_single">Jedna partija</string>
+    <string name="briscola_length_three">Najbolje od tri partije</string>
+    <string name="briscola_length_five">Najbolje od pet partija</string>
+    <string name="briscola_level_1_detail">Uzima samo najmasnije štihove</string>
+    <string name="briscola_level_2_detail">Gleda štih, ne broji karte</string>
+    <string name="briscola_level_3_detail">Pamti odigrane karte i štedi aduti</string>
+    <string name="briscola_level_4_detail">Zaključuje koje karte možeš imati</string>
+    <string name="briscola_level_5_detail">Simulira mnogo partija i rješava završnicu. Nikad ne vidi tvoje karte.</string>
+    <string name="briscola_trump_line">Adut: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">najbolje od %1$d</string>
+    <string name="briscola_stock_count">Talon: %1$d</string>
+    <string name="briscola_stock_description">Talon od %1$d karata, ispod je %2$s</string>
+    <string name="briscola_trump_taken_description">Talon je ispražnjen. Otkriveni adut bio je %1$s</string>
+    <string name="briscola_taken_line">vlastite karte %1$d, protivnika %2$d</string>
+    <string name="briscola_trick_taken">%1$s uzima štih (bodovi: %2$d)</string>
+    <string name="briscola_played">%1$s igra: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s vuče otkriveni adut. Tvoj red.</string>
+    <string name="briscola_advice_play">igraj %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">uzmi bodove sa stola</string>
+    <string name="briscola_advice_takes_cheaply">osvoji ga jeftino</string>
+    <string name="briscola_advice_trump">isplati se presjeći adutom</string>
+    <string name="briscola_advice_partner">daj bodove partneru koji vodi</string>
+    <string name="briscola_advice_discard">baci jeftinu kartu</string>
+    <string name="briscola_advice_lead_low">igraj nisku kartu</string>
+    <string name="briscola_advice_lead_high">nijedna skrivena karta ga ne može nadmašiti</string>
+    <string name="briscola_advice_keep_trumps">sačuvaj adut za bolji štih</string>
+    <string name="briscola_hand_won">Partija osvojena</string>
+    <string name="briscola_hand_lost">Partija izgubljena</string>
+    <string name="briscola_hand_drawn">Šezdeset na šezdeset</string>
+    <string name="briscola_points">Bodovi</string>
+    <string name="briscola_total_points_note">Svaka partija ima 120 bodova: treba ti najmanje 61.</string>
+    <string name="briscola_rules_title">Pravila Briscole</string>
+    <string name="briscola_rules_goal_title">Cilj</string>
+    <string name="briscola_rules_goal">Osvoji u štihovima više od 60 od 120 bodova karata. Pri 60 : 60 je neriješeno.</string>
+    <string name="briscola_rules_values_title">Bodovi i snaga karata</string>
+    <string name="briscola_rules_values">As 11, trica 10, kralj 4, konj (ili dama) 3, dečko 2; ostale ne vrijede ništa. Od najjače: as, trica, kralj, konj, dečko, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Dijeljenje i vučenje</string>
+    <string name="briscola_rules_deal">Svatko tri karte; sljedeća se otkriva ispod talona i njezina je boja adut. Nakon svakog štiha svi vuku, pobjednik prvi. Otkrivena karta vuče se zadnja.</string>
+    <string name="briscola_rules_trick_title">Štih</string>
+    <string name="briscola_rules_trick">Svatko po jednu kartu, bez obveze praćenja boje. Pobjeđuje najviši adut; bez aduta najviša karta izigrane boje. Pobjednik izlazi.</string>
+    <string name="briscola_rules_match_title">Parovi i dulje utakmice</string>
+    <string name="briscola_rules_match">Kad su četvorica, partneri sjede jedan nasuprot drugome i ne smiju razgovarati. Jedna partija ili najbolje od tri ili pet: neriješene se ne računaju.</string>
+    <string name="briscola_trick_taken_you">Uzimaš štih (bodovi: %1$d)</string>
+    <string name="briscola_played_you">Igraš: %1$s</string>
+    <string name="briscola_trump_drawn_you">Otkriveni adut je tvoj. Tvoj red.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Kihagyás</string>
+    <string name="onboarding_next">Tovább</string>
+    <string name="onboarding_play">Tanuljuk meg a Scopát</string>
+    <string name="onboarding_look_around">Hadd nézzek körül</string>
+    <string name="onboarding_position">%1$d. oldal / %2$d</string>
+    <string name="onboarding_welcome_title">Isten hozott a klubban</string>
+    <string name="onboarding_welcome_body">Egy délután egy olasz falusi klubban: egy csésze kávé, fa asztal, kopott lapok és játszma sietség nélkül.</string>
+    <string name="onboarding_traditions_title">Minden vidéknek megvan a maga kártyája</string>
+    <string name="onboarding_traditions_body">Az olasz paklik vidékenként eltérnek: színek, figurák és arányok. A nápolyi, piacenzai, romagnai, bresciai és francia már itt van; a többi akkor jön, ha lesznek hű, szabadon használható illusztrációk.</string>
+    <string name="onboarding_table_title">A te asztalod</string>
+    <string name="onboarding_table_body">Játssz kapcsolat és fiók nélkül. Nincs reklám, vásárlás és adatgyűjtés.</string>
+    <string name="onboarding_together_title">Játsszunk együtt</string>
+    <string name="onboarding_together_body">Játssz ismerősökkel a Nostron át, egy nyitott hálózaton játékszerver nélkül: egy telefon megnyitja az asztalt és elküldi a meghívót, a számítógép betöltheti a szabad helyeket. Ez továbbra is opcionális.</string>
+    <string name="onboarding_first_title">Az első játszmád</string>
+    <string name="onboarding_first_body">Kezdd a Scopával és egy vezetett játszmával nyílt lapokkal. A kezdőképernyőn ott van a Briscola, a Tressette, a Sette e Mezzo, a Scala Quaranta, a Burraco, az olasz póker és a Texas Hold\'em is.</string>
+</resources>

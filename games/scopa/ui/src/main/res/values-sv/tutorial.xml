@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Hoppa över</string>
+    <string name="tutorial_next">Nästa</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Guidat parti</string>
+    <string name="tutorial_step">Steg %1$d av %2$d</string>
+    <string name="tutorial_previous">Föregående steg</string>
+    <string name="tutorial_retry">Upprepa steget</string>
+    <string name="tutorial_try">Din tur: välj ett kort nedanför, sedan korten att ta.</string>
+    <string name="tutorial_opponent_cards">Motståndarens kort, öppna</string>
+    <string name="tutorial_table_label">På bordet</string>
+    <string name="tutorial_hand_label">Din hand</string>
+    <string name="tutorial_open_match">Spela med öppna kort</string>
+    <string name="tutorial_real_match">Utmana Nybörjaren</string>
+    <string name="tutorial_goal_title">Målet</string>
+    <string name="tutorial_goal_body">I tur och ordning spelar du ett kort för att ta kort från bordet. Efter varje giv räknas: kort, mynt, settebello, primiera och scopor. Här ser du även motståndarens kort, för att lära.</string>
+    <string name="tutorial_sum_title">Ta med summa</string>
+    <string name="tutorial_sum_body">Du har en sjua. På bordet finns en trea, en fyra och en tvåa: vilka kort blir sju?</string>
+    <string name="tutorial_sum_done">Rätt: tre plus fyra är sju. Alla tre korten går till din hög.</string>
+    <string name="tutorial_single_title">Lika kort går först</string>
+    <string name="tutorial_single_body">Nu finns även en sjua på bordet. Du har din sjua kvar: vad kan du ta?</string>
+    <string name="tutorial_single_done">Finns ett lika kort tar du det, inte en summa. Trean och fyran blir kvar.</string>
+    <string name="tutorial_choice_title">Mer än en fångst</string>
+    <string name="tutorial_choice_body">Ryttaren är värd nio. Det finns två sätt att få nio: välj ett.</string>
+    <string name="tutorial_choice_three">Ess, trea och femma: tre kort på en gång. Fyra plus fem gick också: välj det du behöver.</string>
+    <string name="tutorial_choice_two">Fyra plus fem gäller. Ess, trea och femma fanns också: fler kort.</string>
+    <string name="tutorial_forced_title">Kan du ta måste du</string>
+    <string name="tutorial_forced_body">Du får inte bara lägga ett kort som kan ta. Prova: välj ett kort och spela det.</string>
+    <string name="tutorial_forced_done">Sexan tar fyran och tvåan. Den tömmer också bordet: det är en scopa.</string>
+    <string name="tutorial_forced_king">Kungen tar inget, så du får lägga den. Men se vad sexan kan.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Att ta alla bordets kort är en scopa, värd en poäng. Vilket kort gör det?</string>
+    <string name="tutorial_sweep_done">Scopa! En poäng. Givens allra sista drag räknas aldrig.</string>
+    <string name="tutorial_sweep_retry">Giltigt, men ett kort blir kvar. Femman tar allt.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Myntsjuan är värd en poäng i sig. Det finns två sjuor: vilken tar du?</string>
+    <string name="tutorial_settebello_done">Settebello är din. Den hjälper även med mynt och primiera.</string>
+    <string name="tutorial_settebello_retry">Tillåtet, men du lämnade settebello åt motståndaren. Försök igen.</string>
+    <string name="tutorial_defence_title">Ge inte bort scopor</string>
+    <string name="tutorial_defence_body">Det ligger en tvåa på bordet och motståndaren har en femma. Vad lägger du?</string>
+    <string name="tutorial_defence_done">Med tvåan och kungen på bordet är summan över tio: inget kort kan ta allt.</string>
+    <string name="tutorial_defence_retry">Två plus tre är fem: motståndaren tar allt och gör scopa. Håll helst summan över tio.</string>
+    <string name="tutorial_primiera_body">Ta ditt bästa kort i varje färg: sjua 21, sexa 18, ess 16, sedan femma, fyra, trea, tvåa; klädda 10. Dessa fyra blir 21 + 18 + 16 + 10 = 65. Utan en färg deltar du inte. De andra tre poängen går till flest kort, flest mynt och settebello.</string>
+    <string name="tutorial_end_title">Du är redo</string>
+    <string name="tutorial_end_body">Efter en giv går korten på bordet till den som tog senast. Ni spelar till 11. Du kan spela med öppna kort och tips, eller utmana Nybörjaren; partier med öppna kort räknas inte.</string>
+</resources>

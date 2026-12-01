@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Preskočiť</string>
+    <string name="onboarding_next">Ďalej</string>
+    <string name="onboarding_play">Naučme sa Scopu</string>
+    <string name="onboarding_look_around">Nechajte ma porozhliadnuť sa</string>
+    <string name="onboarding_position">Strana %1$d z %2$d</string>
+    <string name="onboarding_welcome_title">Vitajte v klube</string>
+    <string name="onboarding_welcome_body">Popoludnie v talianskom dedinskom klube: šálka kávy, drevený stôl, ošúchané karty a hra bez ponáhľania.</string>
+    <string name="onboarding_traditions_title">Každý kraj má svoje karty</string>
+    <string name="onboarding_traditions_body">Talianske balíčky sa líšia podľa regiónu: farby, figúry aj proporcie. Neapolský, piacenzský, romanský, bresciánsky a francúzsky už sú; ďalšie pribudnú, keď budú verné a voľne použiteľné ilustrácie.</string>
+    <string name="onboarding_table_title">Váš stôl</string>
+    <string name="onboarding_table_body">Hrajte bez pripojenia a bez účtu. Žiadne reklamy, nákupy ani zber údajov.</string>
+    <string name="onboarding_together_title">Hráme spolu</string>
+    <string name="onboarding_together_body">Hrajte so známymi cez Nostr, otvorenú sieť bez herného servera: jeden telefón otvorí stôl a pošle pozvánku, počítač môže obsadiť voľné miesta. Zostáva to nepovinné.</string>
+    <string name="onboarding_first_title">Vaša prvá hra</string>
+    <string name="onboarding_first_body">Začnite Scopou a sprevádzanou hrou s odkrytými kartami. Na úvodnej obrazovke sú aj Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, taliansky poker a Texas Hold\'em.</string>
+</resources>

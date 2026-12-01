@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">プレイ</string>
+    <string name="home_start">プレイ</string>
+    <string name="home_rules">ルール</string>
+    <string name="home_collection">デッキのコレクション</string>
+    <string name="home_tagline">テーブルと一組のカード、そして急がない一勝負。</string>
+    <string name="home_resume">進行中のゲーム</string>
+    <string name="home_resume_button">ゲームを再開</string>
+    <string name="home_club">クラブ</string>
+    <string name="home_learn">学ぶ</string>
+    <string name="home_statistics">統計</string>
+    <string name="home_settings">設定</string>
+    <string name="home_with_friends">みんなで</string>
+    <string name="home_online">オンラインで遊ぶ</string>
+</resources>

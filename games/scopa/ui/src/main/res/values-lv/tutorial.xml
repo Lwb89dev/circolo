@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Izlaist</string>
+    <string name="tutorial_next">Tālāk</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Pavadīta spēle</string>
+    <string name="tutorial_step">%1$d. solis no %2$d</string>
+    <string name="tutorial_previous">Iepriekšējais solis</string>
+    <string name="tutorial_retry">Atkārtot šo soli</string>
+    <string name="tutorial_try">Tava kārta: apakšā izvēlies kārti, tad ņemamās kārtis.</string>
+    <string name="tutorial_opponent_cards">Pretinieka kārtis, atklātas</string>
+    <string name="tutorial_table_label">Uz galda</string>
+    <string name="tutorial_hand_label">Tava roka</string>
+    <string name="tutorial_open_match">Spēlēt ar atklātām kārtīm</string>
+    <string name="tutorial_real_match">Izaicināt Iesācēju</string>
+    <string name="tutorial_goal_title">Mērķis</string>
+    <string name="tutorial_goal_body">Pēc kārtas izspēlē kārti, lai paņemtu kārtis no galda. Pēc katra dalījuma skaita: kārtis, monētas, settebello, primieru un scopas. Šeit mācībām redzi arī pretinieka kārtis.</string>
+    <string name="tutorial_sum_title">Ņemšana pēc summas</string>
+    <string name="tutorial_sum_body">Tev ir septiņnieks. Uz galda trijnieks, četrinieks un divnieks: kuras kārtis kopā dod septiņi?</string>
+    <string name="tutorial_sum_done">Pareizi: trīs plus četri ir septiņi. Visas trīs kārtis iet tavā kaudzē.</string>
+    <string name="tutorial_single_title">Vienāda kārts ir pirmā</string>
+    <string name="tutorial_single_body">Tagad uz galda ir arī septiņnieks. Tavs septiņnieks vēl ir: ko vari paņemt?</string>
+    <string name="tutorial_single_done">Ja ir vienāda kārts, ņem to, nevis summu. Trijnieks un četrinieks paliek.</string>
+    <string name="tutorial_choice_title">Vairāk nekā viens veids</string>
+    <string name="tutorial_choice_body">Jātnieks ir deviņu vērts. Deviņi iegūstams divos veidos: izvēlies vienu.</string>
+    <string name="tutorial_choice_three">Dūzis, trijnieks un piecinieks: trīs kārtis uzreiz. Derēja arī četri plus pieci: izvēlies, kas vajadzīgs.</string>
+    <string name="tutorial_choice_two">Četri plus pieci der. Bija arī dūzis, trīs un pieci: vairāk kāršu.</string>
+    <string name="tutorial_forced_title">Ja vari ņemt, jāņem</string>
+    <string name="tutorial_forced_body">Kārti, kas var ņemt, nedrīkst vienkārši nolikt. Pamēģini: izvēlies kārti un izspēlē.</string>
+    <string name="tutorial_forced_done">Sešinieks paņem četrinieku un divnieku. Tas arī iztukšo galdu: tā ir scopa.</string>
+    <string name="tutorial_forced_king">Kungs neko neņem, tāpēc to drīkst nolikt. Bet paskaties, ko spēj sešinieks.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Paņemt visas galda kārtis ir scopa, viena punkta vērta. Kura kārts to izdara?</string>
+    <string name="tutorial_sweep_done">Scopa! Viens punkts. Dalījuma pats pēdējais gājiens neskaitās.</string>
+    <string name="tutorial_sweep_retry">Derīgi, bet viena kārts paliek. Piecinieks paņem visu.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Monētu septiņnieks pats par sevi ir punkta vērts. Septiņnieki ir divi: kuru ņemsi?</string>
+    <string name="tutorial_settebello_done">Settebello ir tavs. Tas palīdz arī monētās un primierā.</string>
+    <string name="tutorial_settebello_retry">Atļauts, bet tu atstāji settebello pretiniekam. Mēģini vēlreiz.</string>
+    <string name="tutorial_defence_title">Nedāvini scopas</string>
+    <string name="tutorial_defence_body">Uz galda ir divnieks, bet pretiniekam piecinieks. Ko noliksi?</string>
+    <string name="tutorial_defence_done">Ar divnieku un kungu uz galda summa pārsniedz desmit: neviena kārts nepaņems visu.</string>
+    <string name="tutorial_defence_retry">Divi plus trīs ir pieci: pretinieks paņem visu un gūst scopa. Kad vari, turi summu virs desmit.</string>
+    <string name="tutorial_primiera_body">No katra masta ņem savu labāko kārti: septiņnieks 21, sešinieks 18, dūzis 16, tad pieci, četri, trīs, divi; figūras 10. Šīs četras dod 21 + 18 + 16 + 10 = 65. Bez kāda masta nepiedalies. Pārējie trīs punkti ir par kāršu vairākumu, monētu vairākumu un settebello.</string>
+    <string name="tutorial_end_title">Tu esi gatavs</string>
+    <string name="tutorial_end_body">Pēc dalījuma galda kārtis saņem tas, kas ņēma pēdējais. Spēlē līdz 11. Vari spēlēt ar atklātām kārtīm un padomiem vai izaicināt Iesācēju; spēles ar atklātām kārtīm statistikā neskaitās.</string>
+</resources>

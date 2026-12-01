@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">跳过</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_primiera_title">普里米耶拉</string>
+    <string name="tutorial_title">引导对局</string>
+    <string name="tutorial_step">第 %1$d 步，共 %2$d 步</string>
+    <string name="tutorial_previous">上一步</string>
+    <string name="tutorial_retry">重复这一步</string>
+    <string name="tutorial_try">轮到你：在下方选一张牌，再选要收的牌。</string>
+    <string name="tutorial_opponent_cards">对手的牌，明牌</string>
+    <string name="tutorial_table_label">在桌上</string>
+    <string name="tutorial_hand_label">你的手牌</string>
+    <string name="tutorial_open_match">用明牌玩</string>
+    <string name="tutorial_real_match">挑战新手</string>
+    <string name="tutorial_goal_title">目标</string>
+    <string name="tutorial_goal_body">轮流打出一张牌，从桌上收牌。每一局结束后会计算：牌数、金币、七金牌、普里米耶拉和清桌。这里为了学习，你也能看到对手的牌。</string>
+    <string name="tutorial_sum_title">按总和收牌</string>
+    <string name="tutorial_sum_body">你有一张 7。桌上有 3、4 和 2：哪几张牌加起来是七？</string>
+    <string name="tutorial_sum_done">正确：3 加 4 等于 7。三张牌都进入你的牌堆。</string>
+    <string name="tutorial_single_title">相同的牌优先</string>
+    <string name="tutorial_single_body">现在桌上也有一张 7。你手里还有你的 7：能收什么？</string>
+    <string name="tutorial_single_done">如果有相同的牌，你收的是它，而不是总和。3 和 4 留下。</string>
+    <string name="tutorial_choice_title">不止一种收法</string>
+    <string name="tutorial_choice_body">骑士值九。凑出九有两种方法：选一种。</string>
+    <string name="tutorial_choice_three">A、3 和 5：一次三张牌。4 加 5 也行：选你需要的。</string>
+    <string name="tutorial_choice_two">4 加 5 有效。也有 A、3 和 5：牌更多。</string>
+    <string name="tutorial_forced_title">能收就必须收</string>
+    <string name="tutorial_forced_body">能收牌的牌不能随便放下。试试看：选一张牌并打出。</string>
+    <string name="tutorial_forced_done">6 收走 4 和 2。它还清空了桌面：这是一次斯科帕。</string>
+    <string name="tutorial_forced_king">K 什么都收不了，所以可以放下。但看看 6 能做什么。</string>
+    <string name="tutorial_sweep_title">斯科帕</string>
+    <string name="tutorial_sweep_body">收走桌上所有的牌就是斯科帕，值一分。哪张牌能做到？</string>
+    <string name="tutorial_sweep_done">斯科帕！一分。一手的最后一次出牌永远不算。</string>
+    <string name="tutorial_sweep_retry">有效，但还剩一张牌。5 能全部收走。</string>
+    <string name="tutorial_settebello_title">七金牌</string>
+    <string name="tutorial_settebello_body">金币 7 本身就值一分。有两张 7：收哪张？</string>
+    <string name="tutorial_settebello_done">七金牌是你的了。它对金币和普里米耶拉也有帮助。</string>
+    <string name="tutorial_settebello_retry">允许，但你把七金牌留给了对手。再试一次。</string>
+    <string name="tutorial_defence_title">不要送出清桌</string>
+    <string name="tutorial_defence_body">桌上有一张 2，对手手里有 5。你放什么？</string>
+    <string name="tutorial_defence_done">桌上有 2 和 K 时，总和超过十：没有一张牌能全部收走。</string>
+    <string name="tutorial_defence_retry">2 加 3 等于 5：对手全部收走并清桌。尽量让总和保持在十以上。</string>
+    <string name="tutorial_primiera_body">从每个花色取你最好的一张牌：7 为 21，6 为 18，A 为 16，然后是 5、4、3、2；人头牌 10。这四张合计 21 + 18 + 16 + 10 = 65。缺少某个花色就不参与。其余三分分别归牌最多、金币最多和七金牌。</string>
+    <string name="tutorial_end_title">已准备就绪</string>
+    <string name="tutorial_end_body">一局结束后，桌上的牌归最后一次收牌的一方。打到 11 分。你可以用明牌和建议来玩，或挑战新手；明牌游戏不计入统计。</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Kaartverzameling</string>
+    <string name="collection_intro">Volledig geïllustreerde spellen: %1$d van %2$d. De andere hebben een fiche, in afwachting van getrouwe, vrije beelden.</string>
+    <string name="collection_ready">Klaar om te spelen</string>
+    <string name="family_italian">Italiaanse kleuren</string>
+    <string name="family_spanish">Spaanse kleuren</string>
+    <string name="family_french">Franse kleuren</string>
+    <string name="family_german">Duitse kleuren</string>
+    <string name="deck_ready">Compleet</string>
+    <string name="deck_missing">Nog geen beelden beschikbaar</string>
+    <string name="deck_favorite">Jouw spel</string>
+    <string name="deck_family">Kleuren</string>
+    <string name="deck_regions">Streken</string>
+    <string name="deck_cards">Kaarten</string>
+    <string name="deck_courts">Plaatjes</string>
+    <string name="deck_size">Formaat</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Geschiedenis</string>
+    <string name="deck_curiosities">Wetenswaardigheden</string>
+    <string name="deck_games">Geschikte spellen</string>
+    <string name="deck_all_cards">Alle kaarten</string>
+    <string name="deck_set_favorite">Dit spel gebruiken</string>
+    <string name="deck_is_favorite">Spel in gebruik</string>
+    <string name="deck_provenance">Waar de beelden vandaan komen</string>
+    <string name="deck_author">Maker</string>
+    <string name="deck_license">Licentie</string>
+    <string name="deck_pending_review">Kwaliteit van de illustraties wacht op goedkeuring.</string>
+    <string name="deck_open_questions">Te controleren</string>
+    <string name="deck_sources">Bronnen</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Italiaanse poker</string>
+    <string name="compat_authentic">Ja</string>
+    <string name="compat_adapted">Met aanpassing</string>
+    <string name="compat_unverified">Te controleren</string>
+    <string name="compat_no">Nee</string>
+</resources>

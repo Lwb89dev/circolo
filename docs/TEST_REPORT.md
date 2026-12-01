@@ -2,7 +2,7 @@
 
 Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 
-**317 automated tests, 0 failed, 0 skipped** (added since the poker was finished: level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play, the service that keeps a hosted table reachable, the tags at the poker table, the names of computer players). Lint: 0 errors, 32 warnings (23 on plurals; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
+**319 automated tests, 0 failed, 0 skipped** (added since the poker was finished: level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play, the service that keeps a hosted table reachable, the tags at the poker table, the names of computer players, the translations of the deck texts). Lint: 0 errors, 35 warnings (23 on plurals; three false alarms of the spelling check on the new translations; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
 
 | Game or module | Engine | AI | UI | What they cover |
 |---|---:|---:|---:|---|
@@ -13,7 +13,7 @@ Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 | Scala Quaranta | 14 | 2 | 4 | melds, opening, discard pile, joker, forbidden discards, void hand, ViewModel |
 | Burraco | 22 | 3 | 4 | melds and wilds (examples from the F.I.Bur. code), burraco, pozzetto, going out, stock, stalemate, ViewModel |
 | Poker (Texas and Italian) | 20 | 9 | 4 | evaluators, side pots, opening and draw, levels, coverage of the trained strategy, the networks that ship playing every size of table, ViewModel |
-| core (cards, engine, design, persistence) | 18 | | | manifests, shuffling, contrasts, saves |
+| core (cards, engine, design, persistence) | 20 | | | manifests, shuffling, contrasts, saves |
 | core/audio | | | 3 | sound effects |
 | features/statistics | | | 3 | aggregations |
 | core/table | | | 3 | drop point when dragging |

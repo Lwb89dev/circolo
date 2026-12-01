@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">勝ったハンド数</string>
+    <string name="briscola_name">ブリスコラ</string>
+    <string name="briscola_tagline">切り札のスートがあるトリックテイキング。120点中60点を超える必要があります。</string>
+    <string name="briscola_setup_length">長さ</string>
+    <string name="briscola_length_single">1ハンドのみ</string>
+    <string name="briscola_length_three">3ハンド先取</string>
+    <string name="briscola_length_five">5ハンド先取</string>
+    <string name="briscola_level_1_detail">おいしいトリックだけを取る</string>
+    <string name="briscola_level_2_detail">トリックは見るが、カードは数えない</string>
+    <string name="briscola_level_3_detail">出たカードを覚え、切り札を温存する</string>
+    <string name="briscola_level_4_detail">あなたの手札を推測する</string>
+    <string name="briscola_level_5_detail">多くのハンドをシミュレーションして終盤を解く。あなたのカードは決して見ません。</string>
+    <string name="briscola_trump_line">切り札：%1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">%1$dハンド先取</string>
+    <string name="briscola_stock_count">山札：%1$d</string>
+    <string name="briscola_stock_description">山札%1$d枚、一番下は%2$s</string>
+    <string name="briscola_trump_taken_description">山札が尽きました。公開されていた切り札は%1$sでした</string>
+    <string name="briscola_taken_line">自分のカード%1$d、相手%2$d</string>
+    <string name="briscola_trick_taken">%1$sがトリックを取る（%2$d点）</string>
+    <string name="briscola_played">%1$sが出す：%2$s</string>
+    <string name="briscola_trump_drawn">%1$sが公開された切り札を引く。あなたの番です。</string>
+    <string name="briscola_advice_play">%1$sを出す、%2$s</string>
+    <string name="briscola_advice_takes_points">場の得点を取る</string>
+    <string name="briscola_advice_takes_cheaply">安く勝つ</string>
+    <string name="briscola_advice_trump">切り札で切る価値あり</string>
+    <string name="briscola_advice_partner">リードしているパートナーに得点をあげる</string>
+    <string name="briscola_advice_discard">安いカードを捨てる</string>
+    <string name="briscola_advice_lead_low">低いカードでリードする</string>
+    <string name="briscola_advice_lead_high">伏せられたどのカードでも勝てない</string>
+    <string name="briscola_advice_keep_trumps">より良いトリックのために切り札を温存する</string>
+    <string name="briscola_hand_won">ハンドに勝利</string>
+    <string name="briscola_hand_lost">ハンドに敗北</string>
+    <string name="briscola_hand_drawn">60対60</string>
+    <string name="briscola_points">得点</string>
+    <string name="briscola_total_points_note">1ハンドは120点。少なくとも61点が必要です。</string>
+    <string name="briscola_rules_title">ブリスコラのルール</string>
+    <string name="briscola_rules_goal_title">目的</string>
+    <string name="briscola_rules_goal">トリックで、カードの合計120点のうち60点を超えて獲得します。60対60は引き分けです。</string>
+    <string name="briscola_rules_values_title">得点とカードの強さ</string>
+    <string name="briscola_rules_values">エース11、3は10、キング4、ナイト（またはクイーン）3、ジャック2。それ以外は0点。強い順：エース、3、キング、ナイト、ジャック、7、6、5、4、2。</string>
+    <string name="briscola_rules_deal_title">配ることと引くこと</string>
+    <string name="briscola_rules_deal">各自に3枚。次の1枚は山札の下に表向きに置かれ、そのスートが切り札になります。トリックごとに全員が引き、勝者が最初です。公開された札は最後に引かれます。</string>
+    <string name="briscola_rules_trick_title">トリック</string>
+    <string name="briscola_rules_trick">各自1枚ずつ、スートに従う義務はありません。最も高い切り札が勝ち、切り札がなければリードしたスートの最も高いカードが勝ちです。勝者がリードします。</string>
+    <string name="briscola_rules_match_title">ペア戦と長い対戦</string>
+    <string name="briscola_rules_match">4人のときはパートナーが向かい合い、話してはいけません。1ハンド、または3ハンド・5ハンド先取。引き分けは数えません。</string>
+    <string name="briscola_trick_taken_you">トリックを取ります（%1$d点）</string>
+    <string name="briscola_played_you">%1$sを出します</string>
+    <string name="briscola_trump_drawn_you">公開された切り札を引きました。あなたの番です。</string>
+</resources>

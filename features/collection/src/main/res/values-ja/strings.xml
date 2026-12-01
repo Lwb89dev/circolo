@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">デッキのコレクション</string>
+    <string name="collection_intro">イラストが完全なデッキ：%2$d個中%1$d個。残りは解説カードのみで、忠実で自由に使える画像を待っています。</string>
+    <string name="collection_ready">すぐに遊べる</string>
+    <string name="family_italian">イタリアンスート</string>
+    <string name="family_spanish">スペインスート</string>
+    <string name="family_french">フランススート</string>
+    <string name="family_german">ドイツスート</string>
+    <string name="deck_ready">完全</string>
+    <string name="deck_missing">画像はまだありません</string>
+    <string name="deck_favorite">あなたのデッキ</string>
+    <string name="deck_family">スート</string>
+    <string name="deck_regions">地域</string>
+    <string name="deck_cards">カード</string>
+    <string name="deck_courts">絵札</string>
+    <string name="deck_size">サイズ</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">歴史</string>
+    <string name="deck_curiosities">豆知識</string>
+    <string name="deck_games">対応するゲーム</string>
+    <string name="deck_all_cards">すべてのカード</string>
+    <string name="deck_set_favorite">このデッキを使う</string>
+    <string name="deck_is_favorite">使用中のデッキ</string>
+    <string name="deck_provenance">画像の出典</string>
+    <string name="deck_author">作者</string>
+    <string name="deck_license">ライセンス</string>
+    <string name="deck_pending_review">イラストの品質は承認待ちです。</string>
+    <string name="deck_open_questions">要確認</string>
+    <string name="deck_sources">出典</string>
+    <string name="game_scopa">スコパ</string>
+    <string name="game_briscola">ブリスコラ</string>
+    <string name="game_tressette">トレセッテ</string>
+    <string name="game_setteemezzo">セッテ・エ・メッツォ</string>
+    <string name="game_scala40">スカラ・クアランタ</string>
+    <string name="game_burraco">ブラーコ</string>
+    <string name="game_texas">テキサス・ホールデム</string>
+    <string name="game_poker">イタリアン・ポーカー</string>
+    <string name="compat_authentic">はい</string>
+    <string name="compat_adapted">アレンジあり</string>
+    <string name="compat_unverified">要確認</string>
+    <string name="compat_no">いいえ</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d mängijat · %3$d punktini</string>
+    <string name="resume_open_cards">Juhendatud mäng avatud kaartidega</string>
+    <string name="resume_players">%1$s · %2$d mängijat</string>
+    <string name="players_two_or_pairs">2 mängijat või 4 paarides</string>
+    <string name="scopa_description">Võta laualt kaarte, jahi settebellot ja pühi laud puhtaks, kui saad.</string>
+    <string name="stats_sweeps">Tehtud scopad</string>
+    <string name="stats_settebelli">Võidetud settebellod</string>
+    <string name="stats_primiere">Võidetud primierad</string>
+    <string name="stats_rounds">Jagamised</string>
+    <string name="players_four_or_two">4 paarides või 2 mängijat</string>
+    <string name="tressette_description">Tunnista masti, valitse kolmega ja räägi paarilisega, öeldes „busso“.</string>
+    <string name="stats_hands">Mängitud partiid</string>
+    <string name="stats_napoletane">Teatatud napoletanad</string>
+    <string name="stats_declaration_points">Teadete punktid</string>
+    <string name="stats_last_tricks">Võidetud viimased tihid</string>
+    <string name="players_two_to_six">2–6 mängijat panga vastu</string>
+    <string name="sette_description">Kaart või jätad? Jõua seitsme ja poole lähedale üle minemata, ilma panusteta.</string>
+    <string name="stats_hands_banker">Partiid pangana</string>
+    <string name="stats_reali">Kuninglikud seitse ja pool</string>
+    <string name="stats_busts">Lõhkiminekud</string>
+    <string name="players_two_to_four">2–4 mängijat</string>
+    <string name="scala_description">Kaks prantsuse pakki: ava 40-ga, lisa, lunasta jokkerid ja saa esimesena kaartidest lahti.</string>
+    <string name="stats_closed">Lõpetatud partiid</string>
+    <string name="stats_penalty">Trahvipunktid</string>
+    <string name="burraco_description">Kaks pakki ja jokkerid: pane välja read ja komplektid, tee burracosid, võta pozzetto ja lõpeta.</string>
+    <string name="stats_burraco_clean">Puhtad burracod</string>
+    <string name="stats_burraco_other">Poolpuhtad ja mustad burracod</string>
+    <string name="briscola_description">Trumbitihid: too koju ässad ja kolmed ning ära raiska trumpe.</string>
+    <string name="stats_hands_won">Võidetud partiid</string>
+    <string name="stats_hands_lost">Kaotatud partiid</string>
+    <string name="stats_hands_drawn">Viigilised partiid</string>
+    <string name="stats_best_hand">Parim partii (punktid)</string>
+    <string name="players_two_to_seven_poker">2–7 mängijat, mänguraha</string>
+    <string name="texas_description">Kaks oma ja viis ühist kaarti: panusta, tõsta või loobu õigel ajal.</string>
+    <string name="poker_description">Itaalia kodumäng: avamised, kaartide vahetus ja lühike pakk, kus mast lööb maja.</string>
+    <string name="share_invite">Saada kutse</string>
+    <string name="share_invite_text">Mängi minuga kaarte rakenduses Circolo 40. Ava rakendus, vali „Mängi võrgus“ ja kleebi kogu see sõnum.\n\n%1$s</string>
+    <string name="table_service_channel">Avatud laud</string>
+    <string name="table_service_title">Sinu laud on avatud</string>
+    <string name="table_service_text">Mäng käib selles seadmes. Naasmiseks puuduta.</string>
+</resources>

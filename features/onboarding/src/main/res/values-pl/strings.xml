@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Pomiń</string>
+    <string name="onboarding_next">Dalej</string>
+    <string name="onboarding_play">Nauczmy się Scopy</string>
+    <string name="onboarding_look_around">Pozwól mi się rozejrzeć</string>
+    <string name="onboarding_position">Strona %1$d z %2$d</string>
+    <string name="onboarding_welcome_title">Witaj w klubie</string>
+    <string name="onboarding_welcome_body">Popołudnie w włoskim wiejskim klubie: kawa, drewniany stół, zniszczone karty i gra bez pośpiechu.</string>
+    <string name="onboarding_traditions_title">Każda kraina ma swoje karty</string>
+    <string name="onboarding_traditions_body">Włoskie talie różnią się w zależności od regionu: kolory, figury i proporcje. Neapolitańska, piacentyńska, romańska, bresciańska i francuska już są; pozostałe pojawią się, gdy będą wierne, wolne ilustracje.</string>
+    <string name="onboarding_table_title">Twój stół</string>
+    <string name="onboarding_table_body">Graj bez połączenia i bez konta. Bez reklam, zakupów i zbierania danych.</string>
+    <string name="onboarding_together_title">Gramy razem</string>
+    <string name="onboarding_together_body">Graj ze znajomymi przez Nostr, otwartą sieć bez serwera gry: jeden telefon otwiera stół i wysyła zaproszenie, komputer może zająć wolne miejsca. To nadal opcjonalne.</string>
+    <string name="onboarding_first_title">Twoja pierwsza gra</string>
+    <string name="onboarding_first_body">Zacznij od Scopy i gry z przewodnikiem z odkrytymi kartami. Na ekranie głównym są też Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, poker włoski i Texas Hold\'em.</string>
+</resources>

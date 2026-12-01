@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Overslaan</string>
+    <string name="onboarding_next">Volgende</string>
+    <string name="onboarding_play">Laten we Scopa leren</string>
+    <string name="onboarding_look_around">Eerst rondkijken</string>
+    <string name="onboarding_position">Pagina %1$d van %2$d</string>
+    <string name="onboarding_welcome_title">Welkom in de club</string>
+    <string name="onboarding_welcome_body">Een middag in een Italiaanse dorpsclub: een kop koffie, een houten tafel, versleten kaarten en een potje zonder haast.</string>
+    <string name="onboarding_traditions_title">Elke streek, haar kaarten</string>
+    <string name="onboarding_traditions_body">Italiaanse kaartspellen verschillen per streek: kleuren, plaatjes en verhoudingen. De Napolitaanse, Piacentijnse, Romagnolse, Bresciaanse en Franse zijn er al; de andere komen zodra er getrouwe, vrij bruikbare illustraties zijn.</string>
+    <string name="onboarding_table_title">Jouw tafel</string>
+    <string name="onboarding_table_body">Speel zonder verbinding en zonder account. Geen reclame, aankopen of gegevensverzameling.</string>
+    <string name="onboarding_together_title">Samen spelen</string>
+    <string name="onboarding_together_body">Speel met bekenden via Nostr, een open netwerk zonder spelserver: één telefoon opent de tafel en stuurt de uitnodiging, de computer kan vrije plaatsen innemen. Het blijft optioneel.</string>
+    <string name="onboarding_first_title">Je eerste potje</string>
+    <string name="onboarding_first_body">Begin met Scopa en een begeleid spel met open kaarten. Op het startscherm staan ook Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italiaanse poker en Texas Hold\'em.</string>
+</resources>

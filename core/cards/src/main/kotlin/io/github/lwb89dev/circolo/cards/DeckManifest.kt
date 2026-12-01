@@ -1,7 +1,10 @@
 package io.github.lwb89dev.circolo.cards
 
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 
 @Serializable
@@ -12,10 +15,37 @@ enum class SuitFamily {
     @SerialName("german") GERMAN,
 }
 
-/** Text in several languages; English is required, Italian may be missing. */
+/**
+ * Text in several languages; English is required, Italian may be missing. The other languages come from
+ * `i18n/<language>.json` (see [DeckTranslations]).
+ */
 @Serializable
 data class LocalizedText(val en: String, val it: String? = null) {
-    fun forLanguage(language: String): String = if (language == "it") it ?: en else en
+    fun forLanguage(language: String): String = when (language) {
+        "en" -> en
+        "it" -> it ?: en
+        else -> DeckTranslations.of(language)[en] ?: en
+    }
+}
+
+/**
+ * Translations of the deck texts, keyed by the English text. They are machine translations that no native speaker
+ * has read yet; a text without a translation stays in English.
+ */
+internal object DeckTranslations {
+    private val cache = ConcurrentHashMap<String, Map<String, String>>()
+
+    fun of(language: String): Map<String, String> = cache.getOrPut(language) { load(language) }
+
+    private fun load(language: String): Map<String, String> {
+        // Only a language code can name a file: nothing else is looked up.
+        if (language.isEmpty() || !language.all { it in 'a'..'z' }) return emptyMap()
+        val stream = DeckTranslations::class.java.classLoader?.getResourceAsStream("i18n/$language.json")
+            ?: return emptyMap()
+        return stream.bufferedReader().use {
+            Json.decodeFromString(MapSerializer(String.serializer(), String.serializer()), it.readText())
+        }
+    }
 }
 
 @Serializable

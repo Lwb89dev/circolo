@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d spēlētāji · līdz %3$d punktiem</string>
+    <string name="resume_open_cards">Pavadīta spēle ar atklātām kārtīm</string>
+    <string name="resume_players">%1$s · %2$d spēlētāji</string>
+    <string name="players_two_or_pairs">2 spēlētāji vai 4 pāros</string>
+    <string name="scopa_description">Ņem kārtis no galda, medī settebello un, kad vari, notīri galdu.</string>
+    <string name="stats_sweeps">Izdarītās scopas</string>
+    <string name="stats_settebelli">Iegūtie settebello</string>
+    <string name="stats_primiere">Iegūtās primieras</string>
+    <string name="stats_rounds">Dalījumi</string>
+    <string name="players_four_or_two">4 pāros vai 2 spēlētāji</string>
+    <string name="tressette_description">Atbildi mastā, valdi ar trijnieku un runā ar partneri, sakot „busso“.</string>
+    <string name="stats_hands">Izspēlētās partijas</string>
+    <string name="stats_napoletane">Pieteiktās napoletanas</string>
+    <string name="stats_declaration_points">Pieteikumu punkti</string>
+    <string name="stats_last_tricks">Iegūtie pēdējie stiķi</string>
+    <string name="players_two_to_six">2–6 spēlētāji pret banku</string>
+    <string name="sette_description">Kārti vai pietiek? Tiec tuvu septiņi ar pusi, nepārsniedzot, bez likmēm.</string>
+    <string name="stats_hands_banker">Partijas kā bankai</string>
+    <string name="stats_reali">Karaliskie septiņi ar pusi</string>
+    <string name="stats_busts">Pārsniegšanas reizes</string>
+    <string name="players_two_to_four">2–4 spēlētāji</string>
+    <string name="scala_description">Divas franču kavas: atklāj ar 40, pieliec, atpērc džokerus un pirmais atbrīvojies no kārtīm.</string>
+    <string name="stats_closed">Partijas, ko noslēdzi</string>
+    <string name="stats_penalty">Soda punkti</string>
+    <string name="burraco_description">Divas kavas un džokeri: izliec secības un grupas, veido burraco, ņem pozzetto un noslēdz.</string>
+    <string name="stats_burraco_clean">Tīrie burraco</string>
+    <string name="stats_burraco_other">Pustīrie un netīrie burraco</string>
+    <string name="briscola_description">Stiķi ar trumpi: pārnes dūžus un trijniekus un netērē trumpjus velti.</string>
+    <string name="stats_hands_won">Uzvarētās partijas</string>
+    <string name="stats_hands_lost">Zaudētās partijas</string>
+    <string name="stats_hands_drawn">Neizšķirtās partijas</string>
+    <string name="stats_best_hand">Labākā partija (punkti)</string>
+    <string name="players_two_to_seven_poker">2–7 spēlētāji, rotaļu žetoni</string>
+    <string name="texas_description">Divas savas un piecas kopīgas kārtis: liec likmi, paaugstini vai laikus nomet.</string>
+    <string name="poker_description">Itāļu mājas spēle: atklāšanas, kāršu maiņa un īsa kava, kurā masts pārspēj pilno māju.</string>
+    <string name="share_invite">Sūtīt ielūgumu</string>
+    <string name="share_invite_text">Spēlē ar mani kārtis lietotnē Circolo 40. Atver lietotni, izvēlies „Spēlēt tiešsaistē“ un ielīmē visu šo ziņu.\n\n%1$s</string>
+    <string name="table_service_channel">Atvērts galds</string>
+    <string name="table_service_title">Tavs galds ir atvērts</string>
+    <string name="table_service_text">Spēle notiek šajā ierīcē. Pieskaries, lai atgrieztos.</string>
+</resources>

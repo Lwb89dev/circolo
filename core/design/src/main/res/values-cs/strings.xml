@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Karta rubem nahoru</string>
+    <string name="card_joker">Žolík</string>
+    <string name="suit_coins">mince</string>
+    <string name="suit_cups">poháry</string>
+    <string name="suit_swords">meče</string>
+    <string name="suit_clubs">hole</string>
+    <string name="rank_ace">Eso</string>
+    <string name="rank_2">Dvojka</string>
+    <string name="rank_3">Trojka</string>
+    <string name="rank_4">Čtyřka</string>
+    <string name="rank_5">Pětka</string>
+    <string name="rank_6">Šestka</string>
+    <string name="rank_7">Sedmička</string>
+    <string name="rank_8">Osmička</string>
+    <string name="rank_9">Devítka</string>
+    <string name="rank_10">Desítka</string>
+    <string name="rank_jack">Spodek</string>
+    <string name="rank_knight">Jezdec</string>
+    <string name="rank_queen">Dáma</string>
+    <string name="rank_king">Král</string>
+    <string name="action_back">Zpět</string>
+    <string name="action_close">Zavřít</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">E</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">S</string>
+    <string name="short_knight">J</string>
+    <string name="short_queen">D</string>
+    <string name="short_king">K</string>
+    <string name="short_coins">min</string>
+    <string name="short_cups">poh</string>
+    <string name="short_swords">meč</string>
+    <string name="short_clubs">hol</string>
+    <string name="suit_french_coins">káry</string>
+    <string name="suit_french_cups">srdce</string>
+    <string name="suit_french_swords">piky</string>
+    <string name="suit_french_clubs">kříže</string>
+    <string name="short_french_coins">ká</string>
+    <string name="short_french_cups">sr</string>
+    <string name="short_french_swords">pi</string>
+    <string name="short_french_clubs">kř</string>
+</resources>

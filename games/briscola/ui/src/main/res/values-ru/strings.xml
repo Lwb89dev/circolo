@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Выиграно раздач</string>
+    <string name="briscola_name">Брискола</string>
+    <string name="briscola_tagline">Игра на взятки с козырной мастью. Нужно набрать больше 60 из 120 очков.</string>
+    <string name="briscola_setup_length">Длительность</string>
+    <string name="briscola_length_single">Одна раздача</string>
+    <string name="briscola_length_three">Лучший из трёх раздач</string>
+    <string name="briscola_length_five">Лучший из пяти раздач</string>
+    <string name="briscola_level_1_detail">Берёт только самые жирные взятки</string>
+    <string name="briscola_level_2_detail">Смотрит на взятку, карт не считает</string>
+    <string name="briscola_level_3_detail">Помнит сыгранные карты и бережёт козыри</string>
+    <string name="briscola_level_4_detail">Рассуждает о том, какие карты могут быть у вас</string>
+    <string name="briscola_level_5_detail">Моделирует множество раздач и решает концовку. Ваших карт никогда не видит.</string>
+    <string name="briscola_trump_line">Козырь: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">лучший из %1$d</string>
+    <string name="briscola_stock_count">Колода: %1$d</string>
+    <string name="briscola_stock_description">В колоде карт: %1$d, внизу %2$s</string>
+    <string name="briscola_trump_taken_description">Колода закончилась. Открытый козырь был %1$s</string>
+    <string name="briscola_taken_line">собственные карты %1$d, соперников %2$d</string>
+    <string name="briscola_trick_taken">%1$s берёт взятку (очков: %2$d)</string>
+    <string name="briscola_played">%1$s ходит: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s берёт открытый козырь. Ваш ход.</string>
+    <string name="briscola_advice_play">сыграйте %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">заберите очки со стола</string>
+    <string name="briscola_advice_takes_cheaply">выиграйте дёшево</string>
+    <string name="briscola_advice_trump">стоит побить козырем</string>
+    <string name="briscola_advice_partner">отдайте очки ведущему партнёру</string>
+    <string name="briscola_advice_discard">сбросьте дешёвую карту</string>
+    <string name="briscola_advice_lead_low">зайдите с малой карты</string>
+    <string name="briscola_advice_lead_high">ни одна скрытая карта её не побьёт</string>
+    <string name="briscola_advice_keep_trumps">берегите козырь для лучшей взятки</string>
+    <string name="briscola_hand_won">Раздача выиграна</string>
+    <string name="briscola_hand_lost">Раздача проиграна</string>
+    <string name="briscola_hand_drawn">Шестьдесят на шестьдесят</string>
+    <string name="briscola_points">Очки</string>
+    <string name="briscola_total_points_note">В каждой раздаче 120 очков: нужно не меньше 61.</string>
+    <string name="briscola_rules_title">Правила Брисколы</string>
+    <string name="briscola_rules_goal_title">Цель</string>
+    <string name="briscola_rules_goal">Наберите во взятках больше 60 из 120 очков карт. При 60 на 60 — ничья.</string>
+    <string name="briscola_rules_values_title">Очки и сила карт</string>
+    <string name="briscola_rules_values">Туз 11, тройка 10, король 4, всадник (или дама) 3, валет 2; остальные ничего не стоят. От сильнейшей: туз, тройка, король, всадник, валет, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Раздача и добор</string>
+    <string name="briscola_rules_deal">По три карты каждому; следующая открывается под колодой, и её масть — козырь. После каждой взятки все берут карты, победитель первым. Открытая карта берётся последней.</string>
+    <string name="briscola_rules_trick_title">Взятка</string>
+    <string name="briscola_rules_trick">По одной карте, отвечать в масть не обязательно. Выигрывает старший козырь; без козырей — старшая карта заходной масти. Победитель заходит.</string>
+    <string name="briscola_rules_match_title">Пары и более длинные матчи</string>
+    <string name="briscola_rules_match">Вчетвером партнёры сидят друг напротив друга и не могут говорить. Одна раздача либо лучший из трёх или пяти: ничьи не считаются.</string>
+    <string name="briscola_trick_taken_you">Вы берёте взятку (очков: %1$d)</string>
+    <string name="briscola_played_you">Вы ходите: %1$s</string>
+    <string name="briscola_trump_drawn_you">Открытый козырь ваш. Ваш ход.</string>
+</resources>

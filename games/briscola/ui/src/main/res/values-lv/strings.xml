@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Uzvarētās partijas</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Stiķu spēle ar trumpja mastu. Vajag vairāk par 60 punktiem no 120.</string>
+    <string name="briscola_setup_length">Garums</string>
+    <string name="briscola_length_single">Viena partija</string>
+    <string name="briscola_length_three">Labākais no trim partijām</string>
+    <string name="briscola_length_five">Labākais no piecām partijām</string>
+    <string name="briscola_level_1_detail">Ņem tikai treknākos stiķus</string>
+    <string name="briscola_level_2_detail">Skatās uz stiķi, kārtis neskaita</string>
+    <string name="briscola_level_3_detail">Atceras izspēlētās kārtis un taupa trumpjus</string>
+    <string name="briscola_level_4_detail">Spriež, kādas kārtis tev var būt</string>
+    <string name="briscola_level_5_detail">Simulē daudzas partijas un atrisina nobeigumu. Tavas kārtis neredz nekad.</string>
+    <string name="briscola_trump_line">Trumpis: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">labākais no %1$d</string>
+    <string name="briscola_stock_count">Kava: %1$d</string>
+    <string name="briscola_stock_description">Kavā %1$d kārtis, apakšā %2$s</string>
+    <string name="briscola_trump_taken_description">Kava beigusies. Atklātais trumpis bija %1$s</string>
+    <string name="briscola_taken_line">savas kārtis %1$d, pretinieku %2$d</string>
+    <string name="briscola_trick_taken">%1$s paņem stiķi (%2$d punkti)</string>
+    <string name="briscola_played">%1$s izspēlē: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s velk atklāto trumpi. Tava kārta.</string>
+    <string name="briscola_advice_play">izspēlē %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">paņem punktus uz galda</string>
+    <string name="briscola_advice_takes_cheaply">uzvari lēti</string>
+    <string name="briscola_advice_trump">vērts cirst ar trumpi</string>
+    <string name="briscola_advice_partner">iedod punktus partnerim, kurš ir priekšā</string>
+    <string name="briscola_advice_discard">atbrīvojies no lētas kārts</string>
+    <string name="briscola_advice_lead_low">ej ar mazu kārti</string>
+    <string name="briscola_advice_lead_high">neviena slēptā kārts to nevar pārspēt</string>
+    <string name="briscola_advice_keep_trumps">pataupi trumpi labākam stiķim</string>
+    <string name="briscola_hand_won">Partija uzvarēta</string>
+    <string name="briscola_hand_lost">Partija zaudēta</string>
+    <string name="briscola_hand_drawn">Sešdesmit pret sešdesmit</string>
+    <string name="briscola_points">Punkti</string>
+    <string name="briscola_total_points_note">Katrā partijā ir 120 punkti: vajag vismaz 61.</string>
+    <string name="briscola_rules_title">Briscola noteikumi</string>
+    <string name="briscola_rules_goal_title">Mērķis</string>
+    <string name="briscola_rules_goal">Stiķos iegūsti vairāk par 60 no 120 kāršu punktiem. Ja katram 60, ir neizšķirts.</string>
+    <string name="briscola_rules_values_title">Kāršu punkti un stiprums</string>
+    <string name="briscola_rules_values">Dūzis 11, trijnieks 10, kungs 4, jātnieks (vai dāma) 3, kalps 2; pārējās nav vērtas nekā. No stiprākās: dūzis, trijnieks, kungs, jātnieks, kalps, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Dalīšana un vilkšana</string>
+    <string name="briscola_rules_deal">Katram trīs kārtis; nākamo noliek atklātu zem kavas, un tās masts ir trumpis. Pēc katra stiķa velk visi, uzvarētājs pirmais. Atklāto kārti velk pēdējo.</string>
+    <string name="briscola_rules_trick_title">Stiķis</string>
+    <string name="briscola_rules_trick">Katram viena kārts, mastā atbildēt nav jābūt. Uzvar augstākais trumpis; bez trumpjiem izspēlētā masta augstākā kārts. Uzvarētājs iet nākamais.</string>
+    <string name="briscola_rules_match_title">Pāri un garākas spēles</string>
+    <string name="briscola_rules_match">Četratā partneri sēž viens otram pretī un nedrīkst runāt. Viena partija vai labākais no trim vai piecām: neizšķirtās neskaitās.</string>
+    <string name="briscola_trick_taken_you">Tu paņem stiķi (%1$d punkti)</string>
+    <string name="briscola_played_you">Tu izspēlē: %1$s</string>
+    <string name="briscola_trump_drawn_you">Tu izvilki atklāto trumpi. Tava kārta.</string>
+</resources>

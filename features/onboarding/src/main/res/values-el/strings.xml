@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Παράλειψη</string>
+    <string name="onboarding_next">Επόμενο</string>
+    <string name="onboarding_play">Ας μάθουμε Σκόπα</string>
+    <string name="onboarding_look_around">Άσε με να ρίξω μια ματιά</string>
+    <string name="onboarding_position">Σελίδα %1$d από %2$d</string>
+    <string name="onboarding_welcome_title">Καλώς ήρθες στη λέσχη</string>
+    <string name="onboarding_welcome_body">Ένα απόγευμα σε μια ιταλική χωριάτικη λέσχη: ένας καφές, ένα ξύλινο τραπέζι, φθαρμένα χαρτιά και μια παρτίδα χωρίς βιασύνη.</string>
+    <string name="onboarding_traditions_title">Κάθε τόπος με τα χαρτιά του</string>
+    <string name="onboarding_traditions_body">Οι ιταλικές τράπουλες διαφέρουν από περιοχή σε περιοχή: χρώματα, φιγούρες και αναλογίες. Η ναπολιτάνικη, η πιατσεντίνικη, η ρομανιόλικη, η μπρεσιάνικη και η γαλλική είναι ήδη εδώ· οι υπόλοιπες θα έρθουν όταν υπάρξουν πιστές και ελεύθερα αξιοποιήσιμες εικονογραφήσεις.</string>
+    <string name="onboarding_table_title">Το τραπέζι σου</string>
+    <string name="onboarding_table_body">Παίξε χωρίς σύνδεση και χωρίς λογαριασμό. Χωρίς διαφημίσεις, αγορές ή συλλογή δεδομένων.</string>
+    <string name="onboarding_together_title">Παίζουμε μαζί</string>
+    <string name="onboarding_together_body">Παίξε με γνωστούς μέσω Nostr, ενός ανοιχτού δικτύου χωρίς διακομιστή παιχνιδιού: ένα τηλέφωνο ανοίγει το τραπέζι και στέλνει την πρόσκληση, ο υπολογιστής μπορεί να πάρει τις ελεύθερες θέσεις. Παραμένει προαιρετικό.</string>
+    <string name="onboarding_first_title">Η πρώτη σου παρτίδα</string>
+    <string name="onboarding_first_body">Ξεκίνα με τη Σκόπα και μια καθοδηγούμενη παρτίδα με ανοιχτά χαρτιά. Στην αρχική οθόνη υπάρχουν επίσης Μπρίσκολα, Τρεσέτε, Σέτε ε Μέτζο, Σκάλα Κουαράντα, Μπουράκο, ιταλικό πόκερ και Τέξας Χόλντεμ.</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Vyhrané partie</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Štychová hra s trumfovou barvou. Potřebujete více než 60 ze 120 bodů.</string>
+    <string name="briscola_setup_length">Délka</string>
+    <string name="briscola_length_single">Jedna partie</string>
+    <string name="briscola_length_three">Nejlepší ze tří partií</string>
+    <string name="briscola_length_five">Nejlepší z pěti partií</string>
+    <string name="briscola_level_1_detail">Bere jen nejtučnější štychy</string>
+    <string name="briscola_level_2_detail">Dívá se na štych, karty nepočítá</string>
+    <string name="briscola_level_3_detail">Pamatuje si zahrané karty a šetří trumfy</string>
+    <string name="briscola_level_4_detail">Usuzuje, jaké karty můžete mít</string>
+    <string name="briscola_level_5_detail">Simuluje mnoho partií a řeší závěr. Vaše karty nikdy nevidí.</string>
+    <string name="briscola_trump_line">Trumf: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">nejlepší z %1$d</string>
+    <string name="briscola_stock_count">Talon: %1$d</string>
+    <string name="briscola_stock_description">V talonu karet: %1$d, dole %2$s</string>
+    <string name="briscola_trump_taken_description">Talon došel. Odkrytý trumf byl %1$s</string>
+    <string name="briscola_taken_line">vlastní karty %1$d, soupeřů %2$d</string>
+    <string name="briscola_trick_taken">%1$s bere štych (body: %2$d)</string>
+    <string name="briscola_played">%1$s hraje: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s táhne odkrytý trumf. Jste na tahu.</string>
+    <string name="briscola_advice_play">zahrajte %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">vezměte body na stole</string>
+    <string name="briscola_advice_takes_cheaply">vyhrajte levně</string>
+    <string name="briscola_advice_trump">vyplatí se přebít trumfem</string>
+    <string name="briscola_advice_partner">dejte body spoluhráči, který vede</string>
+    <string name="briscola_advice_discard">zahoďte levnou kartu</string>
+    <string name="briscola_advice_lead_low">vynášejte nízkou kartou</string>
+    <string name="briscola_advice_lead_high">žádná skrytá karta ji nepřebije</string>
+    <string name="briscola_advice_keep_trumps">šetřete trumf na lepší štych</string>
+    <string name="briscola_hand_won">Partie vyhrána</string>
+    <string name="briscola_hand_lost">Partie prohrána</string>
+    <string name="briscola_hand_drawn">Šedesát na šedesát</string>
+    <string name="briscola_points">Body</string>
+    <string name="briscola_total_points_note">Každá partie má 120 bodů: potřebujete aspoň 61.</string>
+    <string name="briscola_rules_title">Pravidla Briscoly</string>
+    <string name="briscola_rules_goal_title">Cíl</string>
+    <string name="briscola_rules_goal">Získejte ve štychách více než 60 ze 120 bodů karet. Při 60 : 60 je remíza.</string>
+    <string name="briscola_rules_values_title">Body a síla karet</string>
+    <string name="briscola_rules_values">Eso 11, trojka 10, král 4, jezdec (nebo dáma) 3, spodek 2; ostatní nic nehodnotí. Od nejsilnější: eso, trojka, král, jezdec, spodek, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Rozdávání a tažení</string>
+    <string name="briscola_rules_deal">Každý tři karty; další se odkryje pod talonem a její barva je trumf. Po každém štychu táhnou všichni, vítěz první. Odkrytá karta se táhne jako poslední.</string>
+    <string name="briscola_rules_trick_title">Štych</string>
+    <string name="briscola_rules_trick">Každý jednu kartu, bez povinnosti přiznat barvu. Vyhrává nejvyšší trumf; bez trumfů nejvyšší karta vynesené barvy. Vítěz vynáší.</string>
+    <string name="briscola_rules_match_title">Páry a delší zápasy</string>
+    <string name="briscola_rules_match">Ve čtyřech sedí spoluhráči naproti sobě a nesmějí mluvit. Jedna partie, nebo nejlepší ze tří či pěti: remízy se nepočítají.</string>
+    <string name="briscola_trick_taken_you">Berete štych (body: %1$d)</string>
+    <string name="briscola_played_you">Hrajete: %1$s</string>
+    <string name="briscola_trump_drawn_you">Táhli jste odkrytý trumf. Jste na tahu.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Παίξε</string>
+    <string name="home_start">Παίξε</string>
+    <string name="home_rules">Κανόνες</string>
+    <string name="home_collection">Συλλογή τράπουλων</string>
+    <string name="home_tagline">Ένα τραπέζι, μια τράπουλα και μια παρτίδα χωρίς βιασύνη.</string>
+    <string name="home_resume">Παιχνίδι σε εξέλιξη</string>
+    <string name="home_resume_button">Συνέχιση παιχνιδιού</string>
+    <string name="home_club">Η λέσχη</string>
+    <string name="home_learn">Μάθε</string>
+    <string name="home_statistics">Στατιστικά</string>
+    <string name="home_settings">Ρυθμίσεις</string>
+    <string name="home_with_friends">Με άλλους</string>
+    <string name="home_online">Παίξε online</string>
+</resources>

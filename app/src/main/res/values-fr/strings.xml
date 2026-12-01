@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d joueurs · en %3$d points</string>
+    <string name="resume_open_cards">Partie guidée à cartes ouvertes</string>
+    <string name="resume_players">%1$s · %2$d joueurs</string>
+    <string name="players_two_or_pairs">2 joueurs, ou 4 en équipes</string>
+    <string name="scopa_description">Prenez les cartes de la table, visez le settebello et faites des scopas quand vous pouvez.</string>
+    <string name="stats_sweeps">Scopas réalisées</string>
+    <string name="stats_settebelli">Settebello remportés</string>
+    <string name="stats_primiere">Primiera remportées</string>
+    <string name="stats_rounds">Donnes</string>
+    <string name="players_four_or_two">4 en équipes, ou 2 joueurs</string>
+    <string name="tressette_description">Fournissez la couleur, régnez avec le trois et parlez à votre partenaire avec un « busso ».</string>
+    <string name="stats_hands">Manches jouées</string>
+    <string name="stats_napoletane">Napoletane annoncées</string>
+    <string name="stats_declaration_points">Points d’annonces</string>
+    <string name="stats_last_tricks">Derniers plis remportés</string>
+    <string name="players_two_to_six">De 2 à 6 contre la banque</string>
+    <string name="sette_description">Carte ou stop ? Approchez sept et demi sans le dépasser, sans aucune mise.</string>
+    <string name="stats_hands_banker">Manches comme banquier</string>
+    <string name="stats_reali">Sept et demi royaux</string>
+    <string name="stats_busts">Fois où vous avez sauté</string>
+    <string name="players_two_to_four">De 2 à 4 joueurs</string>
+    <string name="scala_description">Deux jeux français : ouvrez à 40, complétez, récupérez les jokers et finissez le premier.</string>
+    <string name="stats_closed">Manches terminées</string>
+    <string name="stats_penalty">Points de pénalité</string>
+    <string name="burraco_description">Deux jeux et des jokers : posez suites et séries, faites des burracos, prenez le pozzetto et sortez.</string>
+    <string name="stats_burraco_clean">Burracos purs</string>
+    <string name="stats_burraco_other">Burracos semi-purs et impurs</string>
+    <string name="briscola_description">Plis à atout : ramassez les as et les trois, sans gâcher vos atouts.</string>
+    <string name="stats_hands_won">Manches gagnées</string>
+    <string name="stats_hands_lost">Manches perdues</string>
+    <string name="stats_hands_drawn">Manches nulles</string>
+    <string name="stats_best_hand">Meilleure manche (points)</string>
+    <string name="players_two_to_seven_poker">De 2 à 7 joueurs, jetons de jeu</string>
+    <string name="texas_description">Deux cartes à vous et cinq communes : misez, relancez ou couchez-vous à temps.</string>
+    <string name="poker_description">Le poker de maison italien : ouvertures, échange et jeu court où la couleur bat le full.</string>
+    <string name="share_invite">Envoyer l’invitation</string>
+    <string name="share_invite_text">Joue aux cartes avec moi sur Circolo 40. Ouvre l’application, choisis « Jouer en ligne » et colle ce message en entier.\n\n%1$s</string>
+    <string name="table_service_channel">Table ouverte</string>
+    <string name="table_service_title">Votre table est ouverte</string>
+    <string name="table_service_text">La partie se déroule sur cet appareil. Touchez pour y revenir.</string>
+</resources>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Спечелени ръце</string>
+    <string name="briscola_name">Брискола</string>
+    <string name="briscola_tagline">Игра на взятки с козова боя. Трябват ти повече от 60 от 120 точки.</string>
+    <string name="briscola_setup_length">Продължителност</string>
+    <string name="briscola_length_single">Една ръка</string>
+    <string name="briscola_length_three">Най-добрият от три ръце</string>
+    <string name="briscola_length_five">Най-добрият от пет ръце</string>
+    <string name="briscola_level_1_detail">Взима само най-тлъстите взятки</string>
+    <string name="briscola_level_2_detail">Гледа взятката, не брои карти</string>
+    <string name="briscola_level_3_detail">Помни изиграните карти и пести козове</string>
+    <string name="briscola_level_4_detail">Разсъждава какви карти може да имаш</string>
+    <string name="briscola_level_5_detail">Симулира много ръце и решава края. Никога не вижда твоите карти.</string>
+    <string name="briscola_trump_line">Коз: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">най-добрият от %1$d</string>
+    <string name="briscola_stock_count">Тесте: %1$d</string>
+    <string name="briscola_stock_description">Тесте от %1$d карти, отдолу %2$s</string>
+    <string name="briscola_trump_taken_description">Тестето свърши. Откритият коз беше %1$s</string>
+    <string name="briscola_taken_line">собствени карти %1$d, на противниците %2$d</string>
+    <string name="briscola_trick_taken">%1$s взима взятката (точки: %2$d)</string>
+    <string name="briscola_played">%1$s играе: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s тегли откритата козова карта. Твой ред.</string>
+    <string name="briscola_advice_play">изиграй %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">вземи точките от масата</string>
+    <string name="briscola_advice_takes_cheaply">спечели я евтино</string>
+    <string name="briscola_advice_trump">струва си да цъкнеш с коз</string>
+    <string name="briscola_advice_partner">дай точки на партньора, който води</string>
+    <string name="briscola_advice_discard">хвърли евтина карта</string>
+    <string name="briscola_advice_lead_low">излез с ниска карта</string>
+    <string name="briscola_advice_lead_high">никоя скрита карта не я бие</string>
+    <string name="briscola_advice_keep_trumps">запази козовете за по-добра взятка</string>
+    <string name="briscola_hand_won">Ръка спечелена</string>
+    <string name="briscola_hand_lost">Ръка загубена</string>
+    <string name="briscola_hand_drawn">Шейсет на шейсет</string>
+    <string name="briscola_points">Точки</string>
+    <string name="briscola_total_points_note">Всяка ръка е 120 точки: трябват ти поне 61.</string>
+    <string name="briscola_rules_title">Правила на Брискола</string>
+    <string name="briscola_rules_goal_title">Цел</string>
+    <string name="briscola_rules_goal">Спечели във взятките над 60 от 120-те точки на картите. При 60 на 60 е равенство.</string>
+    <string name="briscola_rules_values_title">Точки и сила на картите</string>
+    <string name="briscola_rules_values">Асо 11, тройка 10, поп 4, конник (или дама) 3, вале 2; останалите не струват нищо. От най-силната: асо, тройка, поп, конник, вале, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Раздаване и теглене</string>
+    <string name="briscola_rules_deal">По три карти на всеки; следващата се обръща отворена под тестето и нейната боя е козът. След всяка взятка теглят всички, победителят пръв. Откритата карта се тегли последна.</string>
+    <string name="briscola_rules_trick_title">Взятката</string>
+    <string name="briscola_rules_trick">По една карта, без задължение да даваш боя. Печели най-високият коз; без козове — най-високата карта от започнатата боя. Победителят излиза.</string>
+    <string name="briscola_rules_match_title">Двойки и по-дълги срещи</string>
+    <string name="briscola_rules_match">При четирима партньорите седят един срещу друг и не бива да говорят. Една ръка или най-добрият от три или пет: равенствата не се броят.</string>
+    <string name="briscola_trick_taken_you">Взимаш взятката (точки: %1$d)</string>
+    <string name="briscola_played_you">Играеш: %1$s</string>
+    <string name="briscola_trump_drawn_you">Откритият коз е твой. Твой ред.</string>
+</resources>

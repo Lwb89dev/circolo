@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · igrača: %2$d · do %3$d bodova</string>
+    <string name="resume_open_cards">Vođena igra s otkrivenim kartama</string>
+    <string name="resume_players">%1$s · igrača: %2$d</string>
+    <string name="players_two_or_pairs">2 igrača ili 4 u parovima</string>
+    <string name="scopa_description">Uzimaj karte sa stola, lovi settebello i počisti stol kad god možeš.</string>
+    <string name="stats_sweeps">Napravljene scope</string>
+    <string name="stats_settebelli">Osvojena settebello</string>
+    <string name="stats_primiere">Osvojene primiere</string>
+    <string name="stats_rounds">Dijeljenja</string>
+    <string name="players_four_or_two">4 u parovima ili 2 igrača</string>
+    <string name="tressette_description">Prati boju, vladaj trojkom i razgovaraj s partnerom uz „busso”.</string>
+    <string name="stats_hands">Odigrane partije</string>
+    <string name="stats_napoletane">Najavljene napoletane</string>
+    <string name="stats_declaration_points">Bodovi za najave</string>
+    <string name="stats_last_tricks">Osvojeni posljednji štihovi</string>
+    <string name="players_two_to_six">Od 2 do 6 igrača protiv banke</string>
+    <string name="sette_description">Karta ili dosta? Približi se sedam i pol bez prekoračenja, bez ikakvih uloga.</string>
+    <string name="stats_hands_banker">Partije kao banka</string>
+    <string name="stats_reali">Kraljevsko sedam i pol</string>
+    <string name="stats_busts">Prekoračenja</string>
+    <string name="players_two_to_four">Od 2 do 4 igrača</string>
+    <string name="scala_description">Dva francuska špila: otvori sa 40, dodavaj, vrati jokere i prvi se riješi karata.</string>
+    <string name="stats_closed">Zatvorene partije</string>
+    <string name="stats_penalty">Kaznene točke</string>
+    <string name="burraco_description">Dva špila i jokeri: izlaži nizove i skupine, pravi burraco, uzmi pozzetto i zatvori.</string>
+    <string name="stats_burraco_clean">Čisti burraco</string>
+    <string name="stats_burraco_other">Poluočisti i prljavi burraco</string>
+    <string name="briscola_description">Štihovi s adutom: nosi kući ase i trice i ne troši aduta uzalud.</string>
+    <string name="stats_hands_won">Osvojene partije</string>
+    <string name="stats_hands_lost">Izgubljene partije</string>
+    <string name="stats_hands_drawn">Neriješene partije</string>
+    <string name="stats_best_hand">Najbolja partija (bodovi)</string>
+    <string name="players_two_to_seven_poker">Od 2 do 7 igrača, žetoni za igru</string>
+    <string name="texas_description">Dvije vlastite i pet zajedničkih karata: ulaži, povisi ili na vrijeme odustani.</string>
+    <string name="poker_description">Talijanska kućna igra: otvaranja, zamjena karata i kratak špil u kojem boja pobjeđuje full house.</string>
+    <string name="share_invite">Pošalji pozivnicu</string>
+    <string name="share_invite_text">Igraj karte sa mnom u Circolo 40. Otvori aplikaciju, odaberi „Igraj online” i zalijepi cijelu ovu poruku.\n\n%1$s</string>
+    <string name="table_service_channel">Otvoreni stol</string>
+    <string name="table_service_title">Tvoj je stol otvoren</string>
+    <string name="table_service_text">Igra se odvija na ovom uređaju. Dodirni za povratak.</string>
+</resources>

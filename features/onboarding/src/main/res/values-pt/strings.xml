@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Saltar</string>
+    <string name="onboarding_next">Seguinte</string>
+    <string name="onboarding_play">Vamos aprender a Scopa</string>
+    <string name="onboarding_look_around">Deixe-me ver</string>
+    <string name="onboarding_position">Página %1$d de %2$d</string>
+    <string name="onboarding_welcome_title">Bem-vindo ao clube</string>
+    <string name="onboarding_welcome_body">Uma tarde numa coletividade de aldeia italiana: um café, uma mesa de madeira, cartas gastas e um jogo sem pressa.</string>
+    <string name="onboarding_traditions_title">Cada terra, as suas cartas</string>
+    <string name="onboarding_traditions_body">Os baralhos italianos mudam de região para região: naipes, figuras e proporções. Os napolitanos, placentinos, romanholos, brescianos e franceses já cá estão; os outros virão quando houver ilustrações fiéis e livres.</string>
+    <string name="onboarding_table_title">A sua mesa</string>
+    <string name="onboarding_table_body">Jogue sem ligação e sem conta. Sem publicidade, compras ou recolha de dados.</string>
+    <string name="onboarding_together_title">Jogar juntos</string>
+    <string name="onboarding_together_body">Jogue com quem conhece através do Nostr, uma rede aberta sem servidor de jogo: um telemóvel abre a mesa e envia o convite, o computador pode ocupar os lugares livres. Continua a ser opcional.</string>
+    <string name="onboarding_first_title">O seu primeiro jogo</string>
+    <string name="onboarding_first_body">Comece pela Scopa e por uma partida guiada com cartas à vista. No ecrã inicial há também Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, póquer italiano e Texas Hold\'em.</string>
+</resources>

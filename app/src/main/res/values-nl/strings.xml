@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d spelers · tot %3$d punten</string>
+    <string name="resume_open_cards">Begeleid spel met open kaarten</string>
+    <string name="resume_players">%1$s · %2$d spelers</string>
+    <string name="players_two_or_pairs">2 spelers, of 4 in paren</string>
+    <string name="scopa_description">Pak kaarten van tafel, jaag op de settebello en veeg de tafel leeg als je kunt.</string>
+    <string name="stats_sweeps">Scopa’s gemaakt</string>
+    <string name="stats_settebelli">Settebello gewonnen</string>
+    <string name="stats_primiere">Primiera gewonnen</string>
+    <string name="stats_rounds">Rondes</string>
+    <string name="players_four_or_two">4 in paren, of 2 spelers</string>
+    <string name="tressette_description">Beken kleur, heers met de drie en praat met je maat met een ‘busso’.</string>
+    <string name="stats_hands">Gespeelde potjes</string>
+    <string name="stats_napoletane">Napoletane gemeld</string>
+    <string name="stats_declaration_points">Meldpunten</string>
+    <string name="stats_last_tricks">Laatste slagen gewonnen</string>
+    <string name="players_two_to_six">2 tot 6 tegen de bank</string>
+    <string name="sette_description">Kaart of passen? Kom zo dicht mogelijk bij zeven en een half, zonder inzet.</string>
+    <string name="stats_hands_banker">Potjes als bank</string>
+    <string name="stats_reali">Koninklijke zeven en een half</string>
+    <string name="stats_busts">Keer kapot</string>
+    <string name="players_two_to_four">2 tot 4 spelers</string>
+    <string name="scala_description">Twee Franse spellen: kom uit met 40, leg bij, haal jokers terug en wees als eerste uit.</string>
+    <string name="stats_closed">Potjes uitgemaakt</string>
+    <string name="stats_penalty">Strafpunten</string>
+    <string name="burraco_description">Twee spellen en jokers: leg reeksen en sets, maak burraco’s, pak de pozzetto en ga uit.</string>
+    <string name="stats_burraco_clean">Zuivere burraco’s</string>
+    <string name="stats_burraco_other">Halfzuivere en onzuivere burraco’s</string>
+    <string name="briscola_description">Slagen met troef: haal de azen en drieën binnen en verspil je troeven niet.</string>
+    <string name="stats_hands_won">Gewonnen potjes</string>
+    <string name="stats_hands_lost">Verloren potjes</string>
+    <string name="stats_hands_drawn">Gelijke potjes</string>
+    <string name="stats_best_hand">Beste potje (punten)</string>
+    <string name="players_two_to_seven_poker">2 tot 7 spelers, speelfiches</string>
+    <string name="texas_description">Twee eigen kaarten en vijf gemeenschappelijke: inzetten, verhogen of op tijd passen.</string>
+    <string name="poker_description">Het Italiaanse huisspel: openen, ruilen en een klein spel waarin een flush van een full house wint.</string>
+    <string name="share_invite">Uitnodiging sturen</string>
+    <string name="share_invite_text">Kaart met me op Circolo 40. Open de app, kies ‘Online spelen’ en plak dit hele bericht.\n\n%1$s</string>
+    <string name="table_service_channel">Open tafel</string>
+    <string name="table_service_title">Je tafel is open</string>
+    <string name="table_service_text">Het spel draait op dit apparaat. Tik om terug te gaan.</string>
+</resources>

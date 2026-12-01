@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="briscola_hands_won">Laimėtos partijos</string>
+    <string name="briscola_name">Briscola</string>
+    <string name="briscola_tagline">Kirčių žaidimas su kozirio rūšimi. Reikia daugiau nei 60 taškų iš 120.</string>
+    <string name="briscola_setup_length">Trukmė</string>
+    <string name="briscola_length_single">Viena partija</string>
+    <string name="briscola_length_three">Geriausia iš trijų partijų</string>
+    <string name="briscola_length_five">Geriausia iš penkių partijų</string>
+    <string name="briscola_level_1_detail">Ima tik riebiausius kirčius</string>
+    <string name="briscola_level_2_detail">Žiūri į kirtį, kortų neskaičiuoja</string>
+    <string name="briscola_level_3_detail">Atsimena sužaistas kortas ir taupo kozirius</string>
+    <string name="briscola_level_4_detail">Samprotauja, kokias kortas galite turėti</string>
+    <string name="briscola_level_5_detail">Imituoja daug partijų ir išsprendžia pabaigą. Jūsų kortų niekada nemato.</string>
+    <string name="briscola_trump_line">Koziris: %1$s</string>
+    <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="briscola_best_of">geriausia iš %1$d</string>
+    <string name="briscola_stock_count">Kaladė: %1$d</string>
+    <string name="briscola_stock_description">Kaladėje kortų: %1$d, apačioje %2$s</string>
+    <string name="briscola_trump_taken_description">Kaladė baigėsi. Atverstas koziris buvo %1$s</string>
+    <string name="briscola_taken_line">savos kortos %1$d, priešininkų %2$d</string>
+    <string name="briscola_trick_taken">%1$s paima kirtį (taškai: %2$d)</string>
+    <string name="briscola_played">%1$s žaidžia: %2$s</string>
+    <string name="briscola_trump_drawn">%1$s ima atverstą kozirį. Jūsų eilė.</string>
+    <string name="briscola_advice_play">žaiskite %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">paimkite taškus nuo stalo</string>
+    <string name="briscola_advice_takes_cheaply">laimėkite pigiai</string>
+    <string name="briscola_advice_trump">verta kirsti koziriu</string>
+    <string name="briscola_advice_partner">duokite taškų porininkui, kuris pirmauja</string>
+    <string name="briscola_advice_discard">atsikratykite pigios kortos</string>
+    <string name="briscola_advice_lead_low">eikite maža korta</string>
+    <string name="briscola_advice_lead_high">jokia paslėpta korta jos nenumuš</string>
+    <string name="briscola_advice_keep_trumps">pataupykite kozirį geresniam kirčiui</string>
+    <string name="briscola_hand_won">Partija laimėta</string>
+    <string name="briscola_hand_lost">Partija pralaimėta</string>
+    <string name="briscola_hand_drawn">Šešiasdešimt lygu</string>
+    <string name="briscola_points">Taškai</string>
+    <string name="briscola_total_points_note">Kiekvienoje partijoje 120 taškų: reikia bent 61.</string>
+    <string name="briscola_rules_title">Briscola taisyklės</string>
+    <string name="briscola_rules_goal_title">Tikslas</string>
+    <string name="briscola_rules_goal">Kirčiais surinkite daugiau nei 60 iš 120 kortų taškų. Po 60 — lygiosios.</string>
+    <string name="briscola_rules_values_title">Kortų taškai ir stiprumas</string>
+    <string name="briscola_rules_values">Tūzas 11, triakė 10, karalius 4, raitelis (arba dama) 3, valetas 2; kitos nieko vertos. Nuo stipriausios: tūzas, triakė, karalius, raitelis, valetas, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Dalijimas ir traukimas</string>
+    <string name="briscola_rules_deal">Po tris kortas; kita atverčiama po kalade ir jos rūšis yra koziris. Po kiekvieno kirčio traukia visi, pradeda laimėtojas. Atversta korta traukiama paskutinė.</string>
+    <string name="briscola_rules_trick_title">Kirtis</string>
+    <string name="briscola_rules_trick">Po kortą, atsakyti rūšimi neprivaloma. Laimi aukščiausias koziris; be kozirių — aukščiausia eitos rūšies korta. Laimėtojas eina.</string>
+    <string name="briscola_rules_match_title">Poros ir ilgesni žaidimai</string>
+    <string name="briscola_rules_match">Keturiese porininkai sėdi vienas prieš kitą ir negali kalbėti. Viena partija arba geriausia iš trijų ar penkių: lygiosios neskaičiuojamos.</string>
+    <string name="briscola_trick_taken_you">Jūs paimate kirtį (taškai: %1$d)</string>
+    <string name="briscola_played_you">Jūs žaidžiate: %1$s</string>
+    <string name="briscola_trump_drawn_you">Paėmėte atverstą kozirį. Jūsų eilė.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Preskočiť</string>
+    <string name="tutorial_next">Ďalej</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Sprevádzaná hra</string>
+    <string name="tutorial_step">Krok %1$d z %2$d</string>
+    <string name="tutorial_previous">Predchádzajúci krok</string>
+    <string name="tutorial_retry">Zopakovať tento krok</string>
+    <string name="tutorial_try">Ste na ťahu: dole vyberte kartu, potom karty na zobratie.</string>
+    <string name="tutorial_opponent_cards">Karty súpera, odkryté</string>
+    <string name="tutorial_table_label">Na stole</string>
+    <string name="tutorial_hand_label">Vaša ruka</string>
+    <string name="tutorial_open_match">Hrať s odkrytými kartami</string>
+    <string name="tutorial_real_match">Vyzvať Začiatočníka</string>
+    <string name="tutorial_goal_title">Cieľ</string>
+    <string name="tutorial_goal_body">Striedavo zahrávate kartu, aby ste brali karty zo stola. Po každom rozdaní sa počíta: karty, mince, settebello, primiera a scopy. Tu na učenie vidíte aj karty súpera.</string>
+    <string name="tutorial_sum_title">Zobratie súčtom</string>
+    <string name="tutorial_sum_body">Máte sedmičku. Na stole ležia trojka, štvorka a dvojka: ktoré karty dajú sedem?</string>
+    <string name="tutorial_sum_done">Správne: tri plus štyri je sedem. Všetky tri karty idú na vašu kôpku.</string>
+    <string name="tutorial_single_title">Rovnaká karta má prednosť</string>
+    <string name="tutorial_single_body">Teraz je na stole aj sedmička. Svoju sedmičku ešte máte: čo môžete vziať?</string>
+    <string name="tutorial_single_done">Ak je rovnaká karta, beriete ju, a nie súčet. Trojka a štvorka zostávajú.</string>
+    <string name="tutorial_choice_title">Viac než jedno zobratie</string>
+    <string name="tutorial_choice_body">Jazdec má hodnotu deväť. Deviatku možno zložiť dvoma spôsobmi: vyberte jeden.</string>
+    <string name="tutorial_choice_three">Eso, trojka a päťka: tri karty naraz. Štyri plus päť šlo tiež: vyberte, čo potrebujete.</string>
+    <string name="tutorial_choice_two">Štyri plus päť platí. Bolo aj eso, tri a päť: viac kariet.</string>
+    <string name="tutorial_forced_title">Keď môžete brať, musíte</string>
+    <string name="tutorial_forced_body">Kartu, ktorá môže brať, nemožno len tak položiť. Skúste to: vyberte kartu a zahrajte ju.</string>
+    <string name="tutorial_forced_done">Šestka berie štvorku a dvojku. Zároveň vymetie stôl: je to scopa.</string>
+    <string name="tutorial_forced_king">Kráľ nič neberie, takže ho možno položiť. Ale pozrite sa, čo vie šestka.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Zobrať všetky karty zo stola je scopa, má hodnotu bodu. Ktorá karta to dokáže?</string>
+    <string name="tutorial_sweep_done">Scopa! Jeden bod. Úplne posledný ťah rozdania sa nepočíta.</string>
+    <string name="tutorial_sweep_retry">Platné, ale jedna karta zostáva. Päťka berie všetko.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Sedmička mincí má hodnotu bodu sama osebe. Sedmičky sú dve: ktorú vezmete?</string>
+    <string name="tutorial_settebello_done">Settebello je vaše. Pomáha aj pri minciach a primiere.</string>
+    <string name="tutorial_settebello_retry">Povolené, ale settebello ste nechali súperovi. Skúste to znova.</string>
+    <string name="tutorial_defence_title">Nedávajte scopy zadarmo</string>
+    <string name="tutorial_defence_body">Na stole je dvojka a súper má päťku. Čo položíte?</string>
+    <string name="tutorial_defence_done">S dvojkou a kráľom na stole je súčet nad desať: žiadna karta nevezme všetko.</string>
+    <string name="tutorial_defence_retry">Dva plus tri je päť: súper vezme všetko a urobí scopu. Keď môžete, držte súčet nad desať.</string>
+    <string name="tutorial_primiera_body">Vezmite svoju najlepšiu kartu z každej farby: sedmička 21, šestka 18, eso 16, potom päťka, štvorka, trojka, dvojka; figúry 10. Tieto štyri dávajú 21 + 18 + 16 + 10 = 65. Bez niektorej farby sa nezúčastníte. Ďalšie tri body idú za najviac kariet, najviac mincí a settebello.</string>
+    <string name="tutorial_end_title">Ste pripravení</string>
+    <string name="tutorial_end_body">Po rozdaní dostane karty na stole ten, kto bral naposledy. Hrá sa do 11. Môžete hrať s odkrytými kartami a radami, alebo vyzvať Začiatočníka; hry s odkrytými kartami sa do štatistík nepočítajú.</string>
+</resources>

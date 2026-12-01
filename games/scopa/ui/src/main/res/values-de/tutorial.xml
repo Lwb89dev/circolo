@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Überspringen</string>
+    <string name="tutorial_next">Weiter</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Geführte Partie</string>
+    <string name="tutorial_step">Schritt %1$d von %2$d</string>
+    <string name="tutorial_previous">Vorheriger Schritt</string>
+    <string name="tutorial_retry">Diesen Schritt wiederholen</string>
+    <string name="tutorial_try">Du bist dran: Wähle unten eine Karte, dann die Karten zum Nehmen.</string>
+    <string name="tutorial_opponent_cards">Karten des Gegners, offen</string>
+    <string name="tutorial_table_label">Auf dem Tisch</string>
+    <string name="tutorial_hand_label">Deine Hand</string>
+    <string name="tutorial_open_match">Mit offenen Karten spielen</string>
+    <string name="tutorial_real_match">Den Anfänger herausfordern</string>
+    <string name="tutorial_goal_title">Das Ziel</string>
+    <string name="tutorial_goal_body">Reihum spielst du eine Karte, um Karten vom Tisch zu holen. Nach jeder Runde wird gezählt: Karten, Münzen, Settebello, Primiera und Scopas. Hier siehst du zum Lernen auch die Karten des Gegners.</string>
+    <string name="tutorial_sum_title">Stechen mit Summen</string>
+    <string name="tutorial_sum_body">Du hast eine Sieben. Auf dem Tisch liegen eine Drei, eine Vier und eine Zwei: Welche Karten ergeben sieben?</string>
+    <string name="tutorial_sum_done">Richtig: Drei plus Vier ist Sieben. Alle drei Karten kommen auf deinen Stapel.</string>
+    <string name="tutorial_single_title">Eine gleiche Karte geht vor</string>
+    <string name="tutorial_single_body">Jetzt liegt auch eine Sieben auf dem Tisch. Du hast noch deine Sieben: Was kannst du nehmen?</string>
+    <string name="tutorial_single_done">Liegt eine gleiche Karte da, nimmst du sie und keine Summe. Drei und Vier bleiben.</string>
+    <string name="tutorial_choice_title">Mehr als ein Stich</string>
+    <string name="tutorial_choice_body">Der Reiter zählt neun. Es gibt zwei Wege zur Neun: Wähle einen.</string>
+    <string name="tutorial_choice_three">Ass, Drei und Fünf: drei Karten auf einmal. Vier plus Fünf wäre auch gültig: Nimm, was du brauchst.</string>
+    <string name="tutorial_choice_two">Vier plus Fünf ist gültig. Ass, Drei und Fünf ging auch: mehr Karten.</string>
+    <string name="tutorial_forced_title">Kannst du stechen, musst du</string>
+    <string name="tutorial_forced_body">Eine Karte, die stechen kann, darfst du nicht einfach ablegen. Versuch es: Wähle eine Karte und spiele sie.</string>
+    <string name="tutorial_forced_done">Die Sechs holt Vier und Zwei. Sie räumt auch den Tisch ab: Das ist eine Scopa.</string>
+    <string name="tutorial_forced_king">Der König sticht nichts, du darfst ihn ablegen. Aber sieh, was die Sechs kann.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Alle Karten vom Tisch zu nehmen ist eine Scopa und zählt einen Punkt. Welche Karte schafft das?</string>
+    <string name="tutorial_sweep_done">Scopa! Ein Punkt. Der allerletzte Zug einer Runde zählt nie.</string>
+    <string name="tutorial_sweep_retry">Gültig, aber eine Karte bleibt. Die Fünf nimmt alles.</string>
+    <string name="tutorial_settebello_title">Der Settebello</string>
+    <string name="tutorial_settebello_body">Die Münz-Sieben zählt allein einen Punkt. Es gibt zwei Siebenen: Welche nimmst du?</string>
+    <string name="tutorial_settebello_done">Der Settebello gehört dir. Er hilft auch bei Münzen und Primiera.</string>
+    <string name="tutorial_settebello_retry">Erlaubt, aber du lässt dem Gegner den Settebello. Versuch es noch einmal.</string>
+    <string name="tutorial_defence_title">Keine Scopas verschenken</string>
+    <string name="tutorial_defence_body">Auf dem Tisch liegt eine Zwei, der Gegner hat eine Fünf. Was legst du ab?</string>
+    <string name="tutorial_defence_done">Mit Zwei und König auf dem Tisch liegt die Summe über zehn: Keine Karte kann alles nehmen.</string>
+    <string name="tutorial_defence_retry">Zwei plus Drei ist Fünf: Der Gegner nimmt alles und macht eine Scopa. Halte die Summe möglichst über zehn.</string>
+    <string name="tutorial_primiera_body">Nimm deine beste Karte jeder Farbe: Sieben 21, Sechs 18, Ass 16, dann Fünf, Vier, Drei, Zwei; Bildkarten 10. Diese vier ergeben 21 + 18 + 16 + 10 = 65. Ohne eine Farbe zählst du nicht mit. Die anderen drei Punkte gehen an die meisten Karten, die meisten Münzen und den Settebello.</string>
+    <string name="tutorial_end_title">Du bist bereit</string>
+    <string name="tutorial_end_body">Nach einer Runde gehen die liegen gebliebenen Karten an den, der zuletzt gestochen hat. Gespielt wird bis 11. Du kannst mit offenen Karten und Tipps spielen oder den Anfänger herausfordern; Partien mit offenen Karten zählen nicht für die Statistik.</string>
+</resources>

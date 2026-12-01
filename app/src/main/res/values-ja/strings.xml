@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d人 · %3$d点まで</string>
+    <string name="resume_open_cards">オープンカードで進めるガイド付きゲーム</string>
+    <string name="resume_players">%1$s · %2$d人</string>
+    <string name="players_two_or_pairs">2人、または4人のペア戦</string>
+    <string name="scopa_description">場からカードを取り、セッテベッロを狙い、できるときは場を一掃しましょう。</string>
+    <string name="stats_sweeps">スコパの回数</string>
+    <string name="stats_settebelli">獲得したセッテベッロ</string>
+    <string name="stats_primiere">獲得したプリミエラ</string>
+    <string name="stats_rounds">ラウンド数</string>
+    <string name="players_four_or_two">4人のペア戦、または2人</string>
+    <string name="tressette_description">スートに従い、3で支配し、「ブッソ」でパートナーに合図を送りましょう。</string>
+    <string name="stats_hands">プレイしたハンド数</string>
+    <string name="stats_napoletane">宣言したナポレターナ</string>
+    <string name="stats_declaration_points">宣言の得点</string>
+    <string name="stats_last_tricks">獲得した最後のトリック</string>
+    <string name="players_two_to_six">2〜6人でバンカーと対戦</string>
+    <string name="sette_description">もう1枚か、ここで止めるか？ 賭けなしで、超えずに7と半分に近づけましょう。</string>
+    <string name="stats_hands_banker">バンカーを務めたハンド数</string>
+    <string name="stats_reali">ロイヤル・セッテ・エ・メッツォ</string>
+    <string name="stats_busts">バーストした回数</string>
+    <string name="players_two_to_four">2〜4人</string>
+    <string name="scala_description">フランス式デッキ2組：40点で出し、加え、ジョーカーを取り戻して、先に手札をなくしましょう。</string>
+    <string name="stats_closed">上がったハンド数</string>
+    <string name="stats_penalty">ペナルティ点</string>
+    <string name="burraco_description">デッキ2組とジョーカー：順子とグループを出し、ブラーコを作り、ポッツェットを取って上がりましょう。</string>
+    <string name="stats_burraco_clean">クリーン・ブラーコ</string>
+    <string name="stats_burraco_other">セミクリーン・ダーティ・ブラーコ</string>
+    <string name="briscola_description">切り札のあるトリックテイキング：エースと3を取り込み、切り札を無駄にしないこと。</string>
+    <string name="stats_hands_won">勝ったハンド数</string>
+    <string name="stats_hands_lost">負けたハンド数</string>
+    <string name="stats_hands_drawn">引き分けたハンド数</string>
+    <string name="stats_best_hand">ベストハンド（得点）</string>
+    <string name="players_two_to_seven_poker">2〜7人、遊戯用チップ</string>
+    <string name="texas_description">自分の2枚と共通の5枚：ベット、レイズ、または早めにフォールド。</string>
+    <string name="poker_description">イタリアの家庭用ゲーム：オープン、カード交換、そしてフラッシュがフルハウスに勝つ短いデッキ。</string>
+    <string name="share_invite">招待を送る</string>
+    <string name="share_invite_text">Circolo 40で一緒にカードをしましょう。アプリを開いて「オンラインで遊ぶ」を選び、このメッセージ全体を貼り付けてください。\n\n%1$s</string>
+    <string name="table_service_channel">オープンテーブル</string>
+    <string name="table_service_title">テーブルが開いています</string>
+    <string name="table_service_text">ゲームはこの端末で動いています。タップして戻ります。</string>
+</resources>

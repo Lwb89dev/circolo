@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_empty">Още няма приключени игри. Водените партии не се броят.</string>
+    <string name="stats_played">Изиграни игри</string>
+    <string name="stats_won">Победи</string>
+    <string name="stats_lost">Загуби</string>
+    <string name="stats_drawn">Равенства</string>
+    <string name="stats_rate">Процент победи</string>
+    <string name="stats_average_score">Среден резултат</string>
+    <string name="stats_best_score">Най-добър резултат</string>
+    <string name="stats_average_time">Средна продължителност</string>
+    <string name="stats_total_time">Време на масата</string>
+    <string name="stats_by_difficulty">По противник</string>
+    <string name="stats_by_deck">По тесте</string>
+    <string name="stats_online_missing">Игрите с други не се броят тук.</string>
+    <string name="stats_tally">Изиграни %1$d, спечелени %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d мин</string>
+    <string name="stats_hours">%1$d ч %2$d мин</string>
+</resources>

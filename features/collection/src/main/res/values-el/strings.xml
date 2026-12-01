@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Συλλογή τράπουλων</string>
+    <string name="collection_intro">Τράπουλες με πλήρη εικονογράφηση: %1$d από %2$d. Οι υπόλοιπες έχουν δελτίο και περιμένουν πιστές, ελεύθερες εικόνες.</string>
+    <string name="collection_ready">Έτοιμες για παιχνίδι</string>
+    <string name="family_italian">Ιταλικά χρώματα</string>
+    <string name="family_spanish">Ισπανικά χρώματα</string>
+    <string name="family_french">Γαλλικά χρώματα</string>
+    <string name="family_german">Γερμανικά χρώματα</string>
+    <string name="deck_ready">Πλήρης</string>
+    <string name="deck_missing">Οι εικόνες δεν είναι ακόμη διαθέσιμες</string>
+    <string name="deck_favorite">Η τράπουλά σου</string>
+    <string name="deck_family">Χρώματα</string>
+    <string name="deck_regions">Περιοχές</string>
+    <string name="deck_cards">Χαρτιά</string>
+    <string name="deck_courts">Φιγούρες</string>
+    <string name="deck_size">Διαστάσεις</string>
+    <string name="deck_size_value">%1$d × %2$d χιλ.</string>
+    <string name="deck_history">Ιστορία</string>
+    <string name="deck_curiosities">Περιέργειες</string>
+    <string name="deck_games">Κατάλληλα παιχνίδια</string>
+    <string name="deck_all_cards">Όλα τα χαρτιά</string>
+    <string name="deck_set_favorite">Χρήση αυτής της τράπουλας</string>
+    <string name="deck_is_favorite">Τράπουλα σε χρήση</string>
+    <string name="deck_provenance">Από πού προέρχονται οι εικόνες</string>
+    <string name="deck_author">Δημιουργός</string>
+    <string name="deck_license">Άδεια</string>
+    <string name="deck_pending_review">Η ποιότητα της εικονογράφησης περιμένει έγκριση.</string>
+    <string name="deck_open_questions">Προς έλεγχο</string>
+    <string name="deck_sources">Πηγές</string>
+    <string name="game_scopa">Σκόπα</string>
+    <string name="game_briscola">Μπρίσκολα</string>
+    <string name="game_tressette">Τρεσέτε</string>
+    <string name="game_setteemezzo">Σέτε ε Μέτζο</string>
+    <string name="game_scala40">Σκάλα Κουαράντα</string>
+    <string name="game_burraco">Μπουράκο</string>
+    <string name="game_texas">Τέξας Χόλντεμ</string>
+    <string name="game_poker">Ιταλικό πόκερ</string>
+    <string name="compat_authentic">Ναι</string>
+    <string name="compat_adapted">Με προσαρμογή</string>
+    <string name="compat_unverified">Προς έλεγχο</string>
+    <string name="compat_no">Όχι</string>
+</resources>

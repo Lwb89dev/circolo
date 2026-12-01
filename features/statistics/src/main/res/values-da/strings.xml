@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistik</string>
+    <string name="stats_empty">Ingen afsluttede spil endnu. Guidede spil tæller ikke.</string>
+    <string name="stats_played">Spillede partier</string>
+    <string name="stats_won">Vundne</string>
+    <string name="stats_lost">Tabte</string>
+    <string name="stats_drawn">Uafgjorte</string>
+    <string name="stats_rate">Sejrsandel</string>
+    <string name="stats_average_score">Gennemsnitlig score</string>
+    <string name="stats_best_score">Bedste score</string>
+    <string name="stats_average_time">Gennemsnitlig varighed</string>
+    <string name="stats_total_time">Tid ved bordet</string>
+    <string name="stats_by_difficulty">Efter modstander</string>
+    <string name="stats_by_deck">Efter kortspil</string>
+    <string name="stats_online_missing">Spil med andre tælles ikke her.</string>
+    <string name="stats_tally">%1$d spillet, %2$d vundet (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min.</string>
+    <string name="stats_hours">%1$d t %2$d min.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Überspringen</string>
+    <string name="onboarding_next">Weiter</string>
+    <string name="onboarding_play">Lass uns Scopa lernen</string>
+    <string name="onboarding_look_around">Erst mal umsehen</string>
+    <string name="onboarding_position">Seite %1$d von %2$d</string>
+    <string name="onboarding_welcome_title">Willkommen im Klub</string>
+    <string name="onboarding_welcome_body">Ein Nachmittag in einem italienischen Dorfverein: ein Kaffee, ein Holztisch, abgegriffene Karten und eine Partie ohne Eile.</string>
+    <string name="onboarding_traditions_title">Jede Gegend, ihre Karten</string>
+    <string name="onboarding_traditions_body">Italienische Kartendecks unterscheiden sich von Region zu Region: Farben, Bildkarten und Proportionen. Neapolitanische, Piacentiner, Romagnoler, Brescianer und französische Decks sind schon da; die anderen folgen, sobald es getreue, frei nutzbare Bilder gibt.</string>
+    <string name="onboarding_table_title">Dein Tisch</string>
+    <string name="onboarding_table_body">Spielen ohne Verbindung und ohne Konto. Keine Werbung, keine Käufe, keine Datensammlung.</string>
+    <string name="onboarding_together_title">Gemeinsam spielen</string>
+    <string name="onboarding_together_body">Spiel mit Bekannten über Nostr, ein offenes Netz ohne Spielserver: Ein Telefon öffnet den Tisch und verschickt die Einladung, der Computer kann freie Plätze besetzen. Das bleibt freiwillig.</string>
+    <string name="onboarding_first_title">Deine erste Partie</string>
+    <string name="onboarding_first_body">Beginne mit Scopa und einer geführten Partie mit offenen Karten. Auf dem Startbildschirm gibt es auch Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, italienischen Poker und Texas Hold\'em.</string>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Passer</string>
+    <string name="tutorial_next">Suivant</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Partie guidée</string>
+    <string name="tutorial_step">Étape %1$d sur %2$d</string>
+    <string name="tutorial_previous">Étape précédente</string>
+    <string name="tutorial_retry">Refaire cette étape</string>
+    <string name="tutorial_try">À vous : choisissez une carte en bas, puis les cartes à prendre.</string>
+    <string name="tutorial_opponent_cards">Cartes de l’adversaire, face visible</string>
+    <string name="tutorial_table_label">Sur la table</string>
+    <string name="tutorial_hand_label">Votre main</string>
+    <string name="tutorial_open_match">Jouer à cartes ouvertes</string>
+    <string name="tutorial_real_match">Défier le Débutant</string>
+    <string name="tutorial_goal_title">Le but</string>
+    <string name="tutorial_goal_body">À tour de rôle, vous jouez une carte pour prendre des cartes de la table. Après chaque donne, on compte : cartes, deniers, settebello, primiera et scopas. Ici vous voyez aussi les cartes de l’adversaire, pour apprendre.</string>
+    <string name="tutorial_sum_title">Prise par somme</string>
+    <string name="tutorial_sum_body">Vous avez un sept. Sur la table, un trois, un quatre et un deux : quelles cartes font sept ?</string>
+    <string name="tutorial_sum_done">Exact : trois plus quatre font sept. Les trois cartes vont dans votre pile.</string>
+    <string name="tutorial_single_title">Une carte égale passe avant</string>
+    <string name="tutorial_single_body">Il y a maintenant aussi un sept sur la table. Vous avez toujours votre sept : que pouvez-vous prendre ?</string>
+    <string name="tutorial_single_done">Quand une carte égale est là, vous la prenez, pas une somme. Le trois et le quatre restent.</string>
+    <string name="tutorial_choice_title">Plus d’une prise</string>
+    <string name="tutorial_choice_body">Le cavalier vaut neuf. Il y a deux façons de faire neuf : choisissez-en une.</string>
+    <string name="tutorial_choice_three">As, trois et cinq : trois cartes d’un coup. Quatre plus cinq était aussi valable : choisissez ce qu’il vous faut.</string>
+    <string name="tutorial_choice_two">Quatre plus cinq est valable. As, trois et cinq existait aussi : plus de cartes.</string>
+    <string name="tutorial_forced_title">Si vous pouvez prendre, vous devez</string>
+    <string name="tutorial_forced_body">On ne peut pas simplement poser une carte qui peut prendre. Essayez : choisissez une carte et jouez-la.</string>
+    <string name="tutorial_forced_done">Le six prend le quatre et le deux. Il vide aussi la table : c’est une scopa.</string>
+    <string name="tutorial_forced_king">Le roi ne prend rien, vous pouvez donc le poser. Mais regardez ce que peut faire le six.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Prendre toutes les cartes de la table est une scopa, qui vaut un point. Quelle carte le permet ?</string>
+    <string name="tutorial_sweep_done">Scopa ! Un point. Le tout dernier coup d’une donne ne compte jamais.</string>
+    <string name="tutorial_sweep_retry">Prise valable, mais une carte reste. Le cinq prend tout.</string>
+    <string name="tutorial_settebello_title">Le settebello</string>
+    <string name="tutorial_settebello_body">Le sept de deniers vaut un point à lui seul. Il y a deux sept : lequel prenez-vous ?</string>
+    <string name="tutorial_settebello_done">Le settebello est à vous. Il aide aussi pour les deniers et la primiera.</string>
+    <string name="tutorial_settebello_retry">C’est permis, mais vous laissez le settebello à l’adversaire. Réessayez.</string>
+    <string name="tutorial_defence_title">Ne donnez pas de scopas</string>
+    <string name="tutorial_defence_body">Il y a un deux sur la table et l’adversaire a un cinq. Que posez-vous ?</string>
+    <string name="tutorial_defence_done">Avec le deux et le roi sur la table, la somme dépasse dix : aucune carte ne peut tout prendre.</string>
+    <string name="tutorial_defence_retry">Deux plus trois font cinq : l’adversaire prend tout et marque une scopa. Quand vous pouvez, gardez la somme au-dessus de dix.</string>
+    <string name="tutorial_primiera_body">Prenez votre meilleure carte de chaque couleur : sept 21, six 18, as 16, puis cinq, quatre, trois, deux ; figures 10. Ces quatre cartes font 21 + 18 + 16 + 10 = 65. Sans une couleur, vous ne concourez pas. Les trois autres points vont au plus de cartes, au plus de deniers et au settebello.</string>
+    <string name="tutorial_end_title">Vous êtes prêt</string>
+    <string name="tutorial_end_body">Après une donne, les cartes restées sur la table vont au dernier ayant pris. La partie se joue en 11. Vous pouvez jouer à cartes ouvertes avec des conseils, ou défier le Débutant ; les parties à cartes ouvertes ne comptent pas dans les statistiques.</string>
+</resources>

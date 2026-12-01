@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · jucători: %2$d · până la %3$d puncte</string>
+    <string name="resume_open_cards">Partidă ghidată cu cărți descoperite</string>
+    <string name="resume_players">%1$s · jucători: %2$d</string>
+    <string name="players_two_or_pairs">2 jucători sau 4 în perechi</string>
+    <string name="scopa_description">Ia cărți de pe masă, vânează settebello și curăță masa când poți.</string>
+    <string name="stats_sweeps">Scope făcute</string>
+    <string name="stats_settebelli">Settebello câștigate</string>
+    <string name="stats_primiere">Primiere câștigate</string>
+    <string name="stats_rounds">Mâini</string>
+    <string name="players_four_or_two">4 în perechi sau 2 jucători</string>
+    <string name="tressette_description">Dă culoare, domină cu treiul și vorbește cu partenerul prin „busso”.</string>
+    <string name="stats_hands">Partide jucate</string>
+    <string name="stats_napoletane">Napoletane anunțate</string>
+    <string name="stats_declaration_points">Puncte din anunțuri</string>
+    <string name="stats_last_tricks">Ultime levate câștigate</string>
+    <string name="players_two_to_six">De la 2 la 6 jucători împotriva băncii</string>
+    <string name="sette_description">Carte sau gata? Apropie-te de șapte și jumătate fără să depășești, fără mize.</string>
+    <string name="stats_hands_banker">Partide ca bancă</string>
+    <string name="stats_reali">Șapte și jumătate regal</string>
+    <string name="stats_busts">Depășiri</string>
+    <string name="players_two_to_four">De la 2 la 4 jucători</string>
+    <string name="scala_description">Două pachete franțuzești: deschide cu 40, adaugă, recuperează jokerii și scapă primul de cărți.</string>
+    <string name="stats_closed">Partide încheiate</string>
+    <string name="stats_penalty">Puncte de penalizare</string>
+    <string name="burraco_description">Două pachete și jokeri: așază secvențe și grupuri, fă burraco, ia pozzetto și încheie.</string>
+    <string name="stats_burraco_clean">Burraco curate</string>
+    <string name="stats_burraco_other">Burraco semicurate și murdare</string>
+    <string name="briscola_description">Levate cu atu: adună ași și treiuri și nu irosi atuurile.</string>
+    <string name="stats_hands_won">Partide câștigate</string>
+    <string name="stats_hands_lost">Partide pierdute</string>
+    <string name="stats_hands_drawn">Partide egale</string>
+    <string name="stats_best_hand">Cea mai bună partidă (puncte)</string>
+    <string name="players_two_to_seven_poker">De la 2 la 7 jucători, jetoane de joacă</string>
+    <string name="texas_description">Două cărți ale tale și cinci comune: mizează, mărește sau renunță la timp.</string>
+    <string name="poker_description">Jocul de casă italian: deschideri, schimb de cărți și un pachet scurt în care culoarea bate full house-ul.</string>
+    <string name="share_invite">Trimite invitația</string>
+    <string name="share_invite_text">Joacă cărți cu mine în Circolo 40. Deschide aplicația, alege „Joacă online” și lipește tot acest mesaj.\n\n%1$s</string>
+    <string name="table_service_channel">Masă deschisă</string>
+    <string name="table_service_title">Masa ta este deschisă</string>
+    <string name="table_service_text">Jocul rulează pe acest dispozitiv. Atinge pentru a reveni.</string>
+</resources>

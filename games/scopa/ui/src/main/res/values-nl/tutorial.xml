@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Overslaan</string>
+    <string name="tutorial_next">Volgende</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Begeleid spel</string>
+    <string name="tutorial_step">Stap %1$d van %2$d</string>
+    <string name="tutorial_previous">Vorige stap</string>
+    <string name="tutorial_retry">Deze stap herhalen</string>
+    <string name="tutorial_try">Jouw beurt: kies onderaan een kaart, dan de kaarten om te pakken.</string>
+    <string name="tutorial_opponent_cards">Kaarten van de tegenstander, open</string>
+    <string name="tutorial_table_label">Op tafel</string>
+    <string name="tutorial_hand_label">Jouw hand</string>
+    <string name="tutorial_open_match">Met open kaarten spelen</string>
+    <string name="tutorial_real_match">Daag de Beginner uit</string>
+    <string name="tutorial_goal_title">Het doel</string>
+    <string name="tutorial_goal_body">Om beurten speel je een kaart om kaarten van tafel te pakken. Na elke ronde wordt geteld: kaarten, munten, settebello, primiera en scopa’s. Hier zie je om te leren ook de kaarten van de tegenstander.</string>
+    <string name="tutorial_sum_title">Pakken met een som</string>
+    <string name="tutorial_sum_body">Je hebt een zeven. Op tafel liggen een drie, een vier en een twee: welke kaarten vormen zeven?</string>
+    <string name="tutorial_sum_done">Juist: drie plus vier is zeven. Alle drie de kaarten gaan naar jouw stapel.</string>
+    <string name="tutorial_single_title">Een gelijke kaart gaat voor</string>
+    <string name="tutorial_single_body">Nu ligt er ook een zeven op tafel. Je hebt je zeven nog: wat kun je pakken?</string>
+    <string name="tutorial_single_done">Ligt er een gelijke kaart, dan pak je die en geen som. De drie en vier blijven liggen.</string>
+    <string name="tutorial_choice_title">Meer dan één manier</string>
+    <string name="tutorial_choice_body">De ruiter is negen waard. Er zijn twee manieren om negen te maken: kies er een.</string>
+    <string name="tutorial_choice_three">Aas, drie en vijf: drie kaarten tegelijk. Vier plus vijf mocht ook: kies wat je nodig hebt.</string>
+    <string name="tutorial_choice_two">Vier plus vijf mag. Aas, drie en vijf kon ook: meer kaarten.</string>
+    <string name="tutorial_forced_title">Kun je pakken, dan moet je</string>
+    <string name="tutorial_forced_body">Een kaart die kan pakken mag je niet zomaar neerleggen. Probeer: kies een kaart en speel haar.</string>
+    <string name="tutorial_forced_done">De zes pakt de vier en de twee. Ze veegt ook de tafel leeg: dat is een scopa.</string>
+    <string name="tutorial_forced_king">De heer pakt niets, dus mag je hem neerleggen. Maar kijk wat de zes kan.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Alle tafelkaarten pakken is een scopa, één punt waard. Welke kaart doet dat?</string>
+    <string name="tutorial_sweep_done">Scopa! Eén punt. De allerlaatste zet van een ronde telt nooit.</string>
+    <string name="tutorial_sweep_retry">Geldig, maar er blijft een kaart. De vijf pakt alles.</string>
+    <string name="tutorial_settebello_title">De settebello</string>
+    <string name="tutorial_settebello_body">De muntenzeven is op zich een punt waard. Er zijn twee zevens: welke pak je?</string>
+    <string name="tutorial_settebello_done">De settebello is van jou. Hij helpt ook bij munten en primiera.</string>
+    <string name="tutorial_settebello_retry">Het mag, maar je liet de settebello aan de tegenstander. Probeer opnieuw.</string>
+    <string name="tutorial_defence_title">Geef geen scopa’s weg</string>
+    <string name="tutorial_defence_body">Er ligt een twee en de tegenstander heeft een vijf. Wat leg je neer?</string>
+    <string name="tutorial_defence_done">Met de twee en de heer op tafel is de som boven tien: geen kaart kan alles pakken.</string>
+    <string name="tutorial_defence_retry">Twee plus drie is vijf: de tegenstander pakt alles en scoort een scopa. Houd de som liefst boven tien.</string>
+    <string name="tutorial_primiera_body">Neem je beste kaart van elke kleur: zeven 21, zes 18, aas 16, dan vijf, vier, drie, twee; plaatjes 10. Deze vier zijn 21 + 18 + 16 + 10 = 65. Zonder een kleur doe je niet mee. De andere drie punten gaan naar meeste kaarten, meeste munten en de settebello.</string>
+    <string name="tutorial_end_title">Je bent klaar</string>
+    <string name="tutorial_end_body">Na een ronde gaan de kaarten op tafel naar wie het laatst pakte. Er wordt tot 11 gespeeld. Je kunt met open kaarten en tips spelen, of de Beginner uitdagen; spellen met open kaarten tellen niet mee.</string>
+</resources>

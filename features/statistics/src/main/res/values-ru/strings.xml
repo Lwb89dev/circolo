@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Статистика</string>
+    <string name="stats_empty">Завершённых игр пока нет. Игры с подсказками не считаются.</string>
+    <string name="stats_played">Сыграно игр</string>
+    <string name="stats_won">Победы</string>
+    <string name="stats_lost">Поражения</string>
+    <string name="stats_drawn">Ничьи</string>
+    <string name="stats_rate">Доля побед</string>
+    <string name="stats_average_score">Средний результат</string>
+    <string name="stats_best_score">Лучший результат</string>
+    <string name="stats_average_time">Средняя длительность</string>
+    <string name="stats_total_time">Время за столом</string>
+    <string name="stats_by_difficulty">По соперникам</string>
+    <string name="stats_by_deck">По колодам</string>
+    <string name="stats_online_missing">Игры с другими здесь не учитываются.</string>
+    <string name="stats_tally">Сыграно %1$d, выиграно %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d мин</string>
+    <string name="stats_hours">%1$d ч %2$d мин</string>
+</resources>

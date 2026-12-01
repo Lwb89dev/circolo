@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="collection_title">Pakkakokoelma</string>
+    <string name="collection_intro">Täysin kuvitetut pakat: %1$d / %2$d. Muilla on esittelysivu, ja ne odottavat uskollisia, vapaita kuvia.</string>
+    <string name="collection_ready">Valmiina pelattavaksi</string>
+    <string name="family_italian">Italialaiset maat</string>
+    <string name="family_spanish">Espanjalaiset maat</string>
+    <string name="family_french">Ranskalaiset maat</string>
+    <string name="family_german">Saksalaiset maat</string>
+    <string name="deck_ready">Täydellinen</string>
+    <string name="deck_missing">Kuvia ei ole vielä</string>
+    <string name="deck_favorite">Sinun pakkasi</string>
+    <string name="deck_family">Maat</string>
+    <string name="deck_regions">Alueet</string>
+    <string name="deck_cards">Kortit</string>
+    <string name="deck_courts">Kuvakortit</string>
+    <string name="deck_size">Koko</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Historia</string>
+    <string name="deck_curiosities">Knoppitietoa</string>
+    <string name="deck_games">Sopivat pelit</string>
+    <string name="deck_all_cards">Kaikki kortit</string>
+    <string name="deck_set_favorite">Käytä tätä pakkaa</string>
+    <string name="deck_is_favorite">Käytössä oleva pakka</string>
+    <string name="deck_provenance">Kuvien alkuperä</string>
+    <string name="deck_author">Tekijä</string>
+    <string name="deck_license">Lisenssi</string>
+    <string name="deck_pending_review">Kuvituksen laatu odottaa hyväksyntää.</string>
+    <string name="deck_open_questions">Tarkistettava</string>
+    <string name="deck_sources">Lähteet</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Italialainen pokeri</string>
+    <string name="compat_authentic">Kyllä</string>
+    <string name="compat_adapted">Mukautettuna</string>
+    <string name="compat_unverified">Tarkistettava</string>
+    <string name="compat_no">Ei</string>
+</resources>

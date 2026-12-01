@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · hráčov: %2$d · do %3$d bodov</string>
+    <string name="resume_open_cards">Sprevádzaná hra s odkrytými kartami</string>
+    <string name="resume_players">%1$s · hráčov: %2$d</string>
+    <string name="players_two_or_pairs">2 hráči, alebo 4 v pároch</string>
+    <string name="scopa_description">Berte karty zo stola, lovte settebello a keď sa dá, vymeťte stôl.</string>
+    <string name="stats_sweeps">Urobené scopy</string>
+    <string name="stats_settebelli">Vyhrané settebello</string>
+    <string name="stats_primiere">Vyhrané primiery</string>
+    <string name="stats_rounds">Rozdania</string>
+    <string name="players_four_or_two">4 v pároch, alebo 2 hráči</string>
+    <string name="tressette_description">Priznávajte farbu, vládnite trojkou a rozprávajte sa so spoluhráčom pomocou „busso“.</string>
+    <string name="stats_hands">Odohrané partie</string>
+    <string name="stats_napoletane">Ohlásené napoletany</string>
+    <string name="stats_declaration_points">Body za ohlášky</string>
+    <string name="stats_last_tricks">Vyhraté posledné štichy</string>
+    <string name="players_two_to_six">2 až 6 hráčov proti banke</string>
+    <string name="sette_description">Karta, alebo stačí? Priblížte sa k siedmim a pol, bez prekročenia, bez stávok.</string>
+    <string name="stats_hands_banker">Partie ako banka</string>
+    <string name="stats_reali">Kráľovské sedem a pol</string>
+    <string name="stats_busts">Prekročenia</string>
+    <string name="players_two_to_four">2 až 4 hráči</string>
+    <string name="scala_description">Dva francúzske balíčky: vyložte 40 bodov, prikladajte, vymieňajte žolíkov a zbavte sa kariet ako prvý.</string>
+    <string name="stats_closed">Ukončené partie</string>
+    <string name="stats_penalty">Trestné body</string>
+    <string name="burraco_description">Dva balíčky a žolíci: vykladajte postupky a skupiny, robte burraco, vezmite pozzetto a ukončite.</string>
+    <string name="stats_burraco_clean">Čisté burraca</string>
+    <string name="stats_burraco_other">Poločisté a špinavé burraca</string>
+    <string name="briscola_description">Štichy s tromfom: berte esá a trojky a neplytvajte tromfmi.</string>
+    <string name="stats_hands_won">Vyhraté partie</string>
+    <string name="stats_hands_lost">Prehraté partie</string>
+    <string name="stats_hands_drawn">Remízové partie</string>
+    <string name="stats_best_hand">Najlepšia partia (body)</string>
+    <string name="players_two_to_seven_poker">2 až 7 hráčov, herné žetóny</string>
+    <string name="texas_description">Dve vlastné a päť spoločných kariet: stávkujte, zvyšujte, alebo včas zahoďte.</string>
+    <string name="poker_description">Talianska domáca hra: otvorenia, výmena kariet a krátky balíček, kde farba prebíja full house.</string>
+    <string name="share_invite">Poslať pozvánku</string>
+    <string name="share_invite_text">Zahraj si so mnou karty v Circolo 40. Otvor aplikáciu, vyber „Hrať online“ a vlož celú túto správu.\n\n%1$s</string>
+    <string name="table_service_channel">Otvorený stôl</string>
+    <string name="table_service_title">Váš stôl je otvorený</string>
+    <string name="table_service_text">Hra beží v tomto zariadení. Ťuknutím sa vrátite.</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistiky</string>
+    <string name="stats_empty">Zatím žádné dokončené hry. Provázené hry se nepočítají.</string>
+    <string name="stats_played">Odehrané hry</string>
+    <string name="stats_won">Výhry</string>
+    <string name="stats_lost">Prohry</string>
+    <string name="stats_drawn">Remízy</string>
+    <string name="stats_rate">Podíl výher</string>
+    <string name="stats_average_score">Průměrné skóre</string>
+    <string name="stats_best_score">Nejlepší skóre</string>
+    <string name="stats_average_time">Průměrná délka</string>
+    <string name="stats_total_time">Čas u stolu</string>
+    <string name="stats_by_difficulty">Podle soupeře</string>
+    <string name="stats_by_deck">Podle balíčku</string>
+    <string name="stats_online_missing">Hry s ostatními se zde nepočítají.</string>
+    <string name="stats_tally">Odehráno %1$d, vyhráno %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

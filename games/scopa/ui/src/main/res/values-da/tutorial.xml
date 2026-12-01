@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Spring over</string>
+    <string name="tutorial_next">Næste</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Guidet spil</string>
+    <string name="tutorial_step">Trin %1$d af %2$d</string>
+    <string name="tutorial_previous">Forrige trin</string>
+    <string name="tutorial_retry">Gentag dette trin</string>
+    <string name="tutorial_try">Din tur: vælg et kort nedenfor og så de kort, du vil tage.</string>
+    <string name="tutorial_opponent_cards">Modstanderens kort, åbne</string>
+    <string name="tutorial_table_label">På bordet</string>
+    <string name="tutorial_hand_label">Din hånd</string>
+    <string name="tutorial_open_match">Spil med åbne kort</string>
+    <string name="tutorial_real_match">Udfordr Begynderen</string>
+    <string name="tutorial_goal_title">Målet</string>
+    <string name="tutorial_goal_body">På skift spiller du et kort for at tage kort fra bordet. Efter hver givning tælles: kort, mønter, settebello, primiera og scopaer. Her ser du også modstanderens kort for at lære.</string>
+    <string name="tutorial_sum_title">Tag med sum</string>
+    <string name="tutorial_sum_body">Du har en syver. På bordet ligger en treer, en firer og en toer: hvilke kort giver syv?</string>
+    <string name="tutorial_sum_done">Rigtigt: tre plus fire er syv. Alle tre kort går til din bunke.</string>
+    <string name="tutorial_single_title">Et ens kort går først</string>
+    <string name="tutorial_single_body">Nu ligger der også en syver på bordet. Du har stadig din syver: hvad kan du tage?</string>
+    <string name="tutorial_single_done">Ligger der et ens kort, tager du det, ikke en sum. Treeren og fireren bliver.</string>
+    <string name="tutorial_choice_title">Mere end ét stik</string>
+    <string name="tutorial_choice_body">Rytteren er ni værd. Der er to måder at få ni på: vælg en.</string>
+    <string name="tutorial_choice_three">Es, treer og femmer: tre kort på én gang. Fire plus fem var også gyldigt: vælg, hvad du har brug for.</string>
+    <string name="tutorial_choice_two">Fire plus fem er gyldigt. Es, tre og fem var der også: flere kort.</string>
+    <string name="tutorial_forced_title">Kan du tage, skal du</string>
+    <string name="tutorial_forced_body">Du må ikke bare lægge et kort, der kan tage. Prøv: vælg et kort og spil det.</string>
+    <string name="tutorial_forced_done">Sekseren tager fireren og toeren. Den rydder også bordet: det er en scopa.</string>
+    <string name="tutorial_forced_king">Kongen tager intet, så du må lægge den. Men se, hvad sekseren kan.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">At tage alle bordets kort er en scopa og giver et point. Hvilket kort gør det?</string>
+    <string name="tutorial_sweep_done">Scopa! Et point. Givningens allersidste træk tæller aldrig.</string>
+    <string name="tutorial_sweep_retry">Gyldigt, men et kort bliver. Femmeren tager alt.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Møntsyveren er et point værd i sig selv. Der er to syvere: hvilken tager du?</string>
+    <string name="tutorial_settebello_done">Settebello er din. Den hjælper også med mønter og primiera.</string>
+    <string name="tutorial_settebello_retry">Tilladt, men du efterlod settebello til modstanderen. Prøv igen.</string>
+    <string name="tutorial_defence_title">Foræ ikke scopaer væk</string>
+    <string name="tutorial_defence_body">Der ligger en toer på bordet, og modstanderen har en femmer. Hvad lægger du?</string>
+    <string name="tutorial_defence_done">Med toeren og kongen på bordet er summen over ti: intet kort kan tage alt.</string>
+    <string name="tutorial_defence_retry">To plus tre er fem: modstanderen tager alt og laver scopa. Hold helst summen over ti.</string>
+    <string name="tutorial_primiera_body">Tag dit bedste kort i hver farve: syv 21, seks 18, es 16, så fem, fire, tre, to; billedkort 10. Disse fire giver 21 + 18 + 16 + 10 = 65. Uden en farve deltager du ikke. De andre tre point går til flest kort, flest mønter og settebello.</string>
+    <string name="tutorial_end_title">Du er klar</string>
+    <string name="tutorial_end_body">Efter en givning går kortene på bordet til den, der sidst tog. Der spilles til 11. Du kan spille med åbne kort og råd eller udfordre Begynderen; spil med åbne kort tæller ikke.</string>
+</resources>

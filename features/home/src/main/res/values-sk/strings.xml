@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Zahrať</string>
+    <string name="home_start">Zahrať</string>
+    <string name="home_rules">Pravidlá</string>
+    <string name="home_collection">Zbierka balíčkov</string>
+    <string name="home_tagline">Stôl, balíček kariet a hra bez ponáhľania.</string>
+    <string name="home_resume">Rozohraná hra</string>
+    <string name="home_resume_button">Pokračovať v hre</string>
+    <string name="home_club">Klub</string>
+    <string name="home_learn">Učiť sa</string>
+    <string name="home_statistics">Štatistiky</string>
+    <string name="home_settings">Nastavenia</string>
+    <string name="home_with_friends">S ostatnými</string>
+    <string name="home_online">Hrať online</string>
+</resources>

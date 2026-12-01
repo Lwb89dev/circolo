@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="card_name">%1$s (%2$s)</string>
+    <string name="card_back">Обърната карта</string>
+    <string name="card_joker">Жокер</string>
+    <string name="suit_coins">монети</string>
+    <string name="suit_cups">чаши</string>
+    <string name="suit_swords">мечове</string>
+    <string name="suit_clubs">тояги</string>
+    <string name="rank_ace">Асо</string>
+    <string name="rank_2">Двойка</string>
+    <string name="rank_3">Тройка</string>
+    <string name="rank_4">Четворка</string>
+    <string name="rank_5">Петица</string>
+    <string name="rank_6">Шестица</string>
+    <string name="rank_7">Седмица</string>
+    <string name="rank_8">Осмица</string>
+    <string name="rank_9">Деветка</string>
+    <string name="rank_10">Десетка</string>
+    <string name="rank_jack">Вале</string>
+    <string name="rank_knight">Конник</string>
+    <string name="rank_queen">Дама</string>
+    <string name="rank_king">Поп</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Затвори</string>
+    <string name="card_label">%1$s %2$s</string>
+    <string name="short_ace">А</string>
+    <string name="short_2">2</string>
+    <string name="short_3">3</string>
+    <string name="short_4">4</string>
+    <string name="short_5">5</string>
+    <string name="short_6">6</string>
+    <string name="short_7">7</string>
+    <string name="short_8">8</string>
+    <string name="short_9">9</string>
+    <string name="short_10">10</string>
+    <string name="short_jack">В</string>
+    <string name="short_knight">К</string>
+    <string name="short_queen">Д</string>
+    <string name="short_king">П</string>
+    <string name="short_coins">мон</string>
+    <string name="short_cups">чаш</string>
+    <string name="short_swords">меч</string>
+    <string name="short_clubs">тоя</string>
+    <string name="suit_french_coins">каро</string>
+    <string name="suit_french_cups">купа</string>
+    <string name="suit_french_swords">пика</string>
+    <string name="suit_french_clubs">спатия</string>
+    <string name="short_french_coins">кар</string>
+    <string name="short_french_cups">куп</string>
+    <string name="short_french_swords">пик</string>
+    <string name="short_french_clubs">спа</string>
+</resources>

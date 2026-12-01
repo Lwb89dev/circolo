@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Ohita</string>
+    <string name="tutorial_next">Seuraava</string>
+    <string name="tutorial_primiera_title">Primiera</string>
+    <string name="tutorial_title">Opastettu peli</string>
+    <string name="tutorial_step">Vaihe %1$d / %2$d</string>
+    <string name="tutorial_previous">Edellinen vaihe</string>
+    <string name="tutorial_retry">Toista tämä vaihe</string>
+    <string name="tutorial_try">Sinun vuorosi: valitse alta kortti ja sitten otettavat kortit.</string>
+    <string name="tutorial_opponent_cards">Vastustajan kortit, avoimina</string>
+    <string name="tutorial_table_label">Pöydässä</string>
+    <string name="tutorial_hand_label">Sinun kätesi</string>
+    <string name="tutorial_open_match">Pelaa avoimin kortein</string>
+    <string name="tutorial_real_match">Haasta Aloittelija</string>
+    <string name="tutorial_goal_title">Tavoite</string>
+    <string name="tutorial_goal_body">Vuorotellen pelataan kortti, jolla otetaan kortteja pöydästä. Jokaisen jaon jälkeen lasketaan: kortit, kolikot, settebello, primiera ja scopat. Tässä näet oppimista varten myös vastustajan kortit.</string>
+    <string name="tutorial_sum_title">Otto summalla</string>
+    <string name="tutorial_sum_body">Sinulla on seiska. Pöydässä on kolmonen, nelonen ja kakkonen: mitkä kortit tekevät seitsemän?</string>
+    <string name="tutorial_sum_done">Oikein: kolme ja neljä on seitsemän. Kaikki kolme korttia menevät pinoosi.</string>
+    <string name="tutorial_single_title">Samanarvoinen ensin</string>
+    <string name="tutorial_single_body">Nyt pöydässä on myös seiska. Seiskasi on vielä kädessä: mitä voit ottaa?</string>
+    <string name="tutorial_single_done">Jos samanarvoinen kortti on tarjolla, otat sen etkä summaa. Kolmonen ja nelonen jäävät.</string>
+    <string name="tutorial_choice_title">Useampi tapa ottaa</string>
+    <string name="tutorial_choice_body">Ratsumies on yhdeksän arvoinen. Yhdeksän saa kahdella tavalla: valitse toinen.</string>
+    <string name="tutorial_choice_three">Ässä, kolmonen ja viitonen: kolme korttia kerralla. Neljä ja viisi kävisi myös: valitse mitä tarvitset.</string>
+    <string name="tutorial_choice_two">Neljä ja viisi kelpaa. Myös ässä, kolme ja viisi oli tarjolla: enemmän kortteja.</string>
+    <string name="tutorial_forced_title">Jos voit ottaa, sinun täytyy</string>
+    <string name="tutorial_forced_body">Korttia, joka voi ottaa, ei saa vain laskea pöytään. Kokeile: valitse kortti ja pelaa se.</string>
+    <string name="tutorial_forced_done">Kuutonen ottaa nelosen ja kakkosen. Se myös tyhjentää pöydän: se on scopa.</string>
+    <string name="tutorial_forced_king">Kuningas ei ota mitään, joten sen saa laskea. Mutta katso, mitä kuutonen voi.</string>
+    <string name="tutorial_sweep_title">Scopa</string>
+    <string name="tutorial_sweep_body">Kaikkien pöydän korttien ottaminen on scopa, yhden pisteen arvoinen. Millä kortilla?</string>
+    <string name="tutorial_sweep_done">Scopa! Yksi piste. Jaon aivan viimeistä siirtoa ei koskaan lasketa.</string>
+    <string name="tutorial_sweep_retry">Kelvollinen, mutta yksi kortti jää. Viitonen ottaa kaiken.</string>
+    <string name="tutorial_settebello_title">Settebello</string>
+    <string name="tutorial_settebello_body">Kolikoiden seiska on jo sinänsä pisteen arvoinen. Seiskoja on kaksi: kumman otat?</string>
+    <string name="tutorial_settebello_done">Settebello on sinun. Se auttaa myös kolikoissa ja primierassa.</string>
+    <string name="tutorial_settebello_retry">Sallittua, mutta jätit settebellon vastustajalle. Yritä uudelleen.</string>
+    <string name="tutorial_defence_title">Älä lahjoita scopia</string>
+    <string name="tutorial_defence_body">Pöydässä on kakkonen ja vastustajalla viitonen. Minkä lasket?</string>
+    <string name="tutorial_defence_done">Kun pöydässä on kakkonen ja kuningas, summa on yli kymmenen: mikään kortti ei vie kaikkea.</string>
+    <string name="tutorial_defence_retry">Kaksi ja kolme on viisi: vastustaja ottaa kaiken ja saa scopan. Pidä summa mieluiten yli kymmenen.</string>
+    <string name="tutorial_primiera_body">Ota kunkin maan paras korttisi: seiska 21, kuutonen 18, ässä 16, sitten viisi, neljä, kolme, kaksi; kuvakortit 10. Nämä neljä tekevät 21 + 18 + 16 + 10 = 65. Ilman jotakin maata et ole mukana. Muut kolme pistettä menevät korttienemmistölle, kolikkoenemmistölle ja settebellolle.</string>
+    <string name="tutorial_end_title">Olet valmis</string>
+    <string name="tutorial_end_body">Jaon jälkeen pöydän kortit saa viimeksi ottanut. Pelataan 11 pisteeseen. Voit pelata avoimin kortein ja vinkein tai haastaa Aloittelijan; avoimin kortein pelattuja ei lasketa tilastoihin.</string>
+</resources>

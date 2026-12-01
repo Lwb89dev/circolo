@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="stats_title">Statistika</string>
+    <string name="stats_empty">Končanih iger še ni. Vodene igre se ne štejejo.</string>
+    <string name="stats_played">Odigrane igre</string>
+    <string name="stats_won">Zmage</string>
+    <string name="stats_lost">Porazi</string>
+    <string name="stats_drawn">Neodločeni</string>
+    <string name="stats_rate">Delež zmag</string>
+    <string name="stats_average_score">Povprečni rezultat</string>
+    <string name="stats_best_score">Najboljši rezultat</string>
+    <string name="stats_average_time">Povprečno trajanje</string>
+    <string name="stats_total_time">Čas za mizo</string>
+    <string name="stats_by_difficulty">Po nasprotniku</string>
+    <string name="stats_by_deck">Po kompletu</string>
+    <string name="stats_online_missing">Igre z drugimi se tukaj ne štejejo.</string>
+    <string name="stats_tally">Odigranih %1$d, dobljenih %2$d (%3$d%%)</string>
+    <string name="stats_minutes">%1$d min</string>
+    <string name="stats_hours">%1$d h %2$d min</string>
+</resources>

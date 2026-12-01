@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="home_play">Spēlēt</string>
+    <string name="home_start">Spēlēt</string>
+    <string name="home_rules">Noteikumi</string>
+    <string name="home_collection">Kavu kolekcija</string>
+    <string name="home_tagline">Galds, kāršu kava un spēle bez steigas.</string>
+    <string name="home_resume">Iesākta spēle</string>
+    <string name="home_resume_button">Atsākt spēli</string>
+    <string name="home_club">Klubs</string>
+    <string name="home_learn">Mācīties</string>
+    <string name="home_statistics">Statistika</string>
+    <string name="home_settings">Iestatījumi</string>
+    <string name="home_with_friends">Ar citiem</string>
+    <string name="home_online">Spēlēt tiešsaistē</string>
+</resources>

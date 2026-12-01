@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="tutorial_skip">Пропустить</string>
+    <string name="tutorial_next">Далее</string>
+    <string name="tutorial_primiera_title">Примьера</string>
+    <string name="tutorial_title">Игра с подсказками</string>
+    <string name="tutorial_step">Шаг %1$d из %2$d</string>
+    <string name="tutorial_previous">Предыдущий шаг</string>
+    <string name="tutorial_retry">Повторить этот шаг</string>
+    <string name="tutorial_try">Ваш ход: выберите внизу карту, затем карты для взятия.</string>
+    <string name="tutorial_opponent_cards">Карты соперника, открытые</string>
+    <string name="tutorial_table_label">На столе</string>
+    <string name="tutorial_hand_label">Ваша рука</string>
+    <string name="tutorial_open_match">Играть с открытыми картами</string>
+    <string name="tutorial_real_match">Бросить вызов Новичку</string>
+    <string name="tutorial_goal_title">Цель</string>
+    <string name="tutorial_goal_body">По очереди вы играете карту, чтобы брать карты со стола. После каждой раздачи считаются: карты, монеты, сеттебелло, примьера и скопы. Здесь для обучения видны и карты соперника.</string>
+    <string name="tutorial_sum_title">Взятие по сумме</string>
+    <string name="tutorial_sum_body">У вас семёрка. На столе тройка, четвёрка и двойка: какие карты дают семь?</string>
+    <string name="tutorial_sum_done">Верно: три плюс четыре — семь. Все три карты идут в вашу стопку.</string>
+    <string name="tutorial_single_title">Равная карта в приоритете</string>
+    <string name="tutorial_single_body">Теперь на столе есть и семёрка. Ваша семёрка ещё в руке: что можно взять?</string>
+    <string name="tutorial_single_done">Если есть равная карта, вы берёте её, а не сумму. Тройка и четвёрка остаются.</string>
+    <string name="tutorial_choice_title">Больше одного способа</string>
+    <string name="tutorial_choice_body">Всадник стоит девять. Девять можно набрать двумя способами: выберите один.</string>
+    <string name="tutorial_choice_three">Туз, тройка и пятёрка: три карты сразу. Четыре плюс пять тоже подходило: выберите нужное.</string>
+    <string name="tutorial_choice_two">Четыре плюс пять допустимо. Были ещё туз, тройка и пятёрка: больше карт.</string>
+    <string name="tutorial_forced_title">Если можете брать, то обязаны</string>
+    <string name="tutorial_forced_body">Карту, которая может брать, нельзя просто положить. Попробуйте: выберите карту и сыграйте её.</string>
+    <string name="tutorial_forced_done">Шестёрка берёт четвёрку и двойку. И очищает стол: это скопа.</string>
+    <string name="tutorial_forced_king">Король ничего не берёт, поэтому его можно положить. Но посмотрите, что может шестёрка.</string>
+    <string name="tutorial_sweep_title">Скопа</string>
+    <string name="tutorial_sweep_body">Взять все карты со стола — это скопа, она стоит очко. Какая карта это делает?</string>
+    <string name="tutorial_sweep_done">Скопа! Одно очко. Самый последний ход раздачи не засчитывается никогда.</string>
+    <string name="tutorial_sweep_retry">Допустимо, но одна карта остаётся. Пятёрка берёт всё.</string>
+    <string name="tutorial_settebello_title">Сеттебелло</string>
+    <string name="tutorial_settebello_body">Семёрка монет сама по себе стоит очко. Семёрок две: какую берёте?</string>
+    <string name="tutorial_settebello_done">Сеттебелло ваше. Оно помогает и с монетами, и с примьерой.</string>
+    <string name="tutorial_settebello_retry">Разрешено, но сеттебелло осталось сопернику. Попробуйте ещё раз.</string>
+    <string name="tutorial_defence_title">Не дарите скопы</string>
+    <string name="tutorial_defence_body">На столе двойка, а у соперника пятёрка. Что кладёте?</string>
+    <string name="tutorial_defence_done">С двойкой и королём на столе сумма больше десяти: ни одна карта не возьмёт всё.</string>
+    <string name="tutorial_defence_retry">Два плюс три — пять: соперник берёт всё и делает скопу. Когда можете, держите сумму выше десяти.</string>
+    <string name="tutorial_primiera_body">Возьмите лучшую свою карту каждой масти: семёрка 21, шестёрка 18, туз 16, затем пятёрка, четвёрка, тройка, двойка; фигуры 10. Эти четыре дают 21 + 18 + 16 + 10 = 65. Без какой-либо масти вы не участвуете. Остальные три очка — за больше всего карт, больше всего монет и сеттебелло.</string>
+    <string name="tutorial_end_title">Всё готово</string>
+    <string name="tutorial_end_body">После раздачи карты со стола получает тот, кто брал последним. Играем до 11. Можно играть с открытыми картами и советами или бросить вызов Новичку; игры с открытыми картами в статистику не идут.</string>
+</resources>

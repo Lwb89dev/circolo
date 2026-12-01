@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="resume_detail">%1$s · %2$d pelaajaa · %3$d pisteeseen</string>
+    <string name="resume_open_cards">Opastettu peli avoimin kortein</string>
+    <string name="resume_players">%1$s · %2$d pelaajaa</string>
+    <string name="players_two_or_pairs">2 pelaajaa tai 4 pareittain</string>
+    <string name="scopa_description">Ota kortteja pöydästä, jahtaa settebelloa ja tyhjennä pöytä, kun voit.</string>
+    <string name="stats_sweeps">Tehdyt scopat</string>
+    <string name="stats_settebelli">Voitetut settebellot</string>
+    <string name="stats_primiere">Voitetut primierat</string>
+    <string name="stats_rounds">Jaot</string>
+    <string name="players_four_or_two">4 pareittain tai 2 pelaajaa</string>
+    <string name="tressette_description">Tunnusta maata, hallitse kolmosella ja puhu parillesi sanomalla ”busso”.</string>
+    <string name="stats_hands">Pelatut erät</string>
+    <string name="stats_napoletane">Ilmoitetut napoletanat</string>
+    <string name="stats_declaration_points">Ilmoituspisteet</string>
+    <string name="stats_last_tricks">Voitetut viimeiset tikit</string>
+    <string name="players_two_to_six">2–6 pelaajaa pankkia vastaan</string>
+    <string name="sette_description">Kortti vai jäätkö? Pääse lähelle seitsemää ja puolta menemättä yli, ilman panoksia.</string>
+    <string name="stats_hands_banker">Erät pankkina</string>
+    <string name="stats_reali">Kuninkaalliset seitsemän ja puoli</string>
+    <string name="stats_busts">Yli menneet kerrat</string>
+    <string name="players_two_to_four">2–4 pelaajaa</string>
+    <string name="scala_description">Kaksi ranskalaista pakkaa: avaa 40 pisteellä, täydennä, lunasta jokerit ja pääse ensin eroon korteista.</string>
+    <string name="stats_closed">Loppuun pelatut erät</string>
+    <string name="stats_penalty">Sakkopisteet</string>
+    <string name="burraco_description">Kaksi pakkaa ja jokerit: laske suoria ja ryhmiä, tee burracoja, ota pozzetto ja lopeta.</string>
+    <string name="stats_burraco_clean">Puhtaat burracot</string>
+    <string name="stats_burraco_other">Puolipuhtaat ja likaiset burracot</string>
+    <string name="briscola_description">Valttitikit: kotiuta ässät ja kolmoset äläkä tuhlaa valtteja.</string>
+    <string name="stats_hands_won">Voitetut erät</string>
+    <string name="stats_hands_lost">Hävityt erät</string>
+    <string name="stats_hands_drawn">Tasaerät</string>
+    <string name="stats_best_hand">Paras erä (pisteet)</string>
+    <string name="players_two_to_seven_poker">2–7 pelaajaa, leikkipelimerkit</string>
+    <string name="texas_description">Kaksi omaa ja viisi yhteistä korttia: panosta, korota tai luovuta ajoissa.</string>
+    <string name="poker_description">Italialainen kotipeli: avaukset, korttien vaihto ja lyhyt pakka, jossa väri voittaa täyskäden.</string>
+    <string name="share_invite">Lähetä kutsu</string>
+    <string name="share_invite_text">Pelaa korttia kanssani Circolo 40 -sovelluksessa. Avaa sovellus, valitse ”Pelaa verkossa” ja liitä tämä koko viesti.\n\n%1$s</string>
+    <string name="table_service_channel">Avoin pöytä</string>
+    <string name="table_service_title">Pöytäsi on auki</string>
+    <string name="table_service_text">Peli pyörii tällä laitteella. Palaa napauttamalla.</string>
+</resources>

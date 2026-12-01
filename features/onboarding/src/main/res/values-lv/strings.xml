@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Machine translation, not yet read by a native speaker. -->
+<resources>
+    <string name="onboarding_skip">Izlaist</string>
+    <string name="onboarding_next">Tālāk</string>
+    <string name="onboarding_play">Iemācīsimies Scopa</string>
+    <string name="onboarding_look_around">Ļauj apskatīties</string>
+    <string name="onboarding_position">%1$d. lapa no %2$d</string>
+    <string name="onboarding_welcome_title">Laipni lūgts klubā</string>
+    <string name="onboarding_welcome_body">Pēcpusdiena itāļu ciema klubā: kafijas tase, koka galds, nodilušas kārtis un spēle bez steigas.</string>
+    <string name="onboarding_traditions_title">Katram novadam savas kārtis</string>
+    <string name="onboarding_traditions_body">Itāļu kavas atšķiras pa reģioniem: masti, figūras un proporcijas. Neapoles, Pjačencas, Romanjas, Brešas un franču kavas jau ir; pārējās nāks, kad būs precīzi un brīvi lietojami attēli.</string>
+    <string name="onboarding_table_title">Tavs galds</string>
+    <string name="onboarding_table_body">Spēlē bez savienojuma un bez konta. Bez reklāmām, pirkumiem un datu vākšanas.</string>
+    <string name="onboarding_together_title">Spēlēt kopā</string>
+    <string name="onboarding_together_body">Spēlē ar paziņām, izmantojot Nostr, atklātu tīklu bez spēļu servera: viens tālrunis atver galdu un nosūta ielūgumu, dators var aizņemt brīvās vietas. Tas joprojām nav obligāti.</string>
+    <string name="onboarding_first_title">Tava pirmā spēle</string>
+    <string name="onboarding_first_body">Sāc ar Scopa un pavadītu spēli ar atklātām kārtīm. Sākuma ekrānā ir arī Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, itāļu pokers un Texas Hold\'em.</string>
+</resources>
