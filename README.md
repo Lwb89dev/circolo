@@ -13,15 +13,16 @@ Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poke
 
 ## Status
 
-First release: **0.1.0**. The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+First release: [**0.1.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 | | |
 |---|---|
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
-| Playing with others | over Nostr in seven games, with the computer in empty seats; not yet tried between two phones on mobile networks |
+| Playing with others | over Nostr in seven games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
+| Distribution | signed GitHub release available; Zapstore publication is waiting for the app ownership proof |
 
 ## What is there
 
@@ -29,7 +30,8 @@ First release: **0.1.0**. The full picture, including known limits, is in [`docs
 - Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
 - Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
 - Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
-- At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the computer takes a person's time to move and goes by a common name from the European Union, China, Japan or Russia.
+- At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the screen stays awake during play, and folded Poker hands can be sped up.
+- Regional and Poker card backs, plus animated deals, captures, melds and poker chips; optional sound and vibration.
 - A collection of the 16 regional decks plus the French one, with records based on sources.
 - Twenty-five languages: Italian and English, plus the other languages of the European Union (all but Maltese and Irish), Chinese, Japanese and Russian. **The 23 added translations are machine-made and no native speaker has read them yet**; every new text has to be added in all of them.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
