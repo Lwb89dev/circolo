@@ -51,7 +51,8 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 
 | Deck | Status |
 |---|---|
-| Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, Trevisane, Siciliane, French | ◐ complete and in the app, **awaiting human approval** |
+| Trevisane, Siciliane | ✅ complete, in the app, artwork approved by the owner |
+| Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, French | ◐ complete and in the app, **awaiting human approval** |
 | The other 9 regional decks | ✗ record only: no usable source found (see CARD_SOURCES) |
 
 Resolutions are those of the sources (164 px wide for the Trevisane, up to 520), below the 1024 px set as a target. Rights: see [CARD_SOURCES.md](CARD_SOURCES.md).
@@ -69,7 +70,7 @@ Resolutions are those of the sources (164 px wide for the Trevisane, up to 520),
 
 ## Decisions for the owner
 
-1. Approval of the artwork of the eight decks.
+1. Approval of the artwork of the other six decks.
 2. Rights: the British Museum (Napoletane, Romagnole, Bergamasche, Trevisane) and Gallica (Piacentine) make claims on reproductions; current choice: use them, free app on Zapstore.
 3. Final name.
 4. Publishing releases (none has been published).

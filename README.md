@@ -19,7 +19,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 |---|---|
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
-| Decks with artwork | Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, Trevisane, Siciliane, French — awaiting approval |
+| Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
 | Playing with others | over Nostr: every game, with the computer in the empty seats; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
 

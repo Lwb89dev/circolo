@@ -102,7 +102,7 @@ Needed by Scala Quaranta and Burraco (two decks, 108 cards) and by poker. Sheet:
 
 Small cards (204 × 376 px, the resolution of the scan), no back. The rounded corners are filled with the colour of the card stock. Sheets: [`art/bergamasche-tavola.jpg`](art/bergamasche-tavola.jpg), [`art/bergamasche-confronto.jpg`](art/bergamasche-confronto.jpg).
 
-## Trevisane — included (awaiting approval)
+## Trevisane — included (approved by the owner, 2026-12-01)
 
 | | |
 |---|---|
@@ -116,7 +116,7 @@ Small cards (204 × 376 px, the resolution of the scan), no back. The rounded co
 
 **Small cards: 164 × 322 px**, the size of the scan as downloaded (the "mid" size). A larger download of the same four images would replace them with no other work than measuring the cards again. Sheets: [`art/trevisane-tavola.jpg`](art/trevisane-tavola.jpg), [`art/trevisane-confronto.jpg`](art/trevisane-confronto.jpg).
 
-## Siciliane — included (awaiting approval)
+## Siciliane — included (artwork approved by the owner, 2026-12-01)
 
 | | |
 |---|---|
