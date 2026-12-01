@@ -163,7 +163,7 @@ class AppSmokeTest {
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithText("Leave (the game stays saved)").performClick()
         waitFor("home-resume")
-        compose.onNodeWithText("Extreme · 4 players").assertExists()
+        compose.onNodeWithText("Extreme · 7 players").assertExists()
     }
 
     private fun openAndPlayPoker(game: String) {

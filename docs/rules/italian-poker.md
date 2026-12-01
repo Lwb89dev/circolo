@@ -10,8 +10,8 @@ It is played **with play chips only**, with no value, purchases or prizes.
 
 ## Players and deck
 
-- 2 to 6 players.
-- **Short** French deck: the lowest card is 11 minus the number of players (6 players: from the 5; 4: from the 7). For 2 (from the 9) and 3 (from the 8) the project extends the rule: the source gives no figures.
+- 2 to 7 players.
+- **Short** French deck: the lowest card is 11 minus the number of players (7 players: from the 4; 4: from the 7). For 2 (from the 9) and 3 (from the 8) the project extends the rule: the source gives no figures.
 
 ## Hands, from the highest
 

@@ -299,7 +299,7 @@ class PokerPropertyTest {
             repeat(150) { game ->
                 val config = PokerConfig(
                     rules.variant,
-                    players = 2 + game % 5,
+                    players = 2 + game % (PokerConfig.MAX_PLAYERS - 1),
                     startingStack = 200,
                     stake = 10,
                     rising = true,

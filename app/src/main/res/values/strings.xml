@@ -37,7 +37,7 @@
     <string name="stats_hands_lost">Hands lost</string>
     <string name="stats_hands_drawn">Hands drawn</string>
     <string name="stats_best_hand">Best hand (points)</string>
-    <string name="players_two_to_six_poker">2 to 6 players, play chips</string>
+    <string name="players_two_to_seven_poker">2 to 7 players, play chips</string>
     <string name="texas_description">Two cards of your own and five shared: bet, raise, or fold in time.</string>
     <string name="poker_description">The Italian home game: openers, a draw and a short deck where a flush beats a full house.</string>
 </resources>

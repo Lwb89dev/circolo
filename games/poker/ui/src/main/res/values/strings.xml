@@ -4,6 +4,7 @@
     <string name="poker_italian_name">Italian poker</string>
     <string name="poker_texas_tagline">Two cards of your own, five shared: no-limit betting and seven opponents.</string>
     <string name="poker_italian_tagline">Five cards, openers and the draw: the home game, with a short deck.</string>
+    <string name="poker_seat_short" translatable="false">#%1$d</string>
     <string name="poker_setup_players">Players at the table</string>
     <string name="poker_setup_players_value">%1$d players</string>
     <string name="poker_setup_length">Length</string>

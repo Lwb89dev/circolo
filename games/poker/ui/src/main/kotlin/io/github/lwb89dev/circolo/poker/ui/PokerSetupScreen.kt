@@ -31,7 +31,7 @@ fun PokerSetupScreen(
 ) {
     val italian = game == ItalianGame
     val saved = game.decode(initial.config)
-    var players by rememberSaveable { mutableIntStateOf(initial.players.coerceIn(2, 6)) }
+    var players by rememberSaveable { mutableIntStateOf(initial.players.coerceIn(2, PokerConfig.MAX_PLAYERS)) }
     var difficulty by rememberSaveable { mutableIntStateOf(initial.difficulty.coerceIn(1, PokerAgents.LEVELS)) }
     var length by rememberSaveable { mutableIntStateOf(saved.handLimit) }
     var rising by rememberSaveable { mutableStateOf(saved.rising) }
@@ -70,7 +70,7 @@ fun PokerSetupScreen(
         Text(stringResource(R.string.poker_play_money), style = MaterialTheme.typography.bodyMedium)
         SectionTitle(stringResource(R.string.poker_setup_players))
         ChoiceGroup(
-            listOf(2, 3, 4, 5, 6),
+            (2..PokerConfig.MAX_PLAYERS).toList(),
             players,
             { stringResource(R.string.poker_setup_players_value, it) },
             { players = it },

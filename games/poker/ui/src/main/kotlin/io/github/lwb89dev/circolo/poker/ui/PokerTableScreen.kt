@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +40,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -118,10 +121,30 @@ fun PokerTableScreen(
 
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("poker-table")) {
             val landscape = maxWidth > maxHeight
+            // Tablets and unfolded phones: bigger cards, and the table gets the whole width.
+            val large = min(maxWidth, maxHeight) >= 600.dp
             val ratio = deckStyle(deck).ratio
-            val handHeight = if (landscape) min(maxHeight * 0.3f, 130.dp) else min(maxHeight * 0.14f, (maxWidth / 6f) / ratio)
-            val boardHeight = if (landscape) maxHeight * 0.2f else min(maxHeight * 0.11f, (maxWidth / 6.2f) / ratio)
-            val seatCard = boardHeight * 0.62f
+            // A full table on a small phone: one line per seat and shorter controls.
+            val compact = !large && players > 4 && if (landscape) maxWidth < 760.dp else maxHeight < 700.dp
+            val handHeight = when {
+                // Five cards side by side must fit the width of the controls with some air.
+                large -> min(min(maxHeight * 0.18f, 200.dp), (min(maxWidth, CONTROLS_WIDTH) / 5.6f) / ratio)
+                landscape -> min(maxHeight * if (compact) 0.22f else 0.3f, 130.dp)
+                else -> min(maxHeight * 0.14f, (maxWidth / 6f) / ratio)
+            }
+            val boardHeight = when {
+                large -> min(maxHeight * 0.15f, (maxWidth / 8f) / ratio)
+                landscape -> maxHeight * if (compact) 0.17f else 0.2f
+                else -> min(maxHeight * 0.11f, (maxWidth / 6.2f) / ratio)
+            }
+            // With many seats on a small screen their cards shrink.
+            val seatCard = when {
+                compact -> min(boardHeight * 0.55f, 30.dp)
+                players > 4 && !large -> boardHeight * 0.5f
+                else -> boardHeight * 0.62f
+            }
+            // Seats go around the table only if the community cards fit between the two side columns.
+            val around = large && maxWidth >= boardHeight * ratio * 6.4f + RING_SEAT * 2 + 24.dp
 
             @Composable
             fun header() {
@@ -142,65 +165,57 @@ fun PokerTableScreen(
             }
 
             @Composable
-            fun opponents() {
-                val seats = (1 until players).toList()
-                val perRow = if (seats.size <= 3) seats.size else (seats.size + 1) / 2
-                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    seats.chunked(perRow).forEach { row ->
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                            row.forEach { seat ->
-                                OpponentSeat(
-                                    ui, view, seat, revealed[seat] ?: ui.openHands?.get(seat)?.takeIf { it.isNotEmpty() },
-                                    deck, seatCard, theme, Modifier.weight(1f).padding(horizontal = 3.dp), zoom,
-                                )
-                            }
-                        }
-                    }
+            fun opponent(seat: Int, modifier: Modifier) {
+                OpponentSeat(
+                    ui, view, seat, revealed[seat] ?: ui.openHands?.get(seat)?.takeIf { it.isNotEmpty() },
+                    deck, seatCard, compact, theme, modifier.padding(horizontal = 2.dp), zoom,
+                )
+            }
+
+            // The pot: chips fly here.
+            @Composable
+            fun pot(modifier: Modifier = Modifier) {
+                Row(
+                    modifier.motionAnchor(Spots.POT).testTag("pot"),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                ) {
+                    Chip(Color(0xFFC8912E), Modifier.size(20.dp))
+                    val amountInPot = if (result != null) result.pots.sumOf { it.amount } else view.pot
+                    Text(stringResource(R.string.poker_pot, amountInPot), style = MaterialTheme.typography.titleLarge)
                 }
             }
 
             @Composable
-            fun center(modifier: Modifier) {
-                Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                    // The pot: chips fly here.
-                    Row(
-                        Modifier.motionAnchor(Spots.POT).testTag("pot"),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Chip(Color(0xFFC8912E), Modifier.size(20.dp))
-                        val pot = if (result != null) result.pots.sumOf { it.amount } else view.pot
-                        Text(stringResource(R.string.poker_pot, pot), style = MaterialTheme.typography.titleLarge)
-                    }
-                    Row(
-                        Modifier.padding(top = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        DeckStack(
-                            deck, view.stockSize, boardHeight,
-                            stringResource(R.string.poker_deck), Modifier.padding(end = 8.dp),
-                        )
-                        if (!italian) {
-                            repeat(5) { index ->
-                                val card = view.board.getOrNull(index)
-                                Box(Modifier.height(boardHeight).width(boardHeight * ratio)) {
-                                    if (card != null) {
-                                        key(card.id) {
-                                            PlayingCard(
-                                                deck, card.face,
-                                                Modifier
-                                                    .cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK, exit = Spots.STOCK)
-                                                    .height(boardHeight)
-                                                    .tappable({ zoom(card) }, { zoom(card) }),
-                                            )
-                                        }
-                                    } else {
-                                        Box(
-                                            Modifier.fillMaxSize().alpha(0.35f)
-                                                .border(1.dp, theme.onTable, RoundedCornerShape(5.dp)),
+            fun board() {
+                Row(
+                    Modifier.padding(top = if (compact) 4.dp else 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    DeckStack(
+                        deck, view.stockSize, boardHeight,
+                        stringResource(R.string.poker_deck), Modifier.padding(end = 8.dp),
+                    )
+                    if (!italian) {
+                        repeat(5) { index ->
+                            val card = view.board.getOrNull(index)
+                            Box(Modifier.height(boardHeight).width(boardHeight * ratio)) {
+                                if (card != null) {
+                                    key(card.id) {
+                                        PlayingCard(
+                                            deck, card.face,
+                                            Modifier
+                                                .cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK, exit = Spots.STOCK)
+                                                .height(boardHeight)
+                                                .tappable({ zoom(card) }, { zoom(card) }),
                                         )
                                     }
+                                } else {
+                                    Box(
+                                        Modifier.fillMaxSize().alpha(0.35f)
+                                            .border(1.dp, theme.onTable, RoundedCornerShape(5.dp)),
+                                    )
                                 }
                             }
                         }
@@ -208,10 +223,42 @@ fun PokerTableScreen(
                 }
             }
 
+            /**
+             * Up to three opponents sit in one row. With more, they make a horseshoe: the first and the last one
+             * flank the pot, the others are across the top. Play goes clockwise, so seat 1 is on the left.
+             */
+            @Composable
+            fun rows(modifier: Modifier) {
+                val horseshoe = players > 4
+                Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                        (if (horseshoe) 2..players - 2 else 1..players - 1).forEach { seat ->
+                            opponent(seat, Modifier.weight(1f).widthIn(max = RING_SEAT))
+                        }
+                    }
+                    if (horseshoe) {
+                        val gap = if (compact) 3.dp else 6.dp
+                        Row(Modifier.fillMaxWidth().padding(top = gap), verticalAlignment = Alignment.CenterVertically) {
+                            opponent(1, Modifier.weight(1f))
+                            Box(Modifier.weight(1.6f), contentAlignment = Alignment.Center) { pot() }
+                            opponent(players - 1, Modifier.weight(1f))
+                        }
+                    }
+                    Column(
+                        Modifier.weight(1f).fillMaxWidth(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        if (!horseshoe) pot()
+                        board()
+                    }
+                }
+            }
+
             @Composable
             fun bottom() {
                 val canOpen = !ui.myTurn || !italianOpening(view) || viewModel.pokerGame.rules.raiseRange(view.asState()) != null
-        StatusLine(statusText(ui, view, canOpen), theme, framed = ui.violation != null)
+                StatusLine(statusText(ui, view, canOpen), theme, framed = ui.violation != null)
                 OwnLine(view, italian, theme)
                 PlayerHand(
                     deck, view.hand, handHeight,
@@ -221,27 +268,39 @@ fun PokerTableScreen(
                     suggested = (ui.advice as? PokerAction.Draw)?.discards?.toSet().orEmpty(),
                     perRow = 5,
                 )
-                Actions(ui, view, viewModel, amount, discards.size, theme, assistant || ui.setup?.openCards == true)
+                Actions(ui, view, viewModel, amount, discards.size, compact, theme, assistant || ui.setup?.openCards == true)
             }
 
-            if (landscape) {
-                Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+            when {
+                landscape && !large -> Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         header()
-                        opponents()
-                        center(Modifier.weight(1f).fillMaxWidth())
+                        rows(Modifier.weight(1f).fillMaxWidth())
                     }
                     Column(
-                        Modifier.width(this@BoxWithConstraints.maxWidth * 0.44f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        // On a narrow screen the controls need more than their usual share.
+                        Modifier.width(this@BoxWithConstraints.maxWidth * if (compact) 0.52f else 0.44f)
+                            .fillMaxHeight().verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) { bottom() }
                 }
-            } else {
-                Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+
+                else -> Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     header()
-                    opponents()
-                    center(Modifier.weight(1f).fillMaxWidth())
-                    bottom()
+                    if (around) {
+                        TableRing(players, Modifier.weight(1f).fillMaxWidth(), seat = { opponent(it, Modifier.fillMaxWidth()) }) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                pot()
+                                board()
+                            }
+                        }
+                    } else {
+                        rows(Modifier.weight(1f).fillMaxWidth())
+                    }
+                    // On a wide screen the controls stay within reach, in the middle.
+                    Column(Modifier.widthIn(max = CONTROLS_WIDTH).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        bottom()
+                    }
                 }
             }
         }
@@ -271,6 +330,46 @@ fun PokerTableScreen(
     }
 }
 
+private val RING_SEAT = 150.dp
+private val CONTROLS_WIDTH = 640.dp
+
+/**
+ * Opponents around the middle of a wide table: a column on each side and a row on top. Play goes clockwise, so from
+ * the player's left the seats go up the left column, across the top and down the right one.
+ */
+@Composable
+private fun TableRing(
+    players: Int,
+    modifier: Modifier,
+    seat: @Composable (Int) -> Unit,
+    middle: @Composable () -> Unit,
+) {
+    val seats = (1 until players).toList()
+    val side = when {
+        seats.size >= 5 -> 2
+        seats.size >= 2 -> 1
+        else -> 0
+    }
+
+    @Composable
+    fun column(numbers: List<Int>) {
+        Column(
+            Modifier.width(RING_SEAT).fillMaxHeight(),
+            verticalArrangement = Arrangement.SpaceEvenly,
+        ) { numbers.forEach { key(it) { seat(it) } } }
+    }
+    Row(modifier) {
+        column(seats.take(side).reversed())
+        Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                seats.drop(side).dropLast(side).forEach { key(it) { Box(Modifier.width(RING_SEAT)) { seat(it) } } }
+            }
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { middle() }
+        }
+        column(seats.takeLast(side))
+    }
+}
+
 /** Flying chips: towards the pot at every bet, from the pot to the winner. */
 @Composable
 private fun Chips(ui: Ui, view: PokerObservation) {
@@ -293,6 +392,7 @@ private fun OpponentSeat(
     open: List<Card>?,
     deck: String,
     cardHeight: Dp,
+    compact: Boolean,
     theme: TableTheme,
     modifier: Modifier,
     onZoom: (Card) -> Unit,
@@ -303,45 +403,75 @@ private fun OpponentSeat(
     val folded = view.folded[seat] || view.out[seat]
     val state = seatState(view, seat)
     val description = stringResource(R.string.poker_seat_description, name, view.stacks[seat], state)
-    Column(
-        modifier
-            .motionAnchor(Spots.seat(seat))
-            .then(if (active) Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
-            .background(Color.Black.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
-            .padding(4.dp)
-            .alpha(if (folded) 0.55f else 1f)
-            .semantics { contentDescription = description }
-            .testTag("seat-$seat"),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (dealer(view) == seat) DealerButton()
-            Text(name, style = MaterialTheme.typography.labelMedium, color = if (active) theme.accent else theme.onTable, maxLines = 1)
-        }
-        Text(view.stacks[seat].toString(), style = MaterialTheme.typography.titleSmall)
-        val count = open?.size ?: view.handSizes[seat]
-        val width = cardHeight * deckStyle(deck).ratio
-        // Five cards overlap; two sit almost side by side.
-        val step = width * if (count > 2) 0.42f else 0.85f
-        Box(Modifier.height(cardHeight).width(if (count == 0) 0.dp else width + step * (count - 1))) {
-            repeat(count) { index ->
-                val card = open?.getOrNull(index)
-                val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
-                key(slot) {
-                    PlayingCard(
-                        deck, card?.face,
-                        Modifier
-                            .offset(x = step * index)
-                            // Whoever folds throws the cards into the deck; at showdown they are turned over.
-                            .cardSlot(slot, deck, card?.face, from = if (card != null) Spots.seat(seat) else Spots.STOCK, exit = Spots.STOCK)
-                            .height(cardHeight)
-                            .then(if (card != null) Modifier.tappable({ onZoom(card) }, { onZoom(card) }) else Modifier),
-                        describe = card != null,
-                    )
+    Box(modifier) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .motionAnchor(Spots.seat(seat))
+                .then(if (active) Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
+                .background(Color.Black.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                .padding(4.dp)
+                .alpha(if (folded) 0.55f else 1f)
+                .semantics { contentDescription = description }
+                .testTag("seat-$seat"),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            @Composable
+            fun nameText(text: String) = Text(
+                text,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (active) theme.accent else theme.onTable,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+
+            // The dealer button sits by the chips: next to the name it would cut it short on narrow seats.
+            @Composable
+            fun chips() = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                // On a compact seat there is no room even there: it lies on the corner instead.
+                if (dealer(view) == seat && !compact) DealerButton()
+                Text(view.stacks[seat].toString(), style = MaterialTheme.typography.titleSmall, maxLines = 1, softWrap = false)
+            }
+            if (compact) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    nameText(stringResource(R.string.poker_seat_short, seat))
+                    chips()
+                }
+            } else {
+                nameText(name)
+                chips()
+            }
+            val count = open?.size ?: view.handSizes[seat]
+            val width = cardHeight * deckStyle(deck).ratio
+            // Five cards overlap; two sit almost side by side.
+            val step = width * if (count > 2) 0.42f else 0.85f
+            Box(Modifier.height(cardHeight).width(if (count == 0) 0.dp else width + step * (count - 1))) {
+                repeat(count) { index ->
+                    val card = open?.getOrNull(index)
+                    val slot = card?.let { motionKey(it.id) } ?: backKey(seat, index)
+                    key(slot) {
+                        PlayingCard(
+                            deck, card?.face,
+                            Modifier
+                                .offset(x = step * index)
+                                // Whoever folds throws the cards into the deck; at showdown they are turned over.
+                                .cardSlot(
+                                    slot, deck, card?.face,
+                                    from = if (card != null) Spots.seat(seat) else Spots.STOCK,
+                                    exit = Spots.STOCK,
+                                )
+                                .height(cardHeight)
+                                .then(if (card != null) Modifier.tappable({ onZoom(card) }, { onZoom(card) }) else Modifier),
+                            describe = card != null,
+                        )
+                    }
                 }
             }
+            Text(state, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
         }
-        Text(state, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
+        if (compact && dealer(view) == seat) {
+            Box(Modifier.align(Alignment.TopEnd).offset(x = 3.dp, y = (-5).dp)) { DealerButton() }
+        }
     }
 }
 
@@ -412,6 +542,7 @@ private fun Actions(
     viewModel: PokerViewModel,
     amount: Int?,
     discarding: Int,
+    compact: Boolean,
     theme: TableTheme,
     advice: Boolean,
 ) {
@@ -443,7 +574,8 @@ private fun Actions(
                 }
             }
         }
-        Box(Modifier.fillMaxWidth().height(36.dp).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
+        val slider = if (compact) 30.dp else 36.dp
+        Box(Modifier.fillMaxWidth().height(slider).padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             if (sliding) {
                 val label = stringResource(R.string.poker_amount, to)
                 Slider(
@@ -459,10 +591,11 @@ private fun Actions(
                 )
             }
         }
-        Row(
-            Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        // A button that does not fit goes to the next line rather than being squeezed.
+        FlowRow(
+            Modifier.fillMaxWidth().padding(vertical = if (compact) 2.dp else 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             when {
                 ui.pause != null -> TableButton(

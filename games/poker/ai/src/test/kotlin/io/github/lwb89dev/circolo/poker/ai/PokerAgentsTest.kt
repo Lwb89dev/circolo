@@ -42,7 +42,7 @@ class PokerAgentsTest {
     @Test
     fun `all levels play without illegal moves, in every game and number of players`() {
         for (rules in listOf(TexasRules, ItalianPokerRules)) {
-            for (players in 2..6) {
+            for (players in 2..PokerConfig.MAX_PLAYERS) {
                 play(rules, List(players) { 1 + (players + it) % 7 }, seed = players.toLong(), hands = 12)
             }
         }

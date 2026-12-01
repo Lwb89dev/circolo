@@ -11,7 +11,7 @@ It is played **with play chips only**, with no value, purchases or prizes.
 
 ## Players, deck, blinds
 
-- 2 to 6 players; 52-card French deck without jokers.
+- 2 to 7 players; 52-card French deck without jokers.
 - Left of the dealer the **small blind**, then the **big blind** (twice as much). **Heads-up**, the dealer posts the small blind.
 - In the app: everyone starts with 100 big blinds in chips; in the "tournament" game the blinds go up at intervals.
 

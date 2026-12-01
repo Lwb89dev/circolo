@@ -14,8 +14,8 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 | Sette e Mezzo (2–6, no stakes) | ✅ | ◐ 5 levels; Champion is not distinguishable from Master | ✅ | ✗ (rules written) |
 | Scala Quaranta (2–4) | ✅ | ◐ 3 levels | ✅ | ✗ (rules written) |
 | Burraco (2, or 4 in pairs) | ✅ | ◐ 4 levels | ✅ | ✗ (rules written) |
-| Italian poker (2–6, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
-| Texas Hold'em no-limit (2–6, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
+| Italian poker (2–7, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
+| Texas Hold'em no-limit (2–7, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
 
 Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are small (around 52–55%): it says so there.
 
@@ -62,6 +62,7 @@ Resolutions are those of the sources (360 to 520 px wide), below the 1024 px set
 - Performance is measured in an emulator on a PC and only for Scopa.
 - No automated screenshot tests.
 - Rotation keeps the game; an open card zoom closes.
+- A full poker table starts with seven players, where level 7 plays like level 6.
 
 ## Decisions for the owner
 

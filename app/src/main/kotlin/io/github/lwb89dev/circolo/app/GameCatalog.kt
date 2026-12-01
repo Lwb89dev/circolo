@@ -478,13 +478,13 @@ sealed class PokerEntry(
     private val table: PokerTableGame,
     private val variant: PokerVariant,
 ) : GameEntry {
-    override val players = R.string.players_two_to_six_poker
+    override val players = R.string.players_two_to_seven_poker
 
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
         deckId = deck.id,
-        players = 4,
-        config = table.encode(PokerConfig(variant, players = 4, handLimit = 20)),
+        players = PokerConfig.MAX_PLAYERS,
+        config = table.encode(PokerConfig(variant, players = PokerConfig.MAX_PLAYERS, handLimit = 20)),
     )
 
     @Composable

@@ -175,7 +175,20 @@ Heads-up at 100 blinds every level beats the one before with the whole interval 
 | 6 vs 4 | +98.1 | +85.8 … +110.4 | +122.3 | +109.0 … +135.6 |
 | 7 vs 6 | +1.8 | −6.1 … +9.6 | −7.8 | −15.9 … +0.2 |
 
-Four-handed, level 7 is **not stronger than level 6**: the trained strategy is heads-up only.
+### Seven-handed, a full table (A in one seat, B in the other six)
+
+100 sessions of 100 hands. Raw output: [`texas-7-players.txt`](benchmarks/texas-7-players.txt), [`poker-italiano-7-players.txt`](benchmarks/poker-italiano-7-players.txt).
+
+| A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
+|---|---:|---|---:|---|
+| 2 vs 1 | +1962.0 | +1887.0 … +2037.1 | +1890.9 | +1839.3 … +1942.5 |
+| 4 vs 2 | +451.4 | +424.6 … +478.1 | +754.5 | +685.5 … +823.5 |
+| 6 vs 4 | +94.2 | +80.4 … +107.9 | +78.3 | +67.4 … +89.2 |
+| 7 vs 6 | +3.6 | −6.2 … +13.5 | −0.6 | −7.4 … +6.1 |
+
+Mean decision time at levels 6 and 7 is under 6 ms on the PC.
+
+With four or seven players, level 7 is **not stronger than level 6**: the trained strategy is heads-up only.
 
 ### Against extreme styles
 

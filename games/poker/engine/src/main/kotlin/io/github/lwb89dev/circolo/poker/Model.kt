@@ -11,7 +11,7 @@ enum class PokerVariant { TEXAS, ITALIAN }
 @Serializable
 data class PokerConfig(
     val variant: PokerVariant,
-    /** From 2 to 6. */
+    /** From 2 to [MAX_PLAYERS]. */
     val players: Int = 2,
     val startingStack: Int = 1_000,
     /** Texas: the big blind. Italian: the ante. */
@@ -28,7 +28,7 @@ data class PokerConfig(
     val refill: Boolean = false,
 ) {
     init {
-        require(players in 2..6) { "Poker is for 2 to 6 players" }
+        require(players in 2..MAX_PLAYERS) { "Poker is for 2 to $MAX_PLAYERS players" }
         require(stake >= 2) { "Stake too low" }
         require(startingStack >= stake * 2) { "Not enough chips" }
         require(handsPerLevel >= 1) { "Levels without hands" }
@@ -49,6 +49,9 @@ data class PokerConfig(
     }
 
     companion object {
+        /** A full table. */
+        const val MAX_PLAYERS = 7
+
         private val LEVELS = intArrayOf(1, 2, 3, 4, 6, 8, 10, 15, 20, 30)
     }
 }
