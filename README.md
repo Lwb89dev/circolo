@@ -19,7 +19,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 |---|---|
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
-| Decks with artwork | Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, French — awaiting approval |
+| Decks with artwork | Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, Trevisane, Siciliane, French — awaiting approval |
 | Playing with others | over Nostr: every game, with the computer in the empty seats; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
 
@@ -33,7 +33,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 - English and Italian.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
 - Tables with others: one phone opens the table and sends an invite link, the others join; the computer takes the empty seats, stands in for whoever drops out, and a closed app can take its table up again. **The phone that opens the table deals and could see every card**: it is a game among people who trust each other.
-- One permission, Internet access: used only for a Nostr account signed in through a remote signer and for tables with others. No telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
+- Internet access is used only for a Nostr account signed in through a remote signer and for tables with others. Whoever opens a table also needs it to stay reachable while using other apps: a foreground service with a visible notification (which Android asks permission to show) and a wake lock while the table moves. No other permission, no telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
 - A donation button in the settings opens a Lightning wallet on the author's address. It unlocks nothing.
 
 ## Building

@@ -41,8 +41,8 @@
       "it": "La «donna» al posto del fante e la Trinacria sul tre di denari: da verificare su originali."
     },
     {
-      "en": "An image source with a compatible licence is still to be found: no artwork included.",
-      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+      "en": "Who drew the printing reproduced here, and whether the drawing is still protected, has not been established.",
+      "it": "Non è stato accertato chi abbia disegnato l'edizione riprodotta, né se il disegno sia ancora protetto."
     }
   ],
   "sources": [
@@ -57,6 +57,79 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "Wikimedia Commons, «Carte da gioco siciliane» (Matsoftware)",
+      "url": "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_denari.jpg"
     }
-  ]
+  ],
+  "history": {
+    "en": "The art in this app is scanned from a Sicilian pack printed in modern times; the maker is not identified.",
+    "it": "Gli asset di questa app sono scansioni di un mazzo siciliano stampato in tempi moderni; il produttore non è identificato."
+  },
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "en": "unknown maker; scans by Matsoftware",
+      "it": "produttore ignoto; scansioni di Matsoftware"
+    },
+    "date": {
+      "en": "modern printing, date unknown",
+      "it": "stampa moderna, data ignota"
+    },
+    "license": {
+      "en": "CC BY-SA 3.0 (the scans)",
+      "it": "CC BY-SA 3.0 (le scansioni)"
+    },
+    "licenseNote": {
+      "en": "The licence was given by whoever scanned the cards. The rights in the drawing itself have not been established.",
+      "it": "La licenza è di chi ha scansionato le carte. I diritti sul disegno non sono accertati."
+    },
+    "widthPx": 206,
+    "heightPx": 338,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ],
+    "exemplarRatioDiffers": true
+  }
 }

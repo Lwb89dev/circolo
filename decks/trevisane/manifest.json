@@ -46,8 +46,8 @@
       "it": "Storia del disegno moderno: le fonti non concordano sull'autore."
     },
     {
-      "en": "An image source with a compatible licence is still to be found: no artwork included.",
-      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+      "en": "The size given is that of today's cards of the type; the reproduced copy has different proportions. The museum's inventory number has not been recorded yet.",
+      "it": "Le dimensioni indicate sono quelle delle carte odierne del tipo; l'esemplare riprodotto ha proporzioni diverse. Il numero d'inventario del museo non è ancora annotato."
     }
   ],
   "sources": [
@@ -62,6 +62,90 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "British Museum, Schreiber bequest: printed catalogue (1901), Italian no. 99",
+      "url": "https://archive.org/details/aen4312.0001.001.umich.edu"
     }
-  ]
+  ],
+  "history": {
+    "en": "The art in this app reproduces a pack made in Venice by Antonio Moro, with the duty stamp of 1847, from the Schreiber bequest to the British Museum. It was cut on wood and coloured with stencils.",
+    "it": "Gli asset di questa app riproducono un mazzo stampato a Venezia da Antonio Moro, con il bollo del 1847, dal lascito Schreiber al British Museum. È una xilografia colorata a mascherine."
+  },
+  "curiosities": [
+    {
+      "en": "Each ace carries a motto: on the swords, «Non ti fidar di me se il cor ti manca» (do not trust me if your heart fails you).",
+      "it": "Ogni asso porta un motto: quello di spade dice «Non ti fidar di me se il cor ti manca»."
+    },
+    {
+      "en": "The back shows a winged figure with the words «Casino de buoni amici», a club of good friends.",
+      "it": "Sul dorso una figura alata con la scritta «Casino de buoni amici»."
+    }
+  ],
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "en": "Antonio Moro, Venice",
+      "it": "Antonio Moro, Venezia"
+    },
+    "date": {
+      "en": "1847",
+      "it": "1847"
+    },
+    "license": {
+      "en": "Public domain work",
+      "it": "Opera in pubblico dominio"
+    },
+    "licenseNote": {
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images.",
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0."
+    },
+    "widthPx": 164,
+    "heightPx": 322,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ],
+    "back": "back",
+    "exemplarRatioDiffers": true
+  }
 }

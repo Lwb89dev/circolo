@@ -1,0 +1,432 @@
+{
+  "deck": "trevisane",
+  "source": "bm-schreiber-moro-1847",
+  "size": {
+    "width": 164,
+    "height": 322
+  },
+  "thumbHeight": 256,
+  "insetPx": 2,
+  "quadOrder": "top-left, top-right, bottom-right, bottom-left, in scan pixels",
+  "note": "Sheets B (clubs) and D (swords) carry each other's court cards, as mounted by the museum.",
+  "cards": [
+    {
+      "face": "coins_ace",
+      "sheet": "sheetA",
+      "quad": [
+        [48, 13],
+        [215, 7],
+        [219, 328],
+        [58, 334]
+      ]
+    },
+    {
+      "face": "coins_2",
+      "sheet": "sheetA",
+      "quad": [
+        [221, 7],
+        [382, 4],
+        [393, 325],
+        [230, 329]
+      ]
+    },
+    {
+      "face": "coins_3",
+      "sheet": "sheetA",
+      "quad": [
+        [405, 0],
+        [569, 0],
+        [562, 322],
+        [399, 322]
+      ]
+    },
+    {
+      "face": "coins_4",
+      "sheet": "sheetA",
+      "quad": [
+        [591, 6],
+        [753, 7],
+        [751, 328],
+        [588, 327]
+      ]
+    },
+    {
+      "face": "coins_5",
+      "sheet": "sheetA",
+      "quad": [
+        [774, 12],
+        [937, 18],
+        [929, 339],
+        [766, 333]
+      ]
+    },
+    {
+      "face": "coins_6",
+      "sheet": "sheetA",
+      "quad": [
+        [51, 347],
+        [214, 343],
+        [223, 663],
+        [60, 667]
+      ]
+    },
+    {
+      "face": "coins_7",
+      "sheet": "sheetA",
+      "quad": [
+        [226, 340],
+        [387, 335],
+        [401, 658],
+        [235, 663]
+      ]
+    },
+    {
+      "face": "coins_jack",
+      "sheet": "sheetA",
+      "quad": [
+        [234, 661],
+        [400, 667],
+        [392, 988],
+        [229, 982]
+      ]
+    },
+    {
+      "face": "coins_knight",
+      "sheet": "sheetA",
+      "quad": [
+        [409, 653],
+        [573, 654],
+        [570, 977],
+        [405, 975]
+      ]
+    },
+    {
+      "face": "coins_king",
+      "sheet": "sheetA",
+      "quad": [
+        [588, 662],
+        [751, 664],
+        [746, 985],
+        [583, 983]
+      ]
+    },
+    {
+      "face": "cups_ace",
+      "sheet": "sheetC",
+      "quad": [
+        [67, 19],
+        [228, 18],
+        [231, 340],
+        [66, 341]
+      ]
+    },
+    {
+      "face": "cups_2",
+      "sheet": "sheetC",
+      "quad": [
+        [243, 24],
+        [407, 23],
+        [409, 346],
+        [247, 347]
+      ]
+    },
+    {
+      "face": "cups_3",
+      "sheet": "sheetC",
+      "quad": [
+        [416, 12],
+        [581, 16],
+        [574, 339],
+        [412, 336]
+      ]
+    },
+    {
+      "face": "cups_4",
+      "sheet": "sheetC",
+      "quad": [
+        [597, 9],
+        [762, 13],
+        [754, 335],
+        [591, 330]
+      ]
+    },
+    {
+      "face": "cups_5",
+      "sheet": "sheetC",
+      "quad": [
+        [776, 11],
+        [940, 12],
+        [942, 336],
+        [776, 335]
+      ]
+    },
+    {
+      "face": "cups_6",
+      "sheet": "sheetC",
+      "quad": [
+        [70, 347],
+        [234, 350],
+        [227, 673],
+        [63, 671]
+      ]
+    },
+    {
+      "face": "cups_7",
+      "sheet": "sheetC",
+      "quad": [
+        [243, 355],
+        [407, 353],
+        [407, 674],
+        [242, 676]
+      ]
+    },
+    {
+      "face": "cups_jack",
+      "sheet": "sheetC",
+      "quad": [
+        [242, 679],
+        [405, 679],
+        [409, 1000],
+        [246, 1000]
+      ]
+    },
+    {
+      "face": "cups_knight",
+      "sheet": "sheetC",
+      "quad": [
+        [423, 675],
+        [581, 678],
+        [572, 999],
+        [411, 996]
+      ]
+    },
+    {
+      "face": "cups_king",
+      "sheet": "sheetC",
+      "quad": [
+        [582, 672],
+        [745, 672],
+        [737, 994],
+        [574, 994]
+      ]
+    },
+    {
+      "face": "swords_ace",
+      "sheet": "sheetD",
+      "quad": [
+        [67, 14],
+        [234, 18],
+        [232, 340],
+        [65, 335]
+      ]
+    },
+    {
+      "face": "swords_2",
+      "sheet": "sheetD",
+      "quad": [
+        [236, 20],
+        [397, 21],
+        [391, 340],
+        [233, 339]
+      ]
+    },
+    {
+      "face": "swords_3",
+      "sheet": "sheetD",
+      "quad": [
+        [415, 29],
+        [573, 33],
+        [563, 352],
+        [402, 347]
+      ]
+    },
+    {
+      "face": "swords_4",
+      "sheet": "sheetD",
+      "quad": [
+        [583, 31],
+        [746, 34],
+        [733, 354],
+        [570, 350]
+      ]
+    },
+    {
+      "face": "swords_5",
+      "sheet": "sheetD",
+      "quad": [
+        [759, 23],
+        [923, 22],
+        [925, 345],
+        [759, 345]
+      ]
+    },
+    {
+      "face": "swords_6",
+      "sheet": "sheetD",
+      "quad": [
+        [59, 347],
+        [223, 352],
+        [217, 672],
+        [54, 669]
+      ]
+    },
+    {
+      "face": "swords_7",
+      "sheet": "sheetD",
+      "quad": [
+        [233, 352],
+        [396, 354],
+        [394, 674],
+        [231, 672]
+      ]
+    },
+    {
+      "face": "swords_jack",
+      "sheet": "sheetB",
+      "quad": [
+        [241, 676],
+        [407, 675],
+        [407, 996],
+        [243, 997]
+      ]
+    },
+    {
+      "face": "swords_knight",
+      "sheet": "sheetB",
+      "quad": [
+        [415, 681],
+        [579, 679],
+        [581, 1000],
+        [419, 1000]
+      ]
+    },
+    {
+      "face": "swords_king",
+      "sheet": "sheetB",
+      "quad": [
+        [601, 671],
+        [760, 676],
+        [759, 997],
+        [600, 992]
+      ]
+    },
+    {
+      "face": "clubs_ace",
+      "sheet": "sheetB",
+      "quad": [
+        [42, 19],
+        [204, 14],
+        [212, 334],
+        [50, 340]
+      ]
+    },
+    {
+      "face": "clubs_2",
+      "sheet": "sheetB",
+      "quad": [
+        [223, 10],
+        [387, 9],
+        [392, 328],
+        [228, 330]
+      ]
+    },
+    {
+      "face": "clubs_3",
+      "sheet": "sheetB",
+      "quad": [
+        [404, 15],
+        [567, 14],
+        [568, 334],
+        [404, 334]
+      ]
+    },
+    {
+      "face": "clubs_4",
+      "sheet": "sheetB",
+      "quad": [
+        [586, 13],
+        [750, 15],
+        [748, 336],
+        [585, 335]
+      ]
+    },
+    {
+      "face": "clubs_5",
+      "sheet": "sheetB",
+      "quad": [
+        [776, 12],
+        [936, 13],
+        [939, 334],
+        [775, 332]
+      ]
+    },
+    {
+      "face": "clubs_6",
+      "sheet": "sheetB",
+      "quad": [
+        [51, 352],
+        [217, 352],
+        [222, 672],
+        [59, 673]
+      ]
+    },
+    {
+      "face": "clubs_7",
+      "sheet": "sheetB",
+      "quad": [
+        [236, 351],
+        [399, 351],
+        [402, 672],
+        [240, 672]
+      ]
+    },
+    {
+      "face": "clubs_jack",
+      "sheet": "sheetD",
+      "quad": [
+        [233, 681],
+        [394, 681],
+        [395, 1000],
+        [233, 1000]
+      ]
+    },
+    {
+      "face": "clubs_knight",
+      "sheet": "sheetD",
+      "quad": [
+        [404, 690],
+        [563, 690],
+        [563, 1009],
+        [403, 1009]
+      ]
+    },
+    {
+      "face": "clubs_king",
+      "sheet": "sheetD",
+      "quad": [
+        [568, 687],
+        [727, 690],
+        [721, 1010],
+        [562, 1007]
+      ]
+    }
+  ],
+  "back": {
+    "sheet": "sheetA",
+    "quad": [
+      [750, 659],
+      [913, 660],
+      [907, 981],
+      [745, 980]
+    ],
+    "restore": [
+      {
+        "note": "the collection's stamp, covered with the symmetrical portion (180 degree rotation)",
+        "cx": 0.47,
+        "cy": 0.845,
+        "rx": 0.23,
+        "ry": 0.105
+      }
+    ]
+  }
+}

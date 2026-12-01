@@ -68,9 +68,9 @@ h1 em, h2 em { color: var(--bordeaux); }
 .giochi { padding-block: clamp(3.5rem, 7.4vw, 7rem); }
 .intestazione { display: flex; justify-content: space-between; align-items: end; gap: 1.15rem 3rem; margin-block-end: clamp(1.75rem, 4vw, 3.25rem); }
 .intestazione p { max-width: 40ch; color: var(--tenue); }
-.elenco-giochi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--linea); border-inline-start: 1px solid var(--linea); }
-.elenco-giochi li { min-width: 0; padding: clamp(1.2rem, 2.55vw, 2.5rem); background: var(--carta-chiara); border-block-end: 1px solid var(--linea); border-inline-end: 1px solid var(--linea); }
-.elenco-giochi h3 { color: var(--verde); font-size: clamp(1.6rem, 3.15vw, 2.6rem); line-height: 1.12; letter-spacing: -.045em; margin-block: .3em .35em; }
+.elenco-giochi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; border-block-start: 1px solid var(--linea); border-inline-start: 1px solid var(--linea); }
+.elenco-giochi li { min-width: 0; padding: clamp(1.1rem, 2vw, 2rem); background: var(--carta-chiara); border-block-end: 1px solid var(--linea); border-inline-end: 1px solid var(--linea); }
+.elenco-giochi h3 { color: var(--verde); font-size: clamp(1.5rem, 2.5vw, 2.2rem); line-height: 1.12; letter-spacing: -.045em; margin-block: .3em .35em; }
 .elenco-giochi li > p:last-child { color: var(--tenue); }
 
 .progetto { padding-block: clamp(3rem, 6.7vw, 6rem); background: var(--verde); color: var(--carta); }

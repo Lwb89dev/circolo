@@ -15,7 +15,9 @@ The project's original code is under the MIT licence (see `LICENSE`). The materi
 | Source Sans 3 — © 2010-2020 Adobe | SIL OFL 1.1 (`third-party-licenses/OFL-SourceSans3.txt`) |
 | Napoletane card images (Luigi Pignalosa, 19th century), from Wikimedia Commons | Public domain according to Commons; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions. See `docs/CARD_SOURCES.md` |
 | Romagnole card images (Guglielmo Murari, 1889), from Wikimedia Commons | As for the Napoletane |
+| Trevisane card images (Antonio Moro, Venice, 1847), from the British Museum's website | Public-domain work; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions. See `docs/CARD_SOURCES.md` |
 | Piacentine card images (Giovanni Capelli, about 1800; copy of the Bibliothèque nationale de France), from Wikimedia Commons | Public domain according to Commons; Gallica asks a fee for commercial reuse |
+| Sicilian card images: scans by **Matsoftware**, from Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_denari.jpg> and linked files), cropped and converted to WebP. The maker of the pack scanned is not identified | **CC BY-SA 3.0** (<https://creativecommons.org/licenses/by-sa/3.0/>), on the scans |
 | Bresciane card images by **ZZandro**, from Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:02-Denari.svg> and linked files), converted to WebP | **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>) |
 | Bergamo card images (Pietro Masenghini, 19th century), from Wikimedia Commons; the 4 of swords from a later printing scanned by Luigi Chiesa | Public domain according to Commons; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions |
 | French card images by Dmitry Fomin and Loren Osborn, from Wikimedia Commons | CC0 1.0 |

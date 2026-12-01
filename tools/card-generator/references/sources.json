@@ -828,5 +828,73 @@
         "download": true
       }
     }
+  },
+  "bm-schreiber-moro-1847": {
+    "title": "Venetian-type pack of 52 cards with its back, woodcut coloured with stencils",
+    "object": "British Museum, Schreiber bequest (printed catalogue, Italian no. 99); images PPA194350, four mounts",
+    "maker": "Antonio Moro, Venice (on the 2 of swords and on the king of clubs)",
+    "date": "1847 (duty stamp on the king of clubs)",
+    "repository": "British Museum website; downloaded by hand by the project owner (2026-12-01)",
+    "institutionClaim": "The British Museum declares its images CC BY-NC-SA 4.0",
+    "projectDecision": "Used as public domain by decision of the project owner (2026-12-01); see docs/CARD_SOURCES.md",
+    "files": {
+      "sheetA": {
+        "file": "bm-schreiber-moro-sheet-A.jpg",
+        "sha1": "995a05b1b3617024248487f38b42990fe677a4c2",
+        "originalName": "mid_PPA194350_A.jpg"
+      },
+      "sheetB": {
+        "file": "bm-schreiber-moro-sheet-B.jpg",
+        "sha1": "7619cd387650c01305b57248597207ad8f5c4dd6",
+        "originalName": "mid_PPA194350_B.jpg"
+      },
+      "sheetC": {
+        "file": "bm-schreiber-moro-sheet-C.jpg",
+        "sha1": "db82af1d3635e2000ceb77a4bca70638b7bb16ea",
+        "originalName": "mid_PPA194350_C.jpg"
+      },
+      "sheetD": {
+        "file": "bm-schreiber-moro-sheet-D.jpg",
+        "sha1": "f93ab8dca3fd3688f79bc53f2e53b787d3410f36",
+        "originalName": "mid_PPA194350_D.jpg"
+      }
+    }
+  },
+  "commons-matsoftware-siciliane": {
+    "title": "Scans of the 40 cards of a Sicilian pack printed in modern times, maker not identified",
+    "repository": "Wikimedia Commons",
+    "author": "Matsoftware (the scans)",
+    "commonsLicense": "CC BY-SA 3.0",
+    "projectDecision": "Added at the owner's request (2026-12-01). The licence is the scanner's: who drew this printing, and whether it is still protected, is not known",
+    "files": {
+      "coins": {
+        "file": "siciliane/coins.jpg",
+        "download": true,
+        "sha1": "b02e3d2b9eaf5b26c4c5f81a6bb51cce8312082f",
+        "page": "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_denari.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Carte_da_gioco_siciliane_-_denari.jpg"
+      },
+      "cups": {
+        "file": "siciliane/cups.jpg",
+        "download": true,
+        "sha1": "37f464cc08f8d070ae5d1aeae245c119edfc9654",
+        "page": "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_coppe.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Carte_da_gioco_siciliane_-_coppe.jpg"
+      },
+      "swords": {
+        "file": "siciliane/swords.jpg",
+        "download": true,
+        "sha1": "4265258caa38d04299197c9413737ed217566dbc",
+        "page": "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_spade.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Carte_da_gioco_siciliane_-_spade.jpg"
+      },
+      "clubs": {
+        "file": "siciliane/clubs.jpg",
+        "download": true,
+        "sha1": "6514c3c7ead7f6b4988f8fc09f4fcaccec39cc7a",
+        "page": "https://commons.wikimedia.org/wiki/File:Carte_da_gioco_siciliane_-_bastoni.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Carte_da_gioco_siciliane_-_bastoni.jpg"
+      }
+    }
   }
 }
