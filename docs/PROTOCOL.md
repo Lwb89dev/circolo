@@ -1,20 +1,22 @@
 # Multiplayer protocol
 
-**Status: not designed.** No *event kind* has been assigned or chosen, and the NIP research required before defining any has not been done yet. This file only collects constraints, so that the current engine does not stand in their way.
+**Status: first draft, implemented below the interface, not yet playable.** The specification is [`protocol/card-game-protocol.md`](protocol/card-game-protocol.md); the code is `core/multiplayer`.
 
-## What the code already provides
+| Step required before playing online | State |
+|---|---|
+| Read the relevant NIPs and the registry of kinds, look for game protocols | done (2026-12-01) |
+| Write the proposal: messages, sessions, recovery, test vectors | done, draft 1 |
+| Threat model | done for draft 1, in [THREAT_MODEL.md](THREAT_MODEL.md) |
+| A local relay for testing before public ones | done: in memory (`InMemoryRelay`) |
+| Check which public relays pass on the encrypted ephemeral events | **not done**: it needs publishing on them |
+| Screens: create a table, invite, join, play | not done |
+| Deck commitment | not done |
+
+## What the engine gives
 
 - Actions are serialisable and go through the rules (`GameRules.apply`).
-- Shuffling is separate from the rules (`DeckAuthority`): a host will be able to supply an order generated with a cryptographic generator.
-- Every game defines what a seat may see (`observe`): the basis for deciding what to send to whom.
-- Every game records the version of its rule set (`rulesId`).
-
-## To do before writing network code
-
-1. Read NIP-01, 11, 17, 19, 42, 44, 46, 55, 59, 65 and the registry of *kinds*; look for existing game protocols.
-2. Check which relays accept encrypted ephemeral events.
-3. Write the proposal in `docs/protocol/card-game-protocol.md` (message format, canonical serialisation, sessions, recovery, test vectors).
-4. Write the full threat model.
-5. Build a local relay for testing **before** integrating with public ones.
+- Shuffling is separate from the rules (`DeckAuthority`): the host uses a cryptographically secure one.
+- Every game defines what a seat may see (`observe`): that, and nothing else, is what a guest receives.
+- Every game records the version of its rule set (`rulesId`), which the invite names.
 
 No proposal or request is published to external registries without the owner's approval.

@@ -109,13 +109,17 @@ class OkHttpRelayConnector(private val client: OkHttpClient = defaultClient()) :
     override fun connect(url: String, listener: RelayListener): RelaySocket {
         require(isSecureRelay(url)) { "Relays must use wss://" }
         val ended = AtomicBoolean(false)
+        val opened = AtomicBoolean(false)
         fun end() {
             if (ended.compareAndSet(false, true)) listener.onEnded()
         }
         val socket = client.newWebSocket(
             Request.Builder().url(url).build(),
             object : WebSocketListener() {
-                override fun onOpen(webSocket: WebSocket, response: Response) = listener.onOpen()
+                override fun onOpen(webSocket: WebSocket, response: Response) {
+                    opened.set(true)
+                    listener.onOpen()
+                }
 
                 override fun onMessage(webSocket: WebSocket, text: String) {
                     // A relay sending oversized frames is cut off, not just ignored.
@@ -140,12 +144,17 @@ class OkHttpRelayConnector(private val client: OkHttpClient = defaultClient()) :
         return object : RelaySocket {
             override fun send(text: String): Boolean = socket.send(text)
 
-            // Abort rather than negotiate: it also works for a socket that never opened.
-            override fun close() = socket.cancel()
+            // An orderly close sends what is still queued first (a "table closed", a sign-out); cancelling would
+            // throw it away. A socket that never opened has nothing to send and is simply cancelled.
+            override fun close() {
+                if (!opened.get() || !socket.close(NORMAL_CLOSURE, null)) socket.cancel()
+            }
         }
     }
 
     companion object {
+        private const val NORMAL_CLOSURE = 1_000
+
         fun defaultClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             // A relay may stay quiet for minutes; the ping notices a dead connection.

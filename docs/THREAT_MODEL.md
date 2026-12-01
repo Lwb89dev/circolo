@@ -18,16 +18,24 @@ Multiplayer is **not implemented**. The only network traffic is that of a Nostr 
 
 The seed of the deals is in the local database: whoever has access to the app's data can predict the cards. Against the computer that is not a security problem.
 
-## Tomorrow: multiplayer (design, not code yet)
+## Multiplayer, draft 1 (code below the interface; nothing in the app uses it yet)
 
-Fixed points to start from, taken from the requirements:
+Specification: [`protocol/card-game-protocol.md`](protocol/card-game-protocol.md). The first mode has a **trusted dealer host**, to be declared as such to whoever joins.
 
-- the first mode will have a **trusted dealer host**, declared as such: the host sees all the cards;
-- a cryptographic commitment to the deck (for instance a Merkle tree) shows that the host did not change it afterwards, **not** that it was shuffled honestly;
-- private cards encrypted for the recipient only; no single table key for private information;
-- every remote action goes through the same rules as local ones;
-- ordering by sequence numbers and state hashes, not by timestamps;
-- relays see metadata (who talks to whom, when, how much): no promise of anonymity;
-- ephemeral session keys with limited scope, and never an `nsec` in logs or in a clear-text database.
+Who may attack: the host, another guest, a stranger who knows a public key or an invite, a relay, an observer of the network.
 
-A "trustless" mode will not be declared available until it exists, tested and reviewed. The full model is to be written together with the protocol.
+| Threat | Measure | What stays uncovered |
+|---|---|---|
+| The host looks at the cards, or deals what suits it | none: the host is trusted | **everything the host can see or choose**. A deck commitment would catch a deck changed after dealing, not an unfair shuffle |
+| A guest tries to see another's cards | a guest receives only `observe(state, its seat)`, encrypted to its session key | colluding players can tell each other their cards by other means |
+| A guest moves out of turn, as another seat, or deals | host checks seat, turn and rules; deals are only its own | — |
+| A stranger joins | the invite's secret; a claim signed by an account | whoever gets the invite can take a free seat; the host sees whose account it is, but there is no way to refuse a particular one yet |
+| Impersonating a player or the host | claims bind session key, table and host; messages are signed; guests listen only to the host key of the invite | the invite itself must reach the guest unaltered |
+| Replaying messages or claims | event ids remembered; `seq` and action ids; claims name one session key, and a guest's expires after 15 minutes | — |
+| A relay reads | NIP-44 between session keys; account keys never appear | relays see which session keys talk, when and how much; IP addresses link them to a person; NIP-44 has no forward secrecy |
+| A relay drops, delays, reorders or invents | whole states, repeats, `sync`, several relays; signatures verified | if every relay of the table misbehaves, there is no game |
+| Flooding | sizes and nesting bounded; only seated keys are heard beyond `join` | no rate limit: whoever knows the host's session key can make it spend time verifying |
+| The host goes away | — | the table is lost |
+| Cheating with a modified app | the host validates; guests never hold others' cards | a modified **host** app defeats everything; a computer playing for a person cannot be detected |
+
+No "trustless" mode will be declared available until it exists, tested and reviewed. Draft 1 has not had an outside review.

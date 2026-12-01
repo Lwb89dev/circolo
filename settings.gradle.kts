@@ -28,6 +28,7 @@ include(":core:persistence")
 include(":core:table")
 include(":core:nostr")
 include(":core:account")
+include(":core:multiplayer")
 
 include(":games:scopa:engine")
 include(":games:scopa:ai")

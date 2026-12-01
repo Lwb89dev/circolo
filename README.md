@@ -2,7 +2,7 @@
 
 Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
 
-Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Multiplayer over Nostr is planned; signing in with a Nostr account is already there, and is optional. Site: <https://lwb89dev.github.io/circolo/>.
+Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Playing online over Nostr is not there yet: signing in with a Nostr account (optional) and the [protocol](docs/protocol/card-game-protocol.md) beneath it are. Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -20,7 +20,8 @@ In development. **Not a version to distribute.** The full picture, including wha
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
 | Decks with artwork | Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, French — awaiting approval |
-| Multiplayer, tutorials for games other than Scopa | not yet |
+| Multiplayer | not yet: protocol and engine only |
+| Tutorials for games other than Scopa | not yet |
 
 ## What is there
 
@@ -47,7 +48,7 @@ You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, po
 
 ```bash
 ./gradlew test testDebugUnitTest        # all tests (UI too, with Robolectric)
-./gradlew engineTest                    # engine, rules and AI only
+./gradlew engineTest                    # pure Kotlin modules: engine, rules, AI, Nostr, tables
 ./gradlew :app:lintDebug
 ./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --pairs=2:1,3:2,4:3,5:4"
 ```

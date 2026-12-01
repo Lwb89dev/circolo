@@ -92,6 +92,34 @@ class OkHttpRelayTest {
     }
 
     @Test
+    fun `what is sent just before closing still arrives`() {
+        val key = newSecretKey()
+        // Large enough to be still queued when the socket is closed.
+        val events = List(20) { n ->
+            Schnorr.signEvent(EventDraft(Schnorr.publicKey(key), 1L, 1, emptyList(), "$n " + "x".repeat(100_000)), key)
+        }
+        val opened = CountDownLatch(1)
+        val socket = connector.connect(
+            url,
+            object : RelayListener {
+                override fun onOpen() = opened.countDown()
+
+                override fun onText(text: String) = Unit
+
+                override fun onEnded() = Unit
+            },
+        )
+        assertTrue(opened.await(10, TimeUnit.SECONDS))
+
+        events.forEach { assertTrue(socket.send(Frames.publish(it))) }
+        socket.close()
+
+        val deadline = System.currentTimeMillis() + 10_000
+        while (synchronized(relay) { relay.received.size } < events.size && System.currentTimeMillis() < deadline) Thread.sleep(20)
+        assertEquals(events.size, synchronized(relay) { relay.received.size })
+    }
+
+    @Test
     fun `a server that is gone ends the connection`() {
         server.close()
         val ended = CountDownLatch(1)

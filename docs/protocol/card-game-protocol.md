@@ -1,0 +1,145 @@
+# Card tables over Nostr — protocol, draft 1
+
+**Status: a proposal of this project, not a NIP.** It is implemented in `core/multiplayer` and tested against relays that live in memory. It has never been run on a public relay, no screen of the app uses it yet, and nothing about it has been published to any external registry.
+
+## What it is for
+
+A few people who already agreed to play (they exchanged an invite out of band) play one table. One of them, the **host**, runs the rules and deals. The others, the **guests**, send what they want to do and receive what they are allowed to see.
+
+## Trust model
+
+**The host is a trusted dealer and sees every card.** The app must say so to whoever joins. A guest is protected from the other guests and from outsiders, not from the host. Nothing in this draft shows that the host shuffled fairly or did not look. See "Not in this draft".
+
+## What was looked at
+
+NIP-01, 11, 17, 19, 42, 44, 46, 55, 59, 65, the NIP list of kinds and the [registry of kinds](https://github.com/nostr-protocol/registry-of-kinds) (read on 2026-12-01).
+
+- No NIP covers a live card game or a game with hidden information. NIP-64 stores finished chess games; other game protocols found are about chess, where everything is public.
+- NIP-59 offers the ephemeral gift wrap (kind 21059), which names real-time gaming as a use. It was not chosen: it hides the sender behind a one-time key, but here the sender is already a key made for one table and linked to no account in clear, and some relays ask NIP-42 authentication for gift wraps. It costs two more layers of encryption and signature per message. This can be revisited.
+- `wss://relay.damus.io`, `wss://nos.lol` and `wss://relay.primal.net` declare a `max_message_length` of at least 131 072 bytes. **Whether they pass on these ephemeral kinds was not tried**: it needs publishing on them.
+
+## Keys
+
+| Key | Made | Signs |
+|---|---|---|
+| Account key | the person's Nostr identity, possibly inside Amber or a bunker | one **seat claim** per table, nothing else |
+| Session key | new for every table, by every participant | the messages; it is also the NIP-44 key |
+
+So a signer app is asked once per table, relays never see an account key, and a leaked session key exposes one table.
+
+## Kinds
+
+| Kind | Name | On relays |
+|---|---|---|
+| 24040 | Seat claim | **never**: it travels inside encrypted messages |
+| 24041 | Table message | ephemeral, relays do not keep it |
+
+Neither number appears in the registry. They are provisional.
+
+## Invite
+
+```
+circolo40://join?host=<host session pubkey, hex>&table=<32 hex>&secret=<32 hex>&rules=<rules id>&relay=<wss URL>[&relay=…]
+```
+
+Values are percent-encoded. Up to 4 relays, `wss://` only. Whoever holds the link can ask for a free seat, so it is as private as the way it was sent. `rules` is the identifier of the rule set (for example `briscola/1`).
+
+## Seat claim
+
+An event signed by the account key:
+
+- `kind` 24040, empty `content`;
+- tags `["table", <table>]`, `["host", <host session pubkey>]`, `["session", <the claimer's session pubkey>]`.
+
+It says: "this session key is me, at this table of this host". It is accepted only if the signature is valid, all three tags match and the `session` tag is the key that sent the message carrying it. A host also requires a guest's `created_at` to be within 15 minutes of its clock. The host sends its own claim too, with `session` equal to `host`, so guests know whose table it is; that one is made when the table opens and does not expire, since it names the host key the invite already points to.
+
+## Table message
+
+- `kind` 24041, signed by the sender's session key;
+- one tag, `["p", <recipient session pubkey>]`;
+- `content`: NIP-44 (version 2) from the sender's session key to the recipient's, of the JSON envelope
+  `{"v":1,"table":"<table>","body":{"type":"…",…}}`.
+
+A receiver drops a message unless the kind, the `p` tag, the signature, the envelope version and the table id are right, and the sender is a key it expects (a guest only listens to the host's session key; a host accepts only `join` from a key it does not know).
+
+### Guest to host
+
+| `type` | Fields | Meaning |
+|---|---|---|
+| `join` | `claim` (the event as a JSON string), `secret` | take a seat, or take back one's own |
+| `action` | `id` (random), `seq`, `action` | do this; decided looking at state `seq` |
+| `sync` | — | send me the current state again |
+| `leave` | — | I am leaving |
+
+### Host to guest
+
+| `type` | Fields | Meaning |
+|---|---|---|
+| `lobby` | `seat`, `rules`, `seats`, `host` (claim), `players` | you are seated; the game has not started |
+| `state` | `seat`, `seq`, `observation`, `host`, `players`, `answers` | what you may see after `seq` actions |
+| `rejected` | `id`, `code` | action `id` was not done |
+| `refused` | `reason`: `secret`, `claim`, `full`, `started` | no seat for you |
+| `closed` | — | the table is over |
+
+`players` lists the account public key of each seat, or `null`. `action` and `observation` are the game's own serialisation (the same the app saves), opaque to this layer.
+
+## Order and rules
+
+- `seq` is the number of actions applied since the start, deals included. Time stamps decide nothing.
+- A host does an action only if: the sender holds a seat; `seq` is current; the action decodes; its `seat` field is the sender's seat; it is the sender's turn; and the **same rules as in a local game** accept it. Deals are the host's own and can never come from a guest.
+- The host shuffles with a cryptographically secure generator.
+- Rejection codes: `stale`, `malformed`, `not-your-turn`, or the code of the rules.
+
+In `EveryGameTest` (Scopa, Tressette, Sette e Mezzo, Scala Quaranta, Burraco and both pokers, up to seven seats) the largest `content` was under 14 000 characters, far from the 128 KB the relays above accept and from NIP-44's 65 535 bytes of clear text.
+
+## Sessions and recovery
+
+Relays may drop, delay, reorder and repeat messages; a client publishes to all the table's relays and drops events it has already seen.
+
+- A state is always sent whole, never as a difference: a lost message is made up by any later one.
+- A guest keeps repeating `join` or `action` (as new events) until answered.
+- A guest that has heard nothing for a while sends `sync`.
+- An `action` whose `id` was already applied is not applied again: the host just answers with the state.
+- A guest ignores a state older than the one it has.
+- A guest that lost its session key (app restarted) joins again with a new claim by the same account: the host moves the seat to the new key.
+- If the host goes away, the table is lost in this draft.
+
+## Test vectors
+
+Secret keys are given in clear: they are for tests only. Signatures use all-zero auxiliary randomness and encryption an all-zero nonce, which a real client must never do. `core/multiplayer`'s tests reproduce these values and check that they are the ones written here.
+
+| | |
+|---|---|
+| account secret key | `0000000000000000000000000000000000000000000000000000000000000005` |
+| guest session secret key | `0000000000000000000000000000000000000000000000000000000000000006` |
+| host session secret key | `0000000000000000000000000000000000000000000000000000000000000007` |
+| table | `000102030405060708090a0b0c0d0e0f` |
+| `created_at` | `1800000000` |
+
+Seat claim of the guest:
+
+```
+account pubkey  2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4
+session pubkey  fff97bd5755eeea420453a14355235d382f6472f8568a18b2f057a1460297556
+host pubkey     5cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc
+id              d62b56e0216c32ed495b93f555611ef6c2e9e92e9d27fd18965fb37cdc7e114b
+sig             1b831010ed0f5f1b10fbe868e5653907b692d306d4293735a4b9365e03dacee58cbd7ebf808cd0efcdc7b5081897b8bd16a018edf8d4e1a59f3624a3a9b2a530
+```
+
+A `sync` message from the guest session to the host session:
+
+```
+envelope  {"v":1,"table":"000102030405060708090a0b0c0d0e0f","body":{"type":"sync"}}
+content   AgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAq+F3bmvr4rJo+dnS0gmTjD4t+oq9gpFPe369rn8hsMbQH4DHkNbMXhD8bfSOip3pEC4mBYWjAlngIprBl0ri7Yah3Xo06BvoTXcDJcuJD5YbDGAPXsQAEyls0P5+xuHlEBQWHqspTAil4+8mbNH8ODyKijD4j0UOffnZPPSUtGqnlQ==
+id        33de2acf0a15410030b047286a4a5fd62943ae5501dadae6b4a71ac8f61d9393
+```
+
+## Not in this draft
+
+- **Deck commitment.** The host should commit to each shuffled deck (for instance a Merkle tree over the positions) and reveal what each player saw, so that a deck changed afterwards is caught. It would still not show that the shuffle was fair.
+- A shuffle that needs no trusted dealer.
+- Surviving the loss of the host.
+- Finding opponents: there are no lobbies and no announcements, only invites.
+- NIP-42 authentication: relays that require it will not work.
+- Protection against flooding of a host whose session key is known.
+- Computer players in empty seats, spectators, chat.

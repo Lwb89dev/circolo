@@ -12,6 +12,7 @@ core/audio      (Andr.)  sounds and vibration (SoundPool, view haptics)
 core/persistence(Andr.)  Room, DataStore, export
 core/nostr      (JVM)    events, BIP-340, NIP-19/44/46, relay connections
 core/account    (Andr.)  Nostr sign-in: signer app (NIP-55), bunker, key in the Keystore
+core/multiplayer (JVM)   tables over Nostr: protocol, host, guest (no screens use it yet)
 core/table      (Andr.)  shared table: game ViewModel, frame, hand, setup
 games/<game>/engine (JVM) rules: scopa, briscola, tressette, setteemezzo, scala40, burraco, poker
 games/<game>/ai     (JVM) opponents
@@ -36,7 +37,7 @@ cards ← engine ← ai
 
 The `(JVM)` modules do not depend on Android: engine, rules and AI can be ported to desktop.
 
-Modules planned by the project that do not exist yet (`core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) will be created when they have content: there are no empty modules in the repository.
+Modules planned by the project that do not exist yet (`core/testing`, `multiplayer-lobby`, `profile`) will be created when they have content: there are no empty modules in the repository.
 
 ## Engine
 
@@ -95,6 +96,12 @@ English is the default (`res/values`), Italian is in `res/values-it`. Game names
 It all lives in one preference file, `nostr_account`, which the backup rules exclude. Signing in publishes no profile or note; a bunker login talks to the relays named in the link.
 
 `core/nostr` is plain Kotlin. Its tests run against `InMemoryRelay` (test fixtures), which speaks the real NIP-01 frames, and one of them against a TLS WebSocket server on the same machine: no test touches a public relay.
+
+## Tables over Nostr
+
+`core/multiplayer` implements [`protocol/card-game-protocol.md`](protocol/card-game-protocol.md). `HostTable` owns the `Match` and applies every action through the same `GameRules` as a local game; `GuestTable` sends actions and receives the observation of its seat. An `OnlineGame` (rules and two serialisers) is all a game has to provide, and all eight already can. `core/nostr`'s `RelayPool` keeps the subscription on several relays. Nothing in the app creates a table yet.
+
+Missing before it can be played: the screens, and a way for the tables of `core/table` to show an observation received from elsewhere instead of running the match themselves.
 
 ## Privacy and network
 
