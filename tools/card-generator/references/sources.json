@@ -795,5 +795,38 @@
         "download": true
       }
     }
+  },
+  "bm-1901-0110-4": {
+    "title": "Bergamo-pattern pack, 39 of 40 cards, with Italian suit-marks, 19th century",
+    "object": "British Museum 1901,0110.4.1-43",
+    "maker": "Pietro Masenghini, Bergamo, Via Cologno (inscription on the ace of coins)",
+    "date": "19th century (Kingdom of Italy duty stamp); acquired by the museum in 1901",
+    "repository": "Wikimedia Commons",
+    "commonsLicense": "Public domain",
+    "institutionClaim": "The British Museum declares its reproductions CC BY-NC-SA 4.0",
+    "projectDecision": "Used as public domain, following the owner's line on Commons reproductions (2026-11-29). The missing 4 of swords comes from a later printing of the same design, scanned by Luigi Chiesa and released as public domain.",
+    "files": {
+      "sheet1": {
+        "file": "bergamasche/sheet1.jpg",
+        "sha1": "6e0275f931bf83954f6238d70edddbf08b9a7656",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Print%2C_playing-card_%28BM_1901%2C0110.4.1-43%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.4.1-43).jpg",
+        "download": true
+      },
+      "sheet2": {
+        "file": "bergamasche/sheet2.jpg",
+        "sha1": "93e4eaa7893c7b9cf19e892f6cf65d07fe1db703",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Print%2C_playing-card_%28BM_1901%2C0110.4.1-43_1%29.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.4.1-43_1).jpg",
+        "download": true
+      },
+      "reprint": {
+        "file": "bergamasche/reprint.jpg",
+        "sha1": "8cae9f8cbca45a546bba78f41f3924cbdf9d8456",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Carte_bergamasche.jpg",
+        "page": "https://commons.wikimedia.org/wiki/File:Carte_bergamasche.jpg",
+        "download": true
+      }
+    }
   }
 }

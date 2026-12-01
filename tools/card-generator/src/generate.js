@@ -9,7 +9,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
   REPO_DIR, TOOL_DIR, argument, digest, image, loadRecipe, loadSheet, readJson, removeStamp, renderSvg, repairBand,
-  restoreBySymmetry, svgSize, warp, whiteCorners,
+  restoreBySymmetry, svgSize, tint, warp, whiteCorners,
 } from "./lib.js";
 import sharp from "sharp";
 
@@ -70,6 +70,10 @@ async function fromScan(spec) {
   for (const side of spec.repair ?? []) repairBand(pixels, width, height, side, spec.repairBandPx ?? recipe.repairBandPx);
   for (const region of spec.restore ?? []) restoreBySymmetry(pixels, width, height, region);
   for (const region of spec.stamp ?? []) removeStamp(pixels, width, height, region);
+  // A card from a printing on whiter stock is brought to the colour of the others.
+  if (spec.tint) tint(pixels, spec.tint);
+  // The scanner's background must not show at the rounded corners: they take the colour of the card stock.
+  if (recipe.cornerRadius) whiteCorners(pixels, width, height, recipe.cornerRadius, recipe.cornerColour);
   return pixels;
 }
 

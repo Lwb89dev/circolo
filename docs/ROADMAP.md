@@ -8,7 +8,7 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 | 1 — Scopa | engine, AI, table, tutorial, saving, statistics, Napoletane and Piacentine, tests | done, polish remains |
 | 2 — Briscola, Tressette, Sette e Mezzo | | done, no guided tutorial |
 | 3 — Scala Quaranta, Burraco | French deck, hand management | done, no guided tutorial |
-| 4 — Regional collection | 16 decks with artwork | 4 regional out of 16, plus the French one |
+| 4 — Regional collection | 16 decks with artwork | 5 regional out of 16, plus the French one |
 | 5 — Nostr multiplayer | | to do (NIP research first) |
 | 6 — Polish | audio, animations, accessibility, tablets | partly |
 | 7 — Distribution | signing, reproducible builds, SBOM, publication on Zapstore | to do |
@@ -20,5 +20,5 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 3. **Guided tutorials** for the five games that only have written rules.
 4. Deal and trick animations, audio.
 5. Move Scopa to the shared table (`core/table`).
-6. Artwork for the other 12 regional decks: sources that allow reuse are needed (or own scans).
+6. Artwork for the other 11 regional decks: sources that allow reuse are needed (or own scans).
 7. Nostr multiplayer (NIP research first), then signing and publication on Zapstore.

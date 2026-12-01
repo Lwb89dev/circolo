@@ -72,6 +72,7 @@ import io.github.lwb89dev.circolo.feature.home.HomeScreen
 import io.github.lwb89dev.circolo.feature.home.ResumeInfo
 import io.github.lwb89dev.circolo.feature.onboarding.OnboardingScreen
 import io.github.lwb89dev.circolo.feature.settings.DataMessage
+import io.github.lwb89dev.circolo.feature.settings.DeckOption
 import io.github.lwb89dev.circolo.feature.settings.SettingsActions
 import io.github.lwb89dev.circolo.feature.settings.SettingsScreen
 import io.github.lwb89dev.circolo.feature.statistics.GameStatistics
@@ -444,6 +445,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 settings = settings,
                 version = BuildConfig.VERSION_NAME,
                 message = message,
+                decks = library.manifests.filter { it.assets != null }.map { DeckOption(it.id, it.name) },
                 actions = SettingsActions(
                     update = update,
                     export = ::export,

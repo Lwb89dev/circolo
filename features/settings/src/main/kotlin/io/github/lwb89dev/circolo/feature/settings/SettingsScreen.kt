@@ -2,10 +2,12 @@ package io.github.lwb89dev.circolo.feature.settings
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -13,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,9 +32,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import io.github.lwb89dev.circolo.cards.CardFace
+import io.github.lwb89dev.circolo.cards.Rank
+import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.ChoiceGroup
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
 import io.github.lwb89dev.circolo.design.PageScaffold
+import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.SectionTitle
 import io.github.lwb89dev.circolo.design.SwitchRow
 import io.github.lwb89dev.circolo.design.TableSurface
@@ -46,6 +53,9 @@ sealed interface DataMessage {
     data object Failed : DataMessage
 }
 
+/** A deck that can be on the table: it has artwork. */
+data class DeckOption(val id: String, val name: String)
+
 data class SettingsActions(
     val update: ((UserSettings) -> UserSettings) -> Unit,
     /** Writes the export into the document chosen by the user. */
@@ -54,6 +64,31 @@ data class SettingsActions(
     val clearStatistics: () -> Unit,
     val dismissMessage: () -> Unit,
 )
+
+/** Three cards of the deck and its name; the chosen one is framed and ticked. */
+@Composable
+private fun DeckTile(deck: DeckOption, chosen: Boolean, onChoose: () -> Unit) {
+    val frame = if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+    Column(
+        Modifier.width(150.dp)
+            .selectable(chosen, role = Role.RadioButton, onClick = onChoose)
+            .border(if (chosen) 2.dp else 1.dp, frame, MaterialTheme.shapes.medium)
+            .padding(8.dp)
+            .testTag("deck-choice-${deck.id}"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy((-10).dp)) {
+            listOf(Suit.COINS to Rank.ACE, Suit.CUPS to Rank.JACK, Suit.SWORDS to Rank.SEVEN).forEach { (suit, rank) ->
+                PlayingCard(deck.id, CardFace.Suited(suit, rank), Modifier.width(48.dp), thumbnail = true, describe = false)
+            }
+        }
+        Text(
+            if (chosen) "✓ ${deck.name}" else deck.name,
+            Modifier.padding(top = 6.dp),
+            style = MaterialTheme.typography.labelMedium,
+        )
+    }
+}
 
 @Composable
 private fun themeName(theme: TableTheme): String = stringResource(
@@ -71,6 +106,7 @@ fun SettingsScreen(
     settings: UserSettings,
     version: String,
     message: DataMessage?,
+    decks: List<DeckOption>,
     actions: SettingsActions,
     onBack: () -> Unit,
 ) {
@@ -99,6 +135,18 @@ fun SettingsScreen(
                     }
                     Text(themeName(theme), style = MaterialTheme.typography.labelMedium)
                 }
+            }
+        }
+
+        SectionTitle(stringResource(R.string.settings_cards))
+        Text(stringResource(R.string.settings_cards_detail), style = MaterialTheme.typography.bodyMedium)
+        FlowRow(
+            Modifier.padding(top = 8.dp).selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            decks.forEach { deck ->
+                DeckTile(deck, chosen = settings.favoriteDeck == deck.id) { update { it.copy(favoriteDeck = deck.id) } }
             }
         }
 

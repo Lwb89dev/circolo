@@ -11,7 +11,7 @@ The matrix is computed by `core/cards/…/Compatibility.kt` from the composition
 | Genovesi | French | 40 (36, 52) | Yes | Yes | Yes | Yes | — | — | — | no |
 | Toscane | French | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
 | Salisburghesi | German | 36 or 40 | ? | ? | ? | ? | — | — | — | no |
-| Bergamasche | Italian | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Bergamasche | Italian | 40 | Yes | Yes | Yes | Yes | — | — | — | **yes** |
 | Bresciane | Italian | 52 | Adapted | Adapted | Adapted | Adapted | — | — | — | **yes** |
 | Trentine | Italian | 40 (52) | Yes | Yes | Yes | Yes | — | — | — | no |
 | Trevisane | Italian | 40 (52) | Yes | Yes | Yes | Yes | — | — | — | no |
@@ -24,7 +24,7 @@ The matrix is computed by `core/cards/…/Compatibility.kt` from the composition
 | Sarde | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
 | French | French | 52 + 2 jokers | Adapted | Adapted | Adapted | Adapted | Yes (double) | Yes (double) | Yes | **yes** |
 
-All eight games are implemented. A deck can be used at the table when it is compatible **and** has artwork: today Napoletane, Piacentine, Romagnole, Bresciane and French. Scala Quaranta, Burraco, Texas Hold'em and Italian poker use the French deck (Italian poker removes the low cards according to the number of players).
+All eight games are implemented. A deck can be used at the table when it is compatible **and** has artwork: today Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French. Scala Quaranta, Burraco, Texas Hold'em and Italian poker use the French deck (Italian poker removes the low cards according to the number of players).
 
 ## Open points
 

@@ -2,6 +2,8 @@
 <resources>
     <string name="settings_title">Impostazioni</string>
     <string name="settings_table">Il tavolo</string>
+    <string name="settings_cards">Le carte</string>
+    <string name="settings_cards_detail">Si usa in tutti i giochi a cui si adatta. Scala Quaranta, Burraco e il poker vogliono le francesi.</string>
     <string name="theme_circolo">Il Circolo</string>
     <string name="theme_osteria">L\'Osteria</string>
     <string name="theme_caffe">Il Caffè</string>

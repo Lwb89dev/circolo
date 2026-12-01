@@ -89,9 +89,32 @@ A modern drawing on a traditional pattern, not a historical reproduction. Some c
 
 Needed by Scala Quaranta and Burraco (two decks, 108 cards) and by poker. Sheet: [`art/francesi-tavola.jpg`](art/francesi-tavola.jpg).
 
+## Bergamasche — included (awaiting approval)
+
+| | |
+|---|---|
+| Object | Bergamo-pattern pack, 39 of 40 cards — British Museum 1901,0110.4 |
+| Maker | Pietro Masenghini, Bergamo, Via Cologno (on the ace of coins, with the Kingdom of Italy duty stamp) |
+| Date | 19th century; acquired by the museum in 1901 |
+| Files | Wikimedia Commons, two sheets |
+| Rights | same regime as the Napoletane (Commons: public domain; the British Museum claims CC BY-NC-SA 4.0) |
+| The missing card | the museum's copy lacks the **4 of swords**: it comes from a later printing of the same design, [scanned by Luigi Chiesa](https://commons.wikimedia.org/wiki/File:Carte_bergamasche.jpg) and released as public domain, with its white tinted to the colour of the other cards |
+
+Small cards (204 × 376 px, the resolution of the scan), no back. The rounded corners are filled with the colour of the card stock. Sheets: [`art/bergamasche-tavola.jpg`](art/bergamasche-tavola.jpg), [`art/bergamasche-confronto.jpg`](art/bergamasche-confronto.jpg).
+
 ## Searched for and not found
 
-For Bergamasche, Bolognesi, Trevisane, Genovesi, Milanesi, Piemontesi, Toscane, Siciliane, Sarde, Trentine, Triestine and Salisburghesi there is still no complete source that allows reuse: what was found are modern commercial decks, incomplete series (the Bolognesi, 38 cards out of 40) or images that are too small. The record is there, the images are not.
+Searched again on 2026-12-01 (Wikimedia Commons, museum scans there, web search; Gallica refuses automated requests). For these eleven decks there is still no usable source; their records are in the app, without images.
+
+| Deck | What was found, and why it is not used |
+|---|---|
+| Trevisane | A complete 52-card Venetian-type pack at the British Museum (1896,0501.145): only about 90 × 160 px per card, too small. An 18th-century Venetian deck of the Museo Correr: small and with the museum's watermark across the cards |
+| Trentine, Triestine, Sarde, Siciliane | Only photos and scans of modern commercial decks (some show the maker's name). The uploader's licence covers the photo, not the drawings |
+| Bolognesi | Only an incomplete and very small picture (38 of 40 cards) |
+| Piemontesi, Milanesi, Genovesi, Toscane | Only a few tiny photos of modern decks |
+| Salisburghesi | Historical single cards of 66 to 188 px, too small and incomplete |
+
+Ways forward, all needing the owner's decision: own scans of old decks; permission from a maker; new original drawings in each regional style (as for the app icon).
 
 ## Excluded, with reasons
 

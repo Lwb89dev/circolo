@@ -230,15 +230,20 @@ export function removeStamp(pixels, width, height, region) {
   }
 }
 
-/** Paints white whatever is outside a rectangle with corners of radius [radius]. */
-export function whiteCorners(pixels, width, height, radius) {
+/** Paints [colour] (white if not given) whatever is outside a rectangle with corners of radius [radius]. */
+export function whiteCorners(pixels, width, height, radius, colour = [255, 255, 255]) {
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const dx = Math.max(radius - (x + 0.5), x + 0.5 - (width - radius), 0);
       const dy = Math.max(radius - (y + 0.5), y + 0.5 - (height - radius), 0);
-      if (dx > 0 && dy > 0 && Math.hypot(dx, dy) > radius) pixels.fill(255, (y * width + x) * 3, (y * width + x) * 3 + 3);
+      if (dx > 0 && dy > 0 && Math.hypot(dx, dy) > radius) pixels.set(colour, (y * width + x) * 3);
     }
   }
+}
+
+/** Multiplies every pixel by a colour: white becomes that colour, black stays black. */
+export function tint(pixels, colour) {
+  for (let i = 0; i < pixels.length; i++) pixels[i] = Math.round((pixels[i] * colour[i % 3]) / 255);
 }
 
 export const image = (pixels, width, height) => sharp(pixels, { raw: { width, height, channels: 3 } });

@@ -43,8 +43,12 @@
   ],
   "openQuestions": [
     {
-      "en": "An image source with a compatible licence is still to be found: no artwork included.",
-      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+      "en": "The museum's copy lacks the 4 of swords: that card comes from a later printing of the same design (scan by Luigi Chiesa), its white tinted to the colour of the others.",
+      "it": "All'esemplare del museo manca il 4 di spade: quella carta viene da una ristampa dello stesso disegno (scansione di Luigi Chiesa), con il bianco virato al colore delle altre."
+    },
+    {
+      "en": "The back was not photographed: the app uses a plain back.",
+      "it": "Il dorso non è fotografato: l'app usa un dorso semplice."
     }
   ],
   "sources": [
@@ -59,6 +63,86 @@
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
       "url": "https://www.pagat.com/national/italy.html"
+    },
+    {
+      "title": "British Museum 1901,0110.4 (via Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Print,_playing-card_(BM_1901,0110.4.1-43).jpg"
+    },
+    {
+      "title": "Luigi Chiesa, «Carte bergamasche» (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Carte_bergamasche.jpg",
+      "note": {
+        "en": "Only the 4 of swords.",
+        "it": "Solo il 4 di spade."
+      }
     }
-  ]
+  ],
+  "history": {
+    "en": "The art in this app reproduces a pack printed in Bergamo by Pietro Masenghini, with the Kingdom of Italy duty stamp, held by the British Museum since 1901.",
+    "it": "Gli asset di questa app riproducono un mazzo stampato a Bergamo da Pietro Masenghini, col bollo del Regno d'Italia, conservato al British Museum dal 1901."
+  },
+  "assets": {
+    "version": 1,
+    "review": "pending-review",
+    "author": {
+      "en": "Pietro Masenghini, Bergamo",
+      "it": "Pietro Masenghini, Bergamo"
+    },
+    "date": {
+      "en": "19th century",
+      "it": "XIX secolo"
+    },
+    "license": {
+      "en": "Public domain (according to Wikimedia Commons)",
+      "it": "Pubblico dominio (secondo Wikimedia Commons)"
+    },
+    "licenseNote": {
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images.",
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0."
+    },
+    "widthPx": 204,
+    "heightPx": 376,
+    "faces": [
+      "coins_ace",
+      "coins_2",
+      "coins_3",
+      "coins_4",
+      "coins_5",
+      "coins_6",
+      "coins_7",
+      "coins_jack",
+      "coins_knight",
+      "coins_king",
+      "cups_ace",
+      "cups_2",
+      "cups_3",
+      "cups_4",
+      "cups_5",
+      "cups_6",
+      "cups_7",
+      "cups_jack",
+      "cups_knight",
+      "cups_king",
+      "swords_ace",
+      "swords_2",
+      "swords_3",
+      "swords_4",
+      "swords_5",
+      "swords_6",
+      "swords_7",
+      "swords_jack",
+      "swords_knight",
+      "swords_king",
+      "clubs_ace",
+      "clubs_2",
+      "clubs_3",
+      "clubs_4",
+      "clubs_5",
+      "clubs_6",
+      "clubs_7",
+      "clubs_jack",
+      "clubs_knight",
+      "clubs_king"
+    ]
+  }
 }

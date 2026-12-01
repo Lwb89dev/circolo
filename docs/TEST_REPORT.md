@@ -21,7 +21,7 @@ Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 
 Property tests play random games checking at every move that no card is duplicated or disappears, that nothing gets stuck and that the serialised log replays identically. The benchmarks (tens of thousands of games) never produced illegal moves.
 
-The card generator has its own check (`npm run validate`): 458 files checked.
+The card generator has its own check (`npm run validate`): 538 files checked.
 
 APK: unsigned release 24.6 MB, debug 38.8 MB; about 4 MB are the poker strategies.
 

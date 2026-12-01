@@ -2,6 +2,8 @@
 <resources>
     <string name="settings_title">Settings</string>
     <string name="settings_table">The table</string>
+    <string name="settings_cards">Cards</string>
+    <string name="settings_cards_detail">Used by every game it suits. Scala Quaranta, Burraco and poker need the French cards.</string>
     <string name="theme_circolo">The Club</string>
     <string name="theme_osteria">The Tavern</string>
     <string name="theme_caffe">The Café</string>

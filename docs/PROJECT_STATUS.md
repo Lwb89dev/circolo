@@ -30,8 +30,8 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Onboarding | ✅ | |
 | Tutorial | ◐ | scenarios and open cards for Scopa; for the other games only the open-card game and the rules |
 | Advice | ✅ | |
-| Deck collection | ◐ | 17 records, artwork for 5; no tuck boxes |
-| Settings | ✅ | |
+| Deck collection | ◐ | 17 records, artwork for 6; no tuck boxes |
+| Settings | ✅ | preferred deck included |
 | Table settings | ✅ 4 | the Caffè one should be improved |
 | English and Italian | ✅ | a few plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |
@@ -48,8 +48,8 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 
 | Deck | Status |
 |---|---|
-| Napoletane, Piacentine, Romagnole, Bresciane, French | ◐ complete and in the app, **awaiting human approval** |
-| The other 12 regional decks | ✗ record only: no usable source found |
+| Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, French | ◐ complete and in the app, **awaiting human approval** |
+| The other 11 regional decks | ✗ record only: no usable source found (see CARD_SOURCES) |
 
 Resolutions are those of the sources (360 to 520 px wide), below the 1024 px set as a target. Rights: see [CARD_SOURCES.md](CARD_SOURCES.md).
 
@@ -66,7 +66,7 @@ Resolutions are those of the sources (360 to 520 px wide), below the 1024 px set
 
 ## Decisions for the owner
 
-1. Approval of the artwork of the five decks.
+1. Approval of the artwork of the six decks.
 2. Rights: the British Museum (Napoletane, Romagnole) and Gallica (Piacentine) make claims on reproductions; current choice: use them, free app on Zapstore.
 3. Final name.
 4. Publishing releases (none has been published).

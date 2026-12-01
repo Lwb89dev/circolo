@@ -13,6 +13,8 @@ import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
@@ -164,6 +166,23 @@ class AppSmokeTest {
         compose.onNodeWithText("Leave (the game stays saved)").performClick()
         waitFor("home-resume")
         compose.onNodeWithText("Extreme · 7 players").assertExists()
+    }
+
+    @Test
+    fun `the preferred deck is chosen in the settings`() {
+        enterHome()
+        compose.onNodeWithTag("home-settings").performScrollTo().performClick()
+        waitFor("deck-choice-bergamasche")
+        compose.onNodeWithTag("deck-choice-bergamasche").performScrollTo().performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasTestTag("deck-choice-bergamasche") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("deck-choice-napoletane").assertIsNotSelected()
+        // Back to the default, for the other tests of this process.
+        compose.onNodeWithTag("deck-choice-napoletane").performScrollTo().performClick()
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasTestTag("deck-choice-napoletane") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     private fun openAndPlayPoker(game: String) {

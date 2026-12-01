@@ -14,6 +14,7 @@ The project's original code is under the MIT licence (see `LICENSE`). The materi
 | Romagnole card images (Guglielmo Murari, 1889), from Wikimedia Commons | As for the Napoletane |
 | Piacentine card images (Giovanni Capelli, about 1800; copy of the Bibliothèque nationale de France), from Wikimedia Commons | Public domain according to Commons; Gallica asks a fee for commercial reuse |
 | Bresciane card images by **ZZandro**, from Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:02-Denari.svg> and linked files), converted to WebP | **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>) |
+| Bergamo card images (Pietro Masenghini, 19th century), from Wikimedia Commons; the 4 of swords from a later printing scanned by Luigi Chiesa | Public domain according to Commons; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions |
 | French card images by Dmitry Fomin and Loren Osborn, from Wikimedia Commons | CC0 1.0 |
 | Card and chip sounds: "Casino Audio" by Kenney (<https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips>), cut and re-encoded with `tools/audio/make_sounds.py`; the other sounds are synthesised by the same script | CC0 1.0 |
 
