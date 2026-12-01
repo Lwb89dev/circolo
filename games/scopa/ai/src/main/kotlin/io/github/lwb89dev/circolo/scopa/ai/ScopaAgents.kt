@@ -16,11 +16,11 @@ object ScopaAgents {
     }
 
     /**
-     * Alternativa non esposta all'utente, tenuta nel benchmark come confronto:
-     * su Scopa non ha superato il Monte Carlo del livello Campione ed è più lenta.
+     * Alternative not offered to the user, kept in the benchmark as a comparison: in Scopa it did not beat the Monte
+     * Carlo of the Champion level and it is slower.
      */
     fun experimental(name: String): Agent<ScopaObservation, ScopaAction.Play> = when (name) {
         "ismcts" -> IsmctsAgent(iterations = 3_000)
-        else -> error("variante sconosciuta: $name")
+        else -> error("unknown variant: $name")
     }
 }

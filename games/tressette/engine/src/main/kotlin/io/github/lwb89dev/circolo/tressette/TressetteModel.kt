@@ -10,20 +10,20 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class TressetteConfig(
-    /** 4 a coppie (posti 0+2 contro 1+3), oppure 2 con il mazzo da pescare. */
+    /** 4 in pairs (seats 0+2 against 1+3), or 2 with a deck to draw from. */
     val players: Int = 4,
     val targetScore: Int = 21,
-    /** Accuse (buon gioco): napoletana e tris o poker di tre, due e assi. */
+    /** Declarations (buon gioco): napoletana and three or four of a kind of threes, twos and aces. */
     val declarations: Boolean = true,
     val firstDealer: Int = 0,
     val compositionId: String = DeckCompositions.LATIN_40.id,
 ) {
     init {
-        require(players == 2 || players == 4) { "Il Tressette si gioca in 2 o in 4" }
-        require(targetScore in 1..101) { "Punteggio obiettivo fuori scala" }
-        require(firstDealer in 0 until players) { "Mazziere inesistente" }
+        require(players == 2 || players == 4) { "Tressette is played by 2 or by 4" }
+        require(targetScore in 1..101) { "Target score out of range" }
+        require(firstDealer in 0 until players) { "No such dealer" }
         require(compositionId == DeckCompositions.LATIN_40.id || compositionId == DeckCompositions.FRENCH_40.id) {
-            "Il Tressette usa un mazzo da 40 carte"
+            "Tressette uses a 40-card deck"
         }
     }
 
@@ -44,25 +44,23 @@ enum class TressettePhase {
     MATCH_OVER,
 }
 
-/**
- * Le comunicazioni ammesse a chi esce, in quattro. Si possono dire solo se vere.
- */
+/** The signals allowed to the leader, with four players. They may only be given if true. */
 @Serializable
 enum class Signal {
-    /** «Busso»: ho la carta più alta rimasta di questo seme; giocami la tua più alta. */
+    /** "Busso" (I knock): I hold the highest card left of this suit; play me your highest. */
     BUSSO,
 
-    /** «Striscio»: ho ancora altre carte basse (dal re in giù) di questo seme. */
+    /** "Striscio" (I slide): I still have other low cards (king or lower) of this suit. */
     STRISCIO,
 
-    /** «Volo»: di questo seme non ne ho più. */
+    /** "Volo" (I fly): I have none of this suit left. */
     VOLO,
 }
 
 @Serializable
 data class TrickPlay(val seat: Int, val card: Card, val signal: Signal? = null)
 
-/** Una presa conclusa; [thirds] sono i terzi di punto delle carte raccolte. */
+/** A completed trick; [thirds] are the thirds of a point of the captured cards. */
 @Serializable
 data class Trick(val plays: List<TrickPlay>, val winner: Int, val thirds: Int) {
     val leader: Int get() = plays.first().seat
@@ -76,7 +74,7 @@ enum class DeclarationKind {
     FOUR_OF_A_KIND,
 }
 
-/** Un'accusa: rende pubbliche le carte che la compongono. */
+/** A declaration: it makes public the cards that form it. */
 @Serializable
 data class Declaration(
     val seat: Int,
@@ -84,22 +82,22 @@ data class Declaration(
     val cards: List<Card>,
     val points: Int,
 ) {
-    /** Per la napoletana il seme, per tris e poker il valore. */
+    /** For the napoletana the suit, for three and four of a kind the rank. */
     val suit: Suit? get() = if (kind == DeclarationKind.NAPOLETANA) cards.first().suit else null
     val rank: Rank? get() = if (kind == DeclarationKind.NAPOLETANA) null else cards.first().rank
 }
 
-/** Una carta pescata e mostrata, nella variante in due. */
+/** A card drawn and shown, in the two-player variant. */
 @Serializable
 data class DrawnCard(val seat: Int, val card: Card)
 
 @Serializable
 data class HandResult(
-    /** Terzi di punto raccolti con le prese, compreso il punto dell'ultima. */
+    /** Thirds of a point captured in tricks, including the point for the last one. */
     val thirds: List<Int>,
-    /** Punti da accuse. */
+    /** Points from declarations. */
     val declared: List<Int>,
-    /** Punti della mano: prese (frazioni scartate) più accuse. */
+    /** Points of the hand: tricks (fractions dropped) plus declarations. */
     val points: List<Int>,
     val lastTrickTeam: Int,
 )
@@ -112,7 +110,7 @@ data class TressetteState(
     val shuffleCount: Int = 0,
     val dealer: Int = config.firstDealer,
     val turn: Int = config.nextSeat(config.firstDealer),
-    /** Solo in due: la prima carta è in cima. */
+    /** Two players only: the first card is on top. */
     val stock: List<Card> = emptyList(),
     val hands: List<List<Card>> = List(config.players) { emptyList() },
     val current: List<TrickPlay> = emptyList(),

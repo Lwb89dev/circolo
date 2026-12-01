@@ -33,10 +33,10 @@ import kotlinx.serialization.json.JsonElement
 
 const val BURRACO_GAME_ID = "burraco"
 
-/** La coppia del giocatore umano. */
+/** The human player's pair. */
 const val OUR_SIDE = 0
 
-/** Riepilogo di una partita, per le statistiche. */
+/** Summary of a game, for the statistics. */
 @Serializable
 data class BurracoSummary(
     val hands: Int = 0,
@@ -67,7 +67,7 @@ object BurracoGame : TableGame<BurracoState, BurracoAction, BurracoEvent, Burrac
 
     override fun pauses(events: List<BurracoEvent>): Boolean = events.any { it is BurracoEvent.HandEnded }
 
-    // I giochi calati e il pozzetto vanno guardati; la pescata è rapida.
+    // Laid melds and the pozzetto need a look; drawing is quick.
     override fun holdFactor(events: List<BurracoEvent>): Float = when {
         events.any { it is BurracoEvent.HandEnded } -> 2.2f
         events.any { it is BurracoEvent.TookPozzetto } -> 1.8f
@@ -85,7 +85,7 @@ object BurracoGame : TableGame<BurracoState, BurracoAction, BurracoEvent, Burrac
             val accepted = BurracoRules.apply(replay, action) as? Outcome.Accepted ?: break
             replay = accepted.state
             accepted.events.filterIsInstance<BurracoEvent.HandEnded>().forEach { event ->
-                // I giochi restano sul tavolo fino alla smazzata successiva.
+                // Melds stay on the table until the next deal.
                 val burracos = replay.melds.filter { it.side == OUR_SIDE }.mapNotNull { it.burraco }
                 val closer = event.result.closer
                 summary = summary.copy(
@@ -119,11 +119,11 @@ class BurracoViewModel(
     private val mutableSort = MutableStateFlow(SortMode.BY_SUIT)
     private val mutableOrder = MutableStateFlow<List<CardId>>(emptyList())
 
-    /** Le carte scelte. */
+    /** The chosen cards. */
     val selected: StateFlow<List<CardId>> = mutableSelected.asStateFlow()
     val sortMode: StateFlow<SortMode> = mutableSort.asStateFlow()
 
-    /** L'ordine scelto a mano; vuoto se la mano segue [sortMode]. */
+    /** The order chosen by hand; empty if the hand follows [sortMode]. */
     val order: StateFlow<List<CardId>> = mutableOrder.asStateFlow()
 
     init {
@@ -144,7 +144,7 @@ class BurracoViewModel(
 
     private fun shownHand(): List<CardId> = ordered(hand(), mutableSort.value, mutableOrder.value).map { it.id }
 
-    /** Porta la carta [id] al posto [index] (trascinamento). */
+    /** Moves card [id] to position [index] (drag and drop). */
     fun moveTo(id: CardId, index: Int) {
         val current = shownHand().toMutableList()
         if (!current.remove(id)) return
@@ -152,20 +152,20 @@ class BurracoViewModel(
         mutableOrder.value = current
     }
 
-    /** Sposta la carta scelta di un posto a sinistra o a destra. */
+    /** Moves the chosen card one place left or right. */
     fun move(offset: Int) {
         val id = mutableSelected.value.singleOrNull() ?: return
         val from = shownHand().indexOf(id)
         if (from >= 0) moveTo(id, from + offset)
     }
 
-    /** Le carte scelte che sono ancora in mano. */
+    /** The chosen cards that are still in hand. */
     private fun chosen(): List<CardId> {
         val ids = hand().mapTo(HashSet()) { it.id }
         return mutableSelected.value.filter { it in ids }
     }
 
-    /** Gioca la mossa; se non è ammessa la spiega e lascia le carte scelte. */
+    /** Plays the move; if it is not allowed, explains it and leaves the cards chosen. */
     private fun submit(action: BurracoAction) {
         val ui = table.value
         val view = ui.view ?: return
@@ -183,10 +183,10 @@ class BurracoViewModel(
 
     fun takeDiscard() = submit(BurracoAction.TakeDiscard(HUMAN_SEAT))
 
-    /** Apre un gioco nuovo con le carte scelte. */
+    /** Opens a new meld with the chosen cards. */
     fun lay() = submit(BurracoAction.Lay(HUMAN_SEAT, chosen()))
 
-    /** Lega le carte scelte al gioco [meld]. */
+    /** Adds the chosen cards to meld [meld]. */
     fun attach(meld: Int) {
         val cards = chosen()
         if (cards.isEmpty() || table.value.view?.phase != BurracoPhase.PLAY) return

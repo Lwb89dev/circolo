@@ -8,8 +8,8 @@ import org.junit.Test
 class DeterminismTest {
 
     @Test
-    fun `SplitMix64 produce i valori di riferimento`() {
-        // Prime uscite della sequenza di riferimento con seme 0.
+    fun `SplitMix64 produces the reference values`() {
+        // First outputs of the reference sequence with seed 0.
         val random = SplitMix64(0)
         assertEquals(0xE220A8397B1DCDAFuL.toLong(), random.nextLong())
         assertEquals(0x6E789E6AA1B965F4uL.toLong(), random.nextLong())
@@ -17,7 +17,7 @@ class DeterminismTest {
     }
 
     @Test
-    fun `stesso seme stesso mazzo, smazzate diverse mazzi diversi`() {
+    fun `same seed same deck, different deals different decks`() {
         val deck = DeckCompositions.LATIN_40.instantiate()
         val first = SeededDeckAuthority(1234).order(0, deck)
         assertEquals(first, SeededDeckAuthority(1234).order(0, deck))
@@ -27,11 +27,11 @@ class DeterminismTest {
     }
 
     @Test
-    fun `la mescolata non privilegia nessuna posizione`() {
-        // 40 000 mescolate: ogni carta deve finire in cima circa 1000 volte.
+    fun `the shuffle favours no position`() {
+        // 40,000 shuffles: each card must end up on top about 1,000 times.
         val deck = DeckCompositions.LATIN_40.instantiate()
         val counts = IntArray(deck.size)
         for (seed in 0 until 40_000L) counts[SeededDeckAuthority(seed).order(0, deck).first().value]++
-        counts.forEach { assert(it in 850..1150) { "distribuzione sbilanciata: ${counts.toList()}" } }
+        counts.forEach { assert(it in 850..1150) { "unbalanced distribution: ${counts.toList()}" } }
     }
 }

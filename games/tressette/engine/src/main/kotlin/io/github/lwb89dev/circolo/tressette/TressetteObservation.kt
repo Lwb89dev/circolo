@@ -5,8 +5,8 @@ import io.github.lwb89dev.circolo.cards.Suit
 import kotlinx.serialization.Serializable
 
 /**
- * Tutto e solo ciò che il posto [seat] può sapere: la propria mano e quanto è
- * stato pubblico (carte giocate, segni, accuse, carte pescate e mostrate).
+ * All and only what seat [seat] can know: its own hand and what has been public (cards played, signals, declarations,
+ * cards drawn and shown).
  */
 @Serializable
 data class TressetteObservation(
@@ -41,10 +41,7 @@ data class TressetteObservation(
 
     private fun playedCards(): Set<Card> = allPlays().mapTo(HashSet()) { it.card }
 
-    /**
-     * Le carte che si sa essere in mano a ciascun altro posto: quelle accusate o
-     * pescate e mostrate, finché non vengono giocate.
-     */
+    /** Cards known to be in each other seat's hand: those declared or drawn and shown, until they are played. */
     fun knownCards(): Map<Int, List<Card>> {
         val played = playedCards()
         val known = HashMap<Int, MutableSet<Card>>()
@@ -55,8 +52,8 @@ data class TressetteObservation(
     }
 
     /**
-     * Chi ha «bussato» ha per certo la carta più alta di quel seme che restava
-     * in quel momento: il segno si può dire solo se vero.
+     * Whoever knocked certainly holds the highest card of that suit left at that moment: the signal can only be given
+     * if true.
      */
     private fun bussedCards(): List<Pair<Int, Card>> {
         val deck = TressetteRules.deck(config)
@@ -75,9 +72,8 @@ data class TressetteObservation(
     }
 
     /**
-     * I semi che un posto sicuramente non ha: non ha risposto, oppure ha detto
-     * «volo». In due le carte pescate sono mostrate: se dopo ne ha pescata una di
-     * quel seme, l'informazione non vale più.
+     * Suits a seat certainly lacks: they did not follow, or said "volo". With two players drawn cards are shown: if
+     * later they drew one of that suit, the information no longer holds.
      */
     fun voids(): List<Set<Suit>> {
         val result = List(config.players) { HashSet<Suit>() }
@@ -85,7 +81,7 @@ data class TressetteObservation(
             val led = plays.firstOrNull()?.card?.suit ?: return@forEachIndexed
             plays.forEach { play ->
                 if (play.card.suit == led && play.signal != Signal.VOLO) return@forEach
-                // Il giro di pesca numero k segue la presa numero k.
+                // Draw round number k follows trick number k.
                 val refilled = draws.drop(index * config.players).any { it.seat == play.seat && it.card.suit == led }
                 if (!refilled) result[play.seat].add(led)
             }
@@ -93,7 +89,7 @@ data class TressetteObservation(
         return result
     }
 
-    /** Le carte la cui posizione è ignota: mani altrui (non mostrate) e mazzo. */
+    /** Cards whose position is unknown: other hands (not shown) and deck. */
     fun unseen(): List<Card> {
         val hidden = HashSet<Card>()
         hidden.addAll(hand)
@@ -102,7 +98,7 @@ data class TressetteObservation(
         return TressetteRules.deck(config).filterNot { it in hidden }
     }
 
-    /** Terzi di punto raccolti finora in questa mano da una squadra. */
+    /** Thirds of a point captured so far in this hand by a team. */
     fun thirds(team: Int): Int = tricks.filter { config.teamOf(it.winner) == team }.sumOf { it.thirds }
 
     companion object {

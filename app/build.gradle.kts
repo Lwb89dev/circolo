@@ -7,7 +7,7 @@ android {
     namespace = "io.github.lwb89dev.circolo"
 
     defaultConfig {
-        // Identità su Zapstore: dopo la prima pubblicazione non cambia più.
+        // Identity on Zapstore: it never changes after the first release.
         applicationId = "app.circolo40.apk"
         versionCode = 1
         versionName = "0.1.0"
@@ -25,7 +25,7 @@ android {
         }
     }
 
-    // Niente blocco cifrato delle dipendenze dentro l'APK: il contenuto resta verificabile.
+    // No encrypted dependency block inside the APK: its content stays verifiable.
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false

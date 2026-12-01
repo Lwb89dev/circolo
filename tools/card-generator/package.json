@@ -2,7 +2,7 @@
   "name": "card-generator",
   "version": "1.0.0",
   "private": true,
-  "description": "Estrae le carte dalle scansioni di riferimento e produce gli asset dell'app. Si esegue solo in sviluppo.",
+  "description": "Extracts the cards from the reference scans and produces the app assets. Run only during development.",
   "type": "module",
   "license": "MIT",
   "engines": { "node": ">=22" },

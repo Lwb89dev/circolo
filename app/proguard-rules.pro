@@ -1,2 +1,2 @@
-# kotlinx.serialization, Room, Compose e coroutine portano già le proprie regole.
-# Qui vanno solo le eccezioni del progetto (per ora nessuna).
+# kotlinx.serialization, Room, Compose and coroutines already ship their own rules.
+# Only the project's exceptions go here (none for now).

@@ -1,8 +1,0 @@
-texas, 4 giocatori, 100 sessioni da 100 mani per confronto, rigiocate da ogni posto; sforzo 1.0, 100 bb ricaricati a ogni mano.
-
-| A | B | bb/100 di A | IC 95% | ms medi A | Violazioni |
-|---|---|---:|---|---:|---:|
-| 2 | 1 | +1021,6 | +970,7 … +1072,5 | 0,04 | 0 |
-| 4 | 2 | +266,4 | +242,7 … +290,2 | 0,29 | 0 |
-| 6 | 4 | +98,1 | +85,8 … +110,4 | 0,91 | 0 |
-| 7 | 6 | +1,8 | -6,1 … +9,6 | 0,97 | 0 |

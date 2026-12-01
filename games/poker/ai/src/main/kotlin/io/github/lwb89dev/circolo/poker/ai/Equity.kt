@@ -3,13 +3,13 @@ package io.github.lwb89dev.circolo.poker.ai
 import io.github.lwb89dev.circolo.poker.TexasEvaluator
 import kotlin.random.Random
 
-/** Codici carta (valore*4 + seme) del mazzo francese da 52. */
+/** Card codes (rank*4 + suit) of the 52-card French deck. */
 internal val FULL_DECK: IntArray = (2..14).flatMap { value -> (0..3).map { value * 4 + it } }.toIntArray()
 
-/** Un insieme di carte come maschera di bit (i codici vanno da 8 a 59). */
+/** A set of cards as a bit mask (codes go from 8 to 59). */
 internal fun maskOf(codes: IntArray): Long = codes.fold(0L) { mask, code -> mask or (1L shl code) }
 
-/** Le 1326 coppie di carte iniziali del Texas Hold'em. */
+/** The 1326 pairs of starting cards in Texas Hold'em. */
 internal object Combos {
     val first: IntArray
     val second: IntArray
@@ -32,7 +32,7 @@ internal object Combos {
     fun mask(combo: Int): Long = (1L shl first[combo]) or (1L shl second[combo])
 }
 
-/** Estrae da [deck] (di [size] carte) una carta non ancora usata. */
+/** Draws from [deck] (of [size] cards) a card not yet used. */
 private fun draw(deck: IntArray, size: Int, used: Long, random: Random): Int {
     while (true) {
         val code = deck[random.nextInt(size)]
@@ -40,7 +40,7 @@ private fun draw(deck: IntArray, size: Int, used: Long, random: Random): Int {
     }
 }
 
-/** Campiona una coppia secondo i pesi [cumulative], evitando le carte usate. */
+/** Samples a pair according to the weights [cumulative], avoiding used cards. */
 private fun sampleCombo(cumulative: FloatArray, used: Long, random: Random): Int {
     val total = cumulative.last()
     repeat(32) {
@@ -56,13 +56,13 @@ private fun sampleCombo(cumulative: FloatArray, used: Long, random: Random): Int
     return -1
 }
 
-/** Probabilità di vincere (le patte contano per la loro parte). */
+/** Probability of winning (ties count for their share). */
 internal object Equity {
 
     /**
-     * @param hole le proprie due carte
-     * @param board le carte comuni già scese
-     * @param ranges per ogni avversario i pesi cumulati delle sue coppie, o `null` per una mano a caso
+     * @param hole one's own two cards
+     * @param board community cards already dealt
+     * @param ranges for each opponent the cumulative weights of their pairs, or `null` for a random hand
      */
     fun texas(
         hole: IntArray,

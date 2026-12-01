@@ -1,6 +1,6 @@
 package io.github.lwb89dev.circolo.cards
 
-/** Giochi previsti dal progetto. Non tutti sono implementati: vedi PROJECT_STATUS. */
+/** Games planned by the project. Not all are implemented: see PROJECT_STATUS. */
 enum class GameId(val key: String) {
     SCOPA("scopa"),
     BRISCOLA("briscola"),
@@ -13,13 +13,13 @@ enum class GameId(val key: String) {
 }
 
 enum class CompatibilityLevel {
-    /** Il gioco si gioca tradizionalmente con questo mazzo (o con questa forma di mazzo). */
+    /** The game is traditionally played with this deck (or with this deck shape). */
     AUTHENTIC,
 
-    /** Possibile togliendo o aggiungendo carte: va segnalato all'utente come adattamento. */
+    /** Possible by removing or adding cards: the user must be told it is an adaptation. */
     ADAPTED,
 
-    /** Le informazioni sul mazzo non bastano per decidere. */
+    /** What is known about the deck is not enough to decide. */
     UNVERIFIED,
 
     INCOMPATIBLE,
@@ -36,7 +36,7 @@ enum class CompatibilityReason {
 data class DeckCompatibility(
     val level: CompatibilityLevel,
     val reason: CompatibilityReason,
-    /** Composizione da usare in partita, quando il mazzo è utilizzabile. */
+    /** Composition to use in the game, when the deck is usable. */
     val playComposition: DeckComposition? = null,
 ) {
     val isPlayable: Boolean
@@ -51,7 +51,7 @@ object Compatibility {
         GameId.TEXAS, GameId.POKER_ITALIANO -> pokerGame(deck)
     }
 
-    /** Il poker si gioca col mazzo francese da 52 (l'italiano ne usa una parte). */
+    /** Poker is played with the 52-card French deck (the Italian variant uses part of it). */
     private fun pokerGame(deck: DeckManifest): DeckCompatibility =
         if (deck.composition == DeckCompositions.FRENCH_52.id) {
             DeckCompatibility(CompatibilityLevel.AUTHENTIC, CompatibilityReason.NEEDS_FRENCH_52, DeckCompositions.FRENCH_52)
@@ -66,7 +66,7 @@ object Compatibility {
             DeckCompatibility(CompatibilityLevel.AUTHENTIC, CompatibilityReason.NATIVE_FORTY, DeckCompositions.FRENCH_40)
         DeckCompositions.LATIN_52.id ->
             DeckCompatibility(CompatibilityLevel.ADAPTED, CompatibilityReason.SUBSET_OF_FIFTY_TWO, DeckCompositions.LATIN_40)
-        // Si tolgono 8, 9 e 10: pagat lo indica come ripiego per la Scopa.
+        // Eights, nines and tens are removed: pagat gives this as a fallback for Scopa.
         DeckCompositions.FRENCH_52.id ->
             DeckCompatibility(CompatibilityLevel.ADAPTED, CompatibilityReason.SUBSET_OF_FIFTY_TWO, DeckCompositions.FRENCH_40)
         else ->

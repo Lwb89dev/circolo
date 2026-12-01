@@ -21,12 +21,12 @@ private fun result(
 class GameStatisticsTest {
 
     @Test
-    fun `senza partite non ci sono statistiche`() {
+    fun `with no games there are no statistics`() {
         assertNull(GameStatistics.of(emptyList()))
     }
 
     @Test
-    fun `totali, medie e raggruppamenti`() {
+    fun `totals, averages and grouping`() {
         val stats = GameStatistics.of(
             listOf(
                 result("win", 11, difficulty = 1),
@@ -48,7 +48,7 @@ class GameStatisticsTest {
     }
 
     @Test
-    fun `dettagli illeggibili non fanno perdere la partita dai conteggi`() {
+    fun `unreadable details do not drop the game from the counts`() {
         val stats = GameStatistics.of(listOf(result("win", 11, details = "{rotto"), result("loss", 4)))!!
         assertEquals(2, stats.overall.played)
         assertEquals(1, stats.scopa.sweeps)

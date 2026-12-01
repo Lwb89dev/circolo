@@ -1,15 +1,14 @@
 package io.github.lwb89dev.circolo.engine
 
-/** Il registro salvato non è compatibile con le regole attuali o è corrotto. */
+/** The saved log is not compatible with the current rules or is corrupted. */
 class ReplayException(val index: Int, val violation: RuleViolation) :
-    IllegalStateException("Azione $index rifiutata durante il replay: ${violation.code}")
+    IllegalStateException("Action $index rejected during replay: ${violation.code}")
 
 /**
- * Una partita come *event sourcing*: stato iniziale più registro delle azioni.
- * Salvare una partita significa salvare il registro; ripristinarla significa
- * riapplicarlo, passando di nuovo per le stesse regole.
+ * A game as *event sourcing*: initial state plus action log. Saving a game means saving the log; restoring it means
+ * applying it again, going through the same rules.
  *
- * Non è thread-safe: va usata da un solo chiamante alla volta.
+ * Not thread safe: it must be used by one caller at a time.
  */
 class Match<S : Any, A : Any, E : Any, O : Any>(
     val rules: GameRules<S, A, E, O>,
@@ -38,7 +37,7 @@ class Match<S : Any, A : Any, E : Any, O : Any>(
         return outcome
     }
 
-    /** Se tocca al mazziere, chiede l'ordine del mazzo e lo applica. */
+    /** If it is the dealer's turn, asks for the order of the deck and applies it. */
     fun dealWith(authority: DeckAuthority): Outcome<S, E>? {
         if (actor != Actor.Dealer) return null
         val order = authority.order(rules.shuffleCount(state), rules.deck(state))
@@ -46,8 +45,8 @@ class Match<S : Any, A : Any, E : Any, O : Any>(
     }
 
     /**
-     * Riporta la partita a [length] azioni. Serve al tutorial ("torna indietro");
-     * nelle partite normali l'interfaccia non lo offre.
+     * Takes the game back to [length] actions. Used by the tutorial ("go back"); in normal games the interface does
+     * not offer it.
      */
     fun truncate(length: Int) {
         require(length in 0..history.size)

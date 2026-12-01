@@ -1,4 +1,4 @@
-// kotlinx.serialization per i moduli Android che ne hanno bisogno.
+// kotlinx.serialization for the Android modules that need it.
 plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }

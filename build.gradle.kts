@@ -1,7 +1,7 @@
-// La configurazione condivisa vive in build-logic/ (convention plugin "circolo.*").
+// Shared configuration lives in build-logic/ ("circolo.*" convention plugins).
 tasks.register("engineTest") {
     group = "verification"
-    description = "Esegue i test dei moduli Kotlin puri (motore, regole, IA), senza Android."
+    description = "Runs the tests of the pure Kotlin modules (engine, rules, AI), without Android."
     dependsOn(
         ":core:cards:test",
         ":core:engine:test",

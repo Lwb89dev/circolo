@@ -4,7 +4,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** I punti, nell'ordine del Texas Hold'em. Nel poker all'italiana colore e full si scambiano. */
+/** The hand categories, in Texas Hold'em order. In Italian poker flush and full house swap places. */
 enum class HandCategory {
     HIGH_CARD,
     PAIR,
@@ -17,7 +17,7 @@ enum class HandCategory {
     STRAIGHT_FLUSH,
 }
 
-/** Il valore di una carta nel poker: da 2 a 14 (asso). */
+/** The value of a card in poker: from 2 to 14 (ace). */
 fun pokerValue(rank: Rank): Int = when (rank) {
     Rank.ACE -> 14
     Rank.TWO -> 2
@@ -32,10 +32,10 @@ fun pokerValue(rank: Rank): Int = when (rank) {
     Rank.JACK -> 11
     Rank.QUEEN -> 12
     Rank.KING -> 13
-    Rank.KNIGHT -> error("Il cavallo non è nel mazzo francese")
+    Rank.KNIGHT -> error("The knight is not in the French deck")
 }
 
-/** Forza dei semi «Come Quando Fuori Piove»: cuori 3, quadri 2, fiori 1, picche 0. */
+/** Suit strength "Come Quando Fuori Piove": hearts 3, diamonds 2, clubs 1, spades 0. */
 fun suitStrength(suit: Suit): Int = when (suit) {
     Suit.CUPS -> 3
     Suit.COINS -> 2
@@ -43,7 +43,7 @@ fun suitStrength(suit: Suit): Int = when (suit) {
     Suit.SWORDS -> 0
 }
 
-/** Carta in un solo intero: valore (2..14) nei bit alti, seme (0..3) nei bassi. */
+/** A card in a single integer: rank (2..14) in the high bits, suit (0..3) in the low ones. */
 fun encode(card: Card): Int = pokerValue(card.rank!!) * 4 + suitStrength(card.suit!!)
 
 fun valueOf(code: Int): Int = code shr 2
@@ -52,16 +52,16 @@ fun suitOf(code: Int): Int = code and 3
 
 private const val ACE_BIT = 1 shl 14
 
-/** La carta più alta della scala presente in [mask] (un bit per valore), o 0. */
+/** The highest card of the straight present in [mask] (one bit per rank), or 0. */
 private val STRAIGHT_HIGH = IntArray(1 shl 15) { mask ->
-    // L'asso vale anche 1.
+    // The ace also counts as 1.
     val low = if (mask and ACE_BIT != 0) mask or (1 shl 1) else mask
     var high = 14
     while (high >= 5 && low and (0x1F shl (high - 4)) != (0x1F shl (high - 4))) high--
     if (high >= 5) high else 0
 }
 
-/** I primi [count] valori più alti di [mask], impacchettati a 4 bit. */
+/** The first [count] highest ranks of [mask], packed in 4 bits each. */
 private fun top(mask: Int, count: Int): Int {
     var rest = mask
     var packed = 0
@@ -76,8 +76,8 @@ private fun top(mask: Int, count: Int): Int {
 private fun highest(mask: Int): Int = 31 - Integer.numberOfLeadingZeros(mask)
 
 /**
- * La forza della migliore mano di cinque carte tra 5, 6 o 7 (Texas Hold'em):
- * numeri più alti battono numeri più bassi, uguali significa pareggio.
+ * Strength of the best five-card hand among 5, 6 or 7 (Texas Hold'em): higher numbers beat lower ones, equal means a
+ * tie.
  */
 object TexasEvaluator {
     private const val CATEGORY_SHIFT = 20
@@ -146,24 +146,24 @@ object TexasEvaluator {
     fun category(strength: Int): HandCategory = HandCategory.entries[strength shr CATEGORY_SHIFT]
 }
 
-/** La classe di una scala reale nel poker all'italiana. */
+/** The class of a straight flush in Italian poker. */
 enum class StraightFlushClass { MINIMUM, MEDIUM, MAXIMUM }
 
-/** Una mano di cinque carte del poker all'italiana. */
+/** A five-card hand of Italian poker. */
 data class ItalianHand(
     val category: HandCategory,
-    /** Confronto completo tra mani della stessa categoria e classe, semi compresi. */
+    /** Full comparison between hands of the same category and class, suits included. */
     val strength: Int,
     val straightFlush: StraightFlushClass?,
 )
 
 /**
- * Il valutatore del poker all'italiana: mazzo ridotto da [lowest], colore sopra
- * il full, semi per gli spareggi, e le scale reali che si battono in cerchio.
+ * The evaluator of Italian poker: deck cut from [lowest], flush above full house, suits to break ties, and straight
+ * flushes that beat each other in a circle.
  */
 class ItalianEvaluator(private val lowest: Int) {
 
-    /** L'ordine delle categorie: colore sopra il full. */
+    /** Category order: flush above full house. */
     private fun order(category: HandCategory): Int = when (category) {
         HandCategory.FLUSH -> HandCategory.FULL_HOUSE.ordinal
         HandCategory.FULL_HOUSE -> HandCategory.FLUSH.ordinal
@@ -179,7 +179,7 @@ class ItalianEvaluator(private val lowest: Int) {
         var mask = 0
         values.forEach { mask = mask or (1 shl it) }
         val distinct = Integer.bitCount(mask) == 5
-        // La scala minima: asso e le quattro carte più basse del mazzo.
+        // The lowest straight: ace and the four lowest cards of the deck.
         val minimum = ACE_BIT or (0xF shl lowest)
         val straightTop = when {
             !distinct -> 0
@@ -187,7 +187,7 @@ class ItalianEvaluator(private val lowest: Int) {
             highest(mask) - Integer.numberOfTrailingZeros(mask) == 4 -> highest(mask)
             else -> 0
         }
-        // I valori in ordine di importanza: prima i più ripetuti, poi i più alti.
+        // Ranks in order of importance: first the most repeated, then the highest.
         val ranked = (14 downTo 2).filter { counts[it] > 0 }.sortedByDescending { counts[it] }
         var ties = 0
         ranked.forEach { ties = (ties shl 4) or it }
@@ -207,7 +207,7 @@ class ItalianEvaluator(private val lowest: Int) {
         if (straightTop != 0 && (category == HandCategory.STRAIGHT || category == HandCategory.STRAIGHT_FLUSH)) {
             ties = straightTop shl 16
         }
-        // Il seme che decide tra punti uguali.
+        // The suit that decides between equal hands.
         val deciding = when (category) {
             HandCategory.STRAIGHT -> codes.filter { valueOf(it) == straightTop }.maxOf(::suitOf)
             HandCategory.PAIR, HandCategory.TWO_PAIR -> codes.filter { valueOf(it) == ranked[0] }.maxOf(::suitOf)
@@ -224,8 +224,8 @@ class ItalianEvaluator(private val lowest: Int) {
     }
 
     /**
-     * I vincitori tra [hands]. Di norma uno solo; tre se si incontrano le tre
-     * classi di scala reale, che si battono in cerchio.
+     * The winners among [hands]. Normally just one; three if the three classes of straight flush meet, which beat
+     * each other in a circle.
      */
     fun winners(hands: Map<Int, ItalianHand>): List<Int> {
         val best = hands.values.maxOf { order(it.category) }
@@ -237,7 +237,7 @@ class ItalianEvaluator(private val lowest: Int) {
         fun bestOf(kind: StraightFlushClass): Int =
             contenders.filterValues { it.straightFlush == kind }.maxBy { it.value.strength }.key
         if (classes.size == 3) return StraightFlushClass.entries.map(::bestOf)
-        // «La minima batte la massima, la massima batte la media, la media batte la minima».
+        // "The lowest beats the highest, the highest beats the middle one, the middle one beats the lowest".
         val winner = when {
             classes.size == 1 -> classes.first()
             StraightFlushClass.MAXIMUM !in classes -> StraightFlushClass.MEDIUM

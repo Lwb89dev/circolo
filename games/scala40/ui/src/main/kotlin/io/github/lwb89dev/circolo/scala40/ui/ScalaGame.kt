@@ -36,7 +36,7 @@ import kotlinx.serialization.json.JsonElement
 
 const val SCALA_GAME_ID = "scala40"
 
-/** Riepilogo di una partita, per le statistiche. */
+/** Summary of a game, for the statistics. */
 @Serializable
 data class ScalaSummary(
     val hands: Int = 0,
@@ -67,7 +67,7 @@ object ScalaGame : TableGame<ScalaState, ScalaAction, ScalaEvent, ScalaObservati
 
     override fun pauses(events: List<ScalaEvent>): Boolean = events.any { it is ScalaEvent.HandEnded }
 
-    // Le combinazioni calate vanno guardate; la pescata è rapida.
+    // Laid melds need a look; drawing is quick.
     override fun holdFactor(events: List<ScalaEvent>): Float = when {
         events.any { it is ScalaEvent.HandEnded } -> 2.2f
         events.any { it is ScalaEvent.Laid || it is ScalaEvent.Swapped } -> 1.6f
@@ -99,7 +99,7 @@ object ScalaGame : TableGame<ScalaState, ScalaAction, ScalaEvent, ScalaObservati
             null -> if (state.active[HUMAN_SEAT]) "draw" else "loss"
             else -> "loss"
         }
-        // Il punteggio delle statistiche sono le mani chiuse: nella Scala meno punti è meglio.
+        // The statistics score is the number of hands gone out: in Scala fewer points are better.
         return TableOutcome(result, summary.closed, othersClosed, Json.encodeToString(ScalaSummary.serializer(), summary))
     }
 }
@@ -117,13 +117,13 @@ class ScalaViewModel(
     private val mutablePrepared = MutableStateFlow<List<Meld>>(emptyList())
     private val mutableOrder = MutableStateFlow<List<CardId>>(emptyList())
 
-    /** Le carte scelte, nell'ordine in cui sono state toccate. */
+    /** The chosen cards, in the order they were tapped. */
     val selected: StateFlow<List<CardId>> = mutableSelected.asStateFlow()
 
-    /** Combinazioni preparate in mano, da calare insieme. */
+    /** Melds prepared in hand, to be laid together. */
     val prepared: StateFlow<List<Meld>> = mutablePrepared.asStateFlow()
 
-    /** L'ordine della mano scelto dal giocatore. */
+    /** The hand order chosen by the player. */
     val order: StateFlow<List<CardId>> = mutableOrder.asStateFlow()
 
     init {
@@ -137,7 +137,7 @@ class ScalaViewModel(
         return mutableSelected.value.mapNotNull { byId[it] }
     }
 
-    /** Le combinazioni preparate che esistono ancora in mano. */
+    /** The prepared melds that still exist in hand. */
     fun usablePrepared(): List<Meld> {
         val ids = hand().mapTo(HashSet()) { it.id }
         return mutablePrepared.value.filter { meld -> meld.cards.all { it.id in ids } }
@@ -156,13 +156,13 @@ class ScalaViewModel(
         mutableOrder.value = sortHand(hand(), mode).map { it.id }
     }
 
-    /** Le carte in mano nell'ordine mostrato, senza quelle preparate. */
+    /** The cards in hand in the order shown, without the prepared ones. */
     private fun shownHand(): List<Card> {
         val staged = usablePrepared().flatMapTo(HashSet()) { meld -> meld.cards.map { it.id } }
         return ordered(hand(), mutableOrder.value).filterNot { it.id in staged }
     }
 
-    /** Porta la carta [id] al posto [index] della mano mostrata (trascinamento). */
+    /** Moves card [id] to position [index] of the shown hand (drag and drop). */
     fun moveTo(id: CardId, index: Int) {
         val shown = shownHand().map { it.id }.toMutableList()
         if (!shown.remove(id)) return
@@ -170,7 +170,7 @@ class ScalaViewModel(
         mutableOrder.value = shown + hand().map { it.id }.filterNot { it in shown }
     }
 
-    /** Sposta la carta scelta di un posto a sinistra o a destra. */
+    /** Moves the chosen card one place left or right. */
     fun move(offset: Int) {
         val id = mutableSelected.value.singleOrNull() ?: return
         val current = ordered(hand(), mutableOrder.value).map { it.id }.toMutableList()
@@ -182,7 +182,7 @@ class ScalaViewModel(
         mutableOrder.value = current
     }
 
-    /** Mette da parte le carte scelte come combinazione, se lo sono. */
+    /** Sets the chosen cards aside as a meld, if they are one. */
     fun prepare() {
         val meld = arrange(selectedCards())
         if (meld == null) {
@@ -197,7 +197,7 @@ class ScalaViewModel(
         mutablePrepared.update { list -> list - meld }
     }
 
-    /** Cala le combinazioni preparate o, se non ce ne sono, quella delle carte scelte. */
+    /** Lays the prepared melds or, if there are none, the one of the chosen cards. */
     fun lay() {
         if (!table.value.myTurn) return
         val melds = usablePrepared().ifEmpty { listOfNotNull(arrange(selectedCards())) }
@@ -214,7 +214,7 @@ class ScalaViewModel(
 
     fun drawDiscard() = play(ScalaAction.DrawDiscard(HUMAN_SEAT))
 
-    /** Con una carta scelta, toccare una combinazione la attacca o riprende il jolly. */
+    /** With one card chosen, tapping a meld lays it off or takes back the joker. */
     fun tapMeld(meld: Meld) {
         if (!table.value.myTurn || table.value.view?.phase != ScalaPhase.PLAY) return
         val card = selectedCards().singleOrNull() ?: return

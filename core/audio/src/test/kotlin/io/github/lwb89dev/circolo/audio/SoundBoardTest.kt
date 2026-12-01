@@ -18,7 +18,7 @@ class SoundBoardTest {
     private val board = SoundBoard(ApplicationProvider.getApplicationContext()) { now }
 
     @Test
-    fun `ogni segnale ha un suono`() {
+    fun `every signal has a sound`() {
         Cue.entries.forEach { cue ->
             now += 5_000
             assertEquals("$cue", true, board.due(cue))
@@ -27,7 +27,7 @@ class SoundBoardTest {
     }
 
     @Test
-    fun `le carte distribuite di fila non si accavallano, la propria si sente sempre`() {
+    fun `cards dealt in a row do not pile up, your own is always heard`() {
         assertEquals(true, board.due(Cue.SLIDE))
         now += 20
         assertEquals(false, board.due(Cue.SLIDE))
@@ -38,7 +38,7 @@ class SoundBoardTest {
     }
 
     @Test
-    fun `vibrano solo i gesti propri e le notizie`() {
+    fun `only your own gestures and the news vibrate`() {
         listOf(Cue.SELECT, Cue.OWN_PLACE, Cue.CHEER, Cue.WIN, Cue.REJECT).forEach { assertNotNull("$it", hapticFor(it)) }
         listOf(Cue.SLIDE, Cue.PLACE, Cue.GATHER, Cue.SHUFFLE, Cue.TICK).forEach { assertNull("$it", hapticFor(it)) }
     }

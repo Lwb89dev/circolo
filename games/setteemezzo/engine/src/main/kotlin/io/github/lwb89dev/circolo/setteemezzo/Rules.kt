@@ -8,10 +8,7 @@ import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 
-/**
- * Sette e mezzo, versione 1, senza puntate: ogni mano assegna punti di partita.
- * Regolamento in `docs/rules/setteemezzo.md`.
- */
+/** Sette e mezzo, version 1, without stakes: each hand awards game points. Rules in `docs/rules/setteemezzo.md`. */
 object SetteRules : GameRules<SetteState, SetteAction, SetteEvent, SetteObservation> {
 
     override val rulesId: String = "setteemezzo/1"
@@ -61,7 +58,7 @@ object SetteRules : GameRules<SetteState, SetteAction, SetteEvent, SetteObservat
         if (action.order.size != byId.size || action.order.toSet() != byId.keys) return reject(SetteViolations.INVALID_DECK)
         val cards = action.order.map { byId.getValue(it) }
         val config = state.config
-        // Una carta coperta a testa: da chi segue il banco, il banco per ultimo.
+        // One face-down card each: starting after the banker, the banker last.
         val seats = MutableList(config.players) { SetteHand() }
         var seat = config.nextSeat(state.banker)
         for (index in 0 until config.players) {
@@ -112,13 +109,13 @@ object SetteRules : GameRules<SetteState, SetteAction, SetteEvent, SetteObservat
         return Outcome.Accepted(advance(next, events), events)
     }
 
-    /** Passa la parola; dopo il banco si fanno i conti. */
+    /** Passes the turn; after the banker the hand is settled. */
     private fun advance(state: SetteState, events: MutableList<SetteEvent>): SetteState {
         val config = state.config
         if (state.turn == state.banker) return settle(state, events)
         val following = config.nextSeat(state.turn)
         if (following != state.banker) return state.copy(turn = following)
-        // Tocca al banco: scopre la sua carta. Se sono tutti sballati, non serve giocare.
+        // It is the banker's turn: their card is revealed. If everyone is bust, there is nothing to play.
         val everyoneBusted = state.seats.indices.all { it == state.banker || state.seats[it].status == SeatStatus.BUSTED }
         val revealed = state.copy(
             turn = state.banker,
@@ -140,7 +137,7 @@ object SetteRules : GameRules<SetteState, SetteAction, SetteEvent, SetteObservat
             val reale = hand.status != SeatStatus.BUSTED && SetteValues.reale(hand.cards, config.matta)
             val wins = hand.status != SeatStatus.BUSTED &&
                 (bankerBusted || SetteValues.strength(hand.cards, config.matta) > bankerStrength)
-            // Il banco vince i pari; il reale che vince vale doppio.
+            // The banker wins ties; a winning royal counts double.
             val points = if (wins) (if (reale) 2 else 1) else -1
             punters.add(PunterResult(seat, points, reale))
             seat = config.nextSeat(seat)
@@ -151,7 +148,7 @@ object SetteRules : GameRules<SetteState, SetteAction, SetteEvent, SetteObservat
         }
         val nextBanker = when (config.bankRule) {
             BankRule.ROTATING -> config.nextSeat(banker)
-            // Il primo, in ordine di gioco, che ha fatto reale battendo il banco.
+            // The first, in playing order, who made a royal beating the banker.
             BankRule.TRADITIONAL -> punters.firstOrNull { it.reale && it.points > 0 }?.seat ?: banker
         }
         val result = SetteHandResult(banker, bankerPoints, punters, nextBanker)

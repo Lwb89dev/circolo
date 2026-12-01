@@ -8,15 +8,15 @@ import io.github.lwb89dev.circolo.poker.TexasEvaluator
 import kotlin.math.exp
 import kotlin.random.Random
 
-/** Come gioca un avversario, stimato dalle sue abitudini con un po' di prudenza iniziale. */
+/** How an opponent plays, estimated from their habits with some initial caution. */
 internal data class Profile(
-    /** Quanto spesso entra in gioco al primo giro. */
+    /** How often they enter the pot in the first round. */
     val voluntary: Double,
-    /** Quanto spesso rilancia al primo giro. */
+    /** How often they raise in the first round. */
     val raising: Double,
-    /** Puntate e rilanci per ogni «vedo». */
+    /** Bets and raises per call. */
     val aggression: Double,
-    /** Quanto spesso lascia davanti a una puntata dopo il primo giro. */
+    /** How often they fold to a bet after the first round. */
     val folding: Double,
 ) {
     companion object {
@@ -33,10 +33,10 @@ internal data class Profile(
 
 private fun sigmoid(x: Double): Double = 1.0 / (1.0 + exp(-x))
 
-/** Le forze iniziali delle 1326 coppie, come percentile (1 = la migliore). */
+/** Starting strengths of the 1326 pairs, as percentiles (1 = the best). */
 internal object Preflop {
     val percentile: FloatArray by lazy {
-        // Equità contro una mano a caso, stimata una volta per ogni classe di coppia.
+        // Equity against a random hand, estimated once per class of pair.
         val cache = HashMap<Int, Double>()
         val random = Random(40)
         val strength = DoubleArray(Combos.size) { combo ->
@@ -60,7 +60,7 @@ internal object Preflop {
     }
 }
 
-/** La forza di ogni coppia sul tavolo di [board]: percentile, con un premio ai progetti. */
+/** Strength of each pair on the board [board]: percentile, with a bonus for draws. */
 internal fun boardPercentiles(board: IntArray): FloatArray {
     val used = maskOf(board)
     val strength = FloatArray(Combos.size) { -1f }
@@ -80,7 +80,7 @@ internal fun boardPercentiles(board: IntArray): FloatArray {
     return result
 }
 
-/** Un progetto di colore o di scala vale quanto un pezzo di categoria. */
+/** A flush or straight draw is worth part of a category. */
 private fun draws(codes: IntArray): Float {
     val suits = IntArray(4)
     var values = 0
@@ -102,15 +102,15 @@ private fun draws(codes: IntArray): Float {
 }
 
 /**
- * La stima delle carte di un avversario: si parte da tutte e si pesa ogni coppia
- * secondo quanto è probabile che con quella avrebbe fatto le sue mosse.
+ * The estimate of an opponent's cards: start from all of them and weigh each pair by how likely they would have made
+ * those moves with it.
  */
 internal object RangeModel {
 
     /**
-     * @param moves le mosse dell'avversario in questa mano
-     * @param boards il tavolo com'era in ogni giro
-     * @param known carte che si vedono e lui non può avere
+     * @param moves the opponent's moves in this hand
+     * @param boards the board as it was in each round
+     * @param known cards that are visible and they cannot have
      */
     fun weights(
         moves: List<PokerMove>,
@@ -120,13 +120,13 @@ internal object RangeModel {
         profile: Profile,
     ): FloatArray {
         val weights = FloatArray(Combos.size) { if (Combos.mask(it) and known != 0L) 0f else 1f }
-        // Chi gioca poche mani, quando gioca, ha di meglio.
+        // Whoever plays few hands has better ones when they do.
         val loose = profile.voluntary
         for (move in moves) {
             if (move.kind == MoveKind.BLIND || move.kind == MoveKind.FOLD || move.kind == MoveKind.DRAW) continue
             val strength = if (move.street == Street.FIRST) Preflop.percentile else percentiles(move.street)
             val first = move.street == Street.FIRST
-            // La grandezza della puntata rispetto al piatto stringe il range.
+            // The size of the bet relative to the pot narrows the range.
             val size = if (move.pot > 0) (move.to.toDouble() / move.pot).coerceAtMost(2.0) else 0.5
             for (combo in 0 until Combos.size) {
                 if (weights[combo] == 0f) continue
@@ -138,7 +138,7 @@ internal object RangeModel {
                     }
                     MoveKind.CALL -> {
                         val share = if (first) loose else (1.0 - profile.folding) - 0.12 * size
-                        // Le mani fortissime di solito rilanciano.
+                        // Very strong hands usually raise.
                         sigmoid((p - (1.0 - share.coerceIn(0.1, 0.9))) * 9) * (1.0 - 0.45 * sigmoid((p - 0.93) * 25)) + 0.03
                     }
                     MoveKind.CHECK -> 1.0 - 0.55 * sigmoid((p - 0.8) * 10)
@@ -147,7 +147,7 @@ internal object RangeModel {
                 weights[combo] *= likelihood.toFloat()
             }
         }
-        // Somme cumulate, pronte per il campionamento.
+        // Cumulative sums, ready for sampling.
         var total = 0f
         for (combo in 0 until Combos.size) {
             total += weights[combo]

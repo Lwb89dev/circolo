@@ -1,60 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="briscola_name">Briscola</string>
-    <string name="briscola_tagline">Prese con un seme che comanda. Servono più di 60 punti su 120.</string>
+    <string name="briscola_tagline">Tricks with a trump suit. You need more than 60 of the 120 points.</string>
 
-    <string name="briscola_setup_length">Durata</string>
-    <string name="briscola_length_single">Una mano sola</string>
-    <string name="briscola_length_three">Al meglio di tre mani</string>
-    <string name="briscola_length_five">Al meglio di cinque mani</string>
+    <string name="briscola_setup_length">Length</string>
+    <string name="briscola_length_single">A single hand</string>
+    <string name="briscola_length_three">Best of three hands</string>
+    <string name="briscola_length_five">Best of five hands</string>
 
-    <string name="briscola_level_1_detail">Prende solo i bocconi più ghiotti</string>
-    <string name="briscola_level_2_detail">Guarda la presa in tavola, non conta le carte</string>
-    <string name="briscola_level_3_detail">Ricorda le carte uscite e tiene le briscole</string>
-    <string name="briscola_level_4_detail">Ragiona sulle carte che puoi avere</string>
-    <string name="briscola_level_5_detail">Simula molte mani e calcola il finale. Non vede le tue carte.</string>
+    <string name="briscola_level_1_detail">Grabs only the juiciest tricks</string>
+    <string name="briscola_level_2_detail">Looks at the trick, does not count cards</string>
+    <string name="briscola_level_3_detail">Remembers played cards and saves trumps</string>
+    <string name="briscola_level_4_detail">Reasons about the cards you may hold</string>
+    <string name="briscola_level_5_detail">Simulates many hands and solves the ending. Never sees your cards.</string>
 
-    <string name="briscola_trump_line">Briscola: %1$s</string>
+    <string name="briscola_trump_line">Trump: %1$s</string>
     <string name="briscola_hands_line">%1$s %2$d · %3$s %4$d</string>
-    <string name="briscola_best_of" tools:ignore="PluralsCandidate">al meglio di %1$d</string>
-    <string name="briscola_stock_count">Mazzo: %1$d</string>
-    <string name="briscola_stock_description">Mazzo di %1$d carte, sotto c\'è %2$s</string>
-    <string name="briscola_trump_taken_description">Mazzo finito. La briscola scoperta era %1$s</string>
-    <string name="briscola_taken_line">carte prese %1$d, agli altri %2$d</string>
+    <string name="briscola_best_of" tools:ignore="PluralsCandidate">best of %1$d</string>
+    <string name="briscola_stock_count">Stock: %1$d</string>
+    <string name="briscola_stock_description">Stock of %1$d cards, with %2$s underneath</string>
+    <string name="briscola_trump_taken_description">Stock exhausted. The face-up trump was %1$s</string>
+    <string name="briscola_taken_line">cards won %1$d, others %2$d</string>
 
-    <string name="briscola_trick_taken">%1$s prende (%2$d punti)</string>
-    <string name="briscola_played">%1$s gioca %2$s</string>
-    <string name="briscola_trump_drawn">%1$s ha pescato la briscola scoperta. Tocca a te.</string>
+    <string name="briscola_trick_taken">%1$s takes the trick (%2$d points)</string>
+    <string name="briscola_played">%1$s plays %2$s</string>
+    <string name="briscola_trump_drawn">%1$s drew the face-up trump. Your turn.</string>
 
-    <string name="briscola_advice_play">gioca %1$s, %2$s</string>
-    <string name="briscola_advice_takes_points">prendi i punti in tavola</string>
-    <string name="briscola_advice_takes_cheaply">prendi spendendo poco</string>
-    <string name="briscola_advice_trump">vale la pena di tagliare con la briscola</string>
-    <string name="briscola_advice_partner">dai punti al compagno, che sta prendendo</string>
-    <string name="briscola_advice_discard">cedi una carta che costa poco</string>
-    <string name="briscola_advice_lead_low">esci con una carta di poco valore</string>
-    <string name="briscola_advice_lead_high">nessuna carta nascosta la può superare</string>
-    <string name="briscola_advice_keep_trumps">tieni la briscola per un boccone migliore</string>
+    <string name="briscola_advice_play">play %1$s, %2$s</string>
+    <string name="briscola_advice_takes_points">take the points on the table</string>
+    <string name="briscola_advice_takes_cheaply">win it cheaply</string>
+    <string name="briscola_advice_trump">worth ruffing with a trump</string>
+    <string name="briscola_advice_partner">give points to your partner, who is winning</string>
+    <string name="briscola_advice_discard">let go of a cheap card</string>
+    <string name="briscola_advice_lead_low">lead a low card</string>
+    <string name="briscola_advice_lead_high">no hidden card can beat it</string>
+    <string name="briscola_advice_keep_trumps">keep your trump for a better trick</string>
 
-    <string name="briscola_hand_won">Mano vinta</string>
-    <string name="briscola_hand_lost">Mano persa</string>
-    <string name="briscola_hand_drawn">Sessanta pari</string>
-    <string name="briscola_points">Punti</string>
-    <string name="briscola_hands_won">Mani vinte</string>
-    <string name="briscola_total_points_note">In ogni mano ci sono 120 punti: ne servono almeno 61.</string>
+    <string name="briscola_hand_won">Hand won</string>
+    <string name="briscola_hand_lost">Hand lost</string>
+    <string name="briscola_hand_drawn">Sixty all</string>
+    <string name="briscola_points">Points</string>
+    <string name="briscola_hands_won">Hands won</string>
+    <string name="briscola_total_points_note">Each hand holds 120 points: you need at least 61.</string>
 
-    <string name="briscola_rules_title">Regole della Briscola</string>
-    <string name="briscola_rules_goal_title">Obiettivo</string>
-    <string name="briscola_rules_goal">Raccogliere con le prese più di 60 dei 120 punti del mazzo. Con 60 pari la mano è patta.</string>
-    <string name="briscola_rules_values_title">Punti e forza delle carte</string>
-    <string name="briscola_rules_values">Asso 11, tre 10, re 4, cavallo (o donna) 3, fante 2; le altre valgono zero. Dalla più forte: asso, tre, re, cavallo, fante, 7, 6, 5, 4, 2.</string>
-    <string name="briscola_rules_deal_title">Distribuzione e pesca</string>
-    <string name="briscola_rules_deal">Tre carte a testa; la successiva si scopre sotto il mazzo e il suo seme è la briscola. Dopo ogni presa si pesca, cominciando da chi ha preso. La carta scoperta è l\'ultima a essere pescata.</string>
-    <string name="briscola_rules_trick_title">La presa</string>
-    <string name="briscola_rules_trick">Si gioca una carta a testa, senza obbligo di rispondere al seme. Vince la briscola più alta; se non ce ne sono, la carta più alta del seme di chi è uscito. Chi prende esce per primo.</string>
-    <string name="briscola_rules_match_title">In coppia e partite lunghe</string>
-    <string name="briscola_rules_match">In quattro i compagni siedono di fronte e non si parlano. Si può giocare una mano sola o al meglio di tre o cinque: le mani patte non contano.</string>
-    <string name="briscola_trick_taken_you">Prendi tu (%1$d punti)</string>
-    <string name="briscola_played_you">Giochi %1$s</string>
-    <string name="briscola_trump_drawn_you">Hai pescato la briscola scoperta. Tocca a te.</string>
+    <string name="briscola_rules_title">Briscola rules</string>
+    <string name="briscola_rules_goal_title">Goal</string>
+    <string name="briscola_rules_goal">Win more than 60 of the 120 card points in tricks. At 60 each the hand is drawn.</string>
+    <string name="briscola_rules_values_title">Points and card strength</string>
+    <string name="briscola_rules_values">Ace 11, three 10, king 4, knight (or queen) 3, jack 2; the rest are worth nothing. From the strongest: ace, three, king, knight, jack, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_deal_title">Deal and draw</string>
+    <string name="briscola_rules_deal">Three cards each; the next one is turned face up under the stock and its suit is trumps. After each trick everyone draws, starting with the winner. The face-up card is drawn last.</string>
+    <string name="briscola_rules_trick_title">The trick</string>
+    <string name="briscola_rules_trick">One card each, with no obligation to follow suit. The highest trump wins; with no trumps, the highest card of the suit led. The winner leads.</string>
+    <string name="briscola_rules_match_title">Pairs and longer matches</string>
+    <string name="briscola_rules_match">With four players partners sit opposite and may not talk. Play a single hand or best of three or five: drawn hands do not count.</string>
+    <string name="briscola_trick_taken_you">You take the trick (%1$d points)</string>
+    <string name="briscola_played_you">You play the %1$s</string>
+    <string name="briscola_trump_drawn_you">You drew the face-up trump. Your turn.</string>
 </resources>

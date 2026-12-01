@@ -10,12 +10,12 @@ import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
 
 /**
- * La strategia media imparata dal CFR: per ogni nodo di decisione e gruppo di
- * mani, le probabilità delle mosse in un byte ciascuna.
+ * The average strategy learned by CFR: for each decision node and hand group, the move probabilities in one byte
+ * each.
  */
 class Blueprint(val game: AbstractGame, private val strategy: Array<ByteArray?>) {
 
-    /** Le probabilità delle mosse di [node] per il gruppo [bucket]; `null` se mai visitato. */
+    /** The move probabilities of [node] for group [bucket]; `null` if never visited. */
     fun probabilities(node: Int, bucket: Int): FloatArray? {
         val moves = game.nodes[node].moves.size
         val bytes = strategy[node] ?: return null
@@ -38,7 +38,7 @@ class Blueprint(val game: AbstractGame, private val strategy: Array<ByteArray?>)
         private const val MAGIC = 0x43343042
         private const val VERSION = 1
 
-        /** Le profondità addestrate, in grandi bui o inviti. */
+        /** The trained depths, in big blinds or antes. */
         val STACKS = intArrayOf(25, 100)
 
         fun resource(variant: PokerVariant, stack: Int): String =
@@ -46,11 +46,11 @@ class Blueprint(val game: AbstractGame, private val strategy: Array<ByteArray?>)
 
         fun read(input: InputStream): Blueprint {
             DataInputStream(GZIPInputStream(input)).use { data ->
-                require(data.readInt() == MAGIC) { "non è una strategia" }
-                require(data.readInt() == VERSION) { "versione sconosciuta" }
+                require(data.readInt() == MAGIC) { "not a strategy file" }
+                require(data.readInt() == VERSION) { "unknown version" }
                 val variant = PokerVariant.entries[data.readInt()]
                 val game = AbstractGame(variant, data.readInt())
-                require(data.readInt() == game.nodes.size) { "albero diverso da quello addestrato" }
+                require(data.readInt() == game.nodes.size) { "tree differs from the trained one" }
                 val strategy = arrayOfNulls<ByteArray>(game.nodes.size)
                 game.nodes.forEachIndexed { index, node ->
                     if (node.player >= 0) {
@@ -65,7 +65,7 @@ class Blueprint(val game: AbstractGame, private val strategy: Array<ByteArray?>)
 
         private val loaded = ConcurrentHashMap<String, Result<Blueprint>>()
 
-        /** La strategia inclusa nell'app, o `null` se manca. */
+        /** The strategy bundled with the app, or `null` if missing. */
         fun bundled(variant: PokerVariant, stack: Int): Blueprint? {
             val name = resource(variant, stack)
             return loaded.getOrPut(name) {

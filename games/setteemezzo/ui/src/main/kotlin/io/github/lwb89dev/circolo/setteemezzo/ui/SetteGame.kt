@@ -27,11 +27,11 @@ import kotlinx.serialization.json.JsonElement
 
 const val SETTE_GAME_ID = "setteemezzo"
 
-/** La configurazione salvata: le regole più la scelta di cominciare al banco. */
+/** The saved configuration: the rules plus the choice to start as banker. */
 @Serializable
 data class SetteTableConfig(val config: SetteConfig = SetteConfig(), val startAsBanker: Boolean = false)
 
-/** Riepilogo di una partita, per le statistiche. */
+/** Summary of a game, for the statistics. */
 @Serializable
 data class SetteSummary(
     val hands: Int = 0,
@@ -40,14 +40,14 @@ data class SetteSummary(
     val busts: Int = 0,
 )
 
-/** «5½», «7», «½»: i totali sono contati in mezzi punti. */
+/** "5½", "7", "½": totals are counted in half points. */
 fun formatHalves(halves: Int): String {
     val whole = halves / 2
     val half = if (halves % 2 == 1) "½" else ""
     return if (whole == 0 && half.isNotEmpty()) half else "$whole$half"
 }
 
-/** Probabilità, in percentuale, di sballare pescando una carta tra quelle non viste. */
+/** Probability, as a percentage, of going bust by drawing one card among the unseen ones. */
 fun bustChance(view: SetteObservation): Int {
     val unseen = view.unseen()
     if (unseen.isEmpty()) return 0

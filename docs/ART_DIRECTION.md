@@ -1,47 +1,47 @@
-# Direzione artistica
+# Art direction
 
-Un pomeriggio in un circolo di paese, fra gli anni Cinquanta e Settanta: sobrio, leggibile, senza folclore da cartolina.
+An afternoon at a village club, between the 1950s and the 1970s: sober, legible, no postcard folklore.
 
-## Colori
+## Colours
 
-`core/design/…/Palette.kt`. I contrasti sono verificati da `PaletteContrastTest` (testo ≥ 4,5:1, accenti grafici ≥ 3:1).
+`core/design/…/Palette.kt`. Contrasts are checked by `PaletteContrastTest` (text ≥ 4.5:1, graphical accents ≥ 3:1).
 
-| Token | Valore | Uso |
+| Token | Value | Use |
 |---|---|---|
-| Felt | `#294637` | panno, pulsanti principali |
-| DeepGreen | `#1D3027` | ombre, superfici scure |
-| Walnut | `#53392B` | legno |
-| Ivory | `#EDE1C5` | carta |
-| Brass | `#B39153` | filetti (non testo) |
-| Bordeaux | `#813B32` | titoli di sezione |
-| Ink | `#25231F` | testo |
-| Paper / PaperLight | `#F5EDDB` / `#FAF4E7` | sfondi dei menu (come il sito) |
-| BrassLight | `#DFBF82` | testo e accenti sul verde |
-| BordeauxLight | `#E0998C` | accenti sugli sfondi scuri |
+| Felt | `#294637` | cloth, main buttons |
+| DeepGreen | `#1D3027` | shadows, dark surfaces |
+| Walnut | `#53392B` | wood |
+| Ivory | `#EDE1C5` | paper |
+| Brass | `#B39153` | fillets (not text) |
+| Bordeaux | `#813B32` | section titles |
+| Ink | `#25231F` | text |
+| Paper / PaperLight | `#F5EDDB` / `#FAF4E7` | menu backgrounds (like the website) |
+| BrassLight | `#DFBF82` | text and accents on green |
+| BordeauxLight | `#E0998C` | accents on dark backgrounds |
 
-Tema chiaro e scuro, più una variante ad alto contrasto.
+Light and dark theme, plus a high-contrast variant.
 
-## Caratteri
+## Typefaces
 
-- **EB Garamond** per i titoli, **Source Sans 3** per testo, numeri e comandi.
-- Inclusi nell'APK (licenza SIL OFL 1.1, testi in `third-party-licenses/`). Niente scaricamenti a runtime.
+- **EB Garamond** for titles, **Source Sans 3** for text, numbers and controls.
+- Bundled in the APK (SIL OFL 1.1 licence, texts in `third-party-licenses/`). Nothing is downloaded at runtime.
 
-## Ambientazioni del tavolo
+## Table settings
 
-Il Circolo (panno e filo d'ottone) · L'Osteria (tavole di legno scuro) · Il Caffè (noce con venature chiare) · La Terrazza (legno chiaro). Disegnate una volta sola su Canvas: nessuna animazione di sfondo.
+The Club (cloth and brass wire) · The Osteria (dark wood boards) · The Caffè (walnut with light grain) · The Terrace (light wood). Drawn once on a Canvas: no background animation.
 
-Da migliorare: nel Caffè il marmo è solo suggerito.
+To improve: in the Caffè the marble is only suggested.
 
-## Carte
+## Cards
 
-- Immagini autentiche, proporzioni originali, mai tagliate né deformate.
-- Fondo della carta com'è nell'originale, senza invecchiamento artificiale.
-- Gli aiuti di accessibilità (etichetta «5 den» in un angolo) sono sovrapposizioni facoltative.
-- La selezione non si affida solo al colore: contorno più spesso, ombra e sollevamento.
-- Se un'immagine manca si scrive il nome della carta; non si disegnano surrogati.
+- Authentic images, original proportions, never cut or distorted.
+- The paper background as in the original, without artificial ageing.
+- Accessibility aids (a "5 coins" label in a corner) are optional overlays.
+- Selection does not rely on colour alone: thicker outline, shadow and lift.
+- If an image is missing the card's name is written; no substitutes are drawn.
 
-## Marchio
+## Brand
 
-- Nome «Circolo 40», scritto in un solo punto (`app/src/main/res/values/strings.xml`).
-- Icona e splash in `brand/`; sito in `github-pages/` (pubblicato dal branch `gh-pages`).
-- L'illustrazione del tavolo è usata solo come testata della home, non come sfondo dei pulsanti.
+- Name "Circolo 40", written in a single place (`app/src/main/res/values/strings.xml`).
+- Icon and splash in `brand/`; website in `github-pages/` (published from the `gh-pages` branch).
+- The table illustration is used only as the home header, not as a button background.

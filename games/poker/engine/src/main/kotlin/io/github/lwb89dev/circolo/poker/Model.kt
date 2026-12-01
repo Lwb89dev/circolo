@@ -11,37 +11,37 @@ enum class PokerVariant { TEXAS, ITALIAN }
 @Serializable
 data class PokerConfig(
     val variant: PokerVariant,
-    /** Da 2 a 6. */
+    /** From 2 to 6. */
     val players: Int = 2,
     val startingStack: Int = 1_000,
-    /** Texas: il grande buio. Italiano: l'invito. */
+    /** Texas: the big blind. Italian: the ante. */
     val stake: Int = 10,
-    /** I bui (o l'invito) salgono ogni [handsPerLevel] mani. */
+    /** The blinds (or the ante) go up every [handsPerLevel] hands. */
     val rising: Boolean = false,
     val handsPerLevel: Int = 8,
-    /** Dopo queste mani la partita finisce; 0 = fino all'ultimo. */
+    /** After this many hands the game ends; 0 = until the last one standing. */
     val handLimit: Int = 0,
     val firstButton: Int = 0,
-    /** La partita finisce se questo posto resta senza fiches. */
+    /** The game ends if this seat runs out of chips. */
     val stopWhenOut: Int? = null,
-    /** Dopo ogni mano tutti tornano alle fiches iniziali (partite libere, misure). */
+    /** After each hand everyone goes back to the starting chips (free games, measurements). */
     val refill: Boolean = false,
 ) {
     init {
-        require(players in 2..6) { "Poker da 2 a 6 giocatori" }
-        require(stake >= 2) { "Posta troppo bassa" }
-        require(startingStack >= stake * 2) { "Fiches insufficienti" }
-        require(handsPerLevel >= 1) { "Livelli senza mani" }
-        require(handLimit >= 0) { "Limite di mani negativo" }
-        require(firstButton in 0 until players) { "Mazziere inesistente" }
+        require(players in 2..6) { "Poker is for 2 to 6 players" }
+        require(stake >= 2) { "Stake too low" }
+        require(startingStack >= stake * 2) { "Not enough chips" }
+        require(handsPerLevel >= 1) { "Levels without hands" }
+        require(handLimit >= 0) { "Negative hand limit" }
+        require(firstButton in 0 until players) { "No such dealer" }
     }
 
-    /** La carta più bassa del mazzo: nel poker all'italiana 11 meno i giocatori. */
+    /** The lowest card of the deck: in Italian poker 11 minus the number of players. */
     val lowestValue: Int get() = if (variant == PokerVariant.ITALIAN) 11 - players else 2
 
     val cardsEach: Int get() = if (variant == PokerVariant.TEXAS) 2 else 5
 
-    /** La posta della mano [hand], salita di livello se serve. */
+    /** The stake of hand [hand], raised a level if due. */
     fun stakeAt(hand: Int): Int {
         if (!rising) return stake
         val level = minOf(hand / handsPerLevel, LEVELS.lastIndex)
@@ -55,16 +55,16 @@ data class PokerConfig(
 
 @Serializable
 enum class Street {
-    /** Texas: prima del flop. Italiano: primo giro. */
+    /** Texas: preflop. Italian: first round. */
     FIRST,
     FLOP,
     TURN,
     RIVER,
 
-    /** Italiano: il cambio delle carte. */
+    /** Italian: the card draw. */
     DRAW,
 
-    /** Italiano: il giro dopo il cambio. */
+    /** Italian: the round after the draw. */
     SECOND,
 }
 
@@ -74,64 +74,64 @@ enum class PokerPhase {
     BETTING,
     DRAWING,
 
-    /** Italiano: il mazzo non basta per il cambio, si rimescolano gli scarti. */
+    /** Italian: the deck is not enough for the draw, discards are reshuffled. */
     AWAITING_RESHUFFLE,
     MATCH_OVER,
 }
 
-/** Una mossa già fatta in questa mano, pubblica. */
+/** A move already made in this hand, public. */
 @Serializable
 data class PokerMove(
     val seat: Int,
     val street: Street,
     val kind: MoveKind,
-    /** Le fiches del posto in questo giro dopo la mossa. */
+    /** The seat's chips in this round after the move. */
     val to: Int = 0,
-    /** Il piatto prima della mossa. */
+    /** The pot before the move. */
     val pot: Int = 0,
-    /** Cambio: quante carte. */
+    /** Draw: how many cards. */
     val cards: Int = 0,
 )
 
 @Serializable
 enum class MoveKind { BLIND, FOLD, CHECK, CALL, BET, RAISE, DRAW }
 
-/** Le abitudini di un giocatore, ricavate da ciò che tutti hanno visto. */
+/** A player's habits, derived from what everyone has seen. */
 @Serializable
 data class SeatStats(
     val hands: Int = 0,
-    /** Mani in cui ha messo fiches di sua volontà al primo giro. */
+    /** Hands in which they put chips in voluntarily in the first round. */
     val voluntary: Int = 0,
-    /** Mani in cui ha rilanciato (o aperto) al primo giro. */
+    /** Hands in which they raised (or opened) in the first round. */
     val raisedFirst: Int = 0,
-    /** Puntate e rilanci. */
+    /** Bets and raises. */
     val aggressive: Int = 0,
     val calls: Int = 0,
-    /** Volte che ha lasciato davanti a una puntata dopo il primo giro. */
+    /** Times they folded to a bet after the first round. */
     val foldsLater: Int = 0,
-    /** Volte che si è trovato davanti a una puntata dopo il primo giro. */
+    /** Times they faced a bet after the first round. */
     val facedLater: Int = 0,
     val showdowns: Int = 0,
 )
 
-/** Un piatto assegnato. */
+/** An awarded pot. */
 @Serializable
 data class PotResult(val amount: Int, val winners: List<Int>, val eligible: List<Int>)
 
 @Serializable
 data class PokerHandResult(
     val pots: List<PotResult>,
-    /** Le carte mostrate (vuoto se tutti hanno lasciato). */
+    /** The cards shown (empty if everyone folded). */
     val shown: Map<Int, List<Card>>,
-    /** Quanto ha vinto o perso ogni posto. */
+    /** How much each seat won or lost. */
     val delta: List<Int>,
-    /** I punti mostrati, per posto. */
+    /** The categories shown, per seat. */
     val categories: Map<Int, HandCategory> = emptyMap(),
-    /** Il mazziere di questa mano (lo stato è già passato al successivo). */
+    /** The dealer of this hand (the state has already moved to the next one). */
     val button: Int = 0,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class PokerState(
     val config: PokerConfig,
@@ -145,32 +145,32 @@ data class PokerState(
     val hands: List<List<Card>> = List(config.players) { emptyList() },
     val board: List<Card> = emptyList(),
     val stock: List<Card> = emptyList(),
-    /** Carte lasciate o cambiate. */
+    /** Folded or changed cards. */
     val muck: List<Card> = emptyList(),
-    /** Fiches messe in questo giro. */
+    /** Chips put in during this round. */
     val bets: List<Int> = List(config.players) { 0 },
-    /** Fiches messe in tutta la mano. */
+    /** Chips put in during the whole hand. */
     val committed: List<Int> = List(config.players) { 0 },
     val folded: List<Boolean> = List(config.players) { false },
     val out: List<Boolean> = List(config.players) { false },
-    /** Ha già parlato dopo l'ultimo rilancio pieno. */
+    /** Has already acted since the last full raise. */
     val acted: List<Boolean> = List(config.players) { false },
     val currentBet: Int = 0,
-    /** L'ampiezza dell'ultima puntata o rilancio pieno. */
+    /** Size of the last full bet or raise. */
     val minRaise: Int = config.stake,
     val lastAggressor: Int? = null,
-    /** La posta di questa mano (grande buio o invito). */
+    /** The stake of this hand (big blind or ante). */
     val stake: Int = config.stake,
-    /** Italiano: fiches rimaste dalle mani in cui nessuno ha aperto. */
+    /** Italian: chips left over from hands nobody opened. */
     val carried: Int = 0,
-    /** Italiano: quante volte di fila nessuno ha aperto. */
+    /** Italian: how many times in a row nobody opened. */
     val passedOut: Int = 0,
     val opener: Int? = null,
-    /** Italiano: quante carte ha cambiato ciascuno (`null` se non ancora). */
+    /** Italian: how many cards each changed (`null` if not yet). */
     val drawn: List<Int?> = List(config.players) { null },
-    /** Italiano: le carte scartate da ciascuno (le ricorda solo lui). */
+    /** Italian: the cards each discarded (only they remember them). */
     val discards: List<List<Card>> = List(config.players) { emptyList() },
-    /** Italiano: il cambio che aspetta il rimescolamento. */
+    /** Italian: the draw waiting for the reshuffle. */
     val pendingDraw: List<CardId> = emptyList(),
     val history: List<PokerMove> = emptyList(),
     val stats: List<SeatStats> = List(config.players) { SeatStats() },
@@ -180,7 +180,7 @@ data class PokerState(
 
 @Serializable
 sealed interface PokerAction {
-    /** Distribuzione, o rimescolamento degli scarti nel cambio. */
+    /** Deal, or reshuffle of the discards during the draw. */
     @Serializable
     @SerialName("deal")
     data class Deal(val order: List<CardId>) : PokerAction
@@ -189,7 +189,7 @@ sealed interface PokerAction {
     @SerialName("fold")
     data class Fold(val seat: Int) : PokerAction
 
-    /** «Busso», o «passo» prima dell'apertura. */
+    /** Check, or "pass" before the opening. */
     @Serializable
     @SerialName("check")
     data class Check(val seat: Int) : PokerAction
@@ -198,7 +198,7 @@ sealed interface PokerAction {
     @SerialName("call")
     data class Call(val seat: Int) : PokerAction
 
-    /** Puntata, apertura o rilancio: [to] è il totale del posto in questo giro. */
+    /** Bet, opening or raise: [to] is the seat's total in this round. */
     @Serializable
     @SerialName("raise")
     data class Raise(val seat: Int, val to: Int) : PokerAction
@@ -219,7 +219,7 @@ sealed interface PokerEvent {
     data class Drew(val seat: Int, val count: Int) : PokerEvent
     data object Reshuffled : PokerEvent
 
-    /** Nessuno ha aperto: il piatto resta per la prossima. */
+    /** Nobody opened: the pot stays for the next hand. */
     data class PassedOut(val carried: Int, val requirement: Int) : PokerEvent
 
     data class HandEnded(val result: PokerHandResult, val stacks: List<Int>) : PokerEvent

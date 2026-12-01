@@ -8,7 +8,7 @@ import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.SettingsRepository
 
-/** Le poche dipendenze dell'app, costruite a mano (non serve un framework di DI). */
+/** The app's few dependencies, wired by hand (no DI framework needed). */
 class AppContainer(context: Context) {
     val database: CircoloDatabase by lazy { CircoloDatabase.open(context) }
     val store: GameStore by lazy { GameStore(database) }

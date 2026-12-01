@@ -53,13 +53,12 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /*
- * Le carte che si muovono. Ogni carta sul tavolo dichiara il proprio posto
- * (`cardSlot`); quando ricompare altrove, o sparisce verso una destinazione
- * nota, una sua copia vola in un livello sopra tutto il tavolo. Il gioco non
- * sa nulla delle animazioni: dichiara soltanto da dove arriva e dove va.
+ * Moving cards. Every card on the table declares its place (`cardSlot`); when it reappears elsewhere, or vanishes
+ * towards a known destination, a copy of it flies in a layer above the whole table. The game knows nothing about
+ * animations: it only declares where a card comes from and where it goes.
  */
 
-/** Un rettangolo del tavolo, in coordinate della radice, e quanto è inclinato. */
+/** A rectangle of the table, in root coordinates, and how much it is tilted. */
 data class Spot(val position: Offset, val size: Size, val tilt: Float = 0f) {
     val center: Offset get() = position + Offset(size.width / 2, size.height / 2)
 
@@ -67,31 +66,31 @@ data class Spot(val position: Offset, val size: Size, val tilt: Float = 0f) {
         point.y >= position.y && point.y <= position.y + size.height
 }
 
-/** I posti da cui le carte partono o in cui finiscono. */
+/** The places cards start from or end up in. */
 object Spots {
-    /** Il mazzo: da qui si distribuisce e si pesca. */
+    /** The deck: cards are dealt and drawn from here. */
     const val STOCK = "stock"
 
-    /** Il monte degli scarti. */
+    /** The discard pile. */
     const val DISCARD = "discard"
 
-    /** Il piatto delle fiches. */
+    /** The pot of chips. */
     const val POT = "pot"
 
-    /** La mano di un posto. */
+    /** A seat's hand. */
     fun seat(seat: Int): String = "seat:$seat"
 
-    /** Le prese di un posto o di una squadra. */
+    /** The tricks of a seat or of a team. */
     fun pile(seat: Int): String = "pile:$seat"
 }
 
-/** La chiave di una carta nota. */
+/** The key of a known card. */
 fun motionKey(id: CardId): String = "card:${id.value}"
 
-/** La chiave di un dorso nella mano di un altro, che non ha identità. */
+/** The key of a card back in another hand, which has no identity. */
 fun backKey(seat: Int, index: Int): String = "back:$seat:$index"
 
-/** Un'inclinazione piccola e stabile, perché le carte gettate non siano allineate. */
+/** A small, stable tilt, so that thrown cards do not line up. */
 fun thrownTilt(id: CardId): Float = ((id.value * 37 + 11).mod(13) - 6).toFloat()
 
 internal class Flight(
@@ -99,17 +98,17 @@ internal class Flight(
     val key: String,
     val deck: String,
     val face: CardFace?,
-    /** Parte coperta e si scopre a metà volo. */
+    /** Starts face down and flips halfway through the flight. */
     val flips: Boolean,
     val from: Spot,
     val to: () -> Spot,
-    /** Sta uscendo dal tavolo: svanisce arrivando. */
+    /** It is leaving the table: it fades as it arrives. */
     val leaving: Boolean,
-    /** È partita dalla mano del giocatore: si fa sentire di più. */
+    /** It left the player's own hand: it is heard more. */
     val own: Boolean = false,
-    /** Un gettone di questo colore al posto di una carta. */
+    /** A chip of this colour instead of a card. */
     val chip: Color? = null,
-    /** Il suono alla partenza, se diverso dal fruscio. */
+    /** Sound at departure, if different from the swish. */
     val sound: Cue? = null,
 ) {
     val progress = Animatable(0f)
@@ -117,7 +116,7 @@ internal class Flight(
 
 class CardMotion internal constructor(
     private val scope: CoroutineScope,
-    /** Durata di un volo; 0 con le animazioni ridotte: restano i suoni. */
+    /** Duration of a flight; 0 with reduced animations: only the sounds remain. */
     private val millis: Int,
     private val feedback: () -> TableFeedback,
 ) {
@@ -153,7 +152,7 @@ class CardMotion internal constructor(
         val record = records[key] ?: return
         if (--record.instances > 0) return
         departed.add(key)
-        // Dopo che la composizione ha finito: se la carta è ricomparsa non è uscita.
+        // After composition has finished: if the card reappeared, it has not left.
         scope.launch { flushDepartures() }
     }
 
@@ -164,27 +163,27 @@ class CardMotion internal constructor(
         record.exit = exit
     }
 
-    /** @param arriving il primo posizionamento di questa istanza */
+    /** @param arriving the first placement of this instance */
     internal fun place(key: String, spot: Spot, arriving: Boolean, from: String?) {
         val record = records.getOrPut(key, ::Record)
         val previous = record.spot
         record.spot = spot
         if (!arriving) return
         val source = previous ?: from?.let(anchors::get)?.let { anchor ->
-            // Dal centro del punto di partenza, grande poco meno che all'arrivo.
+            // From the centre of the starting point, a little smaller than on arrival.
             val size = Size(spot.size.width * 0.7f, spot.size.height * 0.7f)
             Spot(anchor.center - Offset(size.width / 2, size.height / 2), size, spot.tilt - 14f)
         } ?: return
         if (previous != null && (previous.center - spot.center).getDistance() < MIN_TRAVEL) return
-        // Si scopre in volo la carta che arriva da un mazzo o da una mano altrui.
+        // A card coming from a deck or from another hand flips in flight.
         val flips = previous == null && record.face != null && from != null && from != Spots.seat(0)
-        // Uscita dalla propria mano verso il tavolo, non un semplice riassestarsi.
+        // Leaving your own hand for the table, not merely settling back.
         val hand = anchors[Spots.seat(0)]
         val own = previous != null && hand != null && hand.contains(previous.center) && !hand.contains(spot.center)
         launch(Flight(++number, key, record.deck, record.face, flips, source, { record.spot ?: spot }, leaving = false, own = own))
     }
 
-    /** Lancia dorsi da un punto all'altro, per le carte che non si vedono. */
+    /** Throws card backs from one point to another, for cards that cannot be seen. */
     internal fun toss(key: String, deck: String, from: String, to: String) {
         val start = anchors[from] ?: return
         val end = anchors[to] ?: return
@@ -194,14 +193,14 @@ class CardMotion internal constructor(
         launch(Flight(++number, "toss:$key", deck, null, false, begin, { arrive }, leaving = true))
     }
 
-    /** Lancia [count] gettoni di lato [size] pixel da un punto all'altro. */
+    /** Throws [count] chips of side [size] pixels from one point to another. */
     internal fun chips(from: String, to: String, count: Int, size: Float, sound: Cue) {
         val start = anchors[from] ?: return
         val end = anchors[to] ?: return
         val box = Size(size, size)
         val half = Offset(size / 2, size / 2)
         repeat(count) { index ->
-            // Sparsi appena, come gettoni veri.
+            // Slightly scattered, like real chips.
             val scatter = Offset(((index * 37) % 11 - 5) * size / 14, ((index * 53) % 9 - 4) * size / 14)
             val begin = Spot(start.center - half + scatter, box)
             val arrive = Spot(end.center - half - scatter, box)
@@ -234,7 +233,7 @@ class CardMotion internal constructor(
     }
 
     private fun launch(flight: Flight) {
-        // Più carte insieme (una distribuzione) partono una dopo l'altra.
+        // Several cards together (a deal) leave one after the other.
         val now = System.nanoTime()
         if (now - waveStart > WAVE_NANOS) {
             waveStart = now
@@ -271,15 +270,15 @@ class CardMotion internal constructor(
         private const val WAVE_NANOS = 40_000_000L
         private const val MIN_TRAVEL = 6f
 
-        /** Parte decisa e si posa rimbalzando appena. */
+        /** Leaves decisively and lands with a slight bounce. */
         val THROW = CubicBezierEasing(0.2f, 0.75f, 0.25f, 1.04f)
     }
 }
 
-/** Assente fuori dai tavoli. */
+/** Absent outside the tables. */
 val LocalCardMotion = staticCompositionLocalOf<CardMotion?> { null }
 
-/** Il livello su cui volano le carte di [content]. */
+/** The layer on which the cards of [content] fly. */
 @Composable
 fun CardMotionLayer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val presentation = LocalPresentation.current
@@ -302,7 +301,7 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
     val density = LocalDensity.current
     val target = flight.to()
     val faceUp by remember(flight) { derivedStateOf { !flight.flips || flight.progress.value >= 0.5f } }
-    // Ogni carta ha il suo giro, sempre uguale per la stessa carta.
+    // Each card has its own spin, always the same for the same card.
     val spin = if (flight.key.hashCode() % 2 == 0) 9f else -9f
     Box(
         Modifier
@@ -315,7 +314,7 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
                 val t = flight.progress.value
                 val arc = sin(PI.toFloat() * t.coerceIn(0f, 1f))
                 val travel = (flight.from.center - target.center)
-                // Un arco proporzionale al tragitto: le carte lanciate si alzano.
+                // An arc proportional to the distance: thrown cards rise.
                 val height = minOf(travel.getDistance() * 0.18f, 90.dp.toPx())
                 translationX = travel.x * (1 - t)
                 translationY = travel.y * (1 - t) - height * arc
@@ -344,7 +343,7 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
     }
 }
 
-/** Un gettone: bordo a tacche e cerchio al centro. */
+/** A chip: notched rim and a circle in the middle. */
 @Composable
 fun Chip(colour: Color, modifier: Modifier = Modifier) {
     Canvas(modifier) {
@@ -357,8 +356,8 @@ fun Chip(colour: Color, modifier: Modifier = Modifier) {
 }
 
 /**
- * Quando [event] cambia (e non è `null`), lancia [count] dorsi da [from] a [to]:
- * una pescata altrui, il pozzetto che arriva a un avversario.
+ * When [event] changes (and is not `null`), throws [count] card backs from [from] to [to]: someone else's draw, the
+ * pozzetto reaching an opponent.
  */
 @Composable
 fun CardToss(event: Any?, deck: String, from: String, to: String, count: Int = 1) {
@@ -368,7 +367,7 @@ fun CardToss(event: Any?, deck: String, from: String, to: String, count: Int = 1
     }
 }
 
-/** Quando [event] cambia (e non è `null`), fa volare dei gettoni da [from] a [to]. */
+/** When [event] changes (and is not `null`), makes chips fly from [from] to [to]. */
 @Composable
 fun ChipToss(event: Any?, from: String, to: String, count: Int = 3, sound: Cue = Cue.CHIPS) {
     val motion = LocalCardMotion.current ?: return
@@ -384,17 +383,17 @@ private class Instance {
 
 private fun LayoutCoordinates.spot(tilt: Float = 0f) = Spot(positionInRoot(), size.toSize(), tilt)
 
-/** Segna un punto di partenza o di arrivo (vedi [Spots]). */
+/** Marks a point of departure or arrival (see [Spots]). */
 fun Modifier.motionAnchor(name: String): Modifier = composed {
     val motion = LocalCardMotion.current ?: return@composed this
     onGloballyPositioned { motion.anchor(name, it.spot()) }
 }
 
 /**
- * Il posto di una carta. Se la stessa [key] era altrove, la carta ci arriva
- * volando; se è nuova arriva da [from]; se poi sparisce, vola verso [exit].
+ * The place of a card. If the same [key] was elsewhere, the card flies there; if it is new it arrives from [from]; if
+ * it then disappears, it flies towards [exit].
  *
- * @param face `null` per un dorso
+ * @param face `null` for a card back
  */
 fun Modifier.cardSlot(
     key: String,
@@ -418,7 +417,7 @@ fun Modifier.cardSlot(
         }
         .graphicsLayer {
             rotationZ = tilt
-            // Mentre la copia è in volo, al posto d'arrivo non si disegna nulla.
+            // While the copy is in flight, nothing is drawn at the destination.
             alpha = if (motion.isHidden(key)) 0f else 1f
         }
 }

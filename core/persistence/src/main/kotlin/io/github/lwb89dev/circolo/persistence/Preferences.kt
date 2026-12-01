@@ -29,9 +29,9 @@ data class UserSettings(
     val reducedMotion: Boolean = false,
     val highContrast: Boolean = false,
     val cardLabels: Boolean = false,
-    /** Evidenzia le prese possibili della carta scelta (non suggerisce strategia). */
+    /** Highlights the possible captures of the chosen card (it suggests no strategy). */
     val showLegalCaptures: Boolean = true,
-    /** Mostra il pulsante «Consiglio» nelle partite contro il computer. */
+    /** Shows the "Advice" button in games against the computer. */
     val assistant: Boolean = true,
     val sound: Boolean = true,
     val haptics: Boolean = true,
@@ -39,7 +39,7 @@ data class UserSettings(
     val scopaPlayers: Int = 2,
     val scopaDifficulty: Int = 1,
     val scopaTarget: Int = 11,
-    /** Ultime impostazioni scelte per ogni gioco del tavolo comune, in JSON. */
+    /** Last settings chosen for each shared-table game, in JSON. */
     val lastSetups: Map<String, String> = emptyMap(),
 )
 
@@ -50,7 +50,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     constructor(context: Context) : this(context.settingsStore)
 
     val settings: Flow<UserSettings> = store.data
-        // Un file di preferenze illeggibile non deve impedire di giocare.
+        // An unreadable preferences file must not prevent playing.
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
         .map(::read)
 

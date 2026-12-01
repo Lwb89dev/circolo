@@ -8,19 +8,19 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ScopaConfig(
-    /** 2 giocatori, oppure 4 a coppie (posti 0+2 contro 1+3). */
+    /** 2 players, or 4 in pairs (seats 0+2 against 1+3). */
     val players: Int = 2,
     val targetScore: Int = 11,
     val firstDealer: Int = 0,
-    /** `latin-40` o `french-40`: cambia solo l'identità delle figure. */
+    /** `latin-40` or `french-40`: only the identity of the court cards changes. */
     val compositionId: String = DeckCompositions.LATIN_40.id,
 ) {
     init {
-        require(players == 2 || players == 4) { "La Scopa si gioca in 2 o in 4" }
-        require(targetScore in 1..101) { "Punteggio obiettivo fuori scala" }
-        require(firstDealer in 0 until players) { "Mazziere inesistente" }
+        require(players == 2 || players == 4) { "Scopa is played by 2 or by 4" }
+        require(targetScore in 1..101) { "Target score out of range" }
+        require(firstDealer in 0 until players) { "No such dealer" }
         require(compositionId == DeckCompositions.LATIN_40.id || compositionId == DeckCompositions.FRENCH_40.id) {
-            "La Scopa usa un mazzo da 40 carte"
+            "Scopa uses a 40-card deck"
         }
     }
 
@@ -42,14 +42,14 @@ enum class ScopaPhase {
     MATCH_OVER,
 }
 
-/** Una giocata, informazione pubblica per tutti i posti. */
+/** A play, public information for every seat. */
 @Serializable
 data class PlayedMove(
     val seat: Int,
     val card: Card,
     val taken: List<Card>,
     val sweep: Boolean,
-    /** Quale distribuzione di tre carte (0 = la prima). */
+    /** Which deal of three cards (0 = the first). */
     val deal: Int,
 )
 
@@ -58,7 +58,7 @@ data class TeamRoundScore(
     val cards: Int,
     val coins: Int,
     val settebello: Boolean,
-    /** Totale della primiera, `null` se manca almeno un seme. */
+    /** Primiera total, `null` if at least one suit is missing. */
     val primiera: Int?,
     val primieraCards: List<Card>,
     val sweeps: Int,
@@ -74,7 +74,7 @@ data class RoundScore(
     val primieraWinner: Int?,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class ScopaState(
     val config: ScopaConfig,
@@ -84,11 +84,11 @@ data class ScopaState(
     val dealer: Int = config.firstDealer,
     val turn: Int = config.nextSeat(config.firstDealer),
     val deal: Int = 0,
-    /** Mazzo coperto; la prima carta è in cima. */
+    /** Face-down deck; the first card is on top. */
     val stock: List<Card> = emptyList(),
     val hands: List<List<Card>> = List(config.players) { emptyList() },
     val table: List<Card> = emptyList(),
-    /** Carte prese, per squadra. */
+    /** Captured cards, per team. */
     val captured: List<List<Card>> = List(ScopaConfig.TEAMS) { emptyList() },
     val sweeps: List<Int> = List(ScopaConfig.TEAMS) { 0 },
     val lastCapturingTeam: Int? = null,
@@ -101,14 +101,14 @@ data class ScopaState(
 
 @Serializable
 sealed interface ScopaAction {
-    /** Il mazziere distribuisce: l'ordine viene da una `DeckAuthority`. */
+    /** The dealer deals: the order comes from a `DeckAuthority`. */
     @Serializable
     @SerialName("deal")
     data class Deal(val order: List<CardId>) : ScopaAction
 
     /**
-     * Un giocatore cala [card] prendendo [take] (vuoto se la carta resta sul tavolo).
-     * [take] è sempre ordinato per id, così due azioni uguali sono `equals`.
+     * A player plays [card] capturing [take] (empty if the card stays on the table). [take] is always sorted by id,
+     * so that two equal actions are `equals`.
      */
     @Serializable
     @SerialName("play")
@@ -123,14 +123,14 @@ sealed interface ScopaAction {
 sealed interface ScopaEvent {
     data class Dealt(val dealer: Int, val table: List<Card>) : ScopaEvent
 
-    /** Troppi re sul tavolo: si rimescola e distribuisce di nuovo lo stesso mazziere. */
+    /** Too many kings on the table: the same dealer reshuffles and deals again. */
     data class Misdeal(val table: List<Card>) : ScopaEvent
 
     data class Played(val move: PlayedMove) : ScopaEvent
 
     data class HandsRefilled(val deal: Int) : ScopaEvent
 
-    /** A fine smazzata le carte rimaste vanno a chi ha preso per ultimo. */
+    /** At the end of a hand the remaining cards go to whoever captured last. */
     data class TableAwarded(val team: Int, val cards: List<Card>) : ScopaEvent
 
     data class RoundScored(val score: RoundScore, val totals: List<Int>) : ScopaEvent
@@ -138,7 +138,7 @@ sealed interface ScopaEvent {
     data class MatchEnded(val winner: Int, val totals: List<Int>) : ScopaEvent
 }
 
-/** Codici di rifiuto: la UI e il tutorial li traducono in spiegazioni. */
+/** Rejection codes: the UI and the tutorial turn them into explanations. */
 object ScopaViolations {
     const val WRONG_PHASE = "scopa.wrong-phase"
     const val INVALID_DECK = "scopa.invalid-deck"

@@ -3,38 +3,38 @@ package io.github.lwb89dev.circolo.ai
 import kotlin.random.Random
 
 /**
- * Un gioco a carte **note**: un mondo ipotizzato dalla ricerca a partire
- * dall'osservazione. Non è mai lo stato vero della partita.
+ * A game with **known** cards: a world hypothesised by the search from the observation. It is never the true state of
+ * the game.
  */
 interface WorldModel<S, A> {
-    /** Posto di turno, o -1 se la smazzata è finita. */
+    /** Seat to move, or -1 if the deal is over. */
     fun player(state: S): Int
 
     fun actions(state: S): List<A>
 
     fun next(state: S, action: A): S
 
-    /** Esito a smazzata conclusa, dal punto di vista di [seat]: più alto è meglio. */
+    /** Result of a finished deal from the point of view of [seat]: higher is better. */
     fun value(state: S, seat: Int): Double
 
     fun sameSide(a: Int, b: Int): Boolean
 
-    /** La mossa della politica di simulazione, che guarda solo la mano di chi muove. */
+    /** The move of the playout policy, which only looks at the mover's hand. */
     fun policy(state: S, random: Random): A
 }
 
 /**
- * Monte Carlo su mondi compatibili: ogni mossa candidata è provata negli stessi
- * mondi (numeri casuali comuni) e si sceglie quella con l'esito medio migliore.
+ * Monte Carlo over compatible worlds: every candidate move is tried in the same worlds (common random numbers) and
+ * the one with the best average result is chosen.
  */
 object MonteCarlo {
 
     /**
-     * @param candidates mosse da confrontare, non vuote
-     * @param worlds mondi simulati, se il tempo basta
-     * @param sample costruisce un mondo compatibile con ciò che [seat] sa
-     * @param exact `true` se in quel mondo conviene esplorare tutto l'albero
-     * @param prior vantaggio assegnato a ciascuna candidata (stessa scala dei valori)
+     * @param candidates moves to compare, not empty
+     * @param worlds simulated worlds, if time allows
+     * @param sample builds a world compatible with what [seat] knows
+     * @param exact `true` if in that world it is worth exploring the whole tree
+     * @param prior bonus given to each candidate (same scale as the values)
      */
     fun <S, A> choose(
         model: WorldModel<S, A>,
@@ -47,7 +47,7 @@ object MonteCarlo {
         exact: (S) -> Boolean = { false },
         prior: (A) -> Double = { 0.0 },
     ): A {
-        require(candidates.isNotEmpty()) { "nessuna mossa tra cui scegliere" }
+        require(candidates.isNotEmpty()) { "no move to choose from" }
         if (candidates.size == 1) return candidates[0]
         val priors = DoubleArray(candidates.size) { prior(candidates[it]) }
         val sums = DoubleArray(candidates.size)
@@ -75,7 +75,7 @@ object MonteCarlo {
         return model.value(state, seat)
     }
 
-    /** Alfa-beta fino in fondo: esatto per il mondo dato. Chi è dalla parte di [seat] massimizza. */
+    /** Alpha-beta to the end: exact for the given world. Whoever is on [seat]'s side maximises. */
     fun <S, A> solve(
         model: WorldModel<S, A>,
         state: S,

@@ -10,9 +10,8 @@ import io.github.lwb89dev.circolo.design.Cue
 import io.github.lwb89dev.circolo.design.TableFeedback
 
 /**
- * La vibrazione di un segnale, o `null`. Si usa il riscontro tattile della vista:
- * non servono permessi e rispetta le impostazioni di sistema. Le carte degli
- * altri non vibrano.
+ * The vibration of a signal, or `null`. It uses the view's haptic feedback: no permission needed and system settings
+ * are respected. Other players' cards do not vibrate.
  */
 internal fun hapticFor(cue: Cue, sdk: Int = Build.VERSION.SDK_INT): Int? = when (cue) {
     Cue.SELECT -> HapticFeedbackConstants.CLOCK_TICK
@@ -28,7 +27,7 @@ private fun vibrate(view: View, cue: Cue) {
     hapticFor(cue)?.let(view::performHapticFeedback)
 }
 
-/** Suono e vibrazione secondo le impostazioni scelte. */
+/** Sound and vibration according to the chosen settings. */
 @Composable
 fun rememberTableFeedback(board: SoundBoard, sound: Boolean, haptics: Boolean): TableFeedback {
     val view = LocalView.current

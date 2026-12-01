@@ -3,21 +3,18 @@ package io.github.lwb89dev.circolo.engine
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 
-/** Chi deve agire adesso. */
+/** Who has to act now. */
 sealed interface Actor {
     data class Player(val seat: Int) : Actor
 
-    /** Il caso: serve un mazzo mescolato, fornito da una [DeckAuthority]. */
+    /** Chance: a shuffled deck is needed, supplied by a [DeckAuthority]. */
     data object Dealer : Actor
 
-    /** Partita terminata. */
+    /** Game over. */
     data object Nobody : Actor
 }
 
-/**
- * Motivo del rifiuto di un'azione. Il motore espone solo un codice stabile:
- * il testo mostrato all'utente è compito della UI.
- */
+/** Why an action was rejected. The engine exposes only a stable code: the text shown to the user is the UI's job. */
 data class RuleViolation(val code: String)
 
 sealed interface Outcome<out S, out E> {
@@ -26,39 +23,38 @@ sealed interface Outcome<out S, out E> {
 }
 
 /**
- * Regole di un gioco come macchina a stati deterministica.
+ * The rules of a game as a deterministic state machine.
  *
- * [apply] è l'unico modo di far avanzare una partita, sia per le azioni locali
- * sia (in futuro) per quelle ricevute dalla rete. È una funzione pura: stesso
- * stato e stessa azione danno sempre lo stesso risultato. La casualità entra
- * solo come azione di distribuzione ([dealAction]).
+ * [apply] is the only way to advance a game, both for local actions and (in the future) for those received from the
+ * network. It is a pure function: same state and same action always give the same result. Randomness enters only as a
+ * deal action ([dealAction]).
  *
- * @param S stato completo (contiene informazioni segrete)
- * @param A azione
- * @param E evento prodotto da un'azione, utile per animazioni e statistiche
- * @param O ciò che un singolo posto può sapere: è tutto quello che riceve l'IA
+ * @param S complete state (it contains secret information)
+ * @param A action
+ * @param E event produced by an action, useful for animations and statistics
+ * @param O what a single seat may know: it is all the AI receives
  */
 interface GameRules<S : Any, A : Any, E : Any, O : Any> {
-    /** Identifica regolamento e versione, per esempio `scopa-classica/1`. */
+    /** Identifies rule set and version, for example `scopa-classica/1`. */
     val rulesId: String
 
     fun actor(state: S): Actor
 
     fun apply(state: S, action: A): Outcome<S, E>
 
-    /** Azioni legali del giocatore di turno; vuota se tocca al mazziere o a nessuno. */
+    /** Legal actions of the player to move; empty if it is the dealer's turn or nobody's. */
     fun legalActions(state: S): List<A>
 
-    /** Le carte fisiche della partita, in ordine di fabbrica. */
+    /** The physical cards of the game, in factory order. */
     fun deck(state: S): List<Card>
 
-    /** Quante distribuzioni sono già avvenute (misdeal compresi). */
+    /** How many deals have already happened (misdeals included). */
     fun shuffleCount(state: S): Int
 
     fun dealAction(order: List<CardId>): A
 
     fun observe(state: S, seat: Int): O
 
-    /** Dove si trova ogni carta: serve a verificare che nessuna si duplichi o sparisca. */
+    /** Where each card is: used to check that none is duplicated or disappears. */
     fun zones(state: S): Map<String, List<Card>>
 }

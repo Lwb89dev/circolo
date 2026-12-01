@@ -1,4 +1,4 @@
-// Applicazione Android con Compose. Kotlin è integrato in AGP 9.
+// Android application with Compose. Kotlin is built into AGP 9.
 import com.android.build.api.dsl.ApplicationExtension
 
 plugins {

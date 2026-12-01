@@ -5,7 +5,7 @@
   "thumbHeight": 256,
   "insetPx": 3,
   "repairBandPx": 56,
-  "quadOrder": "alto-sinistra, alto-destra, basso-destra, basso-sinistra, in pixel della scansione",
+  "quadOrder": "top-left, top-right, bottom-right, bottom-left, in scan pixels",
   "cards": [
     { "face": "coins_ace", "sheet": "coins", "quad": [[116,46],[624,63],[605,864],[96,853]] },
     { "face": "coins_2", "sheet": "coins", "quad": [[653,0],[1158,12],[1110,815],[607,790]] },
@@ -55,7 +55,7 @@
     "sheet": "coins",
     "quad": [[1595,1617],[2109,1608],[2117,2410],[1610,2413]],
     "restore": [
-      { "note": "timbro d'inventario del British Museum, coperto con la porzione simmetrica (rotazione di 180 gradi)", "cx": 0.505, "cy": 0.905, "rx": 0.215, "ry": 0.105 }
+      { "note": "British Museum inventory stamp, covered with the symmetrical portion (180 degree rotation)", "cx": 0.505, "cy": 0.905, "rx": 0.215, "ry": 0.105 }
     ]
   }
 }

@@ -38,16 +38,16 @@ import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.cards.SuitFamily
 
-/** Il fornitore delle immagini dei mazzi; assente nelle anteprime e in alcuni test. */
+/** The deck image provider; absent in previews and in some tests. */
 val LocalDeckLibrary = compositionLocalOf<DeckLibrary?> { null }
 
-/** Proporzioni delle Napoletane di riferimento (51×82 mm). */
+/** Proportions of the reference Napoletane (51×82 mm). */
 const val CARD_RATIO = 510f / 820f
 
-/** Ciò che cambia da un mazzo all'altro: la forma delle carte e i nomi dei semi. */
+/** What changes from one deck to another: the shape of the cards and the suit names. */
 data class DeckStyle(val ratio: Float = CARD_RATIO, val family: SuitFamily = SuitFamily.SPANISH)
 
-/** Lo stile del mazzo in uso al tavolo o nella scheda aperta. */
+/** The style of the deck in use at the table or on the open record. */
 val LocalDeckStyle = compositionLocalOf { DeckStyle() }
 
 @Composable
@@ -58,7 +58,7 @@ fun deckStyle(deck: String): DeckStyle {
     return DeckStyle(ratio, manifest.family)
 }
 
-/** Fornisce a [content] proporzioni e nomi dei semi del mazzo [deck]. */
+/** Provides [content] with the proportions and suit names of the deck [deck]. */
 @Composable
 fun ProvideDeckStyle(deck: String, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDeckStyle provides deckStyle(deck), content = content)
@@ -67,23 +67,22 @@ fun ProvideDeckStyle(deck: String, content: @Composable () -> Unit) {
 enum class CardEmphasis {
     NONE,
 
-    /** Scelta dal giocatore. */
+    /** Chosen by the player. */
     SELECTED,
 
-    /** Può essere presa, o è suggerita. */
+    /** Can be captured, or is suggested. */
     HIGHLIGHTED,
 
-    /** Non pertinente in questo momento (tutorial e suggerimenti). */
+    /** Not relevant at this moment (tutorial and hints). */
     DIMMED,
 }
 
 /**
- * Una carta. La larghezza o l'altezza vanno imposte dal chiamante: le
- * proporzioni sono fisse e l'immagine non viene mai deformata.
+ * A card. The width or height must be set by the caller: proportions are fixed and the image is never distorted.
  *
- * @param face `null` per il dorso
- * @param lift solleva la carta selezionata (nella mano)
- * @param describe `false` quando un contenitore descrive già la carta a TalkBack
+ * @param face `null` for the back
+ * @param lift raises the selected card (in the hand)
+ * @param describe `false` when a container already describes the card to TalkBack
  */
 @Composable
 fun PlayingCard(
@@ -98,9 +97,9 @@ fun PlayingCard(
     val presentation = LocalPresentation.current
     val library = LocalDeckLibrary.current
     val key = face?.key ?: "back"
-    // Il testo sostitutivo compare solo se l'immagine manca davvero, non mentre arriva.
+    // The fallback text appears only if the image is really missing, not while it is loading.
     val cached = library?.cached(deck, key, thumbnail)
-    // Cambiando carta si riparte da capo: mai l'immagine della carta di prima.
+    // When the card changes we start afresh: never the image of the previous card.
     val loaded by key(deck, key, thumbnail) {
         produceState(cached to (cached != null || library == null), library) {
             if (library != null) value = library.load(deck, key, thumbnail) to true
@@ -132,11 +131,11 @@ fun PlayingCard(
         if (bitmap != null) {
             Image(bitmap, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
         } else if (settled && face != null) {
-            // Immagine mancante: si scrive che carta è, senza fingere un disegno.
+            // Missing image: write which card it is, without faking a drawing.
             CardText(shortName(face), Modifier.align(Alignment.Center), Palette.Ink)
         }
         if (emphasis == CardEmphasis.DIMMED) Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.45f)))
-        // Etichetta compatta in un angolo, per coprire il meno possibile del disegno.
+        // Compact label in a corner, to cover as little of the drawing as possible.
         if (presentation.cardLabels && face is CardFace.Suited && bitmap != null) {
             CardText(
                 stringResource(R.string.card_label, rankShort(face.rank), suitShort(face.suit)),
@@ -145,8 +144,8 @@ fun PlayingCard(
                 Color.Black,
             )
         }
-        // Il contorno è disegnato sopra l'immagine; la selezione non si affida solo al colore:
-        // le carte scelte sono anche sollevate o più spesse.
+        // The outline is drawn over the image; selection does not rely on colour alone: chosen cards are also raised
+        // or thicker.
         outline?.let { (width, color) -> Box(Modifier.fillMaxSize().border(width, color, shape)) }
     }
 }
@@ -192,7 +191,7 @@ fun suitName(suit: Suit): String {
     )
 }
 
-/** «Sette di denari»: usato anche come descrizione per TalkBack. */
+/** "Seven of coins": also used as the TalkBack description. */
 @Composable
 fun cardName(face: CardFace): String = when (face) {
     is CardFace.Suited -> stringResource(R.string.card_name, rankName(face.rank), suitName(face.suit))

@@ -1,65 +1,65 @@
-# Sette e mezzo — regolamento implementato
+# Sette e mezzo — implemented rules
 
-**Identificativo:** `setteemezzo/1` (salvato in ogni partita; cambiare le regole richiede una nuova versione).
+**Identifier:** `setteemezzo/1` (saved in every game; changing the rules requires a new version).
 
-## Fonte
+## Source
 
-John McLeod, *Sette e Mezzo*, <https://www.pagat.com/banking/sette_e_mezzo.html> (consultata il 2026-11-30; pagina aggiornata al 2026-05-13).
+John McLeod, *Sette e Mezzo*, <https://www.pagat.com/banking/sette_e_mezzo.html> (consulted 2026-11-30; page updated 2026-05-13).
 
-## Senza puntate
+## No stakes
 
-Il gioco tradizionale si fa con puntate in denaro. **Qui non ci sono poste, gettoni né nulla che abbia o simuli un valore:** ogni mano assegna punti di partita, che servono solo a dire chi ha giocato meglio.
+The traditional game is played for money. **Here there are no stakes, chips or anything that has or imitates a value:** each hand awards game points, which only tell who played better.
 
-## Giocatori e mazzo
+## Players and deck
 
-- Da 2 a 6, banco compreso.
-- 40 carte. Un mazzo nuovo mescolato a ogni mano.
+- 2 to 6, banker included.
+- 40 cards. A freshly shuffled deck every hand.
 
-## Valori
+## Values
 
-| Carta | Valore |
+| Card | Value |
 |---|---|
-| asso | 1 |
-| 2 – 7 | il proprio numero |
-| fante, cavallo (o donna), re | ½ |
-| **matta** (re di denari, se attivata) | ½ oppure da 1 a 7, a scelta di chi la ha |
+| ace | 1 |
+| 2 – 7 | their number |
+| jack, knight (or queen), king | ½ |
+| **matta** (king of coins, if enabled) | ½ or 1 to 7, as its holder chooses |
 
-I valori si contano in **mezzi punti interi** (sette e mezzo = 15). Per la matta l'app sceglie sempre il valore che avvicina di più a 7½ senza sballare.
+Values are counted in **whole half points** (seven and a half = 15). For the matta the app always chooses the value that gets closest to 7½ without going bust.
 
-## La mano
+## The hand
 
-1. Una carta coperta a testa, cominciando da chi segue il banco; il banco per ultimo.
-2. A turno ciascuno chiede **carta** (scoperta) quante volte vuole, oppure dice **sto**.
-3. Chi supera 7½ **sballa**: mostra la carta coperta e perde subito.
-4. Chi fa esattamente 7½ mostra la carta e ha finito.
-5. Per ultimo il banco scopre la sua carta e pesca allo stesso modo. Se sono tutti sballati non pesca.
+1. One face-down card each, starting with the player after the banker; the banker last.
+2. In turn each player asks for a **card** (face up) as many times as they like, or says **stand**.
+3. Going over 7½ is **bust**: show the face-down card and lose at once.
+4. Whoever makes exactly 7½ shows the card and is done.
+5. Last, the banker reveals the card and draws in the same way. If everyone is bust, the banker does not draw.
 
-## Chi vince e quanti punti
+## Who wins and how many points
 
-- **I pari vanno al banco.**
-- Se il banco sballa, vincono tutti quelli ancora in gioco.
-- Chi vince prende **+1**, chi perde **−1**; il banco prende l'opposto della somma.
-- **Sette e mezzo reale** (7½ con due carte: un sette e una figura, o matta e figura): supera gli altri sette e mezzo e, se vince, vale **±2**. Il reale del banco vince i pari ma non vale doppio.
+- **Ties go to the banker.**
+- If the banker goes bust, everyone still in wins.
+- Winners get **+1**, losers **−1**; the banker gets the opposite of the sum.
+- **Royal sette e mezzo** (7½ with two cards: a seven and a court card, or the matta and a court card): it beats other sette e mezzo and, if it wins, is worth **±2**. A banker's royal wins ties but does not count double.
 
-La somma dei punti al tavolo è sempre zero.
+The points at the table always add up to zero.
 
-## Il banco
+## The banker
 
-Si sceglie all'inizio della partita fra:
+Chosen at the start of the game between:
 
-- **tradizionale:** passa al primo che, in ordine di gioco, fa sette e mezzo reale battendo il banco;
-- **a rotazione:** passa al giocatore successivo a ogni mano, così tutti lo fanno.
+- **traditional:** passes to the first player who, in playing order, makes a royal sette e mezzo beating the banker;
+- **rotating:** passes to the next player every hand, so that everyone is banker.
 
-Il primo banco è sorteggiato, oppure si può scegliere di cominciare al banco.
+The first banker is drawn at random, or you may choose to start as banker.
 
-## Fine della partita
+## End of the game
 
-Si gioca un numero fisso di mani (10, 20 o 30). Vince chi ha il punteggio più alto; se il primo posto è condiviso la partita è patta.
+A fixed number of hands is played (10, 20 or 30). The highest score wins; if first place is shared the game is a draw.
 
-## Cosa non è implementato
+## Not implemented
 
-Il «triplé» con due sette, le varianti spagnole e brasiliane (divisione delle figure, carte coperte, aumento della posta) e la vendita del banco.
+The "triplé" with two sevens, the Spanish and Brazilian variants (splitting court cards, face-down cards, raising the stake) and selling the bank.
 
-## Test
+## Tests
 
-`games/setteemezzo/engine`: valori e matta, sballata immediata, pari al banco, reale doppio e passaggio del banco, carta del banco coperta fino al suo turno, 2.000 partite casuali da 2 a 6 giocatori con conservazione delle carte, somma zero e replay del registro.
+`games/setteemezzo/engine`: values and matta, immediate bust, ties to the banker, double royal and passing the bank, banker's card face down until their turn, 2,000 random games with 2 to 6 players with card conservation, zero sum and log replay.

@@ -1,41 +1,41 @@
-# Texas Hold'em no-limit — regolamento implementato
+# Texas Hold'em no-limit — implemented rules
 
-**Identificativo:** `texas-nolimit/1`.
+**Identifier:** `texas-nolimit/1`.
 
-## Fonti
+## Sources
 
 - John McLeod, *Texas Hold'em*, <https://www.pagat.com/poker/variants/texasholdem.html>.
-- John McLeod, *Poker Betting*, <https://www.pagat.com/poker/rules/betting.html> (consultate il 2026-11-30).
+- John McLeod, *Poker Betting*, <https://www.pagat.com/poker/rules/betting.html> (consulted 2026-11-30).
 
-Si gioca **solo con fiches finte**, senza valore, acquisti o premi.
+It is played **with play chips only**, with no value, purchases or prizes.
 
-## Giocatori, mazzo, bui
+## Players, deck, blinds
 
-- Da 2 a 6 giocatori; mazzo francese da 52 senza jolly.
-- A sinistra del mazziere il **piccolo buio**, poi il **grande buio** (il doppio). **In due**, il mazziere mette il piccolo buio.
-- Nell'app: si parte con 100 grandi bui di fiches; nella partita «torneo» i bui salgono a intervalli.
+- 2 to 6 players; 52-card French deck without jokers.
+- Left of the dealer the **small blind**, then the **big blind** (twice as much). **Heads-up**, the dealer posts the small blind.
+- In the app: everyone starts with 100 big blinds in chips; in the "tournament" game the blinds go up at intervals.
 
-## La mano
+## The hand
 
-Due carte coperte a testa; poi flop (3 carte comuni), turn (1), river (1), con un giro di puntate prima e dopo ciascuno. Prima del flop parla per primo chi è a sinistra del grande buio (in due, il mazziere); dopo, il primo ancora in gioco a sinistra del mazziere. Il grande buio può rilanciare anche se tutti hanno solo visto.
+Two face-down cards each; then flop (3 community cards), turn (1), river (1), with a betting round before and after each. Before the flop the player left of the big blind acts first (heads-up, the dealer); afterwards, the first player still in, left of the dealer. The big blind may raise even if everyone has only called.
 
-## Puntate (no-limit)
+## Betting (no-limit)
 
-- Puntata minima: il grande buio.
-- Rilancio minimo: almeno l'ultima puntata o rilancio.
-- Si può puntare tutto quello che si ha (**all-in**).
-- Un all-in che non raggiunge il rilancio minimo **non riapre** le puntate a chi ha già parlato: può solo vedere o lasciare.
-- Chi non copre un buio va all-in con quanto ha; per vedere si paga comunque il grande buio intero.
-- All-in di importo diverso creano **piatti laterali**, ciascuno conteso solo da chi vi ha contribuito.
+- Minimum bet: the big blind.
+- Minimum raise: at least the last bet or raise.
+- You may bet all you have (**all-in**).
+- An all-in that does not reach the minimum raise **does not reopen** the betting for those who have already acted: they may only call or fold.
+- A player who cannot cover a blind goes all-in with what they have; calling still costs the full big blind.
+- All-ins of different amounts create **side pots**, each contested only by those who contributed to it.
 
-## Punti, dal più alto
+## Hands, from the highest
 
-Scala colore (reale), poker, full, colore, scala, tris, doppia coppia, coppia, carta alta. La migliore combinazione di 5 carte tra le 2 proprie e le 5 comuni. L'asso vale anche 1 nella scala A‑2‑3‑4‑5. I semi non contano.
+Straight flush (royal), four of a kind, full house, flush, straight, three of a kind, two pair, pair, high card. The best five-card combination among your 2 cards and the 5 community ones. The ace also counts as 1 in the A‑2‑3‑4‑5 straight. Suits do not count.
 
 ## Showdown
 
-Vince il punto migliore; a parità il piatto si divide, e le fiches che avanzano vanno ai vincitori più vicini a sinistra del mazziere. Chi resta solo prende il piatto senza mostrare.
+The best hand wins; on a tie the pot is split, and odd chips go to the winners closest to the left of the dealer. A player left alone takes the pot without showing.
 
-## Fine partita (scelta del progetto)
+## End of the game (project choice)
 
-Chi resta senza fiches esce. La partita finisce quando esce il giocatore umano, quando resta un solo giocatore o dopo il numero di mani scelto.
+A player without chips is out. The game ends when the human player is out, when only one player is left, or after the chosen number of hands.

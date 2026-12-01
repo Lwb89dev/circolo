@@ -1,4 +1,4 @@
-// Modulo Kotlin/JVM puro: nessuna dipendenza da Android (portabile su desktop).
+// Pure Kotlin/JVM module: no Android dependency (portable to desktop).
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -14,7 +14,7 @@ java {
     targetCompatibility = JavaVersion.VERSION_17
 }
 
-// Nomi univoci: ":core:engine" e ":games:scopa:engine" produrrebbero due "engine.jar".
+// Unique names: ":core:engine" and ":games:scopa:engine" would both produce an "engine.jar".
 val uniqueName = path.removePrefix(":").replace(':', '-')
 
 base.archivesName.set(uniqueName)

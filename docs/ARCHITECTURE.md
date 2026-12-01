@@ -1,94 +1,98 @@
-# Architettura
+# Architecture
 
-## Moduli
+## Modules
 
 ```
-app                      navigazione, dipendenze, schermate di raccordo
-core/cards      (JVM)    carte logiche, composizioni, manifest, compatibilità
-core/engine     (JVM)    regole come macchina a stati, partita, mazziere, invarianti
-core/ai         (JVM)    difficoltà, budget, IS-MCTS e Monte Carlo determinizzato generici
-core/design     (And.)   tema, font, tavoli, carta, immagini dei mazzi (asset), animazioni
-core/audio      (And.)   suoni e vibrazione (SoundPool, riscontro tattile della vista)
-core/persistence(And.)   Room, DataStore, esportazione
-core/table      (And.)   tavolo comune: ViewModel di partita, cornice, mano, impostazioni
-games/<gioco>/engine (JVM) regole: scopa, briscola, tressette, setteemezzo, scala40, burraco, poker
-games/<gioco>/ai     (JVM) avversari
-games/<gioco>/ui     (And.) tavolo, impostazioni di partita, regole (la Scopa anche il tutorial)
+app                      navigation, dependencies, glue screens
+core/cards      (JVM)    logical cards, compositions, manifests, compatibility
+core/engine     (JVM)    rules as a state machine, match, dealer, invariants
+core/ai         (JVM)    difficulty, budget, generic IS-MCTS and determinised Monte Carlo
+core/design     (Andr.)  theme, fonts, tables, card, deck images (assets), animations
+core/audio      (Andr.)  sounds and vibration (SoundPool, view haptics)
+core/persistence(Andr.)  Room, DataStore, export
+core/table      (Andr.)  shared table: game ViewModel, frame, hand, setup
+games/<game>/engine (JVM) rules: scopa, briscola, tressette, setteemezzo, scala40, burraco, poker
+games/<game>/ai     (JVM) opponents
+games/<game>/ui     (Andr.) table, game setup, rules (Scopa also the tutorial)
 features/{home,onboarding,collection,statistics,settings}
-tools/ai-benchmark (JVM) simulazioni senza interfaccia
-tools/poker-trainer (JVM) addestra le strategie del livello 7 del poker (solo in sviluppo)
-tools/card-generator     Node: asset delle carte (solo in sviluppo)
-decks/                   manifest e immagini: unica fonte, copiata negli asset
-build-logic/             convention plugin Gradle
+tools/ai-benchmark (JVM) simulations without an interface
+tools/poker-trainer (JVM) trains the level 7 poker strategies (development only)
+tools/card-generator     Node: card assets (development only)
+decks/                   manifests and images: single source, copied into the assets
+build-logic/             Gradle convention plugins
 ```
 
-Dipendenze, in una direzione sola:
+Dependencies, one way only:
 
 ```
 cards ← engine ← ai
           ↑       ↑
-   <gioco>/engine ← <gioco>/ai ← <gioco>/ui ← app
+   <game>/engine ← <game>/ai ← <game>/ui ← app
                                     ↑
                  core/table ← design, persistence
 ```
 
-I moduli `(JVM)` non dipendono da Android: il motore, le regole e l'IA si possono portare su desktop.
+The `(JVM)` modules do not depend on Android: engine, rules and AI can be ported to desktop.
 
-I moduli previsti dal progetto e non ancora esistenti (`core/nostr`, `core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) verranno creati quando avranno un contenuto: nel repository non ci sono moduli vuoti.
+Modules planned by the project that do not exist yet (`core/nostr`, `core/multiplayer`, `core/testing`, `multiplayer-lobby`, `profile`) will be created when they have content: there are no empty modules in the repository.
 
-## Motore
+## Engine
 
-- **Regole pure:** `apply(stato, azione) → Accettata(nuovo stato, eventi) | Rifiutata(codice)`. Stesso ingresso, stesso risultato.
-- **Il caso è un'azione:** la distribuzione è `Deal(ordine delle carte)`. L'ordine arriva da un `DeckAuthority` (locale: seme + SplitMix64 proprio; tutorial e test: smazzate scritte a mano; in futuro: host mazziere).
-- **Partita = registro:** `Match` tiene stato iniziale e azioni; il ripristino le riapplica passando dalle stesse regole. Un registro incompatibile viene rifiutato (`ReplayException`), non interpretato a caso.
-- **Osservazione:** `observe(stato, posto)` restituisce solo ciò che quel posto può sapere. È l'unico ingresso dell'IA.
-- **Invarianti:** ogni carta fisica ha un id; `zones(stato)` permette di verificare che nessuna si duplichi o sparisca.
-- Il motore espone codici, mai testi: le traduzioni stanno nella UI.
+- **Pure rules:** `apply(state, action) → Accepted(new state, events) | Rejected(code)`. Same input, same result.
+- **Chance is an action:** the deal is `Deal(order of the cards)`. The order comes from a `DeckAuthority` (local: seed + own SplitMix64; tutorial and tests: hand-written deals; in the future: dealer host).
+- **Match = log:** `Match` keeps the initial state and the actions; restoring applies them again through the same rules. An incompatible log is rejected (`ReplayException`), not guessed at.
+- **Observation:** `observe(state, seat)` returns only what that seat may know. It is the AI's only input.
+- **Invariants:** every physical card has an id; `zones(state)` lets us check that none is duplicated or disappears.
+- The engine exposes codes, never text: translations live in the UI.
 
-## Persistenza
+## Persistence
 
-| Tabella | Contenuto |
+| Table | Content |
 |---|---|
-| `matches` | partita in sospeso: regolamento, configurazione, seme, mazzo, difficoltà, tempo |
-| `match_actions` | una riga per azione (solo aggiunte) |
-| `results` | partite concluse, con i dettagli specifici del gioco in JSON |
+| `matches` | game in progress: rule set, configuration, seed, deck, difficulty, time |
+| `match_actions` | one row per action (append only) |
+| `results` | finished games, with game-specific details in JSON |
 
-- Ogni azione confermata è salvata prima di essere mostrata.
-- C'è al massimo una partita in sospeso per gioco.
-- Schema esportato in `core/persistence/schemas/`; nessuna migrazione distruttiva.
-- Esportazione e importazione in JSON versionato (`circolo-export`, versione 1), senza identità né chiavi.
-- Le preferenze stanno in DataStore.
+- Every confirmed action is saved before being shown.
+- There is at most one game in progress per title.
+- Schema exported to `core/persistence/schemas/`; no destructive migration.
+- Export and import in versioned JSON (`circolo-export`, version 1), with no identities or keys.
+- Preferences live in DataStore.
 
-## Interfaccia
+## Interface
 
-- Compose; navigazione con rotte tipizzate; dipendenze costruite a mano in `AppContainer`.
-- `core/table` conduce le partite di tutti i giochi tranne la Scopa (che ha ancora il proprio ViewModel: da migrare). Un gioco fornisce un `TableGame` (regole, salvataggio, avversari, esito) e la propria schermata; `app/GameCatalog.kt` li elenca con un `GameEntry` ciascuno.
-- `TableViewModel` (e `ScopaTableViewModel`) esegue le mosse in una sola coroutine alla volta; l'IA gira su `Dispatchers.Default`, si annulla con la coroutine e ha un tetto di tempo.
-- Disposizione verticale e orizzontale distinte; le carte non sono mai tagliate né deformate.
-- Immagini caricate fuori dal thread principale, in una cache LRU limitata (al massimo 80 MB).
+- Compose; navigation with typed routes; dependencies wired by hand in `AppContainer`.
+- `core/table` runs the games of every title except Scopa (which still has its own ViewModel: to be migrated). A game provides a `TableGame` (rules, saving, opponents, result) and its own screen; `app/GameCatalog.kt` lists them with one `GameEntry` each.
+- `TableViewModel` (and `ScopaTableViewModel`) performs moves in a single coroutine at a time; the AI runs on `Dispatchers.Default`, is cancelled with the coroutine and has a time cap.
+- Separate portrait and landscape layouts; cards are never cut or distorted.
+- Images loaded off the main thread, in a bounded LRU cache (80 MB at most).
 
-## Animazioni
+## Languages
 
-`core/design/CardMotion.kt`: ogni carta al tavolo dichiara il proprio posto (`cardSlot(chiave, …, from, exit)`), i punti di partenza e arrivo sono ancore (`motionAnchor`). Quando una carta ricompare altrove, o sparisce con una destinazione, ne vola una copia in un livello sopra il tavolo (`CardMotionLayer`), e nel frattempo il posto vero resta vuoto. I giochi non pilotano le animazioni: dichiarano solo da dove arriva e dove va ogni carta. Con «riduci animazioni» il livello non c'è.
+English is the default (`res/values`), Italian is in `res/values-it`. Game names and card terms (Scopa, settebello, pozzetto…) stay Italian. Deck manifests hold both languages (`{"en": …, "it": …}`).
 
-## Suoni
+## Animations
 
-`core/design` definisce i segnali (`Cue`) e l'interfaccia `TableFeedback`; non sa nulla di audio. `core/audio` li trasforma in suoni (`res/raw`, generati da `tools/audio/make_sounds.py`) e vibrazione. Le animazioni emettono i segnali quando le carte partono e si posano.
+`core/design/CardMotion.kt`: every card on the table declares its place (`cardSlot(key, …, from, exit)`), departure and arrival points are anchors (`motionAnchor`). When a card reappears elsewhere, or disappears with a destination, a copy of it flies in a layer above the table (`CardMotionLayer`), while the real place stays empty. Games do not drive animations: they only declare where each card comes from and where it goes. With "reduce animations" there is no layer.
 
-## Privacy e rete
+## Sounds
 
-Il manifest Android **non dichiara il permesso `INTERNET`**. L'unico permesso presente nell'APK è quello interno di AndroidX per i ricevitori non esportati.
+`core/design` defines the signals (`Cue`) and the `TableFeedback` interface; it knows nothing about audio. `core/audio` turns them into sounds (`res/raw`, generated by `tools/audio/make_sounds.py`) and vibration. Animations emit the signals when cards leave and land.
 
-## Aggiungere un gioco
+## Privacy and network
 
-1. `games/<gioco>/engine`: stato, azioni, osservazione, `GameRules`, test (anche property-based) e documento in `docs/rules/`.
-2. `games/<gioco>/ai`: agenti che ricevono solo l'osservazione; confronto nel benchmark.
-3. `games/<gioco>/ui`: `TableGame`, sottoclasse di `TableViewModel`, schermate e testi (ogni modulo ha il suo `resourcePrefix`).
-4. `app`: un `GameEntry` nel catalogo. `core/*` di norma non va modificato.
+The Android manifest **does not declare the `INTERNET` permission**. The only permission in the APK is AndroidX's internal one for non-exported receivers.
 
-## Scelte di versione
+## Adding a game
+
+1. `games/<game>/engine`: state, actions, observation, `GameRules`, tests (property-based too) and a document in `docs/rules/`.
+2. `games/<game>/ai`: agents that receive only the observation; comparison in the benchmark.
+3. `games/<game>/ui`: `TableGame`, a subclass of `TableViewModel`, screens and strings (each module has its own `resourcePrefix`).
+4. `app`: a `GameEntry` in the catalogue. `core/*` normally does not need changes.
+
+## Version choices
 
 - `compileSdk`/`targetSdk` 37, `minSdk` 26.
-- Compose BOM fermo a 2026.09.00: il successivo richiede la piattaforma 37.1.
-- Room 2.8 (non 3.0): API stabile e nota; la migrazione è confinata a `core/persistence`.
-- `applicationId` `app.circolo40.apk` (scelto dal titolare il 2026-11-30). Il namespace del codice resta `io.github.lwb89dev.circolo`: non è visibile agli utenti.
+- Compose BOM held at 2026.09.00: the next one needs platform 37.1.
+- Room 2.8 (not 3.0): stable and known API; migration is confined to `core/persistence`.
+- `applicationId` `app.circolo40.apk` (chosen by the owner on 2026-11-30). The code namespace stays `io.github.lwb89dev.circolo`: users do not see it.

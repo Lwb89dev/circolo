@@ -1,149 +1,149 @@
-# Intelligenza artificiale
+# Artificial intelligence
 
-Nessun modello linguistico, nessun servizio remoto: euristiche e simulazione, sul dispositivo.
+No language model, no remote service: heuristics and simulation, on the device.
 
-## Vincolo di lealtà
+## Fairness constraint
 
-`Agent<O, A>.decide(osservazione, budget, casuale)`: l'agente riceve **solo** l'osservazione del proprio posto. Le carte altrui e l'ordine del mazzo non esistono in quel tipo.
+`Agent<O, A>.decide(observation, budget, random)`: the agent receives **only** the observation of its own seat. Other hands and the order of the deck do not exist in that type.
 
-Le simulazioni costruiscono mondi **ipotetici** distribuendo a caso le carte non viste. Il test `cambiare le carte nascoste non cambia la decisione` rimescola le carte nascoste dello stato vero e verifica, per tutti i livelli, che a parità di seme la scelta sia identica.
+Simulations build **hypothetical** worlds by dealing the unseen cards at random. The test `changing the hidden cards does not change the decision` shuffles the hidden cards of the true state and checks, for every level, that with the same seed the choice is identical.
 
-L'IA non modifica la distribuzione, non pilota la pesca e non riceve carte migliori.
+The AI does not change the deal, does not steer the draw and does not get better cards.
 
-## Scopa: i cinque livelli
+## Scopa: the five levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | se può prendere, di solito prende (a caso); non guarda cosa lascia |
-| 2 | Occasionale | sceglie la presa più ricca, conserva denari e sette, teme a occhio i tavoli da scopa; non conta le carte |
-| 3 | Esperto | conta le carte non viste, sa quali categorie sono già decise, tiene conto della primiera, stima il guadagno atteso dell'avversario sul tavolo lasciato |
-| 4 | Maestro | Monte Carlo: 24 mondi compatibili, gli stessi per ogni mossa, giocati fino a fine smazzata; inferenza dal comportamento |
-| 5 | Campione | 384 mondi, simulazioni più attente, finale esatto (alfa-beta) quando il mazzo è finito |
+| 1 | Beginner | if it can capture, it usually does (at random); does not look at what it leaves |
+| 2 | Casual | picks the richest capture, keeps coins and sevens, fears sweepable tables by eye; does not count cards |
+| 3 | Expert | counts unseen cards, knows which categories are already decided, minds the primiera, estimates the opponent's expected gain on the table it leaves |
+| 4 | Master | Monte Carlo: 24 compatible worlds, the same for every move, played to the end of the hand; inference from behaviour |
+| 5 | Champion | 384 worlds, more careful simulations, exact endgame (alpha-beta) once the deck is gone |
 
-**Inferenza (4 e 5):** se in questa mano un avversario poteva fare scopa o prendere il settebello con un certo valore e non l'ha fatto, i mondi in cui possiede quel valore vengono quasi sempre scartati.
+**Inference (4 and 5):** if in this hand an opponent could have made a scopa or taken the settebello with a certain value and did not, the worlds in which they hold that value are almost always discarded.
 
-**Punteggio di partita (4 e 5):** l'utilità è la differenza di punti della smazzata, con un premio forte se quella smazzata chiude la partita.
+**Game score (4 and 5):** utility is the point difference of the hand, with a strong bonus if that hand ends the game.
 
-**Finale in due:** a mazzo finito le carte non viste sono esattamente la mano avversaria, quindi il calcolo è esatto. In quattro si calcola esattamente ogni mondo ipotetico.
+**Two-player endgame:** with the deck gone the unseen cards are exactly the opponent's hand, so the computation is exact. With four players every hypothetical world is computed exactly.
 
-## Briscola: i cinque livelli
+## Briscola: the five levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | prende solo le prese da 10 punti in su con carte non di briscola, per il resto sceglie a caso evitando i carichi |
-| 2 | Occasionale | guarda solo la presa in tavola: prende se vale la pena, altrimenti cede la carta che costa meno |
-| 3 | Esperto | conta le carte non viste, stima il rischio che la presa venga superata, dà punti al compagno, pesa il valore di tenere le briscole (di più in quattro) |
-| 4 | Maestro | Monte Carlo: 60 mondi compatibili giocati con la politica dell'Esperto |
-| 5 | Campione | 800 mondi, finale esatto (alfa-beta) a mazzo finito |
+| 1 | Beginner | takes only tricks worth 10 or more with non-trump cards, otherwise picks at random avoiding the big cards |
+| 2 | Casual | looks only at the trick on the table: takes it if worthwhile, otherwise gives away the cheapest card |
+| 3 | Expert | counts unseen cards, estimates the risk of the trick being overtaken, gives points to the partner, weighs the value of keeping trumps (more with four) |
+| 4 | Master | Monte Carlo: 60 compatible worlds played with the Expert's policy |
+| 5 | Champion | 800 worlds, exact endgame (alpha-beta) once the deck is gone |
 
-**Inferenza (4 e 5):** chi ha lasciato agli avversari una presa da almeno 10 punti probabilmente non ha due briscole; i mondi che gliele danno sono quasi sempre scartati. La briscola scoperta, quando è stata pescata davanti a tutti, viene assegnata a chi l'ha presa.
+**Inference (4 and 5):** whoever left the opponents a trick worth at least 10 points probably does not hold two trumps; worlds that give them two are almost always discarded. The face-up trump, once drawn in front of everyone, is assigned to whoever took it.
 
-La ricerca Monte Carlo (`core/ai/MonteCarlo`) è generica: ogni gioco le fornisce un `WorldModel` e un costruttore di mondi. Prima scelta provata e scartata: simulazioni con la politica dell'Occasionale, che rendevano il Maestro **più debole** dell'Esperto (45,6%).
+The Monte Carlo search (`core/ai/MonteCarlo`) is generic: each game provides a `WorldModel` and a world builder. First choice tried and rejected: simulations with the Casual policy, which made the Master **weaker** than the Expert (45.6%).
 
-## Tressette: i cinque livelli
+## Tressette: the five levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | una carta giocabile a caso |
-| 2 | Occasionale | guarda la presa: vince col minimo se ci sono punti, altrimenti cede la carta più povera; esce dal seme lungo |
-| 3 | Esperto | conta le carte: dà punti al compagno sicuro, incassa gli assi al riparo, non spreca tre e due, segue «busso», in due esce dove l'avversario è vuoto; dà segni |
-| 4 | Maestro | Monte Carlo: 30 mondi compatibili |
-| 5 | Campione | 200 mondi, finale esatto con poche carte in mano |
+| 1 | Beginner | a random playable card |
+| 2 | Casual | looks at the trick: wins with the least if there are points, otherwise gives away the poorest card; leads from the long suit |
+| 3 | Expert | counts cards: gives points to a partner who is sure to win, cashes safe aces, does not waste threes and twos, follows a "busso", with two players leads where the opponent is void; gives signals |
+| 4 | Master | Monte Carlo: 30 compatible worlds |
+| 5 | Champion | 200 worlds, exact endgame with few cards in hand |
 
-**Cosa vincola i mondi ipotizzati:** semi mancanti (non risposta o «volo»), carte mostrate da accuse e pescate, la carta rivelata da «busso», e il fatto che in quattro chi non ha accusato non aveva combinazioni da accusare.
+**What constrains the hypothesised worlds:** missing suits (not following or "volo"), cards shown by declarations and draws, the card revealed by "busso", and the fact that with four players whoever declared nothing had no combination to declare.
 
-## Sette e mezzo: i cinque livelli
+## Sette e mezzo: the five levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | si ferma a una soglia scelta a caso fra 3 e 6 |
-| 2 | Occasionale | pesca sotto il cinque |
-| 3 | Esperto | da giocatore calcola il valore atteso di una pescata sulle carte non viste; da banco pesca sotto il cinque |
-| 4 | Maestro | valore atteso con più pescate in avanti, anche da banco, leggendo chi si è fermato |
-| 5 | Campione | come il Maestro, e immagina il banco che regola la soglia sulle sue carte scoperte |
+| 1 | Beginner | stands at a threshold chosen at random between 3 and 6 |
+| 2 | Casual | draws below five |
+| 3 | Expert | as a player computes the expected value of a draw over the unseen cards; as banker draws below five |
+| 4 | Master | expected value looking several draws ahead, as banker too, reading who has stood |
+| 5 | Champion | like Master, and imagines the banker adjusting the threshold to its face-up cards |
 
-Non servono mondi simulati: le probabilità si calcolano esattamente sulla composizione delle carte non viste.
+No simulated worlds are needed: probabilities are computed exactly from the composition of the unseen cards.
 
-## Scala Quaranta: tre livelli
+## Scala Quaranta: three levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | pesca solo dal mazzo, cala a volte, scarta quasi a caso |
-| 2 | Occasionale | prende dal pozzo se ci fa una combinazione, cala e attacca tutto, tiene le coppie |
-| 3 | Esperto | misura quanto la mano migliora con la carta del pozzo, riprende i jolly, trattiene jolly e combinazioni in costruzione, non scarta carte vicine a quelle prese dal prossimo |
+| 1 | Beginner | draws only from the stock, lays down sometimes, discards almost at random |
+| 2 | Casual | takes from the discard pile if it makes a meld, lays down and off everything, keeps pairs |
+| 3 | Expert | measures how much the hand improves with the discard card, takes back jokers, holds jokers and melds in progress, does not discard cards close to those the next player took |
 
-Prima di aprire tutti i livelli tengono le carte alte, che servono a raggiungere 40. La mano è valutata sull'osservazione: mani altrui e mazzo non esistono per l'agente.
+Before opening all levels keep the high cards, needed to reach 40. The hand is evaluated on the observation: other hands and the stock do not exist for the agent.
 
-## Burraco: quattro livelli
+## Burraco: four levels
 
-| # | Nome | Metodo |
+| # | Name | Method |
 |---|---|---|
-| 1 | Principiante | raccoglie solo ogni tanto, cala a caso, metà delle volte scarta senza pensare |
-| 2 | Occasionale | raccoglie se la carta in cima serve, cala il gioco più lungo, tiene le carte vicine |
-| 3 | Esperto | valuta ogni calata (punti, burraco, costo della matta, pozzetto) e non scarta carte che si legano al gioco avversario |
-| 4 | Maestro | stessi criteri con pesi trovati nel benchmark: guarda di più il monte, spende le matte diversamente |
+| 1 | Beginner | picks up only now and then, lays down at random, half the time discards without thinking |
+| 2 | Casual | picks up if the top card helps, lays the longest meld, keeps neighbouring cards |
+| 3 | Expert | values every lay-down (points, burraco, cost of the wild card, pozzetto) and does not discard cards that fit the opponents' melds |
+| 4 | Master | same criteria with weights found in the benchmark: looks more at the pile, spends wild cards differently |
 
-I pesi di Esperto e Maestro dipendono dal numero di giocatori (`Weights.of`). Non c'è ricerca né simulazione: decisioni sotto il millisecondo.
+The weights of Expert and Master depend on the number of players (`Weights.of`). There is no search or simulation: decisions take less than a millisecond.
 
-## Poker: sette livelli
+## Poker: seven levels
 
-Gli stessi sette nomi valgono per il Texas Hold'em e per il poker all'italiana (i due in più sono Gran Maestro ed Estremo). L'agente riceve solo l'osservazione: carte proprie, carte comuni, fiches, puntate e cambi visti da tutti.
+The same seven names apply to Texas Hold'em and to Italian poker (the two extra ones are Grandmaster and Extreme). The agent receives only the observation: its own cards, community cards, chips, bets and draws seen by everyone.
 
-| # | Nome | Texas Hold'em | Poker all'italiana |
+| # | Name | Texas Hold'em | Italian poker |
 |---|---|---|---|
-| 1 | Principiante | quasi a caso | quasi a caso |
-| 2 | Occasionale | guarda solo le proprie carte | guarda solo il proprio punto |
-| 3 | Esperto | forza iniziale, posizione, quote del piatto | cambio e puntate secondo il percentile della mano |
-| 4 | Maestro | probabilità di vittoria simulate contro mani a caso | simula le mani avversarie |
-| 5 | Campione | pesa le 1.326 mani possibili di ciascuno secondo come ha puntato; bluffa e semi-bluffa | tiene conto di quante carte ha cambiato e delle puntate |
-| 6 | Gran Maestro | come il 5, e studia le abitudini dell'avversario (quanto entra, rilancia, lascia) | ricostruisce anche cosa è compatibile con l'apertura e il primo giro |
-| 7 | Estremo | strategia addestrata (sotto) | strategia addestrata (sotto) |
+| 1 | Beginner | almost random | almost random |
+| 2 | Casual | looks only at its own cards | looks only at its own hand category |
+| 3 | Expert | starting strength, position, pot odds | draw and betting by the percentile of the hand |
+| 4 | Master | win probability simulated against random hands | simulates opposing hands |
+| 5 | Champion | weighs each opponent's 1,326 possible hands by how they bet; bluffs and semi-bluffs | takes into account how many cards they changed and the betting |
+| 6 | Grandmaster | like 5, and studies the opponent's habits (how often they enter, raise, fold) | also rebuilds what is compatible with the opening and the first round |
+| 7 | Extreme | trained strategy (below) | trained strategy (below) |
 
-Nel poker all'italiana il livello 6 **non** usa le abitudini studiate: nel benchmark lo facevano giocare peggio.
+In Italian poker level 6 does **not** use the studied habits: in the benchmark they made it play worse.
 
-### Il livello 7
+### Level 7
 
-Una strategia calcolata prima, con **Monte Carlo CFR a campionamento esterno** e sconto lineare, che gioca il gioco contro se stesso e riduce passo dopo passo i rimpianti. La tecnica è nota dalla letteratura (Zinkevich e altri 2007; Lanctot e altri 2009; Brown e Sandholm 2019); l'implementazione è del progetto (`tools/poker-trainer`).
+A strategy computed in advance with **external-sampling Monte Carlo CFR** and linear discounting, which plays the game against itself and reduces regrets step by step. The technique is known from the literature (Zinkevich et al. 2007; Lanctot et al. 2009; Brown and Sandholm 2019); the implementation is the project's own (`tools/poker-trainer`).
 
-Il gioco vero è troppo grande, quindi si addestra su una **versione ridotta**, usata identica in addestramento e in partita (`poker/ai/blueprint`):
+The real game is too large, so training happens on a **reduced version**, used identically in training and in play (`poker/ai/blueprint`):
 
-- solo **uno contro uno**, con due profondità: 100 e 25 grandi bui (o inviti);
-- puntate: mezzo piatto, piatto, tutto (all'italiana il tutto solo se sta nel piatto); per giro al massimo due rilanci nel Texas (tre prima del flop) e quattro all'italiana, più l'eventuale tutto;
-- mani raggruppate: 169 tipi iniziali; al flop e al turn per probabilità di vittoria e potenziale (45 gruppi), al river 40; all'italiana 53 gruppi prima del cambio e 54 dopo;
-- nel poker all'italiana il cambio decide solo **quante** carte; quali, lo stabilisce una regola fissa.
+- **heads-up only**, at two depths: 100 and 25 big blinds (or antes);
+- bet sizes: half pot, pot, all-in (in the Italian game the all-in only if it fits in the pot); per round at most two raises in Texas (three preflop) and four in the Italian game, plus the all-in where allowed;
+- bucketed hands: 169 starting types; on flop and turn by win probability and potential (45 buckets), 40 on the river; in the Italian game 53 buckets before the draw and 54 after;
+- in Italian poker the draw only decides **how many** cards; which ones is set by a fixed rule.
 
-| Strategia | Insiemi d'informazione | Iterazioni |
+| Strategy | Information sets | Iterations |
 |---|---:|---:|
-| Texas, 100 bb | 998.740 | 596.085.224 |
-| Texas, 25 bb | 248.104 | 211.728.552 |
-| Italiano, 100 inviti | 1.693.728 | 1.520.640.300 |
-| Italiano, 25 inviti | 513.766 | 663.524.370 |
+| Texas, 100 bb | 998,740 | 596,085,224 |
+| Texas, 25 bb | 248,104 | 211,728,552 |
+| Italian, 100 antes | 1,693,728 | 1,520,640,300 |
+| Italian, 25 antes | 513,766 | 663,524,370 |
 
-Addestramento su un Ryzen 9 8940HX (28 thread per il Texas, 30 per l'italiano), circa 3 ore in tutto. Le strategie stanno nell'APK (`poker/*.bin`, circa 4 MB). Si rigenerano con:
+Trained on a Ryzen 9 8940HX (28 threads for Texas, 30 for the Italian game), about 3 hours in all. The strategies ship in the APK (`poker/*.bin`, about 4 MB). They are regenerated with:
 
 ```bash
 ./gradlew :tools:poker-trainer:run --args="--game=texas --stack=100 --minutes=90 --out=$PWD/games/poker/ai/src/main/resources/poker/texas-100.bin"
 ```
 
-I thread aggiornano le tabelle senza lucchetti: due addestramenti **non danno file identici**.
+Threads update the tables without locks: two training runs **do not produce identical files**.
 
-**Cosa non è.** Non è una strategia ottima del poker vero: è approssimata sul gioco ridotto, e nessuno ha misurato quanto un avversario che la studia potrebbe sfruttarla. Le puntate dell'avversario di taglia diversa vengono ricondotte alla più vicina; se la mano esce comunque dal gioco ridotto (per esempio con un rilancio oltre il tetto), il 7 ripiega sul gioco del 6, con più simulazioni.
+**What it is not.** It is not an optimal strategy of real poker: it is approximate on the reduced game, and nobody has measured how much an opponent who studies it could exploit it. Opposing bets of a different size are mapped to the closest one; if the hand leaves the reduced game anyway (for instance with a raise beyond the cap), level 7 falls back to level 6 play, with more simulations.
 
-**Con tre o più giocatori** la strategia non si usa: il 7 gioca come il 6, con più simulazioni. Nel Texas torna in uso quando restano in due; nel poker all'italiana solo nelle partite nate a due, perché il mazzo cambia col numero dei giocatori.
+**With three or more players** the strategy is not used: level 7 plays like level 6, with more simulations. In Texas it comes back into use when two players remain; in Italian poker only in games that started with two, because the deck changes with the number of players.
 
 ## Budget
 
-Le simulazioni si contano (risultati riproducibili); il tempo massimo (3 s al tavolo) è una rete di sicurezza per i dispositivi lenti. La ricerca si annulla quando si lascia la partita.
+Simulations are counted (reproducible results); the time limit (3 s at the table) is a safety net for slow devices. The search is cancelled when you leave the game.
 
 ## IS-MCTS
 
-`core/ai` contiene un Information Set MCTS generico (Cowling, Powley, Whitehouse, 2012). Sulla Scopa è stato confrontato con il Monte Carlo: non ha superato il livello Campione ed è più lento, quindi **non è usato al tavolo**; resta nel benchmark come variante `ismcts` e per i giochi futuri.
+`core/ai` contains a generic Information Set MCTS (Cowling, Powley, Whitehouse, 2012). On Scopa it was compared with Monte Carlo: it did not beat the Champion level and is slower, so it is **not used at the table**; it stays in the benchmark as the `ismcts` variant and for future games.
 
-## Limiti noti
+## Known limits
 
-- Nessun modello dello stile dell'avversario oltre all'inferenza descritta.
-- In quattro, il compagno è coordinato solo attraverso il punteggio di squadra: non ci sono convenzioni di gioco.
-- I pesi dell'euristica sono scelti a mano e validati solo dal benchmark.
-- I tempi misurati sono di un PC; su telefoni economici vanno misurati.
+- No model of the opponent's style beyond the inference described.
+- With four players, partners are coordinated only through the team score: there are no playing conventions.
+- Heuristic weights are chosen by hand and validated only by the benchmark.
+- The times measured are from a PC; on cheap phones they still have to be measured.
 
-Risultati: [AI_BENCHMARKS.md](AI_BENCHMARKS.md).
+Results: [AI_BENCHMARKS.md](AI_BENCHMARKS.md).

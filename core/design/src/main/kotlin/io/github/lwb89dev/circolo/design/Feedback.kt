@@ -2,49 +2,49 @@ package io.github.lwb89dev.circolo.design
 
 import androidx.compose.runtime.staticCompositionLocalOf
 
-/** Ciò che al tavolo si sente (e a volte si sente sotto le dita). */
+/** What is heard at the table (and sometimes felt under the fingers). */
 enum class Cue {
-    /** Una carta scelta dalla mano. */
+    /** A card chosen from the hand. */
     SELECT,
 
-    /** Una carta che parte. */
+    /** A card leaving. */
     SLIDE,
 
-    /** Una carta che si posa. */
+    /** A card landing. */
     PLACE,
 
-    /** La propria carta gettata che arriva sul tavolo. */
+    /** Your own thrown card reaching the table. */
     OWN_PLACE,
 
-    /** Le carte raccolte da chi le prende. */
+    /** Cards collected by whoever takes them. */
     GATHER,
 
-    /** Il mazzo all'inizio di una distribuzione. */
+    /** The deck at the start of a deal. */
     SHUFFLE,
 
-    /** Un punto contato a fine mano. */
+    /** A point counted at the end of a hand. */
     TICK,
 
-    /** Fiches puntate. */
+    /** Chips bet. */
     CHIPS,
 
-    /** Il piatto raccolto da chi vince. */
+    /** The pot collected by the winner. */
     POT,
 
     /** Scopa, burraco, sette e mezzo… */
     CHEER,
 
-    /** Partita vinta. */
+    /** Game won. */
     WIN,
 
-    /** Mossa non ammessa. */
+    /** Move not allowed. */
     REJECT,
 }
 
-/** Chi trasforma un [Cue] in suono e vibrazione. Il tavolo non sa come. */
+/** Whatever turns a [Cue] into sound and vibration. The table does not know how. */
 fun interface TableFeedback {
     fun play(cue: Cue)
 }
 
-/** Muto finché l'app non ne fornisce uno (anteprime, test). */
+/** Silent until the app provides one (previews, tests). */
 val LocalTableFeedback = staticCompositionLocalOf { TableFeedback { } }

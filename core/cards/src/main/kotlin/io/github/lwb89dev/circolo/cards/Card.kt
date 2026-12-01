@@ -4,9 +4,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 /**
- * Seme *logico*, indipendente dal disegno. I nomi seguono la tradizione italiana
- * perché è quella che dà significato ai regolamenti (il "seme di denari" della
- * Scopa). La resa grafica dipende dalla famiglia del mazzo: vedi [SuitFamily].
+ * *Logical* suit, independent of the artwork. Names follow the Italian tradition because it is the one that gives the
+ * rules their meaning (the "coins suit" of Scopa). The graphics depend on the deck family: see [SuitFamily].
  */
 @Serializable
 enum class Suit(val code: String) {
@@ -17,12 +16,11 @@ enum class Suit(val code: String) {
 }
 
 /**
- * Identità della carta all'interno del seme. È *identità*, non valore di gioco:
- * quanto vale un re lo decide ogni regolamento.
+ * Identity of the card within its suit. It is *identity*, not game value: how much a king is worth is decided by each
+ * rule set.
  *
- * I mazzi italiani e spagnoli hanno fante, cavallo e re; quelli francesi fante,
- * donna e re. Cavallo e donna restano identità distinte perché sono disegni
- * diversi, anche quando un regolamento dà loro lo stesso valore.
+ * Italian and Spanish decks have jack, knight and king; French ones jack, queen and king. Knight and queen remain
+ * distinct identities because they are different drawings, even when a rule set gives them the same value.
  */
 @Serializable
 enum class Rank(val code: String) {
@@ -45,10 +43,10 @@ enum class Rank(val code: String) {
     val isCourt: Boolean get() = this == JACK || this == KNIGHT || this == QUEEN || this == KING
 }
 
-/** Ciò che è stampato sulla carta. */
+/** What is printed on the card. */
 @Serializable
 sealed interface CardFace {
-    /** Chiave stabile, usata anche per i nomi dei file grafici. */
+    /** Stable key, also used for artwork file names. */
     val key: String
 
     @Serializable
@@ -65,8 +63,8 @@ sealed interface CardFace {
 }
 
 /**
- * Identificatore univoco di una carta *fisica* in una partita: con due mazzi,
- * le due carte "7 di cuori" hanno facce uguali e id diversi.
+ * Unique identifier of a *physical* card in a game: with two decks, the two "7 of hearts" have equal faces and
+ * different ids.
  */
 @Serializable
 @JvmInline

@@ -4,27 +4,26 @@ import kotlin.math.ln
 import kotlin.math.sqrt
 import kotlin.random.Random
 
-/** Il gioco visto dalla ricerca: stati *ipotetici* generati a partire da un'osservazione. */
+/** The game as seen by the search: *hypothetical* states generated from an observation. */
 interface SearchModel<S : Any, A : Any> {
-    /** Posto che deve muovere, oppure `-1` se la simulazione è terminata. */
+    /** Seat that must move, or `-1` if the simulation is over. */
     fun player(state: S): Int
 
     fun actions(state: S): List<A>
 
     fun next(state: S, action: A): S
 
-    /** Valore in `[0, 1]` di uno stato terminale dal punto di vista di [seat]. */
+    /** Value in `[0, 1]` of a terminal state from the point of view of [seat]. */
     fun reward(state: S, seat: Int): Double
 
-    /** Politica delle simulazioni: veloce e non del tutto casuale. */
+    /** Playout policy: fast and not entirely random. */
     fun rollout(state: S, actions: List<A>, random: Random): A
 }
 
 /**
- * Single-Observer Information Set Monte Carlo Tree Search
- * (Cowling, Powley, Whitehouse, 2012). Un solo albero per insieme informativo:
- * a ogni iterazione si estrae un mondo compatibile con l'osservazione e si
- * scende considerando solo le mosse legali in quel mondo.
+ * Single-Observer Information Set Monte Carlo Tree Search (Cowling, Powley, Whitehouse, 2012). A single tree per
+ * information set: every iteration samples a world compatible with the observation and descends considering only the
+ * moves that are legal in that world.
  */
 class InformationSetMcts<S : Any, A : Any>(
     private val model: SearchModel<S, A>,
@@ -39,7 +38,7 @@ class InformationSetMcts<S : Any, A : Any>(
 
     data class Choice<A>(val action: A, val visits: Int, val meanReward: Double)
 
-    /** @return le mosse della radice, ordinate dalla più visitata. */
+    /** @return the root moves, most visited first. */
     fun search(
         rootActions: List<A>,
         iterations: Int,
@@ -67,7 +66,7 @@ class InformationSetMcts<S : Any, A : Any>(
         var node = root
         val path = ArrayList<Node<A>>()
 
-        // Selezione ed espansione.
+        // Selection and expansion.
         while (model.player(state) >= 0) {
             val mover = model.player(state)
             val actions = model.actions(state)
@@ -87,13 +86,13 @@ class InformationSetMcts<S : Any, A : Any>(
             if (expanded) break
         }
 
-        // Simulazione.
+        // Simulation.
         while (model.player(state) >= 0) {
             val actions = model.actions(state)
             state = model.next(state, if (actions.size == 1) actions[0] else model.rollout(state, actions, random))
         }
 
-        // Retropropagazione.
+        // Backpropagation.
         val rewards = HashMap<Int, Double>()
         path.forEach { visited ->
             visited.visits++

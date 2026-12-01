@@ -7,10 +7,7 @@ import android.os.SystemClock
 import io.github.lwb89dev.circolo.design.Cue
 import kotlin.random.Random
 
-/**
- * I suoni del tavolo, tutti brevi e precaricati. Seguono il volume dei
- * contenuti multimediali e non interrompono la musica di nessuno.
- */
+/** The table sounds, all short and preloaded. They follow the media volume and never interrupt anyone's music. */
 class SoundBoard(
     context: Context,
     private val clock: () -> Long = SystemClock::uptimeMillis,
@@ -18,9 +15,9 @@ class SoundBoard(
     private class Voice(
         val resources: List<Int>,
         val volume: Float,
-        /** Quanto deve passare prima di risentirlo: una distribuzione non diventa un frastuono. */
+        /** How long before it can be heard again: a deal must not turn into a racket. */
         val gap: Long = 0,
-        /** Variazione di velocità, perché due carte non suonino identiche. */
+        /** Playback rate variation, so that two cards do not sound identical. */
         val vary: Float = 0f,
     )
 
@@ -63,7 +60,7 @@ class SoundBoard(
     private val last = HashMap<Cue, Long>()
     private val random = Random.Default
 
-    /** `true` se il suono va fatto sentire ora (non è troppo vicino al precedente). */
+    /** `true` if the sound should play now (not too close to the previous one). */
     internal fun due(cue: Cue): Boolean {
         val voice = voices.getValue(cue)
         val now = clock()

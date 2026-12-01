@@ -6,15 +6,15 @@ import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaValues
 
 /**
- * Ciò che un giocatore attento ricava dalle informazioni pubbliche: quante
- * carte di ogni valore restano ignote e a che punto sono le categorie.
+ * What an attentive player derives from public information: how many cards of each value are still unknown and where
+ * the categories stand.
  */
 internal class Knowledge(val observation: ScopaObservation) {
     val unseen: List<Card> = observation.unseen()
 
     private val unseenByValue = IntArray(11).also { counts -> unseen.forEach { counts[ScopaValues.capture(it)]++ } }
 
-    /** Probabilità che [seat] abbia in mano almeno una carta di valore [value]. */
+    /** Probability that [seat] holds at least one card of value [value]. */
     fun chanceOfHolding(seat: Int, value: Int): Double {
         val total = unseen.size
         val held = observation.handSizes[seat]
@@ -30,11 +30,11 @@ internal class Knowledge(val observation: ScopaObservation) {
     fun position(team: Int): TeamPosition = TeamPosition.of(observation.captured[team])
 }
 
-/** Cosa ha già raccolto una squadra: decide quanto valgono le prossime carte. */
+/** What a team has already captured: it decides how much the next cards are worth. */
 internal class TeamPosition(
     val cards: Int,
     val coins: Int,
-    /** Miglior valore di primiera per seme, 0 se il seme manca. */
+    /** Best primiera value per suit, 0 if the suit is missing. */
     val primiera: IntArray,
 ) {
     companion object {

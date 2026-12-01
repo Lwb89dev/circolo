@@ -15,10 +15,10 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.pow
 import kotlin.random.Random
 
-/** Il mazzo ridotto, in codici. */
+/** The short deck, as codes. */
 internal fun italianDeck(lowest: Int): IntArray = (lowest..14).flatMap { v -> (0..3).map { v * 4 + it } }.toIntArray()
 
-/** Le carte da cambiare secondo la strategia di tutti: coppie, progetti, carte alte. */
+/** Cards to change according to the common strategy: pairs, draws, high cards. */
 internal fun standardDiscards(hand: IntArray, lowest: Int): IntArray {
     val evaluator = ItalianEvaluator(lowest)
     val category = evaluator.evaluate(hand).category
@@ -29,8 +29,8 @@ internal fun standardDiscards(hand: IntArray, lowest: Int): IntArray {
         HandCategory.STRAIGHT_FLUSH, HandCategory.FLUSH, HandCategory.FULL_HOUSE, HandCategory.STRAIGHT -> IntArray(0)
         HandCategory.QUADS, HandCategory.TRIPS, HandCategory.TWO_PAIR -> keep { counts[valueOf(it)] >= 2 }
         else -> {
-            // Senza coppie, quattro dello stesso seme o di fila meritano il tentativo.
-            // Con una coppia no: nel mazzo ridotto il colore riesce di rado.
+            // Without pairs, four of the same suit or in a row are worth a try. With a pair they are not: in the
+            // short deck a flush rarely comes in.
             val suit = hand.groupBy(::suitOf).values.firstOrNull { it.size == 4 }
             val run = hand.map(::valueOf).distinct().sorted().windowed(4).firstOrNull { it.last() - it.first() == 3 }
             when {
@@ -49,7 +49,7 @@ internal fun standardDiscards(hand: IntArray, lowest: Int): IntArray {
     }
 }
 
-/** Forza di una mano a cinque carte come percentile tra tutte quelle del mazzo. */
+/** Strength of a five-card hand as a percentile among all those of the deck. */
 internal class DrawStrength private constructor(private val lowest: Int) {
     val evaluator = ItalianEvaluator(lowest)
     private val sample: IntArray = run {
@@ -78,18 +78,18 @@ internal class DrawStrength private constructor(private val lowest: Int) {
     }
 }
 
-/** I pesi del secondo giro; le varianti si provano nel benchmark. */
+/** Weights of the second betting round; variants are tried in the benchmark. */
 internal data class DrawStyle(
-    /** Equità per puntare di valore. */
+    /** Equity needed to value bet. */
     val value: Double,
-    /** Quanto spesso bluffare, e di più se si è stati fermi. */
+    /** How often to bluff, and more if one stood pat. */
     val bluff: Double,
     val patBluff: Double,
-    /** Margine sopra le quote per vedere. */
+    /** Margin above the odds needed to call. */
     val margin: Double,
-    /** Percentile minimo per vedere un'apertura. */
+    /** Minimum percentile to call an opening. */
     val open: Double,
-    /** Quanto fidarsi delle abitudini studiate (solo livello 6). */
+    /** How much to trust the studied habits (level 6 only). */
     val exploit: Double = 1.0,
 ) {
     companion object {
@@ -97,16 +97,15 @@ internal data class DrawStyle(
             3 -> DrawStyle(value = 0.66, bluff = 0.0, patBluff = 0.0, margin = 0.03, open = 0.62)
             4 -> DrawStyle(value = 0.66, bluff = 0.1, patBluff = 0.1, margin = 0.03, open = 0.72)
             5 -> DrawStyle(value = 0.66, bluff = 0.1, patBluff = 0.35, margin = 0.03, open = 0.72)
-            // Le abitudini studiate, qui, nel benchmark facevano peggio: non si usano.
+            // Studied habits did worse here in the benchmark: they are not used.
             else -> DrawStyle(value = 0.75, bluff = 0.05, patBluff = 0.3, margin = 0.2, open = 0.72, exploit = 0.0)
         }
     }
 }
 
 /**
- * I livelli dal primo al sesto del poker all'italiana: dal cambio a caso al
- * cambio calcolato, fino a leggere quante carte hanno preso gli altri e a
- * sfruttarne le abitudini.
+ * Levels one to six of Italian poker: from a random draw to a computed one, up to reading how many cards the others
+ * took and exploiting their habits.
  */
 internal class DrawPlayer(
     observation: PokerObservation,
@@ -125,7 +124,7 @@ internal class DrawPlayer(
 
     private fun chance(probability: Double): Boolean = random.nextDouble() < probability
 
-    /** Quanto pesano le abitudini studiate (livello 6): 0 = per nulla. */
+    /** How much the studied habits weigh (level 6): 0 = not at all. */
     private val exploit = style.exploit
 
     private fun profile(seat: Int): Profile {
@@ -147,7 +146,7 @@ internal class DrawPlayer(
         else -> second()
     }
 
-    // --- il cambio ------------------------------------------------------------
+    // --- the draw -------------------------------------------------------------
 
     private fun draw(): PokerAction {
         val discards = when (level) {
@@ -171,7 +170,7 @@ internal class DrawPlayer(
         return PokerAction.Draw(table.seat, ids)
     }
 
-    /** Per ogni scarto possibile, la forza media della mano che ne esce. */
+    /** For each possible discard, the average strength of the resulting hand. */
     private fun bestDiscards(): IntArray {
         val unseen = deck.filter { code -> hand.none { it == code } && view.discarded.none { encode(it) == code } }
         val pool = unseen.toIntArray()
@@ -195,7 +194,7 @@ internal class DrawPlayer(
                     pool[j] = t
                     trial[kept.size + i] = pool[i]
                 }
-                // Contano soprattutto le mani che vincono: il percentile al cubo.
+                // Winning hands count most: the percentile cubed.
                 total += table5.percentile(evaluator.evaluate(trial)).pow(3)
             }
             val value = total / (if (count == 0) 1 else per)
@@ -210,7 +209,7 @@ internal class DrawPlayer(
         return best
     }
 
-    // --- le puntate ------------------------------------------------------------
+    // --- betting --------------------------------------------------------------
 
     private fun first(): PokerAction {
         val position = table.position
@@ -235,7 +234,7 @@ internal class DrawPlayer(
                 else -> table.call()
             }
         }
-        // Davanti a un'apertura o a un rilancio.
+        // Facing an opening or a raise.
         val opener = view.lastAggressor
         val looseness = opener?.let { profile(it).raising - 0.2 } ?: 0.0
         val pressure = table.toCall.toDouble() / (table.pot - table.toCall).coerceAtLeast(table.blind)
@@ -252,13 +251,13 @@ internal class DrawPlayer(
         }
     }
 
-    /** Una mano avversaria compatibile con quante carte ha cambiato (e, dal 5, con le puntate). */
+    /** An opposing hand compatible with how many cards were changed (and, from level 5, with the betting). */
     private fun opponentHand(opponent: Int, pool: IntArray, used: Int): IntArray? {
         val drawn = view.drawn[opponent]
         val bets = view.history.filter { it.seat == opponent && it.kind in AGGRESSIVE }
         val profile = profile(opponent)
         repeat(24) {
-            // Cinque carte a caso tra quelle non viste.
+            // Five random cards among the unseen ones.
             val available = pool.size - used
             if (available < 5) return null
             for (i in used until used + 5) {
@@ -271,7 +270,7 @@ internal class DrawPlayer(
             if (level >= 6 && !plausibleOpening(opponent, before)) return@repeat
             if (level >= 5 && drawn != null) {
                 val discards = standardDiscards(before, lowest)
-                // Chi cambia diversamente da così, di rado ha quella mano.
+                // Whoever draws differently from this rarely has that hand.
                 if (discards.size != drawn && random.nextInt(10) > 0) return@repeat
                 for (i in 0 until discards.size.coerceAtMost(drawn)) {
                     val index = before.indexOf(discards[i])
@@ -281,7 +280,7 @@ internal class DrawPlayer(
             }
             if (level >= 5 && bets.isNotEmpty()) {
                 val p = table5.percentile(evaluator.evaluate(before))
-                // Chi punta di solito ha la mano; chi punta molto, ancora di più.
+                // Whoever bets usually has the hand; whoever bets big, even more.
                 val bluffing = if (level >= 6) 0.05 + 0.15 * (profile.aggression - 1.0).coerceIn(0.0, 1.0) else 0.12
                 val likely = if (p > 0.8) 1.0 else if (p > 0.6) 0.5 else bluffing
                 if (random.nextDouble() > likely) return@repeat
@@ -292,8 +291,8 @@ internal class DrawPlayer(
     }
 
     /**
-     * Il primo giro parla chiaro: chi ha aperto aveva il requisito, chi ha
-     * rilanciato di rado aveva poco, chi ha visto di solito qualcosa aveva.
+     * The first round speaks clearly: the opener had the requirement, a raiser rarely had little, a caller usually
+     * had something.
      */
     private fun plausibleOpening(opponent: Int, before: IntArray): Boolean {
         val first = view.history.filter { it.seat == opponent && it.street == Street.FIRST }
@@ -353,7 +352,7 @@ internal class DrawPlayer(
         val equity = if (level >= 4) equity() else strength.pow(table.opponents.size.toDouble())
         val folding = table.opponents.map { profile(it).folding }.average().takeUnless { it.isNaN() } ?: 0.4
         val aggression = table.opponents.map { profile(it).aggression }.average().takeUnless { it.isNaN() } ?: 1.0
-        // Chi è rimasto fermo racconta una mano forte: bluff credibile.
+        // Standing pat tells of a strong hand: a credible bluff.
         val standingPat = view.drawn[table.seat] == 0
         val base = if (standingPat) style.patBluff else style.bluff
         val bluffRate = if (level >= 6) (base + (folding - 0.35) * 0.6).coerceIn(0.02, 0.6) else base

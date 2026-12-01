@@ -18,10 +18,10 @@ object TressetteAgents {
         Difficulty.CHAMPION -> search(worlds = 200, careful = true, exact = true, prior = 0.006)
     }
 
-    /** Varianti per il benchmark: `mc;mondi;attenta;peso`. */
+    /** Variants for the benchmark: `mc;worlds;careful;weight`. */
     fun experimental(name: String): Agent<TressetteObservation, TressetteAction> {
         val parts = name.split(';')
-        require(parts[0] == "mc") { "variante sconosciuta: $name" }
+        require(parts[0] == "mc") { "unknown variant: $name" }
         return search(parts[1].toInt(), parts[2].toBoolean(), exact = true, prior = parts[3].toDouble())
     }
 
@@ -30,7 +30,7 @@ object TressetteAgents {
         choose: (Situation, Random) -> Card,
     ): Agent<TressetteObservation, TressetteAction> = Agent { observation, _, random ->
         val legal = observation.legalPlays()
-        require(legal.isNotEmpty()) { "non è il turno di questo posto" }
+        require(legal.isNotEmpty()) { "it is not this seat's turn" }
         play(observation, legal, choose(situationOf(observation), random), signals)
     }
 
@@ -51,7 +51,7 @@ object TressetteAgents {
         prior: Double,
     ): Agent<TressetteObservation, TressetteAction> = Agent { observation, budget, random ->
         val legal = observation.legalPlays()
-        require(legal.isNotEmpty()) { "non è il turno di questo posto" }
+        require(legal.isNotEmpty()) { "it is not this seat's turn" }
         val situation = situationOf(observation)
         val candidates = distinct(situation.playable)
         val chosen = if (candidates.size == 1) {
@@ -59,7 +59,7 @@ object TressetteAgents {
         } else {
             val determinizer = Determinizer(observation)
             val players = observation.config.players
-            // Finale a carte quasi esaurite: si esplora tutto l'albero di ogni mondo.
+            // Endgame with few cards left: explore the whole tree of each world.
             val endgame = exact && observation.stockSize == 0 && observation.hand.size <= if (players == 4) 4 else 6
             val actions: List<TressetteAction> = candidates.map { TressetteAction.Play(observation.seat, it.id) }
             val action = MonteCarlo.choose(

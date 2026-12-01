@@ -35,19 +35,19 @@ class BriscolaPropertyTest {
                     BriscolaRules.deck(match.state),
                     BriscolaRules.zones(match.state),
                 )
-                assertEquals("partita $game", emptyList<String>(), problems)
-                // Il turno è sempre di chi ha ancora carte.
+                assertEquals("game $game", emptyList<String>(), problems)
+                // The turn always belongs to someone who still has cards.
                 val actor = match.actor
                 if (actor is Actor.Player) assertTrue(match.state.hands[actor.seat].isNotEmpty())
             }
             match.state.lastHand!!.let { assertEquals(120, it.points.sum()) }
 
-            // Il registro serializzato ricostruisce lo stesso stato.
+            // The serialised log rebuilds the same state.
             val serializer = ListSerializer(BriscolaAction.serializer())
             val log = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
             assertEquals(match.state, Match(BriscolaRules, BriscolaRules.newGame(config), log).state)
         }
-        assertTrue("poche mani: $hands", hands > 1_500)
+        assertTrue("too few hands: $hands", hands > 1_500)
     }
 
     @Test

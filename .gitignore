@@ -13,7 +13,7 @@ captures/
 *.iml
 .vscode/
 
-# Configurazione locale e segreti (mai nel repository)
+# Local configuration and secrets (never in the repository)
 local.properties
 *.jks
 *.keystore
@@ -27,5 +27,5 @@ tools/card-generator/output/
 tools/card-generator/.cache/
 tools/card-generator/references/downloads/
 
-# Sistema
+# System
 .DS_Store

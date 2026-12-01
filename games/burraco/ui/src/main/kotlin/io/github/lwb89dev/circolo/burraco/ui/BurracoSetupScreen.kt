@@ -34,7 +34,7 @@ fun BurracoSetupScreen(
         tagline = stringResource(R.string.burraco_tagline),
         difficulty = difficulty,
         onDifficulty = { difficulty = it },
-        // Quattro livelli: il Campione non è ancora più forte del Maestro.
+        // Four levels: Champion is not yet stronger than Master.
         levelDetails = listOf(
             R.string.burraco_level_1, R.string.burraco_level_2, R.string.burraco_level_3, R.string.burraco_level_4,
         ).map { stringResource(it) },

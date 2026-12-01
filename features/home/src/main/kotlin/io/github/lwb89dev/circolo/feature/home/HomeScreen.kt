@@ -68,16 +68,16 @@ import io.github.lwb89dev.circolo.design.ReadingWidth
 import io.github.lwb89dev.circolo.design.SectionTitle
 import kotlinx.coroutines.delay
 
-/** Partita lasciata a metà, già descritta in parole. */
+/** Game left halfway, already described in words. */
 data class ResumeInfo(val title: String, val detail: String)
 
-/** Un gioco proposto in home, già descritto in parole. */
+/** A game offered on the home screen, already described in words. */
 data class HomeGame(
     val id: String,
     val title: String,
     val players: String,
     val description: String,
-    /** Mazzo con cui lo si giocherebbe, e tre carte da mostrare. */
+    /** Deck it would be played with, and three cards to show. */
     val deck: String,
     val fan: List<CardFace>,
 )
@@ -96,7 +96,7 @@ data class HomeActions(
 fun HomeScreen(
     appName: String,
     games: List<HomeGame>,
-    /** Giochi non ancora pronti, o `null` se non ce ne sono. */
+    /** Games not ready yet, or `null` if there are none. */
     coming: String?,
     resume: ResumeInfo?,
     actions: HomeActions,
@@ -124,7 +124,7 @@ fun HomeScreen(
                     }
                 }
                 SectionTitle(stringResource(R.string.home_play))
-                // All'ingresso i giochi arrivano uno dopo l'altro e aprono il ventaglio.
+                // On entry the games arrive one after the other and open their fan.
                 games.forEachIndexed { index, game -> GameCard(game, actions, if (index < 3) index * 110 else 0) }
                 coming?.let {
                     Text(
@@ -150,8 +150,8 @@ fun HomeScreen(
                 Spacer(Modifier.height(24.dp))
             }
         }
-        // Scorrendo, la testata se ne va: dietro la barra di stato compare il verde,
-        // così le icone chiare restano leggibili.
+        // When scrolling, the header goes away: green appears behind the status bar, so the light icons stay
+        // readable.
         Box(Modifier.fillMaxSize()) {
             Box(
                 Modifier.fillMaxWidth().windowInsetsTopHeight(WindowInsets.statusBars)
@@ -162,14 +162,14 @@ fun HomeScreen(
     }
 }
 
-/** L'ingresso del circolo: il tavolo, il caffè, la luce del pomeriggio. */
+/** The entrance of the club: the table, the coffee, the afternoon light. */
 @Composable
 private fun Hero(appName: String, scroll: ScrollState) {
     val reduced = LocalPresentation.current.reducedMotion
-    // La fotografia si assesta entrando e poi scorre più lenta della pagina.
+    // The photograph settles on entry and then scrolls more slowly than the page.
     val zoom = remember { Animatable(if (reduced) 1f else 1.14f) }
     LaunchedEffect(Unit) { zoom.animateTo(1f, tween(1_200, easing = FastOutSlowInEasing)) }
-    // In orizzontale la testata si abbassa, per lasciare in vista la partita in sospeso.
+    // In landscape the header is lowered, to keep the game in progress in view.
     val short = LocalConfiguration.current.screenHeightDp < 500
     Box(Modifier.fillMaxWidth().height(if (short) 140.dp else 240.dp).clipToBounds()) {
         Image(
@@ -203,12 +203,12 @@ private fun Hero(appName: String, scroll: ScrollState) {
     }
 }
 
-/** `true` da quando [content] è entrato almeno per metà nello schermo. */
+/** `true` once [content] has come at least halfway into the screen. */
 private fun Modifier.onSeen(seen: () -> Unit): Modifier = onGloballyPositioned { coordinates ->
     if (coordinates.boundsInWindow().height > coordinates.size.height * 0.4f) seen()
 }
 
-/** Un'apertura che parte quando si arriva a vederla: da 0 a 1 con un piccolo rimbalzo. */
+/** An opening that starts when you get to see it: from 0 to 1 with a small bounce. */
 @Composable
 private fun entrance(delayMillis: Int): Pair<Animatable<Float, AnimationVector1D>, Modifier> {
     val reduced = LocalPresentation.current.reducedMotion
@@ -224,7 +224,7 @@ private fun entrance(delayMillis: Int): Pair<Animatable<Float, AnimationVector1D
 
 @Composable
 private fun GameCard(game: HomeGame, actions: HomeActions, delayMillis: Int) {
-    // Il primo gioco conserva le etichette storiche usate nei test.
+    // The first game keeps the historical tags used in the tests.
     val suffix = if (game.id == "scopa") "" else "-${game.id}"
     val (rise, watch) = entrance(delayMillis)
     OutlinedCard(
@@ -260,10 +260,7 @@ private val DEFAULT_FAN = listOf(
     CardFace.Suited(Suit.COINS, Rank.SEVEN),
 )
 
-/**
- * Ventaglio di tre carte vere del mazzo, usato come illustrazione. Quando si
- * arriva a vederlo, le carte raccolte si aprono.
- */
+/** Fan of three real cards from the deck, used as an illustration. When you get to see it, the stacked cards open. */
 @Composable
 fun CardFan(deck: String, faces: List<CardFace> = DEFAULT_FAN, modifier: Modifier = Modifier, delayMillis: Int = 0) {
     val (spread, watch) = entrance(delayMillis)

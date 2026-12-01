@@ -39,7 +39,7 @@ class CardMotionTest {
     private val heard = mutableListOf<Cue>()
     private var thrown by mutableStateOf(false)
 
-    /** Una mano in basso e un tavolo in alto: la stessa carta passa dall'una all'altro. */
+    /** A hand at the bottom and a table at the top: the same card goes from one to the other. */
     private fun table(presentation: Presentation) {
         compose.setContent {
             CircoloTheme(presentation) {
@@ -62,7 +62,7 @@ class CardMotionTest {
     }
 
     @Test
-    fun `la carta gettata fruscia e poi si posa con il colpo proprio`() {
+    fun `a thrown card swishes and then lands with its own knock`() {
         table(Presentation())
         compose.runOnUiThread { thrown = true }
         compose.waitForIdle()
@@ -70,7 +70,7 @@ class CardMotionTest {
     }
 
     @Test
-    fun `con le animazioni ridotte resta il solo colpo`() {
+    fun `with reduced animations only the knock remains`() {
         table(Presentation(reducedMotion = true))
         compose.runOnUiThread { thrown = true }
         compose.waitForIdle()

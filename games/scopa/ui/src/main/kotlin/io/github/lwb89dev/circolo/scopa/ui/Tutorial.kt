@@ -13,16 +13,16 @@ private val DECK = DeckCompositions.LATIN_40.instantiate()
 
 private fun card(rank: Rank, suit: Suit): Card = DECK.single { it.rank == rank && it.suit == suit }
 
-/** La giocata del giocatore in un passo del tutorial. */
+/** The player's play in one tutorial step. */
 data class TutorialPlay(val card: Card, val take: List<Card>)
 
-/** Giudizio su una giocata *legale*: giusta, oppure con un suggerimento per riprovare. */
+/** Judgement on a *legal* play: right, or with a hint to try again. */
 data class Verdict(val solved: Boolean, @StringRes val message: Int)
 
 /**
- * Uno scenario costruito a tavolino. Le carte degli altri sono scoperte.
+ * A scripted scenario. Other players' cards are face up.
  *
- * @param judge `null` per i passi di sola lettura
+ * @param judge `null` for read-only steps
  */
 data class TutorialStep(
     @StringRes val title: Int,
@@ -33,9 +33,9 @@ data class TutorialStep(
     val judge: ((TutorialPlay) -> Verdict)? = null,
 )
 
-/** Risultato di un tentativo. */
+/** Result of an attempt. */
 sealed interface Attempt {
-    /** Mossa vietata dalle regole: si spiega perché. */
+    /** Move forbidden by the rules: explain why. */
     data class Illegal(val violation: String) : Attempt
 
     data class Judged(val verdict: Verdict, val table: List<Card>) : Attempt
@@ -45,7 +45,7 @@ fun TutorialStep.attempt(cardId: CardId, take: Set<CardId>): Attempt {
     val played = hand.single { it.id == cardId }
     val taken = table.filter { it.id in take }
     Captures.violation(table, played, taken)?.let { return Attempt.Illegal(it) }
-    val verdict = requireNotNull(judge) { "passo di sola lettura" }(TutorialPlay(played, taken))
+    val verdict = requireNotNull(judge) { "read-only step" }(TutorialPlay(played, taken))
     val after = if (taken.isEmpty()) table + played else table - taken.toSet()
     return Attempt.Judged(verdict, after)
 }
@@ -71,7 +71,7 @@ object ScopaTutorial {
             hand = listOf(SEVEN_CUPS),
             table = listOf(card(Rank.THREE, Suit.COINS), card(Rank.FOUR, Suit.SWORDS), card(Rank.TWO, Suit.CLUBS)),
             judge = { play ->
-                // L'unica presa del sette è tre più quattro.
+                // The only capture of the seven is three plus four.
                 Verdict(play.take.isNotEmpty(), R.string.tutorial_sum_done)
             },
         ),

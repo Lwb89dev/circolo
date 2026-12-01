@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="onboarding_skip">Salta</string>
-    <string name="onboarding_next">Avanti</string>
-    <string name="onboarding_play">Impariamo la Scopa</string>
-    <string name="onboarding_look_around">Faccio un giro per il circolo</string>
-    <string name="onboarding_position">Pagina %1$d di %2$d</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_play">Let’s learn Scopa</string>
+    <string name="onboarding_look_around">Let me look around</string>
+    <string name="onboarding_position">Page %1$d of %2$d</string>
 
-    <string name="onboarding_welcome_title">Benvenuto al circolo</string>
-    <string name="onboarding_welcome_body">Il pomeriggio al circolo del paese: un caffè, un tavolo di legno, le carte consumate e una partita senza fretta.</string>
-    <string name="onboarding_traditions_title">Ogni terra le sue carte</string>
-    <string name="onboarding_traditions_body">In Italia i mazzi cambiano di regione in regione: semi, figure e proporzioni. Ci sono già napoletane, piacentine, romagnole, bresciane e francesi; gli altri arriveranno quando ci saranno immagini fedeli e libere da usare.</string>
-    <string name="onboarding_table_title">Il tuo tavolo</string>
-    <string name="onboarding_table_body">Si gioca senza connessione e senza account. Niente pubblicità, acquisti o raccolta di dati.</string>
-    <string name="onboarding_together_title">Giocare insieme</string>
-    <string name="onboarding_together_body">È previsto il gioco fra persone tramite Nostr, una rete aperta senza un server del gioco. Non è ancora disponibile; quando lo sarà, resterà facoltativo.</string>
-    <string name="onboarding_first_title">La prima partita</string>
-    <string name="onboarding_first_body">Si comincia dalla Scopa, con una partita guidata a carte scoperte. Dalla schermata iniziale ci sono anche Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Poker all\'italiana e Texas Hold\'em.</string>
+    <string name="onboarding_welcome_title">Welcome to the club</string>
+    <string name="onboarding_welcome_body">An afternoon at an Italian village club: a coffee, a wooden table, well-worn cards and an unhurried game.</string>
+    <string name="onboarding_traditions_title">Every land, its cards</string>
+    <string name="onboarding_traditions_body">Italian card packs change from region to region: suits, court cards and proportions. Neapolitan, Piacentine, Romagnol, Brescian and French packs are already here; the others will come when faithful, free-to-use artwork exists.</string>
+    <string name="onboarding_table_title">Your table</string>
+    <string name="onboarding_table_body">Play with no connection and no account. No ads, purchases or data collection.</string>
+    <string name="onboarding_together_title">Playing together</string>
+    <string name="onboarding_together_body">Play between people over Nostr, an open network with no game server, is planned. It is not available yet and will stay optional.</string>
+    <string name="onboarding_first_title">Your first game</string>
+    <string name="onboarding_first_body">Start with Scopa and a guided open-card game. The home screen also has Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold\'em.</string>
 </resources>

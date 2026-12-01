@@ -31,34 +31,34 @@ import kotlinx.coroutines.yield
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-/** La mossa mostrata sul tavolo prima che la vista passi allo stato successivo. */
+/** The move shown on the table before the view moves to the next state. */
 data class ShownMove<A, E, O>(val seat: Int, val action: A, val events: List<E>, val before: O)
 
 data class TableUi<A, E, O>(
     val loading: Boolean = true,
-    /** La partita salvata non c'è o non si può rileggere. */
+    /** The saved game is missing or cannot be read. */
     val corrupted: Boolean = false,
     val setup: TableSetup? = null,
     val view: O? = null,
-    /** Solo nelle partite a carte scoperte. */
+    /** Only in open-card games. */
     val openHands: List<List<Card>>? = null,
     val shown: ShownMove<A, E, O>? = null,
-    /** Posto che sta pensando. */
+    /** Seat that is thinking. */
     val thinking: Int? = null,
-    /** Una mossa è confermata e si sta salvando: non se ne accettano altre. */
+    /** A move is confirmed and being saved: no others are accepted. */
     val busy: Boolean = false,
-    /** Gli eventi dell'ultima azione applicata, per gli avvisi. */
+    /** The events of the last applied action, for the notices. */
     val events: List<E> = emptyList(),
-    /** Distribuzioni fatte da quando il tavolo è aperto. */
+    /** Deals made since the table was opened. */
     val deals: Int = 0,
-    /** Fine mano in attesa che il giocatore prosegua. */
+    /** End of a hand, waiting for the player to continue. */
     val pause: List<E>? = null,
     val finished: Boolean = false,
-    /** Chi deve agire (-1: mazziere o nessuno). */
+    /** Who has to act (-1: dealer or nobody). */
     val turn: Int = -1,
-    /** Codice di una mossa rifiutata, da spiegare. */
+    /** Code of a rejected move, to be explained. */
     val violation: String? = null,
-    /** Mossa suggerita al giocatore. */
+    /** Move suggested to the player. */
     val advice: A? = null,
     val advising: Boolean = false,
 ) {
@@ -67,13 +67,12 @@ data class TableUi<A, E, O>(
 }
 
 /**
- * Conduce una partita: applica le azioni alle regole, le salva una per una,
- * fa muovere il computer fuori dal thread principale. Comune a tutti i giochi;
- * ogni gioco la estende per le proprie azioni (selezione delle carte e così via).
+ * Runs a game: applies actions to the rules, saves them one by one, makes the computer move off the main thread.
+ * Shared by all games; each game extends it for its own actions (card selection and so on).
  *
- * La sottoclasse chiama [start] alla fine del proprio costruttore.
+ * The subclass calls [start] at the end of its own constructor.
  *
- * @param launch impostazioni di una partita nuova, o `null` per riprendere quella salvata
+ * @param launch settings of a new game, or `null` to resume the saved one
  */
 open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     protected val game: TableGame<S, A, E, O>,
@@ -100,9 +99,9 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     private var advisor: Job? = null
 
     fun start() {
-        check(driver == null) { "partita già avviata" }
+        check(driver == null) { "game already started" }
         driver = viewModelScope.launch {
-            yield() // lascia finire la costruzione della sottoclasse
+            yield() // let the subclass finish constructing
             open()
         }
     }
@@ -132,11 +131,11 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
             return
         }
         agent = game.opponent(setup.difficulty)
-        // Partita ripresa tra una mano e l'altra: si ripropone il riepilogo.
+        // Game resumed between one hand and the next: show the summary again.
         val pending = if (match.actor !is Actor.Player) lastEvents()?.takeIf(game::pauses) else null
         mutable.value = TableUi(loading = false, setup = setup, pause = pending)
         show(pending.orEmpty())
-        // Processo terminato dopo l'ultima mossa ma prima di archiviare l'esito.
+        // Process killed after the last move but before the result was archived.
         if (match.actor == Actor.Nobody) record()
         drive()
     }
@@ -146,7 +145,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         val entity = savedMatch.match
         matchId = entity.id
         return try {
-            check(entity.rulesId == game.rules.rulesId) { "regolamento diverso" }
+            check(entity.rulesId == game.rules.rulesId) { "different rule set" }
             val stored = Json.decodeFromString(SavedTable.serializer(), entity.configJson)
             val actions = savedMatch.actions.map { Json.decodeFromString(game.actionSerializer, it) }
             match = Match(game.rules, game.initialState(stored.config), actions)
@@ -166,7 +165,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
-    /** Gli eventi dell'ultima azione del registro, ricostruiti rigiocandolo. */
+    /** The events of the last action in the log, rebuilt by replaying it. */
     private fun lastEvents(): List<E>? {
         val log = match.log
         if (log.isEmpty()) return null
@@ -174,7 +173,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         return (replay.submit(log.last()) as? Outcome.Accepted)?.events
     }
 
-    /** La partita avanza in una sola coroutine alla volta, nell'ordine delle richieste. */
+    /** The game advances in one coroutine at a time, in the order of the requests. */
     private fun enqueue(block: suspend () -> Unit) {
         val previous = driver
         driver = viewModelScope.launch {
@@ -183,7 +182,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
-    /** Porta a video lo stato corrente. */
+    /** Brings the current state to the screen. */
     private fun show(events: List<E>) {
         val state = match.state
         mutable.update {
@@ -199,7 +198,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
-    /** Fa avanzare la partita finché non tocca al giocatore o serve una conferma. */
+    /** Advances the game until it is the player's turn or a confirmation is needed. */
     private suspend fun drive() {
         while (true) {
             if (mutable.value.pause != null) return
@@ -231,13 +230,13 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         perform(seat, action)
     }
 
-    /** Calcolo fuori dal thread principale, interrompibile. */
+    /** Computation off the main thread, interruptible. */
     protected suspend fun <T> think(block: (cancelled: () -> Boolean) -> T): T = withContext(thinkingDispatcher) {
         val job = coroutineContext.job
         block { !job.isActive }
     }
 
-    /** Applica una mossa: prima si salva, poi la si mostra. */
+    /** Applies a move: first it is saved, then shown. */
     private suspend fun perform(seat: Int, action: A) {
         val before = game.rules.observe(match.state, HUMAN_SEAT)
         val outcome = match.submit(action)
@@ -269,7 +268,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     private suspend fun persist() {
         val log = match.log
         val time = now()
-        // Il tempo di gioco ignora le lunghe pause con il telefono posato sul tavolo.
+        // Playing time ignores long pauses with the phone lying on the table.
         playedMillis += (time - lastTick).coerceIn(0, 120_000)
         lastTick = time
         val fresh = log.drop(saved).map { Json.encodeToString(game.actionSerializer, it) }
@@ -302,13 +301,13 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         )
     }
 
-    // --- Azioni del giocatore ------------------------------------------------
+    // --- Player actions ------------------------------------------------------
 
-    /** Mossa del giocatore; se non è ammessa viene solo spiegata, senza penalità. */
+    /** The player's move; if it is not allowed it is only explained, with no penalty. */
     fun play(action: A) {
         if (!mutable.value.myTurn) return
         advisor?.cancel()
-        // Subito, non dopo il salvataggio: un doppio tocco non deve passare.
+        // At once, not after saving: a double tap must not get through.
         mutable.update { it.copy(busy = true, violation = null) }
         enqueue {
             perform(HUMAN_SEAT, action)
@@ -316,12 +315,12 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
-    /** Toglie l'avviso di mossa non ammessa. */
+    /** Removes the illegal-move notice. */
     fun dismissViolation() = mutable.update { it.copy(violation = null) }
 
     protected fun explainViolation(code: String) = mutable.update { it.copy(violation = code) }
 
-    /** Dalla finestra di fine mano alla successiva. */
+    /** From the end-of-hand window to the next hand. */
     fun proceed() {
         if (mutable.value.pause == null) return
         mutable.update { it.copy(pause = null, events = emptyList()) }
@@ -329,8 +328,8 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     }
 
     /**
-     * Consiglio: la mossa che farebbe il Campione con le stesse informazioni.
-     * Non vede le carte altrui, come ogni avversario.
+     * Advice: the move the Champion would make with the same information. It cannot see others' cards, like every
+     * opponent.
      */
     fun requestAdvice() {
         val ui = mutable.value
@@ -351,7 +350,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
-    /** Abbandona: la partita viene cancellata e non entra nelle statistiche. */
+    /** Abandon: the game is deleted and does not enter the statistics. */
     fun abandon(then: () -> Unit) {
         driver?.cancel()
         advisor?.cancel()

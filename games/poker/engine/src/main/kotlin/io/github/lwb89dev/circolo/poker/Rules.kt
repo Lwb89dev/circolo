@@ -18,7 +18,7 @@ object ItalianPokerRules : PokerRules(PokerVariant.ITALIAN) {
     override val rulesId: String = "poker-italiano/1"
 }
 
-/** Il necessario comune ai due giochi: puntate, piatti, fiches. Vedi `docs/rules/`. */
+/** What the two games share: betting, pots, chips. See `docs/rules/`. */
 sealed class PokerRules(val variant: PokerVariant) :
     GameRules<PokerState, PokerAction, PokerEvent, PokerObservation> {
 
@@ -57,26 +57,25 @@ sealed class PokerRules(val variant: PokerVariant) :
         if (values.all { it.isEmpty() }) put("deck", deck(state))
     }
 
-    // ------------------------------------------------------------- domande
+    // ------------------------------------------------------------- questions
 
     fun pot(state: PokerState): Int = state.committed.sum() + state.carried
 
-    /** Il minimo per aprire: fanti, poi donne, poi re, secondo quante volte si è passato. */
+    /** The minimum to open: jacks, then queens, then kings, according to how many times everyone passed. */
     fun openingRequirement(passedOut: Int): Int = 11 + passedOut % 3
 
     /**
-     * Si può aprire con queste carte (solo poker all'italiana)? Serve la coppia
-     * richiesta o qualunque punto superiore a una coppia, oppure il progetto di
-     * scala reale aperto.
+     * Can one open with these cards (Italian poker only)? The required pair or any category above a pair is needed,
+     * or an open-ended straight flush draw.
      */
     fun canOpen(hand: List<Card>, passedOut: Int, lowest: Int): Boolean {
         val byValue = hand.groupingBy { pokerValue(it.rank!!) }.eachCount()
         val requirement = openingRequirement(passedOut)
         if (byValue.any { (value, count) -> count >= 2 && value >= requirement }) return true
-        // «O meglio»: doppia coppia e tutto ciò che vale di più.
+        // "Or better": two pair and everything worth more.
         val category = ItalianEvaluator(lowest).evaluate(hand.map(::encode).toIntArray()).category
         if (category >= HandCategory.TWO_PAIR) return true
-        // Oppure quattro carte di fila dello stesso seme, senza asso, aperte alle due estremità.
+        // Or four cards in a row of the same suit, without the ace, open at both ends.
         return hand.groupBy { it.suit }.values.any { suited ->
             val values = suited.map { pokerValue(it.rank!!) }.filter { it != 14 }.sorted()
             values.windowed(4).any { it.last() - it.first() == 3 }
@@ -91,20 +90,20 @@ sealed class PokerRules(val variant: PokerVariant) :
     private fun isOpening(state: PokerState): Boolean =
         variant == PokerVariant.ITALIAN && state.street == Street.FIRST && state.currentBet == 0
 
-    /** I totali raggiungibili con una puntata o un rilancio, o `null`. */
+    /** The totals reachable with a bet or a raise, or `null`. */
     fun raiseRange(state: PokerState): IntRange? {
         if (state.phase != PokerPhase.BETTING) return null
         val seat = state.turn
         val stack = state.stacks[seat]
         if (stack <= 0) return null
-        // Chi ha già parlato può rilanciare solo davanti a un rilancio pieno.
+        // Whoever has already acted may raise only when facing a full raise.
         if (state.acted[seat] && state.currentBet - state.bets[seat] < state.minRaise) return null
-        // Rilanciare senza nessuno che possa rispondere non ha senso.
+        // Raising with nobody able to answer makes no sense.
         if (bettingSeats(state).none { it != seat }) return null
         if (isOpening(state) && !canOpen(state.hands[seat], state.passedOut, state.config.lowestValue)) return null
         var most = state.bets[seat] + stack
         if (variant == PokerVariant.ITALIAN) {
-            // Il piatto: quanto c'è dopo aver visto.
+            // Pot limit: what is there after calling.
             val toCall = state.currentBet - state.bets[seat]
             most = minOf(most, state.currentBet + pot(state) + toCall)
         }
@@ -116,7 +115,7 @@ sealed class PokerRules(val variant: PokerVariant) :
     fun toCall(state: PokerState, seat: Int = state.turn): Int =
         minOf(state.stacks[seat], state.currentBet - state.bets[seat])
 
-    /** Le mosse legali; per le puntate un piccolo campione di importi. */
+    /** The legal moves; for bets a small sample of amounts. */
     override fun legalActions(state: PokerState): List<PokerAction> {
         val seat = state.turn
         return when (state.phase) {
@@ -146,7 +145,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         }
     }
 
-    // ------------------------------------------------------------- mosse
+    // ------------------------------------------------------------- moves
 
     override fun apply(state: PokerState, action: PokerAction): Outcome<PokerState, PokerEvent> = when (action) {
         is PokerAction.Deal -> deal(state, action)
@@ -223,7 +222,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         val events = mutableListOf<PokerEvent>(PokerEvent.Dealt(state.button, stake))
         val first: Int
         if (variant == PokerVariant.TEXAS) {
-            // In due il mazziere mette il piccolo buio.
+            // Heads-up the dealer posts the small blind.
             val small = if (seats.size == 2) state.button else seats[0]
             val big = nextSeat(state, small) { inGame(state, it) }!!
             next = post(next, small, stake / 2, big = false, events)
@@ -263,7 +262,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         )
     }
 
-    /** Aggiorna le abitudini del posto con la mossa che sta per fare. */
+    /** Updates the seat's habits with the move it is about to make. */
     private fun observed(state: PokerState, seat: Int, kind: MoveKind): List<SeatStats> {
         val stats = state.stats[seat]
         val facing = state.currentBet > state.bets[seat]
@@ -332,7 +331,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         if (to > range.last) return reject(PokerViolations.BET_TOO_BIG)
         val amount = to - state.bets[seat]
         val bet = state.currentBet == 0
-        // Un all-in sotto il minimo non è un rilancio pieno e non riapre il giro.
+        // An all-in below the minimum is not a full raise and does not reopen the betting.
         val full = to - state.currentBet >= state.minRaise
         val recorded = record(state, seat, if (bet) MoveKind.BET else MoveKind.RAISE, to)
         val next = recorded.copy(
@@ -349,14 +348,14 @@ sealed class PokerRules(val variant: PokerVariant) :
         return Outcome.Accepted(advance(next, events), events)
     }
 
-    /** Passa la parola, o chiude il giro e va avanti con la mano. */
+    /** Passes the action on, or closes the round and moves the hand forward. */
     private fun advance(state: PokerState, events: MutableList<PokerEvent>): PokerState {
         val alive = alive(state)
         if (alive.size == 1) return finishUncontested(state, alive.single(), events)
         val betting = bettingSeats(state)
         val next = nextSeat(state, state.turn) { seat ->
             seat in betting && (!state.acted[seat] || state.bets[seat] < state.currentBet) &&
-                // L'unico con fiches, già in pari, non ha niente da decidere.
+                // The only one with chips, already even, has nothing to decide.
                 (betting.size > 1 || state.bets[seat] < state.currentBet)
         }
         if (next != null) return state.copy(turn = next)
@@ -366,7 +365,7 @@ sealed class PokerRules(val variant: PokerVariant) :
     private fun closeRound(state: PokerState, events: MutableList<PokerEvent>): PokerState {
         if (variant == PokerVariant.ITALIAN) {
             if (state.street == Street.FIRST) {
-                // Nessuno ha aperto: carte via, piatto che resta, requisito che sale.
+                // Nobody opened: cards away, pot stays, requirement goes up.
                 if (state.currentBet == 0 && alive(state).all { state.stacks[it] > 0 }) return passOut(state, events)
                 val first = nextSeat(state, state.button) { it in alive(state) }!!
                 return state.copy(
@@ -398,7 +397,7 @@ sealed class PokerRules(val variant: PokerVariant) :
             minRaise = state.stake,
             lastAggressor = null,
         )
-        // Se resta al più uno con fiches, le carte si girano senza puntare.
+        // If at most one has chips left, the cards are turned without betting.
         if (bettingSeats(next).size <= 1) return closeRound(next, events)
         return next.copy(turn = nextSeat(next, next.button) { it in bettingSeats(next) }!!)
     }
@@ -438,7 +437,7 @@ sealed class PokerRules(val variant: PokerVariant) :
     }
 
     private fun reshuffle(state: PokerState, order: List<CardId>): Outcome<PokerState, PokerEvent> {
-        // Gli scarti di chi sta cambiando non tornano a lui.
+        // The discards of whoever is drawing do not come back to them.
         val pending = state.pendingDraw.toSet()
         val available = state.muck.filterNot { it.id in pending }.associateBy { it.id }
         val next = state.copy(
@@ -451,7 +450,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         return Outcome.Accepted(replace(next, events), events)
     }
 
-    /** Dà le carte nuove a chi ha scartato e passa al prossimo, o al secondo giro. */
+    /** Gives new cards to whoever discarded and moves to the next one, or to the second round. */
     private fun replace(state: PokerState, events: MutableList<PokerEvent>): PokerState {
         val seat = state.turn
         val count = state.pendingDraw.size
@@ -463,7 +462,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         )
         val following = nextSeat(next, seat) { it in alive(next) && next.drawn[it] == null }
         if (following != null) return next.copy(turn = following)
-        // Secondo giro: parte da chi ha rilanciato per ultimo, o da chi ha aperto.
+        // Second round: starts with whoever raised last, or with the opener.
         val second = next.copy(
             phase = PokerPhase.BETTING,
             street = Street.SECOND,
@@ -476,11 +475,11 @@ sealed class PokerRules(val variant: PokerVariant) :
         return second.copy(turn = starter, lastAggressor = null)
     }
 
-    // ------------------------------------------------------------- piatti
+    // ------------------------------------------------------------- pots
 
     private class Pot(var amount: Int, val eligible: List<Int>)
 
-    /** I piatti: uno per ogni livello di all-in, con chi può vincerlo. */
+    /** The pots: one for each all-in level, with who can win it. */
     private fun pots(state: PokerState): List<Pot> {
         val contenders = alive(state)
         val committed = state.committed
@@ -494,7 +493,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         val extra = committed.sumOf { maxOf(0, it - previous) }
         if (result.isEmpty()) result.add(Pot(0, contenders))
         result.last().amount += extra
-        // Il piatto lasciato dalle mani non aperte è di tutti.
+        // The pot left by unopened hands belongs to everyone.
         result.first().amount += state.carried
         return result
     }
@@ -532,7 +531,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         val won = IntArray(players)
         val results = pots(state).map { pot ->
             val winners = winnersOf(pot.eligible)
-                // Le fiches che avanzano vanno ai primi a sinistra del mazziere.
+                // Odd chips go to the first players left of the dealer.
                 .sortedBy { (it - state.button - 1 + players) % players }
             val share = pot.amount / winners.size
             winners.forEachIndexed { index, seat -> won[seat] += share + if (index < pot.amount % winners.size) 1 else 0 }
@@ -559,7 +558,7 @@ sealed class PokerRules(val variant: PokerVariant) :
         val settled = state.stacks.mapIndexed { seat, stack -> stack + state.committed[seat] + delta[seat] }
         val result = PokerHandResult(pots, shown, delta, categories, state.button)
         events.add(PokerEvent.HandEnded(result, settled))
-        // Con la ricarica il risultato resta nella mano; le fiches ripartono.
+        // With refill the result stays in the hand; chips start over.
         val stacks = if (config.refill) List(config.players) { config.startingStack } else settled
         val out = state.out.mapIndexed { seat, was -> was || stacks[seat] == 0 }
         out.indices.filter { out[it] && !state.out[it] }.forEach { events.add(PokerEvent.PlayerOut(it)) }

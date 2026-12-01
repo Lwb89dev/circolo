@@ -9,21 +9,21 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class BurracoConfig(
-    /** 2 (uno contro uno) o 4 (a coppie). */
+    /** 2 (one against one) or 4 (in pairs). */
     val players: Int = 4,
-    /** 2005 per la partita normale, 1005 per quella breve. */
+    /** 2005 for the normal game, 1005 for the short one. */
     val targetScore: Int = 2005,
     val firstDealer: Int = 0,
     val compositionId: String = DeckCompositions.FRENCH_DOUBLE_108.id,
 ) {
     init {
-        require(players == 2 || players == 4) { "Burraco in due o in quattro" }
-        require(targetScore in 1..10_000) { "Punteggio finale fuori scala" }
-        require(firstDealer in 0 until players) { "Mazziere inesistente" }
-        require(compositionId == DeckCompositions.FRENCH_DOUBLE_108.id) { "Servono due mazzi francesi con i jolly" }
+        require(players == 2 || players == 4) { "Burraco is for two or four" }
+        require(targetScore in 1..10_000) { "Final score out of range" }
+        require(firstDealer in 0 until players) { "No such dealer" }
+        require(compositionId == DeckCompositions.FRENCH_DOUBLE_108.id) { "Two French decks with jokers are required" }
     }
 
-    /** La coppia (o, in due, il giocatore) di un posto: 0 o 1. */
+    /** The pair (or, with two players, the player) of a seat: 0 or 1. */
     fun side(seat: Int): Int = seat % 2
 
     companion object {
@@ -32,10 +32,10 @@ data class BurracoConfig(
         const val POZZETTO_SIZE = 11
         const val BURRACO_SIZE = 7
 
-        /** Le carte del tallone che non si giocano. */
+        /** The stock cards that are not played. */
         const val DEAD_STOCK = 2
 
-        /** Turni di fila di solo cambio carta che fermano la mano. */
+        /** Consecutive card-swap-only turns that stop the hand. */
         const val STALEMATE_TURNS = 4
 
         const val CLOSING_BONUS = 100
@@ -47,20 +47,20 @@ data class BurracoConfig(
 enum class BurracoPhase {
     AWAITING_DEAL,
 
-    /** Chi è di turno pesca o raccoglie. */
+    /** The player to move draws or picks up. */
     DRAW,
 
-    /** Cala, lega, scarta. */
+    /** Lay down, lay off, discard. */
     PLAY,
     MATCH_OVER,
 }
 
 @Serializable
 enum class MeldKind {
-    /** Combinazione: stesso valore. */
+    /** Set: same rank. */
     SET,
 
-    /** Sequenza: stesso seme in ordine. */
+    /** Run: same suit in order. */
     SEQUENCE,
 }
 
@@ -72,12 +72,12 @@ enum class Burraco(val points: Int) {
 }
 
 /**
- * Un gioco sul tavolo.
+ * A meld on the table.
  *
- * @param cards per le sequenze dal basso all'alto; per le combinazioni la matta è in fondo
- * @param low sequenza: posizione della prima carta (1 = asso basso, 14 = asso alto);
- *            combinazione: il valore (1 = asso, 11 = fante, 12 = donna, 13 = re)
- * @param wild indice della matta in [cards], se c'è
+ * @param cards for runs from bottom to top; for sets the wild is at the end
+ * @param low run: position of the first card (1 = low ace, 14 = high ace); set: the rank (1 = ace, 11 = jack, 12 =
+ *   queen, 13 = king)
+ * @param wild index of the wild in [cards], if there is one
  */
 @Serializable
 data class Meld(
@@ -90,7 +90,7 @@ data class Meld(
 ) {
     val suit: Suit? get() = if (kind == MeldKind.SEQUENCE) cards.filterIndexed { i, _ -> i != wild }.first().suit else null
 
-    /** Sequenza: la posizione dell'ultima carta. */
+    /** Run: the position of the last card. */
     val high: Int get() = low + cards.size - 1
 
     val burraco: Burraco? get() = Melds.burraco(this)
@@ -101,7 +101,7 @@ data class Meld(
 @Serializable
 enum class HandEnd { CLOSED, STOCK, STALEMATE }
 
-/** Il conto di una coppia in una mano. */
+/** A pair's score in one hand. */
 @Serializable
 data class SideScore(
     val table: Int,
@@ -116,12 +116,12 @@ data class SideScore(
 @Serializable
 data class BurracoHandResult(
     val end: HandEnd,
-    /** Il posto che ha chiuso, se la mano è finita con una chiusura. */
+    /** The seat that went out, if the hand ended that way. */
     val closer: Int?,
     val sides: List<SideScore>,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class BurracoState(
     val config: BurracoConfig,
@@ -130,28 +130,28 @@ data class BurracoState(
     val shuffleCount: Int = 0,
     val dealer: Int = config.firstDealer,
     val turn: Int = (config.firstDealer + 1) % config.players,
-    /** Il tallone coperto; la prima carta è in cima. */
+    /** The face-down stock; the first card is on top. */
     val stock: List<Card> = emptyList(),
-    /** Il monte degli scarti; l'ultima carta è in cima. Sono tutte visibili. */
+    /** The discard pile; the last card is on top. All are visible. */
     val discard: List<Card> = emptyList(),
     val hands: List<List<Card>> = List(config.players) { emptyList() },
-    /** I pozzetti ancora da prendere. */
+    /** The pozzetti still to be taken. */
     val pozzetti: List<List<Card>> = emptyList(),
-    /** Per coppia: ha preso il pozzetto? */
+    /** Per pair: has it taken the pozzetto? */
     val taken: List<Boolean> = List(BurracoConfig.SIDES) { false },
     val melds: List<Meld> = emptyList(),
-    /** Carte raccolte dal monte e ancora in mano: le hanno viste tutti. */
+    /** Cards picked up from the pile and still in hand: everyone saw them. */
     val shown: List<List<CardId>> = List(config.players) { emptyList() },
-    /** L'unica carta raccolta dal monte in questo turno: non si può riscartare. */
+    /** The only card picked up from the pile this turn: it cannot be discarded again. */
     val lockedDiscard: CardId? = null,
     val meldedThisTurn: Boolean = false,
-    /** Turni di fila di solo cambio carta. */
+    /** Consecutive card-swap-only turns. */
     val idleSwaps: Int = 0,
-    /** È stata pescata la terzultima carta: la mano finisce con questo turno. */
+    /** The third-from-last card has been drawn: the hand ends with this turn. */
     val lastTurn: Boolean = false,
     val scores: List<Int> = List(BurracoConfig.SIDES) { 0 },
     val lastHand: BurracoHandResult? = null,
-    /** La coppia vincitrice. */
+    /** The winning pair. */
     val winner: Int? = null,
 )
 
@@ -165,17 +165,17 @@ sealed interface BurracoAction {
     @SerialName("draw-stock")
     data class DrawStock(val seat: Int) : BurracoAction
 
-    /** Raccoglie tutto il monte degli scarti. */
+    /** Picks up the whole discard pile. */
     @Serializable
     @SerialName("take-discard")
     data class TakeDiscard(val seat: Int) : BurracoAction
 
-    /** Apre un gioco nuovo con queste carte. */
+    /** Opens a new meld with these cards. */
     @Serializable
     @SerialName("lay")
     data class Lay(val seat: Int, val cards: List<CardId>) : BurracoAction
 
-    /** Lega una o più carte insieme a un gioco della propria coppia. */
+    /** Adds one or more cards together to a meld of one's own pair. */
     @Serializable
     @SerialName("attach")
     data class Attach(val seat: Int, val meld: Int, val cards: List<CardId>) : BurracoAction

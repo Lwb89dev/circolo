@@ -1,10 +1,10 @@
-// Uso: npm run generate -- --deck=napoletane [--card=coins_7]
+// Usage: npm run generate -- --deck=napoletane [--card=coins_7]
 //
-// Produce:
-//   output/<mazzo>/master/*.png        master senza perdita (non versionati)
-//   ../../decks/<mazzo>/cards/*.webp   carte per l'app
-//   ../../decks/<mazzo>/thumbs/*.webp  miniature
-//   ../../decks/<mazzo>/checksums.json
+// Produces:
+//   output/<deck>/master/*.png        lossless masters (not committed)
+//   ../../decks/<deck>/cards/*.webp   cards for the app
+//   ../../decks/<deck>/thumbs/*.webp  thumbnails
+//   ../../decks/<deck>/checksums.json
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import {
@@ -39,7 +39,7 @@ try {
 
 const rendered = new Map();
 
-/** Carta da un SVG: tutto il file, oppure il ritaglio [x, y, larghezza, altezza]. */
+/** A card from an SVG: the whole file, or the crop [x, y, width, height]. */
 async function fromSvg(spec) {
   const { width: svgWidth, height: svgHeight } = await svgSize(source, spec.file);
   const [x, y, w, h] = spec.rect ?? [0, 0, svgWidth, svgHeight];
@@ -60,7 +60,7 @@ async function fromSvg(spec) {
     .removeAlpha()
     .raw()
     .toBuffer();
-  // Fuori dagli angoli arrotondati si vedrebbe il fondo del foglio.
+  // Outside the rounded corners the sheet background would show.
   if (spec.cornerRadius ?? recipe.cornerRadius) whiteCorners(pixels, width, height, (spec.cornerRadius ?? recipe.cornerRadius) * scale);
   return pixels;
 }
@@ -93,4 +93,4 @@ if (recipe.back && (!only || only === "back")) await emit("back", recipe.back);
 
 const sorted = Object.fromEntries(Object.entries(checksums).sort(([a], [b]) => a.localeCompare(b)));
 await writeFile(join(deckDir, "checksums.json"), `${JSON.stringify(sorted, null, 2)}\n`);
-console.log(`${deck}: ${cards.length} carte${recipe.back && !only ? " + dorso" : ""} generate`);
+console.log(`${deck}: ${cards.length} cards${recipe.back && !only ? " + back" : ""} generated`);

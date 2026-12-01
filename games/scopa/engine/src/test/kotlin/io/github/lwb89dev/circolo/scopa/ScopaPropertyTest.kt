@@ -22,11 +22,11 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Partite intere giocate con mosse legali a caso, controllando gli invarianti a ogni passo. */
+/** Whole games played with random legal moves, checking the invariants at every step. */
 class ScopaPropertyTest {
 
     @Test
-    fun `nessuna sequenza legale rompe gli invarianti`() = runBlocking<Unit> {
+    fun `no legal sequence breaks the invariants`() = runBlocking<Unit> {
         var rounds = 0
         var misdeals = 0
         checkAll(
@@ -42,16 +42,16 @@ class ScopaPropertyTest {
             val random = SplitMix64(seed)
             var steps = 0
             while (match.actor != Actor.Nobody) {
-                assertTrue("partita che non termina", ++steps < 5_000)
+                assertTrue("game that does not end", ++steps < 5_000)
                 val before = match.state
                 val outcome = if (match.actor == Actor.Dealer) {
                     match.dealWith(authority)!!
                 } else {
                     val legal = ScopaRules.legalActions(match.state)
-                    assertTrue("nessuna mossa legale", legal.isNotEmpty())
+                    assertTrue("no legal move", legal.isNotEmpty())
                     match.submit(legal[random.below(legal.size)])
                 }
-                assertTrue("mossa legale rifiutata: $outcome", outcome is Outcome.Accepted)
+                assertTrue("legal move rejected: $outcome", outcome is Outcome.Accepted)
                 val state = match.state
                 assertEquals(emptyList<String>(), Invariants.cardConservation(ScopaRules.deck(state), ScopaRules.zones(state)))
                 val events = (outcome as Outcome.Accepted).events
@@ -59,7 +59,7 @@ class ScopaPropertyTest {
                 events.filterIsInstance<ScopaEvent.RoundScored>().forEach { scored ->
                     rounds++
                     val score = scored.score
-                    // Tutte le 40 carte sono state assegnate: l'ultima presa raccoglie il resto.
+                    // All 40 cards have been assigned: the last capture takes the rest.
                     assertEquals(40, score.teams.sumOf { it.cards })
                     assertEquals(10, score.teams.sumOf { it.coins })
                     assertTrue(score.settebelloWinner != null)
@@ -70,29 +70,29 @@ class ScopaPropertyTest {
                     assertEquals(scored.totals, before.totals.mapIndexed { i, t -> t + score.teams[i].points })
                 }
                 if (state.phase == ScopaPhase.PLAYING) {
-                    assertTrue("turno impossibile", state.hands[state.turn].isNotEmpty())
+                    assertTrue("impossible turn", state.hands[state.turn].isNotEmpty())
                 }
             }
             assertTrue(match.state.totals[match.state.winner!!] >= target)
 
-            // Il riepilogo per le statistiche torna con i punti assegnati.
+            // The statistics summary matches the points awarded.
             val summaries = (0..1).map { ScopaSummary.of(config, match.log, it) }
             summaries.forEachIndexed { team, s ->
                 assertEquals(match.state.totals[team], s.sweeps + s.settebelli + s.primiere + s.cardPoints + s.coinPoints)
             }
 
-            // Replay: lo stesso registro, anche dopo serializzazione, ricostruisce lo stesso stato.
+            // Replay: the same log, even after serialisation, rebuilds the same state.
             val serializer = ListSerializer(ScopaAction.serializer())
             val restored = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
             assertEquals(match.state, Match(ScopaRules, ScopaRules.newGame(config), restored).state)
         }
-        // Il test deve aver davvero attraversato molte smazzate.
-        assertTrue("poche smazzate: $rounds", rounds > 1_500)
-        println("property test Scopa: $rounds smazzate, $misdeals ridistribuzioni")
+        // The test must really have gone through many hands.
+        assertTrue("too few hands: $rounds", rounds > 1_500)
+        println("Scopa property test: $rounds hands, $misdeals redeals")
     }
 
     @Test
-    fun `l osservazione non cambia se cambiano solo le carte nascoste`() = runBlocking<Unit> {
+    fun `the observation does not change if only hidden cards change`() = runBlocking<Unit> {
         checkAll(PropTestConfig(seed = 7L, iterations = 300), Arb.long(), Arb.element(2, 4), Arb.int(0..30)) { seed, players, plies ->
             val match = Match(ScopaRules, ScopaRules.newGame(ScopaConfig(players = players)))
             val authority = SeededDeckAuthority(seed)
@@ -107,7 +107,7 @@ class ScopaPropertyTest {
             val state = match.state
             if (state.phase != ScopaPhase.PLAYING) return@checkAll
             val seat = state.turn
-            // Rimescola tutto ciò che il posto non può vedere.
+            // Shuffles everything the seat cannot see.
             val hidden = random.shuffled(state.stock + state.hands.filterIndexed { i, _ -> i != seat }.flatten())
             var index = 0
             val hands = state.hands.mapIndexed { i, hand ->

@@ -24,8 +24,8 @@ private fun card(suit: Suit, rank: Rank): Card = deck.first { it.face == CardFac
 private typealias SetteMatch = Match<SetteState, SetteAction, SetteEvent, SetteObservation>
 
 /**
- * Banco al posto 0, un solo giocatore al posto 1: la prima carta va a lui, la
- * seconda al banco, le successive si pescano nell'ordine dato.
+ * Banker at seat 0, a single player at seat 1: the first card goes to the player, the second to the banker, the next
+ * are drawn in the given order.
  */
 private fun dealt(vararg first: Card, config: SetteConfig = SetteConfig(firstBanker = 0)): SetteMatch {
     val match = Match(SetteRules, SetteRules.newGame(config))
@@ -45,24 +45,24 @@ private fun List<SetteEvent>.scored(): SetteHandResult = filterIsInstance<SetteE
 class SetteRulesTest {
 
     @Test
-    fun `i valori sono in mezzi punti`() {
+    fun `values are in half points`() {
         assertEquals(15, SetteValues.total(listOf(card(Suit.CUPS, Rank.SEVEN), card(Suit.CUPS, Rank.JACK)), matta = false))
         assertEquals(3, SetteValues.total(listOf(card(Suit.CUPS, Rank.ACE), card(Suit.CUPS, Rank.KING)), matta = true))
     }
 
     @Test
-    fun `la matta prende il valore migliore`() {
+    fun `the matta takes the best value`() {
         val matta = card(Suit.COINS, Rank.KING)
         assertEquals(15, SetteValues.total(listOf(matta, card(Suit.CUPS, Rank.FOUR), card(Suit.SWORDS, Rank.JACK)), true))
-        // Con quattro: il meglio senza sballare è 7 (4 + 3).
+        // With a four: the best without going bust is 7 (4 + 3).
         assertEquals(14, SetteValues.total(listOf(matta, card(Suit.CUPS, Rank.FOUR)), true))
         assertTrue(SetteValues.reale(listOf(matta, card(Suit.CUPS, Rank.JACK)), true))
-        // Senza matta il re di denari è una figura come le altre.
+        // Without the matta the king of coins is a court card like the others.
         assertEquals(9, SetteValues.total(listOf(matta, card(Suit.CUPS, Rank.FOUR)), false))
     }
 
     @Test
-    fun `chi sballa perde subito e il banco non deve nemmeno pescare`() {
+    fun `whoever goes bust loses at once and the banker need not even draw`() {
         val match = dealt(card(Suit.CUPS, Rank.SEVEN), card(Suit.CUPS, Rank.TWO), card(Suit.SWORDS, Rank.FIVE))
         val events = match.act(SetteAction.Hit(1))
         assertTrue(events.any { it is SetteEvent.Busted })
@@ -72,7 +72,7 @@ class SetteRulesTest {
     }
 
     @Test
-    fun `i pari vanno al banco`() {
+    fun `ties go to the banker`() {
         val match = dealt(card(Suit.CUPS, Rank.FIVE), card(Suit.SWORDS, Rank.FIVE))
         match.act(SetteAction.Stand(1))
         assertEquals(Actor.Player(0), match.actor)
@@ -81,7 +81,7 @@ class SetteRulesTest {
     }
 
     @Test
-    fun `il sette e mezzo reale vale doppio e prende il banco`() {
+    fun `the royal sette e mezzo counts double and takes the bank`() {
         val match = dealt(
             card(Suit.CUPS, Rank.SEVEN), card(Suit.SWORDS, Rank.SIX),
             card(Suit.CUPS, Rank.KNIGHT),
@@ -97,7 +97,7 @@ class SetteRulesTest {
     }
 
     @Test
-    fun `finché non è il turno del banco la sua carta resta coperta`() {
+    fun `until the banker's turn their card stays face down`() {
         val match = dealt(card(Suit.CUPS, Rank.FIVE), card(Suit.SWORDS, Rank.SIX))
         assertNull(SetteRules.observe(match.state, 1).seats[0].hidden)
         assertNull(SetteRules.observe(match.state, 0).seats[1].hidden)
@@ -107,7 +107,7 @@ class SetteRulesTest {
     }
 
     @Test
-    fun `partite casuali conservano le carte, i punti si compensano e si rigiocano`() {
+    fun `random games conserve cards, points balance out and games can be replayed`() {
         repeat(2_000) { game ->
             val config = SetteConfig(
                 players = 2 + game % 5,

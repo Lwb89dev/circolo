@@ -1,43 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Nome dell'app: unico punto in cui è scritto. -->
+    <!-- App name: the only place where it is written. -->
     <string name="app_name" translatable="false">Circolo 40</string>
-    <!-- I giocatori sono sempre 2 o 4 e i punti almeno 11: il plurale è corretto. -->
-    <string name="resume_detail" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori · a %3$d punti</string>
-    <string name="resume_open_cards">Partita guidata a carte scoperte</string>
-    <!-- I giocatori sono sempre almeno 2: il plurale è corretto. -->
-    <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori</string>
-    <string name="players_two_or_pairs">2 giocatori o 4 a coppie</string>
-    <string name="scopa_description">Prendi le carte dal tavolo, punta al settebello e spazza quando puoi.</string>
-    <string name="coming_soon">Il gioco in rete con Nostr arriverà in seguito.</string>
-    <string name="stats_sweeps">Scope fatte</string>
-    <string name="stats_settebelli">Settebelli presi</string>
-    <string name="stats_primiere">Primiere vinte</string>
-    <string name="stats_rounds">Smazzate</string>
-    <string name="players_four_or_two">4 a coppie o 2 giocatori</string>
-    <string name="tressette_description">Rispondi al seme, comanda con il tre e accordati col compagno a suon di «busso».</string>
-    <string name="stats_hands">Mani giocate</string>
-    <string name="stats_napoletane">Napoletane accusate</string>
-    <string name="stats_declaration_points">Punti da accuse</string>
-    <string name="stats_last_tricks">Ultime prese vinte</string>
-    <string name="players_two_to_six">Da 2 a 6 contro il banco</string>
-    <string name="sette_description">Carta o sto? Avvicinati a sette e mezzo senza sballare, senza puntare nulla.</string>
-    <string name="stats_hands_banker">Mani al banco</string>
-    <string name="stats_reali">Sette e mezzo reali</string>
-    <string name="stats_busts">Volte sballato</string>
-    <string name="players_two_to_four">Da 2 a 4 giocatori</string>
-    <string name="scala_description">Due mazzi francesi: apri con 40, attacca, riprendi i jolly e chiudi per primo.</string>
-    <string name="stats_closed">Mani chiuse</string>
-    <string name="stats_penalty">Punti di penalità</string>
-    <string name="burraco_description">Due mazzi e i jolly: cala sequenze e combinazioni, fai burraco, vai a pozzetto e chiudi.</string>
-    <string name="stats_burraco_clean">Burrachi puliti</string>
-    <string name="stats_burraco_other">Burrachi semipuliti e sporchi</string>
-    <string name="briscola_description">Prese con la briscola, carichi da portare a casa e briscole da non sprecare.</string>
-    <string name="stats_hands_won">Mani vinte</string>
-    <string name="stats_hands_lost">Mani perse</string>
-    <string name="stats_hands_drawn">Mani patte</string>
-    <string name="stats_best_hand">Miglior mano (punti)</string>
-    <string name="players_two_to_six_poker">Da 2 a 6 giocatori, fiches finte</string>
-    <string name="texas_description">Due carte tue e cinque in comune: punta, rilancia, o lascia al momento giusto.</string>
-    <string name="poker_description">Il poker di casa: apertura, cambio e mazzo ridotto, dove il colore batte il full.</string>
+    <!-- Players are always 2 or 4 and points at least 11: the plural is correct. -->
+    <string name="resume_detail" tools:ignore="PluralsCandidate">%1$s · %2$d players · to %3$d points</string>
+    <string name="resume_open_cards">Guided open-card game</string>
+    <!-- There are always at least 2 players: the plural is correct. -->
+    <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d players</string>
+    <string name="players_two_or_pairs">2 players, or 4 in pairs</string>
+    <string name="scopa_description">Capture cards from the table, chase the settebello and sweep when you can.</string>
+    <string name="coming_soon">Online play over Nostr will follow.</string>
+    <string name="stats_sweeps">Sweeps made</string>
+    <string name="stats_settebelli">Settebelli won</string>
+    <string name="stats_primiere">Primiere won</string>
+    <string name="stats_rounds">Rounds</string>
+    <string name="players_four_or_two">4 in pairs, or 2 players</string>
+    <string name="tressette_description">Follow suit, command with the three and talk to your partner with a “busso”.</string>
+    <string name="stats_hands">Hands played</string>
+    <string name="stats_napoletane">Napoletane declared</string>
+    <string name="stats_declaration_points">Declaration points</string>
+    <string name="stats_last_tricks">Last tricks won</string>
+    <string name="players_two_to_six">2 to 6 against the bank</string>
+    <string name="sette_description">Card or stand? Get close to seven and a half without going over, with no stakes at all.</string>
+    <string name="stats_hands_banker">Hands as banker</string>
+    <string name="stats_reali">Royal seven and a half</string>
+    <string name="stats_busts">Times bust</string>
+    <string name="players_two_to_four">2 to 4 players</string>
+    <string name="scala_description">Two French packs: open with 40, lay off, reclaim jokers and go out first.</string>
+    <string name="stats_closed">Hands gone out</string>
+    <string name="stats_penalty">Penalty points</string>
+    <string name="burraco_description">Two packs and jokers: meld sequences and sets, make burracos, take the pozzetto and go out.</string>
+    <string name="stats_burraco_clean">Clean burracos</string>
+    <string name="stats_burraco_other">Semi-clean and dirty burracos</string>
+    <string name="briscola_description">Trump tricks: bring home the aces and threes, and do not waste your trumps.</string>
+    <string name="stats_hands_won">Hands won</string>
+    <string name="stats_hands_lost">Hands lost</string>
+    <string name="stats_hands_drawn">Hands drawn</string>
+    <string name="stats_best_hand">Best hand (points)</string>
+    <string name="players_two_to_six_poker">2 to 6 players, play chips</string>
+    <string name="texas_description">Two cards of your own and five shared: bet, raise, or fold in time.</string>
+    <string name="poker_description">The Italian home game: openers, a draw and a short deck where a flush beats a full house.</string>
 </resources>

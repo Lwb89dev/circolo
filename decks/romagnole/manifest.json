@@ -4,32 +4,59 @@
   "family": "spanish",
   "order": 13,
   "regions": [
-    "Romagna",
-    "San Marino",
-    "Ferrara"
+    {
+      "en": "Romagna",
+      "it": "Romagna"
+    },
+    {
+      "en": "San Marino",
+      "it": "San Marino"
+    },
+    {
+      "en": "Ferrara",
+      "it": "Ferrara"
+    }
   ],
   "composition": "latin-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "fante",
-    "cavallo",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "knight",
+      "it": "cavallo"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 58,
     "height": 88
   },
   "openQuestions": [
-    "Il dorso non è fotografato: l'app usa un dorso semplice.",
-    "L'esemplare ha proporzioni diverse dalla taglia comunemente indicata (58 × 88 mm)."
+    {
+      "en": "The back was not photographed: the app uses a plain back.",
+      "it": "Il dorso non è fotografato: l'app usa un dorso semplice."
+    },
+    {
+      "en": "The copy has proportions that differ from the commonly given size (58 × 88 mm).",
+      "it": "L'esemplare ha proporzioni diverse dalla taglia comunemente indicata (58 × 88 mm)."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -41,35 +68,41 @@
     }
   ],
   "history": {
-    "it": "Gli asset di questa app riproducono un mazzo stampato nel 1889 da Guglielmo Murari a Bari, venduto come «N° 32 Romagnolo»: litografia colorata a mano, conservata al British Museum.",
-    "en": "The art in this app reproduces a pack printed in 1889 by Guglielmo Murari in Bari and sold as “N° 32 Romagnolo”: a hand-coloured lithograph held by the British Museum."
+    "en": "The art in this app reproduces a pack printed in 1889 by Guglielmo Murari in Bari and sold as “N° 32 Romagnolo”: a hand-coloured lithograph held by the British Museum.",
+    "it": "Gli asset di questa app riproducono un mazzo stampato nel 1889 da Guglielmo Murari a Bari, venduto come «N° 32 Romagnolo»: litografia colorata a mano, conservata al British Museum."
   },
   "curiosities": [
     {
-      "it": "L'asso di denari è occupato dal bollo del Regno d'Italia da 30 centesimi.",
-      "en": "The ace of coins carries the 30-centesimi duty stamp of the Kingdom of Italy."
+      "en": "The ace of coins carries the 30-centesimi duty stamp of the Kingdom of Italy.",
+      "it": "L'asso di denari è occupato dal bollo del Regno d'Italia da 30 centesimi."
     },
     {
-      "it": "Sul quattro di spade c'è la pubblicità della «Menta Pezziol», bibita refrigerante di Padova.",
-      "en": "The four of swords carries an advertisement for “Menta Pezziol”, a refreshing drink from Padua."
+      "en": "The four of swords carries an advertisement for “Menta Pezziol”, a refreshing drink from Padua.",
+      "it": "Sul quattro di spade c'è la pubblicità della «Menta Pezziol», bibita refrigerante di Padova."
     },
     {
-      "it": "Il quattro di coppe vanta carte «tutt'un pezzo molto resistenti al giuoco».",
-      "en": "The four of cups boasts of one-piece cards that stand up well to play."
+      "en": "The four of cups boasts of one-piece cards that stand up well to play.",
+      "it": "Il quattro di coppe vanta carte «tutt'un pezzo molto resistenti al giuoco»."
     }
   ],
   "assets": {
     "version": 1,
     "review": "pending-review",
     "author": {
-      "it": "Guglielmo Murari, Bari",
-      "en": "Guglielmo Murari, Bari"
+      "en": "Guglielmo Murari, Bari",
+      "it": "Guglielmo Murari, Bari"
     },
-    "date": "1889",
-    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "date": {
+      "en": "1889",
+      "it": "1889"
+    },
+    "license": {
+      "en": "Public domain (according to Wikimedia Commons)",
+      "it": "Pubblico dominio (secondo Wikimedia Commons)"
+    },
     "licenseNote": {
-      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0.",
-      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images."
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images.",
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0."
     },
     "widthPx": 360,
     "heightPx": 594,

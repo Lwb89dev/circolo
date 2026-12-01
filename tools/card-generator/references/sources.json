@@ -1,13 +1,13 @@
 {
   "bm-1875-1211-172": {
-    "title": "Mazzo di 40 carte, litografia colorata a mano, fine Ottocento",
+    "title": "40-card deck, hand-coloured lithograph, late 19th century",
     "object": "British Museum 1875,1211.172-211",
-    "maker": "Luigi Pignalosa, Strada Mercanti al Cerriglio 7, Napoli (iscrizione sull'asso di denari)",
-    "date": "seconda metà del XIX secolo (bollo del Regno d'Italia)",
+    "maker": "Luigi Pignalosa, Strada Mercanti al Cerriglio 7, Naples (inscription on the ace of coins)",
+    "date": "second half of the 19th century (Kingdom of Italy duty stamp)",
     "repository": "Wikimedia Commons",
     "commonsLicense": "Public domain (PD-scan | PD-old-100-expired)",
-    "institutionClaim": "Il British Museum dichiara le proprie riproduzioni CC BY-NC-SA 4.0",
-    "projectDecision": "Usate come pubblico dominio per decisione del titolare del progetto (2026-11-29); vedi docs/CARD_SOURCES.md",
+    "institutionClaim": "The British Museum declares its reproductions CC BY-NC-SA 4.0",
+    "projectDecision": "Used as public domain by decision of the project owner (2026-11-29); see docs/CARD_SOURCES.md",
     "files": {
       "coins": {
         "file": "bm-1875-1211-172-coins.jpg",
@@ -36,14 +36,14 @@
     }
   },
   "gallica-btv1b10509171v": {
-    "title": "Mazzo di 40 carte di disegno piacentino, legno colorato a mano, primo Ottocento",
+    "title": "40-card deck of Piacentine design, hand-coloured woodcut, early 19th century",
     "object": "Bibliothèque nationale de France, «Jeu de cartes italien», btv1b10509171v",
-    "maker": "Fabbrica di Giovanni Capelli, Piacenza (iscrizioni sul re di coppe e sul re di bastoni)",
-    "date": "inizio del XIX secolo (circa 1800 secondo il catalogo)",
-    "repository": "Wikimedia Commons (da Gallica)",
+    "maker": "Workshop of Giovanni Capelli, Piacenza (inscriptions on the king of cups and on the king of clubs)",
+    "date": "early 19th century (about 1800 according to the catalogue)",
+    "repository": "Wikimedia Commons (from Gallica)",
     "commonsLicense": "Public domain",
-    "institutionClaim": "Gallica consente il riuso non commerciale gratuito e chiede un compenso per quello commerciale",
-    "projectDecision": "Usate come pubblico dominio secondo la linea scelta dal titolare per le riproduzioni di Commons (2026-11-29/30)",
+    "institutionClaim": "Gallica allows free non-commercial reuse and asks a fee for commercial reuse",
+    "projectDecision": "Used as public domain, following the owner's line on Commons reproductions (2026-11-29/30)",
     "files": {
       "cups_king": {
         "file": "piacentine/cups_king.jpg",
@@ -376,14 +376,14 @@
     }
   },
   "bm-1901-0110-5": {
-    "title": "Mazzo di 40 carte «N° 32 Romagnolo», litografia colorata a mano, 1889",
+    "title": "40-card deck \"N° 32 Romagnolo\", hand-coloured lithograph, 1889",
     "object": "British Museum 1901,0110.5.1-40",
     "maker": "Guglielmo Murari, Bari",
     "date": "1889",
     "repository": "Wikimedia Commons",
     "commonsLicense": "Public domain",
-    "institutionClaim": "Il British Museum dichiara le proprie riproduzioni CC BY-NC-SA 4.0",
-    "projectDecision": "Usate come pubblico dominio per decisione del titolare del progetto (2026-11-29)",
+    "institutionClaim": "The British Museum declares its reproductions CC BY-NC-SA 4.0",
+    "projectDecision": "Used as public domain by decision of the project owner (2026-11-29)",
     "files": {
       "sheet1": {
         "file": "romagnole/sheet1.jpg",
@@ -402,14 +402,14 @@
     }
   },
   "commons-zzandro-bresciane": {
-    "title": "Mazzo bresciano da 52 carte, ridisegno vettoriale del disegno tradizionale",
-    "object": "Serie di file SVG «Brescia deck»",
-    "maker": "ZZandro (ridisegno)",
+    "title": "52-card Brescia deck, vector redrawing of the traditional design",
+    "object": "Set of SVG files \"Brescia deck\"",
+    "maker": "ZZandro (redrawing)",
     "date": "2020",
     "repository": "Wikimedia Commons",
     "commonsLicense": "CC BY-SA 4.0",
     "institutionClaim": "",
-    "projectDecision": "Usabile con attribuzione; le immagini restano CC BY-SA 4.0",
+    "projectDecision": "Usable with attribution; the images stay CC BY-SA 4.0",
     "files": {
       "coins_ace": {
         "file": "bresciane/coins_ace.svg",
@@ -778,14 +778,14 @@
     }
   },
   "commons-fomin-english-cc0": {
-    "title": "Mazzo francese di disegno inglese da 52 carte, 2 jolly e dorsi",
-    "object": "«English pattern playing cards deck PLUS CC0.svg»",
-    "maker": "Disegno delle carte di Dmitry Fomin; composizione del foglio, jolly e dorsi di Loren Osborn su base di Guy vandegrift",
-    "date": "2024 (foglio)",
+    "title": "52-card French deck of English pattern, 2 jokers and backs",
+    "object": "\"English pattern playing cards deck PLUS CC0.svg\"",
+    "maker": "Card drawings by Dmitry Fomin; sheet layout, jokers and backs by Loren Osborn on a base by Guy vandegrift",
+    "date": "2024 (sheet)",
     "repository": "Wikimedia Commons",
     "commonsLicense": "CC0 1.0",
     "institutionClaim": "",
-    "projectDecision": "Dominio pubblico (CC0)",
+    "projectDecision": "Public domain (CC0)",
     "files": {
       "sheet": {
         "file": "francesi/sheet.svg",

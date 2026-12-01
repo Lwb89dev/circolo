@@ -3,7 +3,7 @@ package io.github.lwb89dev.circolo.setteemezzo
 import io.github.lwb89dev.circolo.cards.Card
 import kotlinx.serialization.Serializable
 
-/** Ciò che si vede di un posto: la carta coperta solo se è stata mostrata o è la propria. */
+/** What is visible of a seat: the face-down card only if it has been shown or is one's own. */
 @Serializable
 data class SeenHand(
     val hidden: Card?,
@@ -12,11 +12,11 @@ data class SeenHand(
 ) {
     val visible: List<Card> get() = listOfNotNull(hidden) + open
 
-    /** Carte in mano, compresa quella coperta non vista. */
+    /** Cards in hand, including the unseen face-down one. */
     val size: Int get() = open.size + 1
 }
 
-/** Tutto e solo ciò che il posto [seat] può sapere. */
+/** All and only what seat [seat] can know. */
 @Serializable
 data class SetteObservation(
     val config: SetteConfig,
@@ -44,7 +44,7 @@ data class SetteObservation(
             emptyList()
         }
 
-    /** Le carte che questo posto non ha visto: mazzo e carte coperte altrui. */
+    /** The cards this seat has not seen: deck and others' face-down cards. */
     fun unseen(): List<Card> {
         val known = seats.flatMapTo(HashSet()) { it.visible }
         return SetteRules.deck(config).filterNot { it in known }

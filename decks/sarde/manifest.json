@@ -4,30 +4,51 @@
   "family": "spanish",
   "order": 16,
   "regions": [
-    "Sardegna"
+    {
+      "en": "Sardinia",
+      "it": "Sardegna"
+    }
   ],
   "composition": "latin-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "suta",
-    "cuaddu",
-    "re"
+    {
+      "en": "suta (jack)",
+      "it": "suta"
+    },
+    {
+      "en": "cuaddu (knight)",
+      "it": "cuaddu"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 56,
     "height": 88
   },
   "openQuestions": [
-    "Rapporto storico con il mazzo spagnolo.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    {
+      "en": "Historical relationship with the Spanish deck.",
+      "it": "Rapporto storico con il mazzo spagnolo."
+    },
+    {
+      "en": "An image source with a compatible licence is still to be found: no artwork included.",
+      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",

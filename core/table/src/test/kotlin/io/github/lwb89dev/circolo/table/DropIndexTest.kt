@@ -5,20 +5,20 @@ import org.junit.Test
 
 class DropIndexTest {
 
-    // Due righe da 7 e 6 carte, passo 50 px, righe distanti 90 px.
+    // Two rows of 7 and 6 cards, step 50 px, rows 90 px apart.
     private val rows = listOf(7, 6)
 
     private fun drop(row: Int, column: Int, dx: Float, dy: Float = 0f) =
         dropIndex(rows, row, column, dx, dy, step = 50f, rowPitch = 90f)
 
     @Test
-    fun `piccoli spostamenti lasciano la carta dov'è`() {
+    fun `small movements leave the card where it is`() {
         assertEquals(3, drop(0, 3, 10f))
         assertEquals(9, drop(1, 2, -20f, 30f))
     }
 
     @Test
-    fun `lungo la riga si avanza di un posto per passo, fino ai bordi`() {
+    fun `along the row it moves one position per step, up to the edges`() {
         assertEquals(5, drop(0, 3, 100f))
         assertEquals(1, drop(0, 3, -100f))
         assertEquals(0, drop(0, 3, -900f))
@@ -26,8 +26,8 @@ class DropIndexTest {
     }
 
     @Test
-    fun `trascinando in basso si passa alla riga sotto, tenendo la posizione orizzontale`() {
-        // La carta centrale della prima riga finisce a metà della seconda.
+    fun `dragging downwards moves to the row below, keeping the horizontal position`() {
+        // The middle card of the first row ends up halfway along the second.
         val index = drop(0, 3, 0f, 90f)
         assertEquals(true, index in 9..10)
         assertEquals(0, drop(1, 0, -50f, -90f))

@@ -1,5 +1,5 @@
-# Versioni verificate su maven.google.com e Maven Central il 2026-11-29.
-# Prima di aggiornare: controllare la compatibilità incrociata AGP <-> Gradle e Kotlin <-> KSP.
+# Versions checked on maven.google.com and Maven Central on 2026-11-29.
+# Before updating: check the cross-compatibility of AGP <-> Gradle and Kotlin <-> KSP.
 
 [versions]
 agp = "9.5.3"
@@ -8,7 +8,7 @@ ksp = "2.3.14"
 coroutines = "1.11.0"
 serialization = "1.13.0"
 
-# 2026.11 porta Compose 1.13, che richiede compileSdk 37.1: da aggiornare insieme.
+# 2026.11 brings Compose 1.13, which needs compileSdk 37.1: update them together.
 composeBom = "2026.09.00"
 activityCompose = "1.13.0"
 coreKtx = "1.19.1"
@@ -61,7 +61,7 @@ robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectr
 androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidxTestExt" }
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
-# Solo per build-logic
+# For build-logic only
 gradle-android = { module = "com.android.tools.build:gradle", version.ref = "agp" }
 gradle-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 gradle-compose = { module = "org.jetbrains.kotlin:compose-compiler-gradle-plugin", version.ref = "kotlin" }

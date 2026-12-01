@@ -22,7 +22,7 @@ import io.github.lwb89dev.circolo.table.difficultyName
 
 @Composable
 private fun Line(label: String, value: String) {
-    // Etichetta e valore sono letti insieme da TalkBack.
+    // Label and value are read together by TalkBack.
     Row(
         Modifier.fillMaxWidth().padding(vertical = 4.dp).semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -46,14 +46,14 @@ private fun duration(millis: Long): String {
     }
 }
 
-/** Un gioco di cui mostrare le statistiche, con le righe che gli sono proprie. */
+/** A game whose statistics are shown, with its own rows. */
 class StatsGame(
     val id: String,
     val name: String,
     val extras: @Composable (List<ResultEntity>) -> List<Pair<String, String>>,
 )
 
-/** Statistiche personali: restano sul dispositivo, senza classifiche. */
+/** Personal statistics: they stay on the device, with no leaderboards. */
 @Composable
 fun StatisticsScreen(results: List<ResultEntity>, games: List<StatsGame>, deckName: (String) -> String, onBack: () -> Unit) {
     PageScaffold(stringResource(R.string.stats_title), onBack) {

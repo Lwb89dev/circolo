@@ -14,7 +14,7 @@ private fun options(table: List<Card>, played: Card): Set<Set<Card>> =
 private fun ScopaState.after(action: ScopaAction): ScopaState =
     when (val outcome = ScopaRules.apply(this, action)) {
         is Outcome.Accepted -> outcome.state.also { assertConserved(it) }
-        is Outcome.Rejected -> error("azione rifiutata: ${outcome.violation.code}")
+        is Outcome.Rejected -> error("action rejected: ${outcome.violation.code}")
     }
 
 private fun ScopaState.rejection(action: ScopaAction): String =
@@ -24,19 +24,19 @@ private fun assertConserved(state: ScopaState) {
     assertEquals(emptyList<String>(), Invariants.cardConservation(DECK, ScopaRules.zones(state)))
 }
 
-/** Gli esempi di presa della pagina di riferimento (pagat, tavolo A 3 4 5 7). */
+/** The capture examples of the reference page (pagat, table A 3 4 5 7). */
 class CaptureTest {
     private val table = cards("AD", "3K", "4S", "5B", "7K")
 
     @Test
-    fun `una carta di pari valore ha la precedenza sulla somma`() {
+    fun `a card of equal value takes precedence over the sum`() {
         assertEquals(setOf(setOf(c("3K"))), options(table, c("3D")))
         assertEquals(setOf(setOf(c("5B"))), options(table, c("5D")))
     }
 
     @Test
-    fun `senza carta singola valgono tutte le somme`() {
-        // Con il 9 vanno bene sia 4+5 sia asso+3+5.
+    fun `without a single card all sums are valid`() {
+        // With the 9 both 4+5 and ace+3+5 are fine.
         assertEquals(
             setOf(setOf(c("4S"), c("5B")), setOf(c("AD"), c("3K"), c("5B"))),
             options(table, c("CD")),
@@ -53,7 +53,7 @@ class CaptureTest {
     }
 
     @Test
-    fun `con piu carte di pari valore se ne prende una sola`() {
+    fun `with several cards of equal value only one is taken`() {
         val pair = cards("4D", "4K", "AS", "3B")
         assertEquals(setOf(setOf(c("4D")), setOf(c("4K"))), options(pair, c("4S")))
         assertEquals(ScopaViolations.TAKE_ONLY_ONE, Captures.violation(pair, c("4S"), cards("4D", "4K")))
@@ -61,7 +61,7 @@ class CaptureTest {
     }
 
     @Test
-    fun `le violazioni sono distinte e spiegabili`() {
+    fun `violations are distinct and explainable`() {
         assertEquals(ScopaViolations.MUST_CAPTURE, Captures.violation(table, c("3D"), emptyList()))
         assertEquals(ScopaViolations.SUM_MISMATCH, Captures.violation(table, c("6D"), cards("3K")))
         assertNull(Captures.violation(cards("RD"), c("2D"), emptyList()))
@@ -71,16 +71,16 @@ class CaptureTest {
 class ScopaPlayTest {
 
     @Test
-    fun `la presa e obbligatoria`() {
+    fun `capturing is mandatory`() {
         val state = playing(listOf(cards("3D", "RD"), cards("2K", "2S")), cards("3K"))
         assertEquals(ScopaViolations.MUST_CAPTURE, state.rejection(ScopaAction.Play.of(0, c("3D"))))
-        // Ma si è liberi di giocare un'altra carta che non prende nulla.
+        // But one is free to play another card that captures nothing.
         val next = state.after(ScopaAction.Play.of(0, c("RD")))
         assertEquals(cards("3K", "RD").toSet(), next.table.toSet())
     }
 
     @Test
-    fun `fuori turno e carte non possedute sono rifiutate`() {
+    fun `out of turn and cards not held are rejected`() {
         val state = playing(listOf(cards("3D"), cards("2K")), cards("RK"))
         assertEquals(ScopaViolations.NOT_YOUR_TURN, state.rejection(ScopaAction.Play.of(1, c("2K"))))
         assertEquals(ScopaViolations.CARD_NOT_IN_HAND, state.rejection(ScopaAction.Play.of(0, c("2K"))))
@@ -89,7 +89,7 @@ class ScopaPlayTest {
     }
 
     @Test
-    fun `svuotare il tavolo e scopa`() {
+    fun `clearing the table is a scopa`() {
         val state = playing(listOf(cards("5D", "RD"), cards("2K", "2S")), cards("2B", "3B"))
         val next = state.after(ScopaAction.Play.of(0, c("5D"), cards("2B", "3B")))
         assertEquals(listOf(1, 0), next.sweeps)
@@ -99,7 +99,7 @@ class ScopaPlayTest {
     }
 
     @Test
-    fun `l ultima giocata della smazzata non fa scopa`() {
+    fun `the last play of the hand does not make a scopa`() {
         val state = playing(
             hands = listOf(emptyList(), cards("5D")),
             table = cards("2B", "3B"),
@@ -113,7 +113,7 @@ class ScopaPlayTest {
     }
 
     @Test
-    fun `le carte rimaste vanno a chi ha preso per ultimo`() {
+    fun `remaining cards go to whoever captured last`() {
         val taken = DECK.filterNot { it in cards("5D", "RK", "RS") }
         val state = playing(
             hands = listOf(emptyList(), cards("5D")),
@@ -129,7 +129,7 @@ class ScopaPlayTest {
     }
 
     @Test
-    fun `finite le mani si distribuiscono tre carte senza toccare il tavolo`() {
+    fun `when hands are empty three cards are dealt without touching the table`() {
         val stock = cards("AB", "2B", "3B", "4B", "5B", "6B")
         val state = playing(
             hands = listOf(emptyList(), cards("RD")),
@@ -139,7 +139,7 @@ class ScopaPlayTest {
             captured = listOf(emptyList(), DECK.filterNot { it in stock + cards("RD", "7K") }),
         )
         val next = state.after(ScopaAction.Play.of(1, c("RD")))
-        // Mazziere = posto 1, quindi la prima carta va al posto 0.
+        // Dealer = seat 1, so the first card goes to seat 0.
         assertEquals(cards("AB", "3B", "5B"), next.hands[0])
         assertEquals(cards("2B", "4B", "6B"), next.hands[1])
         assertEquals(cards("7K", "RD"), next.table)
@@ -150,14 +150,14 @@ class ScopaPlayTest {
 
 class ScopaDealTest {
 
-    /** Ordine di mazzo che mette in tavola esattamente [table] (2 giocatori). */
+    /** Deck order that puts exactly [table] on the table (2 players). */
     private fun orderWithTable(table: List<Card>): List<Card> {
         val others = DECK.filterNot { it in table }
         return others.take(6) + table + others.drop(6)
     }
 
     @Test
-    fun `tre carte a testa e quattro in tavola`() {
+    fun `three cards each and four on the table`() {
         val config = ScopaConfig(players = 4)
         val state = ScopaRules.newGame(config).after(ScopaAction.Deal(DECK.map { it.id }))
         assertTrue(state.hands.all { it.size == 3 })
@@ -167,7 +167,7 @@ class ScopaDealTest {
     }
 
     @Test
-    fun `con tre re in tavola si ridistribuisce`() {
+    fun `with three kings on the table the hand is redealt`() {
         val order = orderWithTable(cards("RD", "RK", "RS", "2B"))
         val start = ScopaRules.newGame(ScopaConfig())
         val state = start.after(ScopaAction.Deal(order.map { it.id }))
@@ -178,14 +178,14 @@ class ScopaDealTest {
     }
 
     @Test
-    fun `con due re in tavola si gioca`() {
+    fun `with two kings on the table play goes on`() {
         val order = orderWithTable(cards("RD", "RK", "3S", "2B"))
         val state = ScopaRules.newGame(ScopaConfig()).after(ScopaAction.Deal(order.map { it.id }))
         assertEquals(ScopaPhase.PLAYING, state.phase)
     }
 
     @Test
-    fun `un mazzo incompleto o duplicato e rifiutato`() {
+    fun `an incomplete or duplicated deck is rejected`() {
         val start = ScopaRules.newGame(ScopaConfig())
         assertEquals(ScopaViolations.INVALID_DECK, start.rejection(ScopaAction.Deal(DECK.drop(1).map { it.id })))
         assertEquals(
@@ -198,13 +198,13 @@ class ScopaDealTest {
 class ScopaScoringTest {
 
     @Test
-    fun `primiera con i valori tradizionali`() {
+    fun `primiera with the traditional values`() {
         assertEquals(84, ScopaScoring.primiera(cards("7D", "7K", "7S", "7B")))
         assertEquals(16 + 18 + 15 + 10, ScopaScoring.primiera(cards("AD", "6K", "5S", "RB", "2D")))
     }
 
     @Test
-    fun `senza un seme non si concorre alla primiera`() {
+    fun `without a suit one does not compete for the primiera`() {
         assertNull(ScopaScoring.primiera(cards("7D", "7K", "7S")))
         val score = ScopaScoring.score(
             listOf(cards("7D", "7K", "7S"), cards("2D", "2K", "2S", "2B")),
@@ -214,7 +214,7 @@ class ScopaScoringTest {
     }
 
     @Test
-    fun `le parita non assegnano punti`() {
+    fun `ties award no points`() {
         val score = ScopaScoring.score(
             listOf(cards("7D", "6K", "7S", "6B"), cards("6D", "7K", "6S", "7B")),
             listOf(0, 0),
@@ -226,7 +226,7 @@ class ScopaScoringTest {
     }
 
     @Test
-    fun `carte denari settebello primiera e scope`() {
+    fun `cards coins settebello primiera and sweeps`() {
         val mine = cards("7D", "6D", "2D", "7K", "7S", "7B", "AD")
         val theirs = cards("3K", "4K", "5K", "2S", "2B")
         val score = ScopaScoring.score(listOf(mine, theirs), listOf(2, 1))
@@ -242,7 +242,7 @@ class ScopaScoringTest {
 class ScopaMatchEndTest {
 
     private fun lastPlay(totals: List<Int>, target: Int = 11): ScopaState {
-        // Squadra 0: tutte le carte meno un 2 di bastoni in mano al posto 1.
+        // Team 0: all the cards except a 2 of clubs in seat 1's hand.
         val last = c("2B")
         val state = playing(
             hands = listOf(emptyList(), listOf(last)),
@@ -256,8 +256,8 @@ class ScopaMatchEndTest {
     }
 
     @Test
-    fun `vince chi raggiunge l obiettivo con piu punti`() {
-        // La squadra 0 prende carte, denari, settebello e primiera: 4 punti.
+    fun `whoever reaches the target with more points wins`() {
+        // Team 0 takes cards, coins, settebello and primiera: 4 points.
         val state = lastPlay(totals = listOf(8, 9))
         assertEquals(ScopaPhase.MATCH_OVER, state.phase)
         assertEquals(0, state.winner)
@@ -265,7 +265,7 @@ class ScopaMatchEndTest {
     }
 
     @Test
-    fun `a parita oltre l obiettivo si gioca un altra smazzata`() {
+    fun `on a tie above the target another hand is played`() {
         val state = lastPlay(totals = listOf(8, 12))
         assertEquals(listOf(12, 12), state.totals)
         assertEquals(ScopaPhase.AWAITING_DEAL, state.phase)
@@ -273,7 +273,7 @@ class ScopaMatchEndTest {
     }
 
     @Test
-    fun `sotto l obiettivo la partita continua e il mazziere ruota`() {
+    fun `below the target the game goes on and the dealer rotates`() {
         val state = lastPlay(totals = listOf(0, 0))
         assertEquals(ScopaPhase.AWAITING_DEAL, state.phase)
         assertEquals(0, state.dealer)

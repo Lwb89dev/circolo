@@ -85,10 +85,10 @@ class TressetteViewModelTest {
     }
 
     @Test
-    fun `rispondere con un altro seme viene spiegato e non costa nulla`() = runTest(dispatcher) {
+    fun `answering with another suit is explained and costs nothing`() = runTest(dispatcher) {
         val model = viewModel(setup())
         var guard = 0
-        // Si gioca finché capita di dover rispondere avendo anche altri semi.
+        // Play until having to follow suit while also holding other suits.
         while (true) {
             val ui = await(model) { it.myTurn }
             val view = ui.view!!
@@ -102,12 +102,12 @@ class TressetteViewModelTest {
             }
             playLegal(model)
             await(model) { !it.myTurn || it.view!!.hand.size < view.hand.size }
-            check(guard++ < 10) { "mai obbligato a rispondere" }
+            check(guard++ < 10) { "never forced to follow" }
         }
     }
 
     @Test
-    fun `una partita intera finisce ed entra nelle statistiche`() = runTest(dispatcher) {
+    fun `a whole game ends and enters the statistics`() = runTest(dispatcher) {
         val model = viewModel(setup(players = 2, target = 11))
         var turns = 0
         while (!model.table.value.finished) {
@@ -118,7 +118,7 @@ class TressetteViewModelTest {
                 else -> playLegal(model)
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 400) { "la partita non finisce" }
+            check(++turns < 400) { "the game does not end" }
         }
         await(model) { it.finished && it.shown == null }
         withContext(Dispatchers.Default) {

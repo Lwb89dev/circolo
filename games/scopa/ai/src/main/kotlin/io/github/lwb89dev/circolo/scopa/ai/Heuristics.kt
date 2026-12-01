@@ -5,8 +5,8 @@ import io.github.lwb89dev.circolo.scopa.Captures
 import io.github.lwb89dev.circolo.scopa.ScopaValues
 
 /**
- * Stime in "punti attesi": 1,0 vale quanto una scopa o il settebello.
- * I pesi sono scelte euristiche, verificate solo dal benchmark.
+ * Estimates in "expected points": 1.0 is worth a scopa or the settebello. The weights are heuristic choices, checked
+ * only by the benchmark.
  */
 internal object Heuristics {
 
@@ -17,7 +17,7 @@ internal object Heuristics {
     private const val NEW_SUIT = 0.10
     private const val SWEEP = 1.0
 
-    /** Valore di un insieme di carte raccolte, senza memoria di cosa si ha già. */
+    /** Value of a set of captured cards, with no memory of what one already has. */
     fun naiveValue(cards: List<Card>): Double = cards.sumOf { card ->
         var value = CARD
         if (ScopaValues.isCoin(card)) value += COIN
@@ -26,14 +26,14 @@ internal object Heuristics {
         value
     }
 
-    /** Valore che tiene conto di ciò che la squadra ha già in mucchio. */
+    /** Value that takes into account what the team already has in its pile. */
     fun contextualValue(cards: List<Card>, position: TeamPosition): Double {
         var value = 0.0
         var coins = position.coins
         var count = position.cards
         val primiera = position.primiera.copyOf()
         cards.forEach { card ->
-            // Oltre la maggioranza (21 carte, 6 denari) il punto è già assicurato.
+            // Beyond the majority (21 cards, 6 coins) the point is already secured.
             if (count < 21) value += CARD
             count++
             if (ScopaValues.isCoin(card)) {
@@ -57,13 +57,13 @@ internal object Heuristics {
         return if (sweep) base + SWEEP else base
     }
 
-    /** Il tavolo che resta dopo una giocata. */
+    /** The table left after a play. */
     fun tableAfter(table: List<Card>, played: Card, take: List<Card>): List<Card> =
         if (take.isEmpty()) table + played else table.filterNot { it in take }
 
     /**
-     * Quanto il prossimo avversario può guadagnare, in media, davanti a [table]:
-     * per ogni valore che potrebbe avere si considera la sua presa migliore.
+     * How much the next opponent can gain, on average, facing [table]: for each value they might hold, their best
+     * capture is considered.
      */
     fun exposure(
         table: List<Card>,
@@ -79,7 +79,7 @@ internal object Heuristics {
             Captures.options(table, value).forEach { option ->
                 var gain = if (position == null) naiveValue(option) else contextualValue(option, position)
                 if (option.size == table.size) gain += SWEEP
-                // La carta con cui l'avversario prende finisce anch'essa nel suo mucchio.
+                // The card the opponent captures with also ends up in their pile.
                 best = maxOf(best, gain + CARD)
             }
             if (best > 0.0) threats.add(best to chance)

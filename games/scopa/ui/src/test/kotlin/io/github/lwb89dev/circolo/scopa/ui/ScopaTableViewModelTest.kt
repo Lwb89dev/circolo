@@ -52,9 +52,9 @@ class ScopaTableViewModelTest {
         now = { 1_000L },
     )
 
-    /** Room lavora su thread propri: si aspetta in tempo reale, facendo avanzare il tempo virtuale. */
+    /** Room works on its own threads: we wait in real time while advancing virtual time. */
     private suspend fun TestScope.await(model: ScopaTableViewModel, condition: (ScopaTableUi) -> Boolean): ScopaTableUi {
-        // Si restituisce proprio lo stato che ha soddisfatto la condizione.
+        // Return exactly the state that satisfied the condition.
         return withContext(Dispatchers.Default) {
             withTimeout(20_000) {
                 var seen = model.ui.value
@@ -83,16 +83,16 @@ class ScopaTableViewModelTest {
     }
 
     @Test
-    fun `ogni azione confermata e salvata e la partita si riprende identica`() = runTest(dispatcher) {
+    fun `every confirmed action is saved and the game resumes identical`() = runTest(dispatcher) {
         val first = viewModel(ScopaSetup(difficulty = 3))
         await(first) { it.myTurn }
         playFirstLegal(first)
         val after = await(first) { it.myTurn && it.view!!.moves.size >= 2 }
         val actions = store.load(SCOPA_GAME_ID)!!.actions
-        // Distribuzione, la mia giocata e quella del computer.
+        // Deal, my play and the computer's.
         assertEquals(3, actions.size)
 
-        // Come dopo la chiusura del processo: un nuovo ViewModel dallo stesso archivio.
+        // As after the process is closed: a new ViewModel from the same store.
         val second = viewModel(null)
         val restored = await(second) { it.myTurn }
         assertEquals(after.view, restored.view)
@@ -100,7 +100,7 @@ class ScopaTableViewModelTest {
     }
 
     @Test
-    fun `dopo la conferma non si accettano altre giocate finche la mossa non e applicata`() = runTest(dispatcher) {
+    fun `after confirmation no other plays are accepted until the move is applied`() = runTest(dispatcher) {
         val model = viewModel(ScopaSetup())
         await(model) { it.myTurn }
         playFirstLegal(model)
@@ -108,12 +108,12 @@ class ScopaTableViewModelTest {
         assertTrue(!model.ui.value.myTurn)
         model.confirm()
         await(model) { it.myTurn && it.view!!.moves.size >= 2 }
-        // Una distribuzione, una giocata mia, una del computer: nessun doppione.
+        // One deal, one play of mine, one of the computer: no duplicates.
         assertEquals(3, store.load(SCOPA_GAME_ID)!!.actions.size)
     }
 
     @Test
-    fun `una scelta non valida viene spiegata e non cambia nulla`() = runTest(dispatcher) {
+    fun `an invalid choice is explained and changes nothing`() = runTest(dispatcher) {
         val model = viewModel(ScopaSetup())
         await(model) { it.myTurn }
         val view = model.ui.value.view!!
@@ -121,7 +121,7 @@ class ScopaTableViewModelTest {
         assertEquals(ScopaTableViewModel.SELECT_HAND_FIRST, model.ui.value.violation)
         val card = view.hand.first()
         model.selectCard(card.id)
-        // Si segnano tutte le carte in tavola: al massimo una combinazione è valida.
+        // Mark every card on the table: at most one combination is valid.
         view.table.filter { it.id !in model.ui.value.take }.forEach { model.toggleTable(it.id) }
         if (!model.ui.value.canConfirm) {
             model.confirm()
@@ -131,7 +131,7 @@ class ScopaTableViewModelTest {
     }
 
     @Test
-    fun `una partita finita entra nelle statistiche`() = runTest(dispatcher) {
+    fun `a finished game enters the statistics`() = runTest(dispatcher) {
         val model = viewModel(ScopaSetup(difficulty = 1, target = 1))
         var turns = 0
         while (model.ui.value.winner == null) {
@@ -142,7 +142,7 @@ class ScopaTableViewModelTest {
                 else -> playFirstLegal(model)
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 400) { "la partita non finisce" }
+            check(++turns < 400) { "the game does not end" }
         }
         await(model) { it.winner != null && it.staged == null }
         withContext(Dispatchers.Default) {
@@ -155,7 +155,7 @@ class ScopaTableViewModelTest {
     }
 
     @Test
-    fun `una partita salvata illeggibile si puo eliminare`() = runTest(dispatcher) {
+    fun `an unreadable saved game can be deleted`() = runTest(dispatcher) {
         val id = store.start(
             MatchEntity(
                 gameId = SCOPA_GAME_ID, rulesId = "scopa-classica/1", configJson = "{non json", seed = 1,
@@ -164,7 +164,7 @@ class ScopaTableViewModelTest {
         )
         val model = viewModel(null)
         await(model) { it.corrupted }
-        // Non viene cancellata da sola.
+        // It is not deleted on its own.
         assertEquals(id, store.load(SCOPA_GAME_ID)!!.match.id)
         var left = false
         model.abandon { left = true }
@@ -180,7 +180,7 @@ class ScopaTableViewModelTest {
     }
 
     @Test
-    fun `le partite guidate non entrano nelle statistiche e mostrano le carte`() = runTest(dispatcher) {
+    fun `practice games do not enter the statistics and show the cards`() = runTest(dispatcher) {
         val model = viewModel(ScopaSetup(openCards = true, target = 1))
         val ui = await(model) { it.myTurn }
         assertNotNull(ui.openHands)

@@ -20,19 +20,19 @@ import org.junit.Test
 
 private val deck = BurracoRules.deck(BurracoConfig())
 
-private val S = Suit.SWORDS // picche
-private val H = Suit.CUPS // cuori
-private val D = Suit.COINS // quadri
-private val C = Suit.CLUBS // fiori
+private val S = Suit.SWORDS // spades
+private val H = Suit.CUPS // hearts
+private val D = Suit.COINS // diamonds
+private val C = Suit.CLUBS // clubs
 
-/** La [copy]-esima copia di una carta (0 o 1). */
+/** The [copy]-th copy of a card (0 or 1). */
 private fun c(rank: Rank, suit: Suit, copy: Int = 0): Card = deck.filter { it.face == CardFace.Suited(suit, rank) }[copy]
 
 private fun joker(index: Int = 0): Card = deck.filter { it.isJoker }[index]
 
 private fun meld(vararg cards: Card, id: Int = 1, side: Int = 0): Meld = requireNotNull(Melds.of(cards.toList(), id, side))
 
-/** I valori in ordine, con `*` davanti alla matta: comodo da leggere nei confronti. */
+/** The ranks in order, with `*` before the wild: easy to read in comparisons. */
 private fun Meld?.show(): String? = this?.cards?.mapIndexed { index, card ->
     (if (index == wild) "*" else "") + (card.rank?.code ?: "J")
 }?.joinToString(" ")
@@ -42,11 +42,11 @@ private val ranks = listOf(
     Rank.EIGHT, Rank.NINE, Rank.TEN, Rank.JACK, Rank.QUEEN, Rank.KING,
 )
 
-/** Una sequenza naturale di picche (o di [suit]) da [from] a [to]. */
+/** A natural run of spades (or of [suit]) from [from] to [to]. */
 private fun run(from: Int, to: Int, suit: Suit = S, copy: Int = 0): List<Card> =
     (from..to).map { c(ranks[(it - 1) % 13], suit, copy) }
 
-/** Uno stato costruito a mano, in fase di gioco. */
+/** A hand-built state, in the playing phase. */
 private fun playing(
     vararg hands: List<Card>,
     melds: List<Meld> = emptyList(),
@@ -89,7 +89,7 @@ private fun discard(seat: Int, card: Card) = BurracoAction.Discard(seat, card.id
 class BurracoMeldTest {
 
     @Test
-    fun `combinazioni con una sola matta e niente tris di due`() {
+    fun `sets with a single wild and no set of twos`() {
         assertEquals("king king king", meld(c(Rank.KING, S), c(Rank.KING, H), c(Rank.KING, S, 1)).show())
         assertEquals("king king *J", meld(c(Rank.KING, S), joker(), c(Rank.KING, H)).show())
         assertEquals("king king *2", meld(c(Rank.KING, S), c(Rank.TWO, S), c(Rank.KING, H)).show())
@@ -99,7 +99,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `la matta libera va in basso, in alto solo se sotto c'è l'asso`() {
+    fun `the free wild goes to the bottom, to the top only if the ace is below`() {
         assertEquals("*J 5 6", meld(c(Rank.FIVE, S), c(Rank.SIX, S), joker()).show())
         assertEquals(4, meld(c(Rank.FIVE, S), c(Rank.SIX, S), joker()).low)
         assertEquals("4 *J 6", meld(c(Rank.SIX, S), joker(), c(Rank.FOUR, S)).show())
@@ -110,18 +110,18 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `la pinella del seme al posto del due è naturale`() {
+    fun `the suit's pinella in the place of the two is natural`() {
         assertNull(meld(c(Rank.TWO, S), c(Rank.THREE, S), c(Rank.FOUR, S)).wild)
         assertEquals("*2 3 4", meld(c(Rank.TWO, H), c(Rank.THREE, S), c(Rank.FOUR, S)).show())
         assertEquals("*J 2 3", meld(c(Rank.TWO, S), c(Rank.THREE, S), joker()).show())
     }
 
     @Test
-    fun `la matta resta dov'è finché non arriva la carta che sostituisce`() {
-        val low = meld(c(Rank.FOUR, S), c(Rank.FIVE, S), joker()) // *J 4 5, jolly al posto del 3
+    fun `the wild stays put until the card it replaces arrives`() {
+        val low = meld(c(Rank.FOUR, S), c(Rank.FIVE, S), joker()) // joker 4 5, joker in place of the 3
         assertEquals("*J 4 5 6", Melds.attach(low, c(Rank.SIX, S)).show())
         assertNull(Melds.attach(low, c(Rank.SEVEN, S)))
-        // Arriva il 3: il jolly scende.
+        // The 3 arrives: the joker moves down.
         assertEquals("*J 3 4 5", Melds.attach(low, c(Rank.THREE, S)).show())
 
         val inside = meld(c(Rank.FOUR, S), joker(), c(Rank.SIX, S))
@@ -132,7 +132,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `più carte insieme, anche con la matta che copre un buco`() {
+    fun `several cards together, also with the wild covering a gap`() {
         val low = meld(*run(3, 5).toTypedArray())
         assertEquals("3 4 5 *J 7", Melds.attachAll(low, listOf(c(Rank.SEVEN, S), joker())).show())
         assertEquals("3 4 5 6 7", Melds.attachAll(low, listOf(c(Rank.SEVEN, S), c(Rank.SIX, S))).show())
@@ -143,7 +143,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `esempio dell'articolo 10, la pinella naturale diventa matta e poi torna`() {
+    fun `example of article 10, the natural pinella becomes wild and then goes back`() {
         val start = meld(*run(2, 6).toTypedArray())
         val moved = Melds.attach(start, c(Rank.EIGHT, S))
         assertEquals("3 4 5 6 *2 8", moved.show())
@@ -152,8 +152,8 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `una pinella che finisce al posto del due torna naturale`() {
-        // La pinella di picche fa il 3; quando arriva il 3 scende al suo posto.
+    fun `a pinella that ends up in the place of the two becomes natural again`() {
+        // The pinella of spades stands for the 3; when the 3 arrives it moves down to its place.
         val dirty = meld(c(Rank.TWO, S), c(Rank.FOUR, S), c(Rank.FIVE, S))
         assertEquals("*2 4 5", dirty.show())
         val clean = Melds.attach(dirty, c(Rank.THREE, S))!!
@@ -162,7 +162,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `l'asso sta in cima o in fondo, e al massimo tredici naturali più una matta`() {
+    fun `the ace goes at the top or bottom, and at most thirteen naturals plus one wild`() {
         val full = meld(*(run(1, 13).toTypedArray()))
         assertEquals(13, full.cards.size)
         assertNull(Melds.attach(full, c(Rank.ACE, S, 1)))
@@ -174,7 +174,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `burraco pulito, semipulito e sporco`() {
+    fun `clean, semi-clean and dirty burraco`() {
         assertEquals(Burraco.CLEAN, meld(*run(3, 9).toTypedArray()).burraco)
         assertEquals(Burraco.CLEAN, meld(*run(2, 8).toTypedArray()).burraco)
         assertNull(meld(*run(3, 8).toTypedArray()).burraco)
@@ -188,7 +188,7 @@ class BurracoMeldTest {
     }
 
     @Test
-    fun `due combinazioni dello stesso valore solo se la prima è piena di matta`() {
+    fun `two sets of the same rank only if the first is full with a wild`() {
         val clean = meld(c(Rank.KING, S), c(Rank.KING, H), c(Rank.KING, D))
         val dirty = meld(c(Rank.KING, S, 1), c(Rank.KING, H, 1), joker(1))
         assertTrue(Melds.duplicates(dirty, listOf(clean)))
@@ -200,7 +200,7 @@ class BurracoMeldTest {
 class BurracoRulesTest {
 
     @Test
-    fun `undici carte, due pozzetti e il primo scarto`() {
+    fun `eleven cards, two pozzetti and the first discard`() {
         for ((players, stock) in listOf(4 to 41, 2 to 63)) {
             val match = Match(BurracoRules, BurracoRules.newGame(BurracoConfig(players = players)))
             match.dealWith(SeededDeckAuthority(1))
@@ -214,7 +214,7 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `l'unica carta raccolta non si riscarta, la gemella sì`() {
+    fun `the only card picked up cannot be discarded again, its twin can`() {
         val taken = c(Rank.NINE, H)
         val twin = c(Rank.NINE, H, 1)
         val state = playing(listOf(twin, c(Rank.KING, S)), listOf(c(Rank.ACE, D)), discard = listOf(taken), phase = BurracoPhase.DRAW)
@@ -222,13 +222,13 @@ class BurracoRulesTest {
         assertEquals(3, after.hands[0].size)
         assertEquals(BurracoViolations.DISCARD_TAKEN, after.rejected(discard(0, taken)))
         after.act(discard(0, twin))
-        // Se il monte ha più carte, si riscarta quella che si vuole.
+        // If the pile has more cards, any of them may be discarded.
         val two = state.copy(discard = listOf(c(Rank.THREE, C), taken)).act(BurracoAction.TakeDiscard(0))
         two.act(discard(0, taken))
     }
 
     @Test
-    fun `pozzetto al volo calando tutto`() {
+    fun `pozzetto on the fly by laying everything down`() {
         val trio = listOf(c(Rank.NINE, S), c(Rank.NINE, H), c(Rank.NINE, D))
         val state = playing(trio, listOf(c(Rank.ACE, D)))
         val after = state.act(lay(0, trio))
@@ -240,7 +240,7 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `pozzetto con lo scarto, si gioca dal turno dopo`() {
+    fun `pozzetto with the discard, played from the next turn`() {
         val last = joker()
         val state = playing(listOf(last), listOf(c(Rank.ACE, D)))
         val after = state.act(discard(0, last))
@@ -250,22 +250,22 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `per chiudere servono pozzetto, burraco e uno scarto che non sia matta`() {
+    fun `going out needs pozzetto, burraco and a discard that is not wild`() {
         val trio = listOf(c(Rank.NINE, H), c(Rank.NINE, D), c(Rank.NINE, C))
-        // Senza burraco non si può restare con una sola carta dopo il pozzetto.
+        // Without a burraco one cannot be left with a single card after the pozzetto.
         val none = playing(trio + c(Rank.KING, H), listOf(c(Rank.ACE, D)), taken = listOf(true, false))
         assertEquals(BurracoViolations.NO_BURRACO, none.rejected(lay(0, trio)))
 
         val burraco = meld(*run(3, 9).toTypedArray())
         val wild = playing(trio + joker(1), listOf(c(Rank.ACE, D)), melds = listOf(burraco), taken = listOf(true, false))
         assertEquals(BurracoViolations.CLOSE_WITH_WILD, wild.rejected(lay(0, trio)))
-        // Non si chiude calando tutto.
+        // Going out by laying everything down is not allowed.
         val all = playing(trio, listOf(c(Rank.ACE, D)), melds = listOf(burraco), taken = listOf(true, false))
         assertEquals(BurracoViolations.MUST_KEEP_CARD, all.rejected(lay(0, trio)))
     }
 
     @Test
-    fun `chi chiude prende cento, l'altra coppia paga mano e pozzetto mancato`() {
+    fun `whoever goes out scores a hundred, the other pair pays hand and missed pozzetto`() {
         val burraco = meld(*run(3, 9).toTypedArray())
         val last = c(Rank.KING, H)
         val other = listOf(joker(), c(Rank.ACE, D))
@@ -281,7 +281,7 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `in quattro la coppia condivide giochi, pozzetto e punti`() {
+    fun `with four players the pair shares melds, pozzetto and points`() {
         val burraco = meld(*run(3, 9).toTypedArray())
         val ten = c(Rank.TEN, S)
         val state = playing(
@@ -295,7 +295,7 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `chi pesca la terzultima fa l'ultimo turno`() {
+    fun `whoever draws the third-from-last card takes the last turn`() {
         val state = playing(listOf(c(Rank.KING, S)), listOf(c(Rank.ACE, D)), stock = 3, phase = BurracoPhase.DRAW)
         val drawn = state.act(BurracoAction.DrawStock(0))
         assertTrue(drawn.lastTurn)
@@ -306,7 +306,7 @@ class BurracoRulesTest {
     }
 
     @Test
-    fun `quattro cambi carta di fila fermano la mano`() {
+    fun `four card swaps in a row stop the hand`() {
         var state = playing(
             listOf(c(Rank.KING, S), c(Rank.SEVEN, H)),
             listOf(c(Rank.ACE, D), c(Rank.NINE, C)),
@@ -321,12 +321,12 @@ class BurracoRulesTest {
         }
         val result = requireNotNull(state.lastHand)
         assertEquals(HandEnd.STALEMATE, result.end)
-        // Nessuno è andato a pozzetto: la penalità non si conta.
+        // Nobody went to the pozzetto: the penalty is not counted.
         assertTrue(result.sides.all { it.pozzetto == 0 })
     }
 
     @Test
-    fun `si vince superando il traguardo, in parità si continua`() {
+    fun `you win by passing the target, on a tie play goes on`() {
         val burraco = meld(*run(3, 9).toTypedArray())
         val last = c(Rank.KING, H)
         val config = BurracoConfig(players = 2, targetScore = 1005)
@@ -361,7 +361,7 @@ class BurracoPropertyTest {
     }
 
     @Test
-    fun `partite casuali conservano le 108 carte, non si bloccano e si rigiocano`() {
+    fun `random games keep all 108 cards, never get stuck and can be replayed`() {
         val ends = HashMap<HandEnd, Int>()
         var burracos = 0
         var pozzetti = 0
@@ -377,7 +377,7 @@ class BurracoPropertyTest {
                     match.dealWith(authority)
                 } else {
                     val actions = BurracoRules.legalActions(match.state)
-                    assertTrue("bloccato: ${match.state.phase} partita $game", actions.isNotEmpty())
+                    assertTrue("stuck: ${match.state.phase} game $game", actions.isNotEmpty())
                     val progress = actions.filter { it is BurracoAction.Lay || it is BurracoAction.Attach }
                     val action = if (progress.isNotEmpty() && random.below(10) < 9) {
                         progress[random.below(progress.size)]
@@ -394,24 +394,24 @@ class BurracoPropertyTest {
                         .count { it.meld.cards.size == BurracoConfig.BURRACO_SIZE }
                 }
                 assertEquals(
-                    "partita $game",
+                    "game $game",
                     emptyList<String>(),
                     Invariants.cardConservation(deck, BurracoRules.zones(match.state)),
                 )
                 match.state.melds.forEach(::checkMeld)
             }
-            assertEquals("partita $game senza fine", Actor.Nobody, match.actor)
+            assertEquals("endless game $game", Actor.Nobody, match.actor)
             val serializer = ListSerializer(BurracoAction.serializer())
             val log = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
             assertEquals(match.state, Match(BurracoRules, BurracoRules.newGame(config), log).state)
         }
-        assertTrue("poche chiusure: $ends", (ends[HandEnd.CLOSED] ?: 0) > 20)
-        assertTrue("mai a pozzetto", pozzetti > 100)
-        assertTrue("mai un burraco", burracos > 20)
+        assertTrue("too few goings out: $ends", (ends[HandEnd.CLOSED] ?: 0) > 20)
+        assertTrue("never reached the pozzetto", pozzetti > 100)
+        assertTrue("never a burraco", burracos > 20)
     }
 
     @Test
-    fun `l'osservazione non svela mani, pozzetti né tallone`() {
+    fun `the observation reveals no hands, pozzetti or stock`() {
         val match = Match(BurracoRules, BurracoRules.newGame(BurracoConfig(players = 4)))
         match.dealWith(SeededDeckAuthority(4))
         repeat(12) { match.submit(BurracoRules.legalActions(match.state).first()) }

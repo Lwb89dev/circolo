@@ -1,0 +1,10 @@
+burraco, 2 players, 2000 games per comparison (pairs with swapped seats), seed 40, 28 threads.
+
+| A | B | A's score | 95% CI | Draws | Average points A–B | Std dev of margin | A ms mean / p95 | B ms mean / p95 | Violations |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 87.0% | 85.5–88.4% | 0 | 1352.76–729.68 | 524.26 | 0.11 / 0.29 | 0.09 / 0.30 | 0 |
+| 3 | 2 | 89.9% | 88.5–91.1% | 0 | 1441.48–617.15 | 636.01 | 0.20 / 0.97 | 0.04 / 0.11 | 0 |
+| 4 | 3 | 69.5% | 67.4–71.5% | 0 | 1233.58–878.46 | 737.60 | 0.23 / 1.02 | 0.11 / 0.48 | 0 |
+| 4 | 1 | 93.5% | 92.3–94.5% | 0 | 1503.43–561.49 | 572.28 | 0.20 / 0.90 | 0.03 / 0.06 | 0 |
+
+Heap in use (sampled at the end of a comparison, all threads together): 546 MiB.

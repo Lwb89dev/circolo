@@ -29,7 +29,7 @@ import kotlinx.serialization.json.JsonElement
 
 const val BRISCOLA_GAME_ID = "briscola"
 
-/** Riepilogo di una partita, per le statistiche. */
+/** Summary of a game, for the statistics. */
 @Serializable
 data class BriscolaSummary(
     val handsWon: Int = 0,
@@ -58,7 +58,7 @@ object BriscolaGame : TableGame<BriscolaState, BriscolaAction, BriscolaEvent, Br
 
     override fun pauses(events: List<BriscolaEvent>): Boolean = events.any { it is BriscolaEvent.HandScored }
 
-    // La presa completa resta in vista più a lungo, per vedere chi la vince.
+    // The complete trick stays in view longer, to see who wins it.
     override fun holdFactor(events: List<BriscolaEvent>): Float =
         if (events.any { it is BriscolaEvent.TrickTaken }) 1.8f else 0.8f
 
@@ -105,14 +105,14 @@ class BriscolaViewModel(
 ) {
     private val mutableSelected = MutableStateFlow<io.github.lwb89dev.circolo.cards.CardId?>(null)
 
-    /** La carta scelta, in attesa di conferma. */
+    /** The chosen card, waiting for confirmation. */
     val selected: StateFlow<io.github.lwb89dev.circolo.cards.CardId?> = mutableSelected.asStateFlow()
 
     init {
         start()
     }
 
-    /** Un tocco sceglie la carta, un secondo tocco la gioca. */
+    /** One tap chooses the card, a second tap plays it. */
     fun tap(card: Card) {
         if (!table.value.myTurn) return
         if (mutableSelected.value == card.id) confirm() else mutableSelected.value = card.id

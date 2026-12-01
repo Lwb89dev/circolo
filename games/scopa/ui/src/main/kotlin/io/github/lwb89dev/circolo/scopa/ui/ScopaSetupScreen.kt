@@ -38,8 +38,8 @@ private fun difficultyDetail(level: Int): String = stringResource(
 )
 
 /**
- * @param deckId mazzo usato in partita
- * @param canResume c'è una partita di Scopa in sospeso
+ * @param deckId deck used in the game
+ * @param canResume there is a Scopa game in progress
  */
 @Composable
 fun ScopaSetupScreen(

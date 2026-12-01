@@ -83,7 +83,7 @@ class ScalaViewModelTest {
             }
         }
 
-    /** Un turno semplice: pesca, cala se il consiglio lo dice, scarta. */
+    /** A simple turn: draw, lay down if the advice says so, discard. */
     private suspend fun TestScope.playTurn(model: ScalaViewModel) {
         val view = model.table.value.view!!
         if (view.phase == ScalaPhase.DRAW) {
@@ -99,7 +99,7 @@ class ScalaViewModelTest {
     }
 
     @Test
-    fun `si pesca, si scarta e il computer risponde`() = runTest(dispatcher) {
+    fun `draw, discard and the computer answers`() = runTest(dispatcher) {
         val model = viewModel(setup())
         val first = await(model) { it.myTurn }
         assertEquals(13, first.view!!.hand.size)
@@ -113,7 +113,7 @@ class ScalaViewModelTest {
     }
 
     @Test
-    fun `l'ordine scelto e le combinazioni preparate`() = runTest(dispatcher) {
+    fun `the chosen order and the prepared melds`() = runTest(dispatcher) {
         val model = viewModel(setup())
         val ui = await(model) { it.myTurn }
         val hand = ui.view!!.hand
@@ -124,11 +124,11 @@ class ScalaViewModelTest {
         model.move(-1)
         assertEquals(last, model.order.value[model.order.value.size - 2])
         model.clearSelection()
-        // Trascinata in testa.
+        // Dragged to the front.
         model.moveTo(last, 0)
         assertEquals(last, model.order.value.first())
         assertEquals(hand.size, model.order.value.toSet().size)
-        // Tre carte a caso quasi mai formano una combinazione: l'errore è spiegato.
+        // Three random cards almost never form a meld: the error is explained.
         val junk = listOf(hand[0], hand[1], hand[2])
         if (arrange(junk) == null) {
             junk.forEach(model::toggle)
@@ -138,7 +138,7 @@ class ScalaViewModelTest {
     }
 
     @Test
-    fun `arrange riconosce scale con l'asso alto e il jolly`() {
+    fun `arrange recognises runs with a high ace and with a joker`() {
         val deck = ScalaRules.deck(ScalaConfig())
         fun c(rank: Rank, suit: Suit) = deck.first { it.face == CardFace.Suited(suit, rank) }
         val joker = deck.first { it.isJoker }
@@ -150,7 +150,7 @@ class ScalaViewModelTest {
     }
 
     @Test
-    fun `una partita intera finisce ed entra nelle statistiche`() = runTest(dispatcher) {
+    fun `a whole game ends and enters the statistics`() = runTest(dispatcher) {
         val model = viewModel(setup(target = 20))
         var turns = 0
         while (!model.table.value.finished) {
@@ -161,7 +161,7 @@ class ScalaViewModelTest {
                 else -> playTurn(model)
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 2_000) { "la partita non finisce" }
+            check(++turns < 2_000) { "the game does not end" }
         }
         await(model) { it.finished && it.shown == null }
         withContext(Dispatchers.Default) {

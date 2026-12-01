@@ -18,7 +18,7 @@ import org.junit.Test
 
 private val budget = ThinkingBudget(effort = 0.25, maxTimeMillis = 60_000)
 
-/** Porta una partita a [plies] giocate scelte a caso. */
+/** Takes a game to [plies] plays chosen at random. */
 private fun position(seed: Long, players: Int, plies: Int): Match<ScopaState, *, *, *> {
     val match = Match(ScopaRules, ScopaRules.newGame(ScopaConfig(players = players)))
     val authority = SeededDeckAuthority(seed)
@@ -40,7 +40,7 @@ private fun position(seed: Long, players: Int, plies: Int): Match<ScopaState, *,
 class ScopaAgentsTest {
 
     @Test
-    fun `ogni livello gioca partite intere senza mosse illegali`() {
+    fun `every level plays whole games without illegal moves`() {
         for (difficulty in Difficulty.entries) {
             for (players in listOf(2, 4)) {
                 val agent = ScopaAgents.of(difficulty)
@@ -52,7 +52,7 @@ class ScopaAgentsTest {
                     if (actor is Actor.Player) {
                         val observation = ScopaRules.observe(match.state, actor.seat)
                         val action = agent.decide(observation, budget, random)
-                        assertTrue("$difficulty ha proposto $action", match.submit(action) is Outcome.Accepted)
+                        assertTrue("$difficulty proposed $action", match.submit(action) is Outcome.Accepted)
                     } else {
                         match.dealWith(authority)
                     }
@@ -63,7 +63,7 @@ class ScopaAgentsTest {
     }
 
     @Test
-    fun `cambiare le carte nascoste non cambia la decisione`() {
+    fun `changing the hidden cards does not change the decision`() {
         for (seed in 1L..12L) {
             val players = if (seed % 2 == 0L) 4 else 2
             val match = position(seed, players, plies = (seed * 3).toInt())
@@ -81,13 +81,13 @@ class ScopaAgentsTest {
                     .decide(ScopaRules.observe(state, seat), budget, SplitMix64(1))
                 val other = ScopaAgents.of(difficulty)
                     .decide(ScopaRules.observe(altered, seat), budget, SplitMix64(1))
-                assertEquals("$difficulty, seme $seed", original, other)
+                assertEquals("$difficulty, seed $seed", original, other)
             }
         }
     }
 
     @Test
-    fun `stesso seme stessa decisione`() {
+    fun `same seed same decision`() {
         val match = position(5, 2, plies = 7)
         val observation = ScopaRules.observe(match.state, match.state.turn)
         for (difficulty in Difficulty.entries) {
@@ -97,7 +97,7 @@ class ScopaAgentsTest {
     }
 
     @Test(expected = SearchCancelled::class)
-    fun `la ricerca si puo annullare`() {
+    fun `the search can be cancelled`() {
         val match = position(21, 2, plies = 1)
         val observation = ScopaRules.observe(match.state, match.state.turn)
         assertTrue(observation.legalPlays().size > 1)
@@ -106,13 +106,13 @@ class ScopaAgentsTest {
     }
 
     @Test
-    fun `il tempo massimo viene rispettato`() {
+    fun `the time limit is respected`() {
         val match = position(21, 4, plies = 2)
         val observation = ScopaRules.observe(match.state, match.state.turn)
         val start = System.nanoTime()
         ScopaAgents.of(Difficulty.CHAMPION)
             .decide(observation, ThinkingBudget(effort = 1_000.0, maxTimeMillis = 300), SplitMix64(1))
         val elapsed = (System.nanoTime() - start) / 1_000_000
-        assertTrue("ha impiegato $elapsed ms", elapsed < 2_000)
+        assertTrue("took $elapsed ms", elapsed < 2_000)
     }
 }

@@ -56,10 +56,10 @@ import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.R as DesignR
 
 /**
- * Percorso a passi, con carte scoperte e spiegazioni nel tavolo (niente finestre
- * a catena). Non salva partite e non tocca le statistiche.
+ * A step-by-step course, with open cards and explanations on the table (no chains of dialogs). It saves no games and
+ * does not touch the statistics.
  *
- * @param onCompleted chiamata la prima volta che si arriva all'ultimo passo
+ * @param onCompleted called the first time the last step is reached
  */
 @Composable
 fun ScopaTutorialScreen(
@@ -70,7 +70,7 @@ fun ScopaTutorialScreen(
     onPlay: (openCards: Boolean) -> Unit,
 ) {
     var index by rememberSaveable { mutableIntStateOf(0) }
-    // Il contatore delle ripetizioni azzera la scelta senza cambiare passo.
+    // The repetition counter clears the choice without changing step.
     var attemptNumber by rememberSaveable { mutableIntStateOf(0) }
     val step = ScopaTutorial.steps[index]
     var selected by remember(index, attemptNumber) { mutableStateOf<CardId?>(null) }
@@ -97,7 +97,7 @@ fun ScopaTutorialScreen(
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
-                // Avversario in alto, tavolo al centro, mano in basso: come al tavolo vero.
+                // Opponent on top, table in the middle, hand at the bottom: as at a real table.
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val area = maxHeight
                     Column(

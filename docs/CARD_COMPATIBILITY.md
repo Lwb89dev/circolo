@@ -1,34 +1,34 @@
-# Compatibilità fra giochi e mazzi
+# Compatibility between games and decks
 
-La matrice è calcolata da `core/cards/…/Compatibility.kt` a partire dalla composizione dichiarata nel manifest (`decks/<id>/manifest.json`). L'app mostra la stessa informazione nella scheda di ogni mazzo.
+The matrix is computed by `core/cards/…/Compatibility.kt` from the composition declared in the manifest (`decks/<id>/manifest.json`). The app shows the same information on each deck's record.
 
-**Sì** = composizione nativa · **Adatt.** = si tolgono o aggiungono carte (va segnalato) · **?** = composizione non verificata · **—** = impossibile.
+**Yes** = native composition · **Adapted** = cards are removed or added (must be stated) · **?** = composition not verified · **—** = impossible.
 
-| Mazzo | Semi | Carte | Scopa | Briscola | Tressette | Sette e mezzo | Scala 40 | Burraco | Texas e poker it. | Immagini |
+| Deck | Suits | Cards | Scopa | Briscola | Tressette | Sette e mezzo | Scala 40 | Burraco | Texas and Italian poker | Artwork |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Piemontesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | — | no |
-| Milanesi | francesi | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Genovesi | francesi | 40 (36, 52) | Sì | Sì | Sì | Sì | — | — | — | no |
-| Toscane | francesi | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Salisburghesi | tedeschi | 36 o 40 | ? | ? | ? | ? | — | — | — | no |
-| Bergamasche | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Bresciane | italiani | 52 | Adatt. | Adatt. | Adatt. | Adatt. | — | — | — | **sì** |
-| Trentine | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | — | no |
-| Trevisane | italiani | 40 (52) | Sì | Sì | Sì | Sì | — | — | — | no |
-| Triestine | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Primiera bolognese | italiani | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Piacentine | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
-| Romagnole | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
-| **Napoletane** | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | **sì** |
-| Siciliane | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Sarde | spagnoli | 40 | Sì | Sì | Sì | Sì | — | — | — | no |
-| Francesi | francesi | 52 + 2 jolly | Adatt. | Adatt. | Adatt. | Adatt. | Sì (doppio) | Sì (doppio) | Sì | **sì** |
+| Piemontesi | French | 40 (36, 52) | Yes | Yes | Yes | Yes | — | — | — | no |
+| Milanesi | French | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Genovesi | French | 40 (36, 52) | Yes | Yes | Yes | Yes | — | — | — | no |
+| Toscane | French | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Salisburghesi | German | 36 or 40 | ? | ? | ? | ? | — | — | — | no |
+| Bergamasche | Italian | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Bresciane | Italian | 52 | Adapted | Adapted | Adapted | Adapted | — | — | — | **yes** |
+| Trentine | Italian | 40 (52) | Yes | Yes | Yes | Yes | — | — | — | no |
+| Trevisane | Italian | 40 (52) | Yes | Yes | Yes | Yes | — | — | — | no |
+| Triestine | Italian | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Primiera bolognese | Italian | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Piacentine | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | **yes** |
+| Romagnole | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | **yes** |
+| **Napoletane** | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | **yes** |
+| Siciliane | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| Sarde | Spanish | 40 | Yes | Yes | Yes | Yes | — | — | — | no |
+| French | French | 52 + 2 jokers | Adapted | Adapted | Adapted | Adapted | Yes (double) | Yes (double) | Yes | **yes** |
 
-Tutti gli otto giochi sono implementati. Un mazzo si può usare al tavolo quando è compatibile **e** ha le immagini: oggi Napoletane, Piacentine, Romagnole, Bresciane e Francesi. Scala Quaranta, Burraco, Texas Hold'em e poker all'italiana usano le Francesi (il poker all'italiana ne toglie le carte basse secondo il numero dei giocatori).
+All eight games are implemented. A deck can be used at the table when it is compatible **and** has artwork: today Napoletane, Piacentine, Romagnole, Bresciane and French. Scala Quaranta, Burraco, Texas Hold'em and Italian poker use the French deck (Italian poker removes the low cards according to the number of players).
 
-## Punti aperti
+## Open points
 
-- Salisburghesi: le fonti sono in conflitto sulla composizione del mazzo da 40.
-- Bresciane per i giochi da 40: togliere 8, 9 e 10 è una scelta del progetto, non una prassi documentata.
-- Corrispondenza fra semi tedeschi/francesi e semi italiani: il motore usa denari ↔ quadri/campanelli; la fonte consultata non la dichiara per i tedeschi.
-- Figure delle francesi nei giochi da 40: la donna vale come il cavallo (9 nella Scopa), come indicato da pagat.
+- Salisburghesi: sources conflict on the composition of the 40-card deck.
+- Bresciane for 40-card games: removing the 8s, 9s and 10s is the project's choice, not a documented practice.
+- Correspondence between German/French suits and Italian suits: the engine uses coins ↔ diamonds/bells; the source consulted does not state it for the German ones.
+- French court cards in 40-card games: the queen is worth the knight (9 in Scopa), as pagat indicates.

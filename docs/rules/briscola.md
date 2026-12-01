@@ -1,73 +1,73 @@
-# Briscola — regolamento implementato
+# Briscola — implemented rules
 
-**Identificativo:** `briscola-classica/1` (salvato in ogni partita; cambiare le regole richiede una nuova versione).
+**Identifier:** `briscola-classica/1` (saved in every game; changing the rules requires a new version).
 
-## Fonte
+## Source
 
-John McLeod, *Briscola*, <https://www.pagat.com/aceten/briscola.html> (consultata il 2026-11-30).
+John McLeod, *Briscola*, <https://www.pagat.com/aceten/briscola.html> (consulted 2026-11-30).
 
-## Giocatori e mazzo
+## Players and deck
 
-- 2 giocatori, oppure 4 in due coppie fisse (posti opposti: 0+2 contro 1+3).
-- 40 carte: asso, 2–7, fante, cavallo, re per seme. Con i mazzi a semi francesi la donna prende il posto del cavallo.
-- Le varianti a 3, a 5 (chiamata) e a 6 non sono implementate.
+- 2 players, or 4 in two fixed pairs (opposite seats: 0+2 against 1+3).
+- 40 cards: ace, 2–7, jack, knight, king in each suit. With French-suited decks the queen takes the knight's place.
+- The variants for 3, 5 (with calling) and 6 players are not implemented.
 
-## Punti e forza
+## Points and ranking
 
-| Carta | Punti |
+| Card | Points |
 |---|---:|
-| Asso | 11 |
-| Tre | 10 |
-| Re | 4 |
-| Cavallo (o donna) | 3 |
-| Fante | 2 |
+| Ace | 11 |
+| Three | 10 |
+| King | 4 |
+| Knight (or queen) | 3 |
+| Jack | 2 |
 | 7, 6, 5, 4, 2 | 0 |
 
-Totale per mano: **120**. Forza dentro il seme: A > 3 > R > C > F > 7 > 6 > 5 > 4 > 2.
+Total per hand: **120**. Ranking within a suit: A > 3 > K > Kn > J > 7 > 6 > 5 > 4 > 2.
 
-## Distribuzione
+## Deal
 
-1. Il primo mazziere è scelto a caso.
-2. Tre carte a testa, una alla volta, a partire da chi segue il mazziere.
-3. La carta successiva si scopre: il suo seme è la **briscola**. Va sotto il mazzo, scoperta.
-4. Esce per primo chi segue il mazziere.
+1. The first dealer is chosen at random.
+2. Three cards each, one at a time, starting with the player after the dealer.
+3. The next card is turned up: its suit is **trumps** (briscola). It goes under the deck, face up.
+4. The player after the dealer leads.
 
-## Il turno: azioni legali
+## The turn: legal actions
 
-Si gioca una carta qualsiasi della mano. **Non c'è obbligo** di rispondere al seme né di tagliare.
+Any card of the hand may be played. There is **no obligation** to follow suit or to trump.
 
-## La presa
+## The trick
 
-- Se è stata giocata almeno una briscola, vince la briscola più forte.
-- Altrimenti vince la carta più forte del seme della prima carta giocata.
-- Chi vince raccoglie le carte ed esce per primo nella presa successiva.
+- If at least one trump was played, the strongest trump wins.
+- Otherwise the strongest card of the suit led wins.
+- The winner collects the cards and leads to the next trick.
 
-## La pesca
+## Drawing
 
-Dopo ogni presa, finché c'è mazzo, si pesca una carta a testa: prima chi ha vinto, poi gli altri in ordine di turno. La briscola scoperta è l'ultima carta pescata, e tutti vedono chi la prende. Quando il mazzo è finito si continua senza pescare.
+After each trick, while the deck lasts, everyone draws a card: the winner first, then the others in turn order. The face-up trump is the last card drawn, and everyone sees who takes it. When the deck is finished play goes on without drawing.
 
-## Punteggio, vittoria e pareggio
+## Scoring, winning and drawing
 
-- A mani vuote si sommano i punti delle prese di ciascuna parte.
-- Con **61 o più** si vince la mano; con **60 a 60** la mano è patta.
-- Partita a mano singola: una patta chiude la partita in pareggio.
-- Al meglio di tre (o cinque) mani: vince chi arriva a 2 (o 3) mani vinte. Le patte non contano e si continua a distribuire; il mazziere passa ogni mano.
+- When hands are empty the points in each side's tricks are added up.
+- **61 or more** wins the hand; at **60 all** the hand is tied.
+- Single-hand game: a tie ends the game in a draw.
+- Best of three (or five) hands: whoever first wins 2 (or 3) hands wins. Ties do not count and dealing goes on; the deal passes every hand.
 
-## Casi limite
+## Edge cases
 
-- In quattro, quando restano tre carte nel mazzo più la briscola, l'ultimo a pescare prende la briscola scoperta (la fonte lo descrive in modo ambiguo; vale l'ordine di pesca).
-- Un asso o un tre scoperti come briscola restano al loro posto (la variante che li fa rimescolare non è adottata).
+- With four players, when three cards plus the trump remain, the last to draw takes the face-up trump (the source describes this ambiguously; drawing order applies).
+- An ace or a three turned up as trump stays where it is (the variant that reshuffles it is not adopted).
 
-## In quattro: comunicazione
+## With four players: communication
 
-La fonte descrive segni con il viso e, in alcune zone, frasi consentite tra compagni. **In questa versione non ci sono segni né parole**: ogni giocatore usa solo ciò che vede. Nemmeno è prevista la variante in cui, a mazzo finito, i compagni si scambiano uno sguardo alle carte.
+The source describes facial signals and, in some areas, phrases allowed between partners. **This version has no signals or words**: each player uses only what they see. Nor is the variant implemented in which, once the deck is finished, partners get a look at each other's cards.
 
-## Esempi
+## Examples
 
-- Briscola denari. Esce l'asso di coppe; risponde il due di denari: prende il due, 11 punti.
-- Esce il re di spade; risponde l'asso di bastoni, che non è briscola: prende il re, 15 punti.
-- Esce l'asso di coppe, poi il tre di coppe: prende l'asso, 21 punti.
+- Coins are trumps. The ace of cups is led; the two of coins answers: the two wins, 11 points.
+- The king of swords is led; the ace of clubs, not a trump, answers: the king wins, 15 points.
+- The ace of cups is led, then the three of cups: the ace wins, 21 points.
 
-## Test
+## Tests
 
-`games/briscola/engine`: gerarchia e vincitore della presa, ordine di pesca e briscola scoperta, 120 punti per mano, patta, al meglio di tre, mosse rifiutate, 1.500 partite casuali con conservazione delle carte e replay del registro, osservazione senza segreti.
+`games/briscola/engine`: ranking and trick winner, drawing order and face-up trump, 120 points per hand, tie, best of three, rejected moves, 1,500 random games with card conservation and log replay, observation without secrets.

@@ -12,42 +12,42 @@ enum class SuitFamily {
     @SerialName("german") GERMAN,
 }
 
-/** Testo in più lingue; l'italiano è obbligatorio, l'inglese può mancare. */
+/** Text in several languages; English is required, Italian may be missing. */
 @Serializable
-data class LocalizedText(val it: String, val en: String? = null) {
-    fun forLanguage(language: String): String = if (language == "it") it else en ?: it
+data class LocalizedText(val en: String, val it: String? = null) {
+    fun forLanguage(language: String): String = if (language == "it") it ?: en else en
 }
 
 @Serializable
 data class SizeMm(val width: Int, val height: Int)
 
 @Serializable
-data class ManifestSource(val title: String, val url: String, val note: String? = null)
+data class ManifestSource(val title: String, val url: String, val note: LocalizedText? = null)
 
-/** Presente solo quando esistono davvero dei file grafici per il mazzo. */
+/** Present only when artwork files really exist for the deck. */
 @Serializable
 data class DeckAssets(
     val version: Int,
-    /** Stato del controllo qualità: `pending-review` finché un umano non approva. */
+    /** Quality control status: `pending-review` until a human approves. */
     val review: String,
     val author: LocalizedText,
-    val date: String,
-    val license: String,
+    val date: LocalizedText,
+    val license: LocalizedText,
     val licenseNote: LocalizedText,
     val widthPx: Int,
     val heightPx: Int,
-    /** Chiavi [CardFace.key] disponibili. */
+    /** Available [CardFace.key] keys. */
     val faces: List<String>,
     val back: String? = null,
-    /** L'esemplare riprodotto ha proporzioni diverse dalla taglia indicata in `sizeMm`. */
+    /** The reproduced copy has proportions that differ from the size given in `sizeMm`. */
     val exemplarRatioDiffers: Boolean = false,
 )
 
 /**
- * Scheda di un mazzo. Il file canonico è `decks/<id>/manifest.json` nella radice
- * del repository: lo leggono l'app, il generatore Node e i test.
+ * A deck's record. The canonical file is `decks/<id>/manifest.json` at the repository root: the app, the Node
+ * generator and the tests read it.
  *
- * Regola editoriale: un campo non documentato da una fonte resta vuoto.
+ * Editorial rule: a field not documented by a source stays empty.
  */
 @Serializable
 data class DeckManifest(
@@ -56,17 +56,17 @@ data class DeckManifest(
     val alternativeNames: List<String> = emptyList(),
     val family: SuitFamily,
     val order: Int,
-    val regions: List<String> = emptyList(),
-    /** Id di [DeckCompositions]; `null` quando la composizione non è verificata. */
+    val regions: List<LocalizedText> = emptyList(),
+    /** Id of [DeckCompositions]; `null` when the composition is not verified. */
     val composition: String? = null,
-    /** Numero di carte del mazzo tradizionale (può avere più formati). */
+    /** Number of cards of the traditional deck (it may come in several formats). */
     val cardCounts: List<Int> = emptyList(),
-    val courtNames: List<String> = emptyList(),
+    val courtNames: List<LocalizedText> = emptyList(),
     val sizeMm: SizeMm? = null,
     val history: LocalizedText? = null,
     val curiosities: List<LocalizedText> = emptyList(),
-    /** Punti ancora da verificare, esposti nella documentazione. */
-    val openQuestions: List<String> = emptyList(),
+    /** Points still to be verified, shown in the documentation. */
+    val openQuestions: List<LocalizedText> = emptyList(),
     val sources: List<ManifestSource> = emptyList(),
     val assets: DeckAssets? = null,
 ) {
@@ -76,26 +76,26 @@ data class DeckManifest(
         fun parse(text: String): DeckManifest = json.decodeFromString(serializer(), text)
     }
 
-    /** Problemi di coerenza interna; lista vuota se il manifest è valido. */
+    /** Internal consistency problems; empty list if the manifest is valid. */
     fun validate(): List<String> = buildList {
-        if (!id.matches(Regex("[a-z]+"))) add("id non valido: $id")
-        if (name.isBlank()) add("nome mancante")
-        if (sources.isEmpty()) add("nessuna fonte")
-        sources.filterNot { it.url.startsWith("https://") }.forEach { add("fonte non https: ${it.url}") }
+        if (!id.matches(Regex("[a-z]+"))) add("invalid id: $id")
+        if (name.isBlank()) add("missing name")
+        if (sources.isEmpty()) add("no source")
+        sources.filterNot { it.url.startsWith("https://") }.forEach { add("source is not https: ${it.url}") }
         composition?.let { compositionId ->
-            if (DeckCompositions.all.none { it.id == compositionId }) add("composizione sconosciuta: $compositionId")
+            if (DeckCompositions.all.none { it.id == compositionId }) add("unknown composition: $compositionId")
         }
         assets?.let { assets ->
             val expected = composition?.let { DeckCompositions.byId(it).faces.map(CardFace::key).toSet() }
             if (expected == null) {
-                add("asset presenti ma composizione non dichiarata")
+                add("assets present but composition not declared")
             } else {
-                (expected - assets.faces.toSet()).forEach { add("faccia mancante negli asset: $it") }
-                // Il mazzo francese può portare i due jolly, che servono a Scala Quaranta e Burraco.
+                (expected - assets.faces.toSet()).forEach { add("face missing from assets: $it") }
+                // The French deck may carry the two jokers, needed by Scala Quaranta and Burraco.
                 val optional = if (composition == DeckCompositions.FRENCH_52.id) setOf("joker_0", "joker_1") else emptySet()
-                (assets.faces.toSet() - expected - optional).forEach { add("faccia non prevista negli asset: $it") }
+                (assets.faces.toSet() - expected - optional).forEach { add("face not expected in assets: $it") }
             }
-            if (assets.faces.size != assets.faces.toSet().size) add("facce duplicate negli asset")
+            if (assets.faces.size != assets.faces.toSet().size) add("duplicate faces in assets")
         }
     }
 }

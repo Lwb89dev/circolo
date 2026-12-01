@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="stats_title">Statistiche</string>
-    <string name="stats_empty">Nessuna partita conclusa. Le partite guidate non contano.</string>
-    <string name="stats_played">Partite giocate</string>
-    <string name="stats_won">Vinte</string>
-    <string name="stats_lost">Perse</string>
-    <string name="stats_drawn">Patte</string>
-    <string name="stats_rate">Percentuale di vittorie</string>
-    <string name="stats_average_score">Punteggio medio</string>
-    <string name="stats_best_score">Miglior punteggio</string>
-    <string name="stats_average_time">Durata media</string>
-    <string name="stats_total_time">Tempo al tavolo</string>
-    <string name="stats_by_difficulty">Per avversario</string>
-    <string name="stats_by_deck">Per mazzo</string>
-    <string name="stats_online_missing">Il gioco in rete non è ancora disponibile.</string>
-    <string name="stats_tally">%1$d giocate, %2$d vinte (%3$d%%)</string>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_empty">No finished games yet. Guided games do not count.</string>
+    <string name="stats_played">Games played</string>
+    <string name="stats_won">Won</string>
+    <string name="stats_lost">Lost</string>
+    <string name="stats_drawn">Drawn</string>
+    <string name="stats_rate">Win rate</string>
+    <string name="stats_average_score">Average score</string>
+    <string name="stats_best_score">Best score</string>
+    <string name="stats_average_time">Average length</string>
+    <string name="stats_total_time">Time at the table</string>
+    <string name="stats_by_difficulty">By opponent</string>
+    <string name="stats_by_deck">By deck</string>
+    <string name="stats_online_missing">Online play is not available yet.</string>
+    <string name="stats_tally">%1$d played, %2$d won (%3$d%%)</string>
     <string name="stats_minutes">%1$d min</string>
     <string name="stats_hours">%1$d h %2$d min</string>
 </resources>

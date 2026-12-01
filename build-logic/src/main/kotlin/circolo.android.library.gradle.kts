@@ -1,4 +1,4 @@
-// Libreria Android. Kotlin è integrato in AGP 9 (nessun plugin kotlin-android).
+// Android library. Kotlin is built into AGP 9 (no kotlin-android plugin).
 import com.android.build.api.dsl.LibraryExtension
 
 plugins {

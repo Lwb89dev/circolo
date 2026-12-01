@@ -10,17 +10,17 @@ import kotlin.math.ln
 import kotlin.math.pow
 import kotlin.random.Random
 
-/** I pesi del gioco dopo il flop; le varianti si provano nel benchmark. */
+/** Weights for play after the flop; variants are tried in the benchmark. */
 internal data class TexasStyle(
-    /** Quanta equità in più chiedere per ogni puntata grande quanto il piatto. */
+    /** How much extra equity to ask for each pot-sized bet. */
     val respect: Double,
-    /** Quanto spesso bluffare. */
+    /** How often to bluff. */
     val bluff: Double,
-    /** Equità (contro uno) per puntare di valore. */
+    /** Equity (heads-up) needed to value bet. */
     val value: Double,
-    /** Ogni tanto una mano fortissima solo vista. */
+    /** Now and then a very strong hand is only called. */
     val slowplay: Double,
-    /** Ogni tanto un progetto rilanciato. */
+    /** Now and then a draw is raised. */
     val semiBluff: Double,
 ) {
     companion object {
@@ -34,13 +34,12 @@ internal data class TexasStyle(
 }
 
 /**
- * I livelli dal primo al sesto del Texas Hold'em.
+ * Levels one to six of Texas Hold'em.
  *
- * 1 e 2 guardano quasi solo le proprie carte; 3 aggiunge posizione e quote; 4
- * simula le mani; 5 ricostruisce il range degli avversari dalle loro puntate; 6
- * ne studia anche le abitudini e le sfrutta.
+ * 1 and 2 look almost only at their own cards; 3 adds position and odds; 4 simulates hands; 5 rebuilds the opponents'
+ * range from their bets; 6 also studies their habits and exploits them.
  *
- * @param samples quante simulazioni per stimare le probabilità (dal livello 3)
+ * @param samples how many simulations to estimate probabilities (from level 3)
  */
 internal class TexasPlayer(
     observation: PokerObservation,
@@ -77,7 +76,7 @@ internal class TexasPlayer(
         else -> if (view.street == Street.FIRST) preflop() else postflop()
     }
 
-    // --- 1 e 2 ---------------------------------------------------------------
+    // --- 1 and 2 --------------------------------------------------------------
 
     private fun beginner(): PokerAction {
         if (table.toCall == 0) return if (chance(0.18)) table.raise(0.3 + random.nextDouble()) else table.call()
@@ -90,7 +89,7 @@ internal class TexasPlayer(
         }
     }
 
-    /** La categoria che conta: la propria, se migliore di quella del solo tavolo. */
+    /** The category that counts: one's own, if better than that of the board alone. */
     private fun ownCategory(): Pair<HandCategory, Boolean> {
         val mine = TexasEvaluator.category(TexasEvaluator.evaluate(hole + board))
         val onBoard = if (board.size >= 5) TexasEvaluator.category(TexasEvaluator.evaluate(board)) else null
@@ -116,11 +115,11 @@ internal class TexasPlayer(
         }
     }
 
-    // --- dal 3 in su ----------------------------------------------------------
+    // --- from 3 up ------------------------------------------------------------
 
     private fun profile(seat: Int): Profile = if (level >= 6) Profile.of(view.stats[seat]) else Profile.AVERAGE
 
-    /** Probabilità di vincere contro chi è rimasto. */
+    /** Probability of winning against whoever is left. */
     private fun equity(): Double {
         val count = opponents.size.coerceAtLeast(1)
         if (level < 5) return Equity.texas(hole, board, List(count) { null }, samples, random)
@@ -147,7 +146,7 @@ internal class TexasPlayer(
         }.coerceAtMost(board.size),
     )
 
-    /** La stessa probabilità ricondotta a un solo avversario, per le soglie. */
+    /** The same probability brought back to a single opponent, for the thresholds. */
     private fun headsUp(equity: Double): Double = equity.pow(1.0 / opponents.size.coerceAtLeast(1))
 
     private fun effectiveBlinds(): Double {
@@ -161,7 +160,7 @@ internal class TexasPlayer(
         val headsUp = view.out.count { !it } == 2
         val aggressor = view.lastAggressor?.takeIf { it != table.seat }
         val looseness = aggressor?.let { profile(it).raising - 0.2 } ?: 0.0
-        // Fiches corte: o tutto o niente.
+        // Short stack: all or nothing.
         if (effectiveBlinds() <= 12 && level >= 4) {
             val bar = (if (view.currentBet > table.blind) 0.72 else 0.52) - 0.12 * position - if (headsUp) 0.1 else 0.0
             return when {
@@ -181,11 +180,11 @@ internal class TexasPlayer(
                 else -> table.fold()
             }
         }
-        // Davanti a un rilancio: più è grosso, più serve.
+        // Facing a raise: the bigger it is, the more is needed.
         val size = view.currentBet.toDouble() / table.blind
         val pressure = ln(size / 2.5).coerceAtLeast(0.0)
         if (level >= 4 && table.toCall > table.stack / 3) {
-            // Senza range (livello 4) si va dentro solo con il meglio.
+            // Without a range (level 4) only the best hands go in.
             if (level == 4) return if (strength > 0.9) table.call() else table.fold()
             val e = headsUp(equity())
             return if (e > table.potOdds + 0.08) table.allIn() else table.fold()
@@ -195,7 +194,7 @@ internal class TexasPlayer(
         return when {
             strength > reraise -> table.raise(1.0)
             strength > call -> table.call()
-            // Ogni tanto un contro-rilancio a sorpresa con carte che bloccano.
+            // Now and then a surprise re-raise with blocker cards.
             level >= 6 && aggressor != null && strength in 0.45..0.6 && chance(0.06 + looseness.coerceAtLeast(0.0)) ->
                 table.raise(1.0)
             else -> table.fold()
@@ -209,20 +208,20 @@ internal class TexasPlayer(
         val aggression = opponents.map { profile(it).aggression }.average().takeUnless { it.isNaN() } ?: 1.0
         val river = view.street == Street.RIVER
         val deception = if (level >= 4) random.nextDouble() else 0.5
-        // Contro chi vede troppo si punta di valore più sottile e si bluffa meno.
+        // Against someone who calls too much, value bet thinner and bluff less.
         val valueBar = if (level >= 6) style.value + (folding - 0.4) * 0.25 else style.value
         val bluffRate = if (level >= 6) (style.bluff + (folding - 0.3) * 0.55).coerceIn(0.02, 0.4) else style.bluff
         if (table.toCall == 0) {
             return when {
                 strength > 0.92 && deception < style.slowplay && !river -> table.call()
                 strength > valueBar -> table.raise(if (strength > 0.85) 0.85 else 0.55)
-                // Progetti: si punta anche per far lasciare.
+                // Draws: bet also to make them fold.
                 !river && strength in 0.3..0.5 && deception < bluffRate * 2 && level >= 5 -> table.raise(0.55)
                 strength < 0.3 && opponents.size == 1 && deception < bluffRate -> table.raise(if (river) 0.75 else 0.5)
                 else -> table.call()
             }
         }
-        // Chi punta tanto bluffa più spesso: contro di lui si vede più leggero.
+        // Whoever bets a lot bluffs more often: call them lighter.
         val margin = if (level >= 6) (0.05 - (aggression - 1.0) * 0.05).coerceIn(-0.04, 0.1) else 0.03
         val bet = table.toCall.toDouble() / (table.pot - table.toCall).coerceAtLeast(table.blind)
         val respect = style.respect * bet.coerceAtMost(1.5)

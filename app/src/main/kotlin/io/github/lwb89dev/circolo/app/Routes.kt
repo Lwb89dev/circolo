@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SettingsRoute
 
-/** Il tavolo: riprende la partita salvata oppure ne inizia una con queste impostazioni. */
+/** The table: resumes the saved game or starts one with these settings. */
 @Serializable
 data class TableRoute(
     val resume: Boolean = false,
@@ -47,13 +47,10 @@ data class TableRoute(
     }
 }
 
-/** Impostazioni, tavolo e regole dei giochi del tavolo comune. */
+/** Setup, table and rules of the shared-table games. */
 @Serializable data class GameSetupRoute(val gameId: String)
 
 @Serializable data class GameRulesRoute(val gameId: String)
 
-/**
- * @param setup impostazioni in JSON di una partita nuova; vuoto per riprendere
- *              quella salvata
- */
+/** @param setup JSON settings of a new game; empty to resume the saved one */
 @Serializable data class GameTableRoute(val gameId: String, val setup: String = "")

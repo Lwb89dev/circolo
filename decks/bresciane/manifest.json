@@ -4,34 +4,55 @@
   "family": "italian",
   "order": 7,
   "regions": [
-    "Provincia di Brescia"
+    {
+      "en": "Province of Brescia",
+      "it": "Provincia di Brescia"
+    }
   ],
   "composition": "latin-52",
   "cardCounts": [
     52
   ],
   "courtNames": [
-    "fante",
-    "cavallo",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "knight",
+      "it": "cavallo"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 43,
     "height": 88
   },
   "history": {
-    "it": "Il mazzo esiste solo nella versione da 52 carte ed è usato per la cicera bigia.",
-    "en": "The pack only exists with 52 cards and is used to play cicera bigia."
+    "en": "The pack only exists with 52 cards and is used to play cicera bigia.",
+    "it": "Il mazzo esiste solo nella versione da 52 carte ed è usato per la cicera bigia."
   },
   "openQuestions": [
-    "Per i giochi da 40 carte si tolgono 8, 9 e 10: è un adattamento del progetto, non una prassi documentata.",
-    "La carta del cavallo di denari e il re di bastoni portano la firma del ridisegnatore."
+    {
+      "en": "For 40-card games the 8s, 9s and 10s are removed: this is the project's adaptation, not a documented practice.",
+      "it": "Per i giochi da 40 carte si tolgono 8, 9 e 10: è un adattamento del progetto, non una prassi documentata."
+    },
+    {
+      "en": "The knight of coins and the king of clubs carry the signature of the artist who redrew them.",
+      "it": "La carta del cavallo di denari e il re di bastoni portano la firma del ridisegnatore."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -46,14 +67,20 @@
     "version": 1,
     "review": "pending-review",
     "author": {
-      "it": "ZZandro (ridisegno vettoriale del disegno tradizionale)",
-      "en": "ZZandro (vector redrawing of the traditional design)"
+      "en": "ZZandro (vector redrawing of the traditional design)",
+      "it": "ZZandro (ridisegno vettoriale del disegno tradizionale)"
     },
-    "date": "2020",
-    "license": "CC BY-SA 4.0",
+    "date": {
+      "en": "2020",
+      "it": "2020"
+    },
+    "license": {
+      "en": "CC BY-SA 4.0",
+      "it": "CC BY-SA 4.0"
+    },
     "licenseNote": {
-      "it": "Immagini di ZZandro, Wikimedia Commons, con licenza CC BY-SA 4.0; qui convertite in WebP. Le immagini restano CC BY-SA 4.0.",
-      "en": "Artwork by ZZandro, Wikimedia Commons, under CC BY-SA 4.0; converted to WebP here. The images remain CC BY-SA 4.0."
+      "en": "Artwork by ZZandro, Wikimedia Commons, under CC BY-SA 4.0; converted to WebP here. The images remain CC BY-SA 4.0.",
+      "it": "Immagini di ZZandro, Wikimedia Commons, con licenza CC BY-SA 4.0; qui convertite in WebP. Le immagini restano CC BY-SA 4.0."
     },
     "widthPx": 440,
     "heightPx": 880,

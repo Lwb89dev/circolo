@@ -1,82 +1,82 @@
-# Burraco — regolamento implementato
+# Burraco — implemented rules
 
-**Identificativo:** `burraco-fibur/1` (salvato in ogni partita; cambiare le regole richiede una nuova versione).
+**Identifier:** `burraco-fibur/1` (saved in every game; changing the rules requires a new version).
 
-## Fonti
+## Sources
 
-- F.I.Bur., *Codice di gara*, edizione 2026, <https://fibur.it/codice_di_gara.php> (fonte primaria; consultata il 2026-11-30). Gli articoli citati sotto sono i suoi.
-- John McLeod, *Burraco*, <https://www.pagat.com/rummy/burraco.html> (per ciò che il codice dà per noto).
+- F.I.Bur., *Codice di gara* (competition code), 2026 edition, <https://fibur.it/codice_di_gara.php> (primary source; consulted 2026-11-30). The articles cited below are its own.
+- John McLeod, *Burraco*, <https://www.pagat.com/rummy/burraco.html> (for what the code takes as known).
 
-## Giocatori, mazzo e distribuzione
+## Players, deck and deal
 
-- **2 giocatori** (uno contro uno) o **4 giocatori** a coppie, compagni di fronte (art. 2).
-- Due mazzi francesi con 4 jolly: **108 carte** (art. 1).
-- 11 carte a testa, **due pozzetti** da 11, poi una carta scoperta avvia il monte degli scarti (art. 4).
+- **2 players** (one against one) or **4 players** in pairs, partners facing each other (art. 2).
+- Two French decks with 4 jokers: **108 cards** (art. 1).
+- 11 cards each, **two pozzetti** of 11, then one face-up card starts the discard pile (art. 4).
 
-## Il turno (artt. 7–9)
+## The turn (arts. 7–9)
 
-1. Si **pesca** dal tallone **oppure** si raccoglie **tutto** il monte degli scarti.
-2. Si aprono giochi e si legano carte a quelli propri (o del compagno). Non si tocca il gioco avversario.
-3. Si **scarta** una carta.
+1. **Draw** from the stock **or** pick up the **whole** discard pile.
+2. Open melds and lay cards off on your own (or your partner's). The opponents' melds are not touched.
+3. **Discard** one card.
 
-Se il monte è di una sola carta, **quella carta** non si può riscartare subito; l'altra copia identica sì (art. 9).
+If the pile holds a single card, **that card** cannot be discarded again at once; the identical other copy can (art. 9).
 
-## Giochi (artt. 10–12)
+## Melds (arts. 10–12)
 
-- **Combinazioni:** almeno 3 carte dello stesso valore (non il 2), al massimo 8 naturali più una matta.
-- **Sequenze:** almeno 3 carte dello stesso seme in ordine, al massimo 13 naturali più una matta. L'asso sta sotto il 2 o sopra il re.
-- Si possono legare più carte insieme: una matta calata con la carta oltre un buco lo riempie (es. jolly e 7 sopra 3‑4‑5).
-- **Matte:** jolly e 2 (pinelle). **Una sola** per gioco. La pinella dello stesso seme, al posto del 2, vale come naturale e lascia posto a un'altra matta.
-- In una sequenza la matta riempie il buco; se non c'è buco va in basso, o in alto se in basso c'è l'asso.
-- La matta collocata resta lì: si sposta solo quando arriva la carta che sostituisce (e allora va in basso, o in alto). La pinella naturale può diventare matta se serve a legare una carta oltre un buco (es. 2‑3‑4‑5‑6 più 8).
-- Due combinazioni dello stesso valore sono ammesse solo se quella esistente non può accogliere le nuove carte (art. 7). Sequenze dello stesso seme: quante se ne vogliono.
+- **Sets:** at least 3 cards of the same rank (not 2s), at most 8 naturals plus one wild.
+- **Runs:** at least 3 cards of the same suit in order, at most 13 naturals plus one wild. The ace goes below the 2 or above the king.
+- Several cards may be added together: a wild laid with a card beyond a gap fills it (e.g. joker and 7 onto 3‑4‑5).
+- **Wilds:** jokers and 2s (pinelle). **Only one** per meld. The pinella of the same suit, in the place of the 2, counts as natural and leaves room for another wild.
+- In a run the wild fills the gap; with no gap it goes at the bottom, or at the top if the ace is at the bottom.
+- A placed wild stays there: it moves only when the card it replaces arrives (and then goes to the bottom, or top). A natural pinella may become wild if needed to lay off a card beyond a gap (e.g. 2‑3‑4‑5‑6 plus 8).
+- Two sets of the same rank are allowed only if the existing one cannot take the new cards (art. 7). Runs of the same suit: as many as you like.
 
 ## Burraco (art. 13)
 
-Un gioco di **almeno 7 carte**:
+A meld of **at least 7 cards**:
 
-| Tipo | Condizione | Punti |
+| Type | Condition | Points |
 |---|---|---:|
-| Pulito | nessuna matta (la pinella naturale non conta) | 200 |
-| Semipulito | una matta, ma 7 carte naturali di fila (in una combinazione: 7 naturali più la matta) | 150 |
-| Sporco | con una matta, negli altri casi | 100 |
+| Clean | no wild (a natural pinella does not count) | 200 |
+| Semi-clean | one wild, but 7 natural cards in a row (in a set: 7 naturals plus the wild) | 150 |
+| Dirty | with a wild, in the other cases | 100 |
 
 ## Pozzetto
 
-Il primo della coppia che finisce le carte prende il proprio pozzetto (in due giocatori, ognuno il suo):
+The first of a pair to run out of cards takes its pozzetto (with two players, each takes their own):
 
-- **al volo:** calando tutte le carte senza scartare, e continua il turno;
-- **con lo scarto:** scartando l'ultima carta, e lo gioca dal turno dopo.
+- **on the fly:** by laying down every card without discarding, and the turn goes on;
+- **with the discard:** by discarding the last card, and it is played from the next turn.
 
-## Chiusura e fine mano (artt. 14, 16, 17)
+## Going out and end of the hand (arts. 14, 16, 17)
 
-- Si **chiude** se la coppia ha preso il pozzetto, ha **almeno un burraco** e un giocatore gioca tutte le carte **scartando l'ultima**, che **non può essere una matta**. Vale 100 punti.
-- L'app rifiuta in anticipo le mosse che lascerebbero senza uno scarto valido.
-- **Tallone:** le ultime due carte non si giocano; chi pesca la terzultima fa l'ultimo turno.
-- **Stallo:** dopo 4 turni di fila in cui si prende l'unica carta del monte e se ne scarta una senza calare, la mano finisce. Il codice lo affida all'arbitro per i quattro giocatori; in due, vale la stessa soglia di 4 turni (scelta del progetto).
+- A player **goes out** if the pair has taken the pozzetto, has **at least one burraco** and the player plays every card **discarding the last one**, which **cannot be a wild**. Worth 100 points.
+- The app refuses in advance the moves that would leave no valid discard.
+- **Stock:** the last two cards are not played; whoever draws the third from last takes the last turn.
+- **Stalemate:** after 4 turns in a row in which the only card of the pile is taken and one is discarded without laying down, the hand ends. The code leaves this to the referee with four players; with two the same threshold of 4 turns applies (project choice).
 
-## Punteggio (art. 18)
+## Scoring (art. 18)
 
-Per coppia:
+Per pair:
 
-- **più** il valore delle carte nei giochi, i burrachi e i 100 della chiusura;
-- **meno** il valore delle carte in mano (anche di un pozzetto preso e non giocato);
-- **meno 100** a chi non ha preso il pozzetto, **solo se** l'altra coppia lo ha preso.
+- **plus** the value of the cards in melds, the burraco bonuses and the 100 for going out;
+- **minus** the value of the cards in hand (including a pozzetto taken and not played);
+- **minus 100** for not taking the pozzetto, **only if** the other pair took it.
 
-| Carta | Jolly | 2 | Asso | K Q J 10 9 8 | 7 6 5 4 3 |
+| Card | Joker | 2 | Ace | K Q J 10 9 8 | 7 6 5 4 3 |
 |---|---:|---:|---:|---:|---:|
-| Punti | 30 | 20 | 15 | 10 | 5 |
+| Points | 30 | 20 | 15 | 10 | 5 |
 
-La partita arriva a **2005** punti, come nelle partite libere del codice; vince il punteggio più alto, e in parità si gioca un'altra mano. L'app offre anche la partita breve a **1005** (scelta del progetto).
+The game goes to **2005** points, as in the code's free games; the highest score wins, and on a tie another hand is played. The app also offers a short game to **1005** (project choice).
 
-## Non implementato
+## Not implemented
 
-Victory Points e tempi di torneo, irregolarità e penalità arbitrali (l'app non permette mosse irregolari), burraco a sei, variante brasiliana.
+Victory Points and tournament timing, irregularities and referee penalties (the app does not allow irregular moves), six-player Burraco, the Brazilian variant.
 
-## Codici di rifiuto
+## Rejection codes
 
 `burraco.wrong-phase`, `burraco.invalid-deck`, `burraco.not-your-turn`, `burraco.card-not-in-hand`, `burraco.nothing-to-draw`, `burraco.invalid-meld`, `burraco.cannot-attach`, `burraco.duplicate-set`, `burraco.must-keep-card`, `burraco.discard-taken-card`, `burraco.no-burraco`, `burraco.close-with-wild`.
 
-## Test
+## Tests
 
-`games/burraco/engine`: costruzione dei giochi e posto della matta, legature con pinella naturale, tipi di burraco, pozzetto al volo e con lo scarto, chiusura e suoi divieti, tallone, stallo, punteggio, partite casuali con conservazione delle 108 carte e replay, osservazione senza segreti.
+`games/burraco/engine`: building melds and the wild's place, lay-offs with a natural pinella, types of burraco, pozzetto on the fly and with the discard, going out and its prohibitions, stock, stalemate, scoring, random games with conservation of the 108 cards and replay, observation without secrets.

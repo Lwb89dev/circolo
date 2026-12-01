@@ -1,0 +1,11 @@
+briscola, 4 players, 600 games per comparison (pairs with swapped seats), seed 40, 28 threads.
+
+| A | B | A's score | 95% CI | Draws | Average points A–B | Std dev of margin | A ms mean / p95 | B ms mean / p95 | Violations |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 60.3% | 56.4–64.2% | 10 | 67.50–52.50 | 56.42 | 0.34 / 0.53 | 0.34 / 0.52 | 0 |
+| 3 | 2 | 61.8% | 57.8–65.6% | 9 | 65.37–54.63 | 44.54 | 0.12 / 0.33 | 0.04 / 0.18 | 0 |
+| 4 | 3 | 67.8% | 64.0–71.4% | 8 | 65.23–54.77 | 38.83 | 7.57 / 15.29 | 0.01 / 0.01 | 0 |
+| 5 | 4 | 55.1% | 51.1–59.0% | 11 | 62.46–57.54 | 41.63 | 128.84 / 288.46 | 6.78 / 16.35 | 0 |
+| 5 | 1 | 87.0% | 84.1–89.5% | 2 | 81.22–38.78 | 40.70 | 137.27 / 306.18 | 0.01 / 0.03 | 0 |
+
+Heap in use (sampled at the end of a comparison, all threads together): 442 MiB.

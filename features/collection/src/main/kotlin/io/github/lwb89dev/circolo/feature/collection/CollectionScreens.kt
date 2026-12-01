@@ -69,7 +69,7 @@ fun CollectionScreen(decks: List<DeckManifest>, favorite: String, onBack: () -> 
             stringResource(R.string.collection_intro, decks.count { it.assets != null }, decks.size),
             style = MaterialTheme.typography.bodyMedium,
         )
-        // Prima i mazzi con cui si può giocare, poi gli altri divisi per semi.
+        // First the decks you can play with, then the others grouped by suits.
         val (ready, waiting) = decks.partition { it.assets != null }
         if (ready.isNotEmpty()) {
             SectionTitle(stringResource(R.string.collection_ready))
@@ -94,7 +94,7 @@ private fun DeckRow(deck: DeckManifest, favorite: Boolean, onClick: () -> Unit) 
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            // Solo i mazzi con immagini vere hanno un'anteprima: niente disegni finti.
+            // Only decks with real images have a preview: no fake drawings.
             Box(Modifier.width(44.dp).height(44.dp / deckStyle(deck.id).ratio), contentAlignment = Alignment.Center) {
                 if (deck.assets != null) {
                     PlayingCard(deck.id, CardFace.Suited(Suit.COINS, Rank.ACE), thumbnail = true, describe = false)
@@ -141,9 +141,11 @@ private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Uni
             Text(deck.alternativeNames.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
         }
         Fact(stringResource(R.string.deck_family), familyName(deck.family))
-        if (deck.regions.isNotEmpty()) Fact(stringResource(R.string.deck_regions), deck.regions.joinToString(", "))
+        if (deck.regions.isNotEmpty()) {
+            Fact(stringResource(R.string.deck_regions), deck.regions.joinToString(", ") { it.forLanguage(language) })
+        }
         Fact(stringResource(R.string.deck_cards), deck.cardCounts.joinToString(" / "))
-        Fact(stringResource(R.string.deck_courts), deck.courtNames.joinToString(", "))
+        Fact(stringResource(R.string.deck_courts), deck.courtNames.joinToString(", ") { it.forLanguage(language) })
         deck.sizeMm?.let { Fact(stringResource(R.string.deck_size), stringResource(R.string.deck_size_value, it.width, it.height)) }
 
         deck.history?.let {
@@ -213,7 +215,7 @@ private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Uni
 
             SectionTitle(stringResource(R.string.deck_provenance))
             Fact(stringResource(R.string.deck_author), assets.author.forLanguage(language))
-            Fact(stringResource(R.string.deck_license), assets.license)
+            Fact(stringResource(R.string.deck_license), assets.license.forLanguage(language))
             Text(assets.licenseNote.forLanguage(language), style = MaterialTheme.typography.bodySmall)
             if (assets.review == "pending-review") {
                 Text(stringResource(R.string.deck_pending_review), style = MaterialTheme.typography.bodySmall)
@@ -222,14 +224,14 @@ private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Uni
 
         if (deck.openQuestions.isNotEmpty()) {
             SectionTitle(stringResource(R.string.deck_open_questions))
-            deck.openQuestions.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+            deck.openQuestions.forEach { Text("• ${it.forLanguage(language)}", style = MaterialTheme.typography.bodySmall) }
         }
         SectionTitle(stringResource(R.string.deck_sources))
         deck.sources.forEach { source ->
             Text(source.title, style = MaterialTheme.typography.bodyMedium)
-            // L'app non usa la rete: l'indirizzo è mostrato come testo.
+            // The app does not use the network: the address is shown as text.
             Text(source.url, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            source.note?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+            source.note?.let { Text(it.forLanguage(language), style = MaterialTheme.typography.bodySmall) }
             Spacer(Modifier.height(8.dp))
         }
         Spacer(Modifier.height(32.dp))

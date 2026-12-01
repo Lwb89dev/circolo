@@ -1,29 +1,29 @@
-# Modello delle minacce
+# Threat model
 
-## Oggi: app solo offline
+## Today: offline-only app
 
-Il multiplayer **non è implementato**. L'app non ha il permesso di accedere a Internet.
+Multiplayer is **not implemented**. The app has no permission to access the Internet.
 
-| Cosa si protegge | Rischio | Misura | Resta scoperto |
+| What is protected | Risk | Measure | What stays uncovered |
 |---|---|---|---|
-| Dati di gioco locali | lettura da altre app | archivio privato dell'app (sandbox Android) | dispositivo con root o sbloccato |
-| Backup di sistema | copia dei dati nel cloud del produttore | nessun dato sensibile: solo partite e statistiche; `allowBackup` attivo | se in futuro ci saranno chiavi, andranno escluse |
-| Importazione di un file | file malevolo o enorme | formato e versione verificati, limite di 8 MB, transazione unica; le azioni importate ripassano dalle regole | un file valido può inserire statistiche inventate sul proprio dispositivo |
-| Catena di fornitura | dipendenza compromessa | poche dipendenze, versioni fissate, checksum del wrapper | nessuna verifica delle dipendenze Gradle (da aggiungere) |
-| Equità contro il computer | l'IA «bara» | l'IA riceve solo l'osservazione; test automatico | l'utente deve fidarsi della build installata (build riproducibili: da fare) |
+| Local game data | read by other apps | app-private storage (Android sandbox) | rooted or unlocked device |
+| System backup | data copied to the vendor's cloud | no sensitive data: only games and statistics; `allowBackup` on | if keys appear in the future, they must be excluded |
+| Importing a file | malicious or huge file | format and version checked, 8 MB limit, single transaction; imported actions go through the rules again | a valid file can insert made-up statistics on one's own device |
+| Supply chain | compromised dependency | few dependencies, pinned versions, wrapper checksum | no verification of Gradle dependencies (to be added) |
+| Fairness against the computer | the AI "cheats" | the AI receives only the observation; automated test | the user must trust the installed build (reproducible builds: to do) |
 
-Il seme delle smazzate è nel database locale: chi ha accesso ai dati dell'app può prevedere le carte. Contro il computer non è un problema di sicurezza.
+The seed of the deals is in the local database: whoever has access to the app's data can predict the cards. Against the computer that is not a security problem.
 
-## Domani: multiplayer (progetto, non ancora codice)
+## Tomorrow: multiplayer (design, not code yet)
 
-Punti fermi da cui partire, ripresi dai requisiti:
+Fixed points to start from, taken from the requirements:
 
-- la prima modalità sarà con **host mazziere fidato**, dichiarata come tale: l'host vede tutte le carte;
-- un impegno crittografico sul mazzo (per esempio un albero di Merkle) dimostra che l'host non l'ha cambiato dopo, **non** che l'abbia mescolato onestamente;
-- carte private cifrate per il solo destinatario; nessuna chiave unica di tavolo per informazioni private;
-- ogni azione remota passa dalle stesse regole di quelle locali;
-- ordinamento con numeri di sequenza e hash dello stato, non con i timestamp;
-- i relay vedono metadati (chi parla con chi, quando, quanto): nessuna promessa di anonimato;
-- chiavi di sessione effimere con ambito limitato, e mai `nsec` in log o database in chiaro.
+- the first mode will have a **trusted dealer host**, declared as such: the host sees all the cards;
+- a cryptographic commitment to the deck (for instance a Merkle tree) shows that the host did not change it afterwards, **not** that it was shuffled honestly;
+- private cards encrypted for the recipient only; no single table key for private information;
+- every remote action goes through the same rules as local ones;
+- ordering by sequence numbers and state hashes, not by timestamps;
+- relays see metadata (who talks to whom, when, how much): no promise of anonymity;
+- ephemeral session keys with limited scope, and never an `nsec` in logs or in a clear-text database.
 
-La modalità «trustless» non sarà dichiarata disponibile finché non esisterà, testata e revisionata. Il modello completo va scritto insieme al protocollo.
+A "trustless" mode will not be declared available until it exists, tested and reviewed. The full model is to be written together with the protocol.

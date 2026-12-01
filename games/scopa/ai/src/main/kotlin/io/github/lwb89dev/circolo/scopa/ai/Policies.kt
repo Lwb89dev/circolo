@@ -8,7 +8,7 @@ import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaValues
 import kotlin.random.Random
 
-/** Una giocata con le carte già risolte. */
+/** A play with the cards already resolved. */
 internal data class Candidate(
     val action: ScopaAction.Play,
     val card: Card,
@@ -28,7 +28,7 @@ internal fun ScopaObservation.candidates(): List<Candidate> {
 internal val ScopaObservation.isLastPlayOfRound: Boolean
     get() = stockSize == 0 && handSizes.sum() == 1
 
-/** Livello 1: prende se capita, non guarda cosa lascia. */
+/** Level 1: captures when it happens, does not look at what it leaves. */
 internal class BeginnerAgent : Agent<ScopaObservation, ScopaAction.Play> {
     override fun decide(observation: ScopaObservation, budget: ThinkingBudget, random: Random): ScopaAction.Play {
         val candidates = observation.candidates()
@@ -39,8 +39,8 @@ internal class BeginnerAgent : Agent<ScopaObservation, ScopaAction.Play> {
 }
 
 /**
- * Livello 2: sceglie la presa più ricca e si tiene stretti denari e sette.
- * Non conta le carte uscite; teme la scopa solo "a occhio".
+ * Level 2: picks the richest capture and holds on to coins and sevens. It does not count the cards gone; it fears the
+ * scopa only "by eye".
  */
 internal class CasualAgent : Agent<ScopaObservation, ScopaAction.Play> {
     override fun decide(observation: ScopaObservation, budget: ThinkingBudget, random: Random): ScopaAction.Play {
@@ -57,8 +57,8 @@ internal class CasualAgent : Agent<ScopaObservation, ScopaAction.Play> {
 }
 
 /**
- * Livello 3: conta le carte, sa quali categorie sono ancora in gioco e misura
- * cosa può fare l'avversario con il tavolo che gli lascia.
+ * Level 3: counts cards, knows which categories are still open and measures what the opponent can do with the table
+ * it leaves.
  */
 internal class ExpertAgent : Agent<ScopaObservation, ScopaAction.Play> {
     override fun decide(observation: ScopaObservation, budget: ThinkingBudget, random: Random): ScopaAction.Play {
@@ -76,9 +76,9 @@ internal class ExpertAgent : Agent<ScopaObservation, ScopaAction.Play> {
         val after = Heuristics.tableAfter(table, candidate.card, candidate.take)
         val opponent = observation.config.nextSeat(observation.seat)
         val risk = Heuristics.exposure(after, { knowledge.chanceOfHolding(opponent, it) }, theirs)
-        // Carte lasciate sul tavolo a fine smazzata vanno all'ultimo che ha preso.
+        // Cards left on the table at the end of a hand go to whoever captured last.
         val lastCapture = if (observation.stockSize == 0 && candidate.take.isNotEmpty()) 0.15 else 0.0
-        // A parità, meglio calare la carta di minor pregio.
+        // All else being equal, better to play the less valuable card.
         val thrift = if (candidate.take.isEmpty()) Heuristics.naiveValue(listOf(candidate.card)) * 0.3 else 0.0
         return gain - 0.9 * risk + lastCapture - thrift
     }

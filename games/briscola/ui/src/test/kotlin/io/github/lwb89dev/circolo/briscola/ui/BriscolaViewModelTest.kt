@@ -67,7 +67,7 @@ class BriscolaViewModelTest {
         seeds = { 4321L },
     )
 
-    /** Room lavora su thread propri: si aspetta in tempo reale, facendo avanzare il tempo virtuale. */
+    /** Room works on its own threads: we wait in real time while advancing virtual time. */
     private suspend fun TestScope.await(model: BriscolaViewModel, condition: (Ui) -> Boolean): Ui =
         withContext(Dispatchers.Default) {
             withTimeout(20_000) {
@@ -89,7 +89,7 @@ class BriscolaViewModelTest {
     }
 
     @Test
-    fun `la partita si salva a ogni mossa e si riprende identica`() = runTest(dispatcher) {
+    fun `the game is saved at every move and resumes identical`() = runTest(dispatcher) {
         val first = viewModel(setup(players = 4))
         await(first) { it.myTurn }
         playFirst(first)
@@ -104,7 +104,7 @@ class BriscolaViewModelTest {
     }
 
     @Test
-    fun `un doppio tocco non gioca due volte`() = runTest(dispatcher) {
+    fun `a double tap does not play twice`() = runTest(dispatcher) {
         val model = viewModel(setup())
         await(model) { it.myTurn }
         val card = model.table.value.view!!.hand.first()
@@ -122,7 +122,7 @@ class BriscolaViewModelTest {
     }
 
     @Test
-    fun `una partita finita entra nelle statistiche con i punti`() = runTest(dispatcher) {
+    fun `a finished game enters the statistics with its points`() = runTest(dispatcher) {
         val model = viewModel(setup(hands = 2, difficulty = 1))
         var turns = 0
         while (!model.table.value.finished) {
@@ -133,7 +133,7 @@ class BriscolaViewModelTest {
                 else -> playFirst(model)
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 400) { "la partita non finisce" }
+            check(++turns < 400) { "the game does not end" }
         }
         await(model) { it.finished && it.shown == null }
         withContext(Dispatchers.Default) {
@@ -148,32 +148,32 @@ class BriscolaViewModelTest {
     }
 
     @Test
-    fun `a carte scoperte si vedono le mani e non si registra nulla`() = runTest(dispatcher) {
+    fun `with open cards the hands are visible and nothing is recorded`() = runTest(dispatcher) {
         val model = viewModel(setup(openCards = true))
         val ui = await(model) { it.myTurn }
-        // L'avversario può aver già giocato: le carte mostrate sono quelle che ha davvero.
+        // The opponent may already have played: the cards shown are the ones they really have.
         assertEquals(ui.view!!.handSizes[1], ui.openHands!![1].size)
         assertTrue(ui.openHands!![1].isNotEmpty())
         assertNull(viewModel(setup()).table.value.openHands)
     }
 
     @Test
-    fun `il consiglio indica una carta della mano`() = runTest(dispatcher) {
+    fun `the advice points to a card in hand`() = runTest(dispatcher) {
         val model = viewModel(setup())
         await(model) { it.myTurn }
         model.advise()
         val ui = await(model) { it.advice != null }
         val advice = ui.advice as BriscolaAction.Play
         assertTrue(ui.view!!.hand.any { it.id == advice.card })
-        // La spiegazione si ricava solo da ciò che il giocatore vede.
+        // The explanation is derived only from what the player sees.
         explain(ui.view!!, ui.view!!.hand.first { it.id == advice.card })
     }
 
     @Test
-    fun `una partita illeggibile resta salvata finche non la si elimina`() = runTest(dispatcher) {
+    fun `an unreadable game stays saved until it is deleted`() = runTest(dispatcher) {
         val id = store.start(
             MatchEntity(
-                gameId = BRISCOLA_GAME_ID, rulesId = "briscola-classica/1", configJson = "{non json", seed = 1,
+                gameId = BRISCOLA_GAME_ID, rulesId = "briscola-classica/1", configJson = "{not json", seed = 1,
                 deckId = "napoletane", difficulty = 1, createdAt = 1, updatedAt = 1,
             ),
         )

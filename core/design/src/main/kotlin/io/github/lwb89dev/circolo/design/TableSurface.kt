@@ -18,7 +18,7 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.random.Random
 
-/** Le quattro ambientazioni del tavolo. */
+/** The four table settings. */
 enum class TableTheme(val key: String) {
     CIRCOLO("circolo"),
     OSTERIA("osteria"),
@@ -26,10 +26,10 @@ enum class TableTheme(val key: String) {
     TERRAZZA("terrazza"),
     ;
 
-    /** Colore del testo appoggiato direttamente sul tavolo. */
+    /** Colour of text lying directly on the table. */
     val onTable: Color get() = if (this == TERRAZZA) Palette.Ink else Palette.Paper
 
-    /** Accento per il turno e le selezioni. */
+    /** Accent for the turn and the selections. */
     val accent: Color
         get() = when (this) {
             CIRCOLO -> Palette.BrassLight
@@ -51,10 +51,7 @@ enum class TableTheme(val key: String) {
     }
 }
 
-/**
- * Il piano di gioco. È disegnato una volta sola (nessuna animazione ambientale)
- * e ridisegnato solo se cambia dimensione.
- */
+/** The playing surface. It is drawn once (no ambient animation) and redrawn only if its size changes. */
 @Composable
 fun TableSurface(theme: TableTheme, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     val plain = LocalPresentation.current.highContrast
@@ -95,12 +92,12 @@ fun TableSurface(theme: TableTheme, modifier: Modifier = Modifier, content: @Com
 
 private fun center(size: Size) = Offset(size.width / 2f, size.height / 2f)
 
-/** Trama del materiale, generata con un seme fisso: sempre uguale. */
+/** Material texture, generated with a fixed seed: always the same. */
 private fun grain(theme: TableTheme, size: Size, density: Float): List<DrawScope.() -> Unit> {
     val random = Random(theme.ordinal + 40)
     return when (theme) {
         TableTheme.CIRCOLO -> {
-            // Peluria del panno: trattini chiari e scuri.
+            // The nap of the cloth: light and dark strokes.
             val count = (size.width * size.height / (90 * density * density)).toInt().coerceAtMost(5_000)
             List(count) {
                 val start = Offset(random.nextFloat() * size.width, random.nextFloat() * size.height)

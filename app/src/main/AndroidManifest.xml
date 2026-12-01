@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        Nessun permesso, di proposito: senza INTERNET l'app non può inviare nulla.
-        Il multiplayer, quando arriverà, richiederà di aggiungerlo.
+        No permission, on purpose: without INTERNET the app cannot send anything.
+        Multiplayer, when it comes, will require adding it.
     -->
     <application
         android:name=".app.CircoloApp"

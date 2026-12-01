@@ -12,7 +12,7 @@ enum class AdviceReason {
     LEAD_LOW,
 }
 
-/** Perché la carta consigliata è sensata, con ciò che il giocatore può vedere. */
+/** Why the suggested card makes sense, using what the player can see. */
 fun explain(view: TressetteObservation, card: Card): AdviceReason {
     if (view.current.isEmpty()) {
         val gone = (view.tricks.flatMap { it.plays }.map { it.card } + view.hand).toHashSet()

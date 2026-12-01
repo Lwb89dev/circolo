@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 private fun icon(name: String, block: ImageVector.Builder.() -> Unit): ImageVector =
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply(block).build()
 
-/** Icone proprie, per non portare dentro una libreria di migliaia di simboli. */
+/** Custom icons, to avoid bringing in a library of thousands of symbols. */
 object CircoloIcons {
     val Back: ImageVector by lazy {
         icon("back") {
@@ -63,10 +63,10 @@ object CircoloIcons {
     }
 }
 
-/** Larghezza massima del testo sui tablet. */
+/** Maximum text width on tablets. */
 val ReadingWidth: Dp = 640.dp
 
-/** Schermata di menu con titolo e freccia indietro; il contenuto scorre. */
+/** Menu screen with title and back arrow; the content scrolls. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PageScaffold(
@@ -133,7 +133,7 @@ fun CircoloOutlinedButton(text: String, onClick: () -> Unit, modifier: Modifier 
     }
 }
 
-/** Scelta singola fra opzioni, con area toccabile su tutta la riga. */
+/** Single choice among options, with a touch target spanning the whole row. */
 @Composable
 fun <T> ChoiceGroup(
     options: List<T>,

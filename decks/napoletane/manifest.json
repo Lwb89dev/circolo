@@ -4,54 +4,93 @@
   "family": "spanish",
   "order": 14,
   "regions": [
-    "Campania",
-    "Abruzzo",
-    "Molise",
-    "Puglia",
-    "Basilicata",
-    "Calabria",
-    "Lazio meridionale",
-    "Corsica"
+    {
+      "en": "Campania",
+      "it": "Campania"
+    },
+    {
+      "en": "Abruzzo",
+      "it": "Abruzzo"
+    },
+    {
+      "en": "Molise",
+      "it": "Molise"
+    },
+    {
+      "en": "Apulia",
+      "it": "Puglia"
+    },
+    {
+      "en": "Basilicata",
+      "it": "Basilicata"
+    },
+    {
+      "en": "Calabria",
+      "it": "Calabria"
+    },
+    {
+      "en": "Southern Lazio",
+      "it": "Lazio meridionale"
+    },
+    {
+      "en": "Corsica",
+      "it": "Corsica"
+    }
   ],
   "composition": "latin-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "fante",
-    "cavallo",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "knight",
+      "it": "cavallo"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 51,
     "height": 82
   },
   "history": {
-    "it": "Gli asset di questa app riproducono un mazzo stampato a Napoli da Luigi Pignalosa nella seconda metà dell'Ottocento, litografia colorata a mano. Secondo la scheda del British Museum fu prodotto in Italia per il mercato spagnolo.",
-    "en": "The art in this app reproduces a pack printed in Naples by Luigi Pignalosa in the second half of the 19th century, a hand-coloured lithograph. The British Museum record says it was made in Italy for the Spanish market."
+    "en": "The art in this app reproduces a pack printed in Naples by Luigi Pignalosa in the second half of the 19th century, a hand-coloured lithograph. The British Museum record says it was made in Italy for the Spanish market.",
+    "it": "Gli asset di questa app riproducono un mazzo stampato a Napoli da Luigi Pignalosa nella seconda metà dell'Ottocento, litografia colorata a mano. Secondo la scheda del British Museum fu prodotto in Italia per il mercato spagnolo."
   },
   "curiosities": [
     {
-      "it": "L'asso di denari porta un'aquila a due teste, il bollo del Regno d'Italia da 30 centesimi e l'indirizzo del fabbricante: Strada Mercanti al Cerriglio 7.",
-      "en": "The ace of coins shows a double-headed eagle, the 30-centesimi duty stamp of the Kingdom of Italy and the maker's address: Strada Mercanti al Cerriglio 7."
+      "en": "The ace of coins shows a double-headed eagle, the 30-centesimi duty stamp of the Kingdom of Italy and the maker's address: Strada Mercanti al Cerriglio 7.",
+      "it": "L'asso di denari porta un'aquila a due teste, il bollo del Regno d'Italia da 30 centesimi e l'indirizzo del fabbricante: Strada Mercanti al Cerriglio 7."
     },
     {
-      "it": "Il mascherone del tre di bastoni è comunemente chiamato «gatto mammone».",
-      "en": "The grotesque mask on the three of clubs is commonly called the “gatto mammone”."
+      "en": "The grotesque mask on the three of clubs is commonly called the “gatto mammone”.",
+      "it": "Il mascherone del tre di bastoni è comunemente chiamato «gatto mammone»."
     },
     {
-      "it": "Il quattro di denari ha al centro lo stemma sabaudo; il quattro di coppe un cavallo al galoppo.",
-      "en": "The four of coins has the Savoy arms in the middle; the four of cups a galloping horse."
+      "en": "The four of coins has the Savoy arms in the middle; the four of cups a galloping horse.",
+      "it": "Il quattro di denari ha al centro lo stemma sabaudo; il quattro di coppe un cavallo al galoppo."
     }
   ],
   "openQuestions": [
-    "Le dimensioni indicate sono quelle dell'esemplare riprodotto."
+    {
+      "en": "The size given is that of the reproduced copy.",
+      "it": "Le dimensioni indicate sono quelle dell'esemplare riprodotto."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -66,14 +105,20 @@
     "version": 1,
     "review": "pending-review",
     "author": {
-      "it": "Luigi Pignalosa, Napoli",
-      "en": "Luigi Pignalosa, Naples"
+      "en": "Luigi Pignalosa, Naples",
+      "it": "Luigi Pignalosa, Napoli"
     },
-    "date": "seconda metà del XIX secolo",
-    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "date": {
+      "en": "second half of the 19th century",
+      "it": "seconda metà del XIX secolo"
+    },
+    "license": {
+      "en": "Public domain (according to Wikimedia Commons)",
+      "it": "Pubblico dominio (secondo Wikimedia Commons)"
+    },
     "licenseNote": {
-      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0.",
-      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images."
+      "en": "Reproductions of a public-domain work. The British Museum claims CC BY-NC-SA 4.0 for its own images.",
+      "it": "Riproduzioni di un'opera in pubblico dominio. Il British Museum rivendica per le proprie immagini la licenza CC BY-NC-SA 4.0."
     },
     "widthPx": 510,
     "heightPx": 820,

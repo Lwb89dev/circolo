@@ -22,7 +22,7 @@ private fun card(suit: Suit, rank: Rank): Card = deck.first { it.face == CardFac
 
 private typealias TressetteMatch = Match<TressetteState, TressetteAction, TressetteEvent, TressetteObservation>
 
-/** Mazziere 0: le prime cinque carte vanno al posto 1, poi 2, 3, 0 e di nuovo. */
+/** Dealer 0: the first five cards go to seat 1, then 2, 3, 0 and again. */
 private fun dealt(vararg hands: List<Card>, players: Int = 4): TressetteMatch {
     val config = TressetteConfig(players = players)
     val order = ArrayList<Card>()
@@ -52,7 +52,7 @@ private fun TressetteMatch.rejection(seat: Int, card: Card, signal: Signal? = nu
 class TressetteRulesTest {
 
     @Test
-    fun `il tre batte il due che batte l'asso che batte il re`() {
+    fun `the three beats the two which beats the ace which beats the king`() {
         val coins = suitHand(Suit.COINS)
         val order = listOf(Rank.THREE, Rank.TWO, Rank.ACE, Rank.KING, Rank.KNIGHT, Rank.JACK, Rank.SEVEN, Rank.SIX, Rank.FIVE, Rank.FOUR)
         val strengths = order.map { rank -> TressetteValues.strength(coins.first { it.rank == rank }) }
@@ -60,17 +60,17 @@ class TressetteRulesTest {
     }
 
     @Test
-    fun `un mazzo vale 11 punti e due terzi`() {
+    fun `a deck is worth 11 points and two thirds`() {
         assertEquals(TressetteValues.TOTAL_THIRDS - TressetteValues.LAST_TRICK_THIRDS, deck.sumOf(TressetteValues::thirds))
     }
 
     @Test
-    fun `si deve rispondere al seme`() {
-        // Posto 1 ha tutti i denari, posto 2 tutte le coppe, ecc.
+    fun `one must follow suit`() {
+        // Seat 1 has all the coins, seat 2 all the cups, and so on.
         val match = dealt(suitHand(Suit.CLUBS), suitHand(Suit.COINS), suitHand(Suit.CUPS), suitHand(Suit.SWORDS))
         val mine = match.state.hands[1]
         match.play(1, mine.first())
-        // Il posto 2 non ha denari: può giocare qualsiasi coppa.
+        // Seat 2 has no coins: it can play any cup.
         assertEquals(10, TressetteRules.legalActions(match.state).size)
 
         val mixed = dealt(
@@ -87,7 +87,7 @@ class TressetteRulesTest {
     }
 
     @Test
-    fun `vince la più alta del seme di uscita e le altre non contano`() {
+    fun `the highest of the suit led wins and the others do not count`() {
         val match = dealt(suitHand(Suit.CLUBS), suitHand(Suit.COINS), suitHand(Suit.CUPS), suitHand(Suit.SWORDS))
         match.play(1, card(Suit.COINS, Rank.FOUR))
         match.play(2, card(Suit.CUPS, Rank.THREE))
@@ -98,20 +98,20 @@ class TressetteRulesTest {
     }
 
     @Test
-    fun `le accuse si dichiarano dopo la prima presa con la mano di partenza`() {
+    fun `declarations are made after the first trick with the starting hand`() {
         val match = dealt(suitHand(Suit.CLUBS), suitHand(Suit.COINS), suitHand(Suit.CUPS), suitHand(Suit.SWORDS))
         match.play(1, card(Suit.COINS, Rank.THREE))
         match.play(2, card(Suit.CUPS, Rank.FOUR))
         match.play(3, card(Suit.SWORDS, Rank.FOUR))
         val events = match.play(0, card(Suit.CLUBS, Rank.FOUR))
         val declared = events.filterIsInstance<TressetteEvent.Declared>().single().declarations
-        // Ognuno ha un seme intero: quattro napoletane, anche se il tre di denari è già uscito.
+        // Each has a whole suit: four napoletane, even though the three of coins has already been played.
         assertEquals(4, declared.size)
         assertTrue(declared.all { it.kind == DeclarationKind.NAPOLETANA && it.points == 3 })
     }
 
     @Test
-    fun `tre o quattro carte uguali si accusano`() {
+    fun `three or four equal cards are declared`() {
         val hand = listOf(
             card(Suit.COINS, Rank.THREE), card(Suit.CUPS, Rank.THREE), card(Suit.SWORDS, Rank.THREE),
             card(Suit.COINS, Rank.ACE), card(Suit.CUPS, Rank.ACE), card(Suit.SWORDS, Rank.ACE), card(Suit.CLUBS, Rank.ACE),
@@ -122,7 +122,7 @@ class TressetteRulesTest {
     }
 
     @Test
-    fun `i segni si possono dire solo se veri e solo uscendo`() {
+    fun `signals can only be given if true and only when leading`() {
         val match = dealt(
             suitHand(Suit.CLUBS),
             suitHand(Suit.COINS).take(9) + card(Suit.CUPS, Rank.FOUR),
@@ -137,12 +137,12 @@ class TressetteRulesTest {
         match.play(1, loneCup, Signal.VOLO)
         val response = match.state.hands[2].first { it.suit == Suit.CUPS }
         assertEquals(TressetteViolations.SIGNAL_NOT_ALLOWED, match.rejection(2, response, Signal.STRISCIO))
-        // Il volo è un'informazione pubblica.
+        // The volo is public information.
         assertTrue(Suit.CUPS in TressetteRules.observe(match.state, 0).voids()[1])
     }
 
     @Test
-    fun `una mano distribuisce sempre 11 punti più le accuse e rispetta le carte`() {
+    fun `a hand always deals out 11 points plus declarations and respects the cards`() {
         var hands = 0
         repeat(600) { game ->
             val players = if (game % 3 == 0) 2 else 4
@@ -168,15 +168,15 @@ class TressetteRulesTest {
                     TressetteRules.deck(match.state),
                     TressetteRules.zones(match.state),
                 )
-                assertEquals("partita $game", emptyList<String>(), problems)
-                // L'osservazione non deve mai promettere a un posto carte che non ha.
+                assertEquals("game $game", emptyList<String>(), problems)
+                // The observation must never promise a seat cards it does not have.
                 val observation = TressetteRules.observe(match.state, 0)
                 observation.knownCards().forEach { (seat, known) ->
                     assertTrue(match.state.hands[seat].containsAll(known))
                 }
                 observation.voids().forEachIndexed { seat, suits ->
                     if (match.state.phase == TressettePhase.PLAYING) {
-                        assertTrue("vuoto falso $game", match.state.hands[seat].none { it.suit in suits })
+                        assertTrue("false void $game", match.state.hands[seat].none { it.suit in suits })
                     }
                 }
             }
@@ -188,7 +188,7 @@ class TressetteRulesTest {
     }
 
     @Test
-    fun `le carte ignote sono esattamente quelle nascoste`() {
+    fun `unknown cards are exactly the hidden ones`() {
         val match = Match(TressetteRules, TressetteRules.newGame(TressetteConfig(players = 2)))
         match.dealWith(SeededDeckAuthority(3))
         repeat(9) { match.submit(TressetteRules.legalActions(match.state).first()) }

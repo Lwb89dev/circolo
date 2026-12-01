@@ -6,10 +6,10 @@ import io.github.lwb89dev.circolo.setteemezzo.SetteObservation
 import io.github.lwb89dev.circolo.setteemezzo.SetteValues
 
 /**
- * Valore atteso, in punti di partita, di fermarsi o di pescare.
+ * Expected value, in game points, of standing or drawing.
  *
- * @param depth quante pescate in avanti si considerano
- * @param standAt soglia con cui si modella il banco
+ * @param depth how many draws ahead are considered
+ * @param standAt threshold used to model the banker
  */
 internal class ExpectedValue(
     private val observation: SetteObservation,
@@ -23,7 +23,7 @@ internal class ExpectedValue(
     private val banker = BankerModel(standAt)
     private val memo = HashMap<Pair<Total, Long>, Double>()
 
-    /** `(fermarsi, pescare)` per chi deve decidere adesso. */
+    /** `(stand, draw)` for whoever must decide now. */
     fun evaluate(): Pair<Double, Double> =
         if (observation.isBanker) {
             val punters = punterStrengths()
@@ -32,11 +32,11 @@ internal class ExpectedValue(
             punterStand(own, unseen) to punterHit(own, unseen, depth)
         }
 
-    // --- Giocatore contro il banco ------------------------------------------
+    // --- Player against the banker -------------------------------------------
 
     private fun punterStand(hand: Total, remaining: Composition): Double {
         clock.expired()
-        // La carta coperta del banco è una delle ignote: si parte da una mano vuota.
+        // The banker's face-down card is one of the unknown ones: start from an empty hand.
         val outcomes = banker.outcomes(Total(), remaining)
         val stake = if (hand.reale) 2.0 else 1.0
         var value = 0.0
@@ -61,9 +61,9 @@ internal class ExpectedValue(
         return value
     }
 
-    // --- Banco contro i giocatori --------------------------------------------
+    // --- Banker against the players ------------------------------------------
 
-    /** Distribuzione della forza di ogni giocatore non sballato (indice = forza). */
+    /** Distribution of the strength of each player who has not gone bust (index = strength). */
     private fun punterStrengths(): List<DoubleArray> = observation.seats.indices
         .filter { it != observation.banker && observation.seats[it].status != SeatStatus.BUSTED }
         .map { seat ->
@@ -77,7 +77,7 @@ internal class ExpectedValue(
                 var weight = 0.0
                 unseen.forEach { kind, p ->
                     val total = open.plus(kind)
-                    // Chi è rimasto in gioco non ha sballato; chi si ferma di solito non è basso.
+                    // Whoever is still in has not gone bust; whoever stands is usually not low.
                     if (!total.busted && total.value != SetteValues.TARGET) {
                         val w = p * plausibleStand(total.value)
                         distribution[total.strength] += w
@@ -89,7 +89,7 @@ internal class ExpectedValue(
             distribution
         }
 
-    // Pesi tarati con il benchmark: chi si ferma di rado ha meno di quattro o cinque punti.
+    // Weights tuned with the benchmark: whoever stands rarely has less than four or five points.
     private fun plausibleStand(value: Int): Double = when {
         value >= 10 -> 1.0
         value >= 8 -> 0.3
@@ -112,7 +112,7 @@ internal class ExpectedValue(
 
     private fun bankerHit(hand: Total, remaining: Composition, punters: List<DoubleArray>, left: Int): Double {
         clock.expired()
-        // Se il banco sballa, tutti quelli ancora in gioco vincono.
+        // If the banker goes bust, everyone still in wins.
         val bust = -punters.sumOf { d -> d.indices.sumOf { s -> d[s] * if (s == SetteValues.TARGET + 1) 2.0 else 1.0 } }
         var value = 0.0
         remaining.forEach { kind, p ->

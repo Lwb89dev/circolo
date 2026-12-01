@@ -9,12 +9,10 @@ import io.github.lwb89dev.circolo.scopa.ScopaValues
 import kotlin.random.Random
 
 /**
- * Costruisce mondi *plausibili* a partire dalla sola osservazione. Lo stato vero
- * non è mai accessibile da qui.
+ * Builds *plausible* worlds from the observation alone. The true state is never reachable from here.
  *
- * Con l'inferenza attiva tiene conto del comportamento: se un avversario, in
- * questo giro di mano, poteva fare scopa o prendere il settebello con un certo
- * valore e non l'ha fatto, è improbabile che abbia quel valore.
+ * With inference on, it takes behaviour into account: if an opponent, in this round of the hand, could have made a
+ * scopa or taken the settebello with a certain value and did not, they are unlikely to hold that value.
  */
 internal class Determinizer(private val observation: ScopaObservation, inference: Boolean) {
 
@@ -66,7 +64,7 @@ internal class Determinizer(private val observation: ScopaObservation, inference
         return result
     }
 
-    /** Scarta (quasi sempre) i mondi in cui un avversario ha carte che avrebbe già usato. */
+    /** Discards (almost always) the worlds in which an opponent holds cards they would already have used. */
     private fun contradicts(cards: List<Card>, random: Random): Boolean {
         var index = 0
         for (seat in 0 until observation.config.players) {

@@ -10,13 +10,13 @@ import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Manifest e immagini dei mazzi, letti dagli asset dell'app (funziona senza rete). */
+/** Deck manifests and images, read from the app assets (works offline). */
 class DeckLibrary(private val context: Context) {
 
-    /** Tutti i mazzi, nell'ordine di catalogo. */
+    /** All the decks, in catalogue order. */
     val manifests: List<DeckManifest> by lazy {
         context.assets.list(ROOT).orEmpty()
-            // Alcune implementazioni elencano "cartella/file" per le cartelle con un solo file.
+            // Some implementations list "folder/file" for folders with a single file.
             .map { it.substringBefore('/') }
             .distinct()
             .map { id -> context.assets.open("$ROOT/$id/manifest.json").bufferedReader().use { it.readText() } }
@@ -30,7 +30,7 @@ class DeckLibrary(private val context: Context) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4 / 1024
     }
 
-    /** Immagine già in memoria, utile per non far lampeggiare le carte. */
+    /** Image already in memory, useful to keep cards from flickering. */
     fun cached(deck: String, key: String, thumbnail: Boolean): ImageBitmap? = cache.get(path(deck, key, thumbnail))
 
     suspend fun load(deck: String, key: String, thumbnail: Boolean): ImageBitmap? {
@@ -45,7 +45,7 @@ class DeckLibrary(private val context: Context) {
         }
     }
 
-    /** Carica in anticipo il mazzo scelto, prima di sedersi al tavolo. */
+    /** Preloads the chosen deck before sitting down at the table. */
     suspend fun preload(deck: String) {
         val assets = manifest(deck)?.assets ?: return
         (assets.faces + listOfNotNull(assets.back)).forEach { load(deck, it, thumbnail = false) }
@@ -54,8 +54,8 @@ class DeckLibrary(private val context: Context) {
     private fun path(deck: String, key: String, thumbnail: Boolean) =
         "$ROOT/$deck/${if (thumbnail) "thumbs" else "cards"}/$key.webp"
 
-    // Un mazzo da 40 carte a piena risoluzione occupa circa 65 MB: si tiene al
-    // massimo un ottavo della memoria concessa all'app, con un tetto di 80 MB.
+    // A 40-card deck at full resolution takes about 65 MB: at most one eighth of the memory granted to the app is
+    // kept, capped at 80 MB.
     private fun cacheKilobytes(): Int = (Runtime.getRuntime().maxMemory() / 8 / 1024).coerceIn(16_384, 81_920).toInt()
 
     private companion object {

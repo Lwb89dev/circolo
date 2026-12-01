@@ -1,9 +1,0 @@
-scala40, 2 giocatori, 1000 partite per confronto (coppie a posti scambiati), seme 40, 28 thread.
-
-| A | B | Punteggio A | IC 95% | Pareggi | Punti medi A–B | Dev. std scarto | A ms media / p95 | B ms media / p95 | Violazioni |
-|---|---|---:|---|---:|---|---:|---|---|---:|
-| 2 | 1 | 96,1% | 94,7–97,1% | 0 | 12,62–131,58 | 53,30 | 0,08 / 0,33 | 0,08 / 0,38 | 0 |
-| 3 | 2 | 66,9% | 63,9–69,7% | 0 | 62,40–104,14 | 102,23 | 0,67 / 3,00 | 0,04 / 0,10 | 0 |
-| 3 | 1 | 99,1% | 98,3–99,5% | 0 | 6,38–135,17 | 38,29 | 0,55 / 2,89 | 0,04 / 0,10 | 0 |
-
-Heap in uso (campionato a fine confronto, tutti i thread insieme): 571 MiB.

@@ -17,12 +17,11 @@ enum class Difficulty(val level: Int) {
 }
 
 /**
- * Limiti di calcolo di una decisione. Le simulazioni si contano (così test e
- * benchmark sono riproducibili); il tempo massimo è solo una rete di sicurezza
- * per i dispositivi lenti.
+ * Compute limits for one decision. Simulations are counted (so tests and benchmarks are reproducible); the time limit
+ * is only a safety net for slow devices.
  */
 class ThinkingBudget(
-    /** Moltiplica le simulazioni previste dal livello. */
+    /** Multiplies the number of simulations set by the level. */
     val effort: Double = 1.0,
     val maxTimeMillis: Long = 4_000,
     private val cancelled: () -> Boolean = { false },
@@ -32,11 +31,11 @@ class ThinkingBudget(
     fun iterations(base: Int): Int = (base * effort).toInt().coerceAtLeast(1)
 }
 
-/** È una [CancellationException]: nelle coroutine vale come un annullamento ordinario. */
-class SearchCancelled : CancellationException("Ricerca annullata")
+/** It is a [CancellationException]: inside coroutines it counts as an ordinary cancellation. */
+class SearchCancelled : CancellationException("Search cancelled")
 
 class BudgetClock internal constructor(private val deadline: Long, private val cancelled: () -> Boolean) {
-    /** `true` quando il tempo è scaduto; lancia [SearchCancelled] se la ricerca è stata annullata. */
+    /** `true` when time is up; throws [SearchCancelled] if the search was cancelled. */
     fun expired(): Boolean {
         if (cancelled()) throw SearchCancelled()
         return System.nanoTime() >= deadline
@@ -44,8 +43,8 @@ class BudgetClock internal constructor(private val deadline: Long, private val c
 }
 
 /**
- * Un giocatore artificiale. Riceve **solo** l'osservazione del proprio posto:
- * il tipo stesso impedisce di leggere le carte altrui o l'ordine del mazzo.
+ * An artificial player. It receives **only** the observation of its own seat: the type itself prevents reading other
+ * hands or the order of the deck.
  */
 fun interface Agent<O : Any, A : Any> {
     fun decide(observation: O, budget: ThinkingBudget, random: Random): A

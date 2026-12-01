@@ -43,12 +43,12 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
 
-/** Il mazzo coperto, con un po' di spessore: da qui si distribuisce e si pesca. */
+/** The face-down deck, with a bit of thickness: cards are dealt and drawn from here. */
 @Composable
 fun DeckStack(deck: String, count: Int, cardHeight: Dp, description: String, modifier: Modifier = Modifier) {
     val layers = ((count + 9) / 10).coerceIn(0, 4)
     Box(modifier.motionAnchor(Spots.STOCK).semantics { contentDescription = description }) {
-        // Anche a mazzo finito resta il suo posto.
+        // Its place remains even when the deck is empty.
         Box(Modifier.height(cardHeight).width(cardHeight * deckStyle(deck).ratio))
         repeat(layers) { index ->
             PlayingCard(
@@ -89,7 +89,7 @@ private fun DrawScope.spark(spark: Spark, center: Offset, size: Float, alpha: Fl
     val color = spark.color.copy(alpha = alpha)
     rotate(turn, center) {
         when (spark.shape) {
-            // Rombo di denari, tondino, scheggia.
+            // Coin diamond, disc, shard.
             0 -> drawPath(
                 Path().apply {
                     moveTo(center.x, center.y - size)
@@ -107,17 +107,16 @@ private fun DrawScope.spark(spark: Spark, center: Offset, size: Float, alpha: Fl
 }
 
 /**
- * Una scritta che salta fuori sul tavolo tra una pioggia di semi: scopa,
- * burraco, sette e mezzo. Si vede una volta per ogni nuovo [event]; la notizia
- * è già nella riga di stato, quindi per TalkBack non esiste.
+ * A word that pops up on the table amid a shower of suits: scopa, burraco, sette e mezzo. Shown once for each new
+ * [event]; the news is already in the status line, so for TalkBack it does not exist.
  */
 @Composable
 fun Celebration(event: Any?, text: String, modifier: Modifier = Modifier) {
     val duration = LocalPresentation.current.millis(1300)
     var running by remember { mutableStateOf<Pair<Int, String>?>(null) }
     val progress = remember { Animatable(0f) }
-    // Il segnale dura meno della festa: si conta ogni nuovo evento e si lascia
-    // finire l'animazione anche quando [event] torna `null`.
+    // The signal is shorter than the celebration: every new event is counted and the animation is left to finish even
+    // when [event] goes back to `null`.
     var times by remember { mutableIntStateOf(0) }
     val seen = remember { arrayOfNulls<Any>(1) }
     SideEffect {
@@ -141,7 +140,7 @@ fun Celebration(event: Any?, text: String, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize().clearAndSetSemantics { testTag = "celebration" }, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val t = progress.value
-            // Escono veloci, rallentano e ricadono.
+            // They shoot out, slow down and fall back.
             val burst = 1f - (1f - t) * (1f - t) * (1f - t)
             val reach = size.minDimension * 0.55f
             val fade = (1f - t) * 1.6f
@@ -158,7 +157,7 @@ fun Celebration(event: Any?, text: String, modifier: Modifier = Modifier) {
             label,
             Modifier.graphicsLayer {
                 val t = progress.value
-                // Entra di slancio, supera la misura, si assesta, poi svanisce.
+                // Comes in with a rush, overshoots, settles, then fades.
                 val enter = (t / 0.28f).coerceAtMost(1f)
                 val over = 1f + 0.35f * sin(PI.toFloat() * enter) * (1f - enter * 0.4f)
                 val grow = if (t < 0.28f) 0.2f + 0.8f * enter * over else 1f + 0.06f * (t - 0.28f)

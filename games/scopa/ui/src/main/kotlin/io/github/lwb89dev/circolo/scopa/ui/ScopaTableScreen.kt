@@ -89,10 +89,10 @@ data class TableOptions(
 )
 
 /**
- * Il tavolo della Scopa.
+ * The Scopa table.
  *
- * @param onExit esce lasciando la partita salvata
- * @param onRematch nuova partita con le stesse impostazioni
+ * @param onExit leaves, keeping the game saved
+ * @param onRematch new game with the same settings
  */
 @Composable
 fun ScopaTableScreen(
@@ -145,7 +145,7 @@ fun ScopaTableScreen(
         )
     }
     val summary = ui.roundSummary
-    // Prima si mostra l'ultima giocata, poi il conteggio.
+    // First the last play is shown, then the count.
     if (summary != null && ui.staged == null && ui.view != null) {
         RoundDialog(
             score = summary,
@@ -209,7 +209,7 @@ private fun TableLayout(
     val ratio = deckStyle(deck).ratio
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("scopa-table")) {
         if (maxWidth > maxHeight) {
-            // In orizzontale: tavolo a sinistra, mano e comandi a destra.
+            // In landscape: table on the left, hand and controls on the right.
             val sideWidth = maxWidth * 0.40f
             val handHeight = min(maxHeight * 0.50f, ((sideWidth - 20.dp) / 3) / ratio)
             val seatHeight = min(maxHeight * 0.14f, handHeight * 0.45f)
@@ -231,7 +231,7 @@ private fun TableLayout(
                 }
             }
         } else {
-            // La mano è l'elemento più grande: il resto si adatta intorno.
+            // The hand is the largest element: the rest fits around it.
             val handHeight = min(maxHeight * 0.22f, (maxWidth / 3.6f) / ratio)
             val seatHeight = handHeight * 0.45f
             Column(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
@@ -247,7 +247,7 @@ private fun TableLayout(
     }
 }
 
-/** Il mazzo da cui il mazziere distribuisce, accanto a ciò che succede. */
+/** The deck the dealer deals from, next to what is happening. */
 @Composable
 private fun DeckAndStatus(ui: ScopaTableUi, view: ScopaObservation, deck: String, cardHeight: Dp, theme: TableTheme) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -277,7 +277,7 @@ private fun ScoreBar(view: ScopaObservation, openCards: Boolean, theme: TableThe
                 Text(stringResource(R.string.stock_count, view.stockSize), style = MaterialTheme.typography.labelSmall)
             }
         }
-        // A coppie gli avversari siedono ai lati: il loro mucchio si legge qui.
+        // In pairs the opponents sit at the sides: their pile is read there.
         if (players == 4) {
             Text(
                 teamName(1, players) + ": " + stringResource(R.string.pile, view.captured[1].size, view.sweeps[1]),
@@ -303,16 +303,16 @@ private fun PlayerInfo(view: ScopaObservation, seat: Int, theme: TableTheme, mod
     val active = view.turn == seat
     val name = seatName(seat, players) + if (view.dealer == seat) " (${stringResource(R.string.dealer_mark)})" else ""
     val pile = stringResource(R.string.pile, view.captured[team].size, view.sweeps[team])
-    // Le carte prese volano accanto al nome di chi le ha prese.
+    // Captured cards fly next to the name of whoever took them.
     Row(
         modifier.motionAnchor(Spots.pile(seat)),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Il turno è segnato da un punto e da una sottolineatura, non dal solo colore.
+        // The turn is marked by a dot and an underline, not by colour alone.
         if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
-        // Il mucchio è per squadra: lo si indica accanto a te e, in due, accanto all'avversario.
+        // The pile is per team: it is shown next to you and, with two players, next to the opponent.
         if (seat == HUMAN || (seat == 1 && players == 2)) Text(pile, style = MaterialTheme.typography.labelMedium)
     }
 }
@@ -327,7 +327,7 @@ private fun Seat(
     theme: TableTheme,
     modifier: Modifier,
     onZoom: (Card) -> Unit,
-    /** Nome e carte sulla stessa riga, quando l'altezza è poca. */
+    /** Name and cards on the same line, when height is scarce. */
     inline: Boolean = false,
 ) {
     val info: @Composable () -> Unit = { PlayerInfo(view, seat, theme) }
@@ -353,7 +353,7 @@ private fun Seat(
             } else {
                 val count = view.handSizes[seat]
                 repeat(count) { index ->
-                    // A ventaglio, come in mano a qualcuno.
+                    // Fanned, as in someone's hand.
                     val fan = (index - (count - 1) / 2f) * 6f
                     key(index) {
                         PlayingCard(
@@ -414,13 +414,12 @@ private fun SideSeat(ui: ScopaTableUi, view: ScopaObservation, seat: Int, deck: 
     }
 }
 
-/** Larghezza di ogni carta e carte per riga. */
+/** Width of each card and cards per row. */
 internal data class CardGrid(val width: Dp, val columns: Int)
 
 /**
- * La disposizione con le carte più grandi in cui tutte le [count] carte stanno
- * nell'area. Le righe sono costruite a mano: un contenitore "a flusso" scarta in
- * silenzio ciò che non entra, e sul tavolo non deve mai sparire una carta.
+ * The layout with the largest cards in which all [count] cards fit in the area. Rows are built by hand: a "flow"
+ * container silently drops what does not fit, and a card must never disappear from the table.
  */
 internal fun fitCards(count: Int, width: Dp, height: Dp, maxHeight: Dp, gap: Dp, ratio: Float = CARD_RATIO): CardGrid {
     val cards = count.coerceAtLeast(1)
@@ -430,9 +429,9 @@ internal fun fitCards(count: Int, width: Dp, height: Dp, maxHeight: Dp, gap: Dp,
         val rows = (cards + columns - 1) / columns
         val byWidth = (width - gap * (columns - 1)) / columns
         val byHeight = ((height - gap * (rows - 1)) / rows) * ratio
-        // Un dp di margine assorbe gli arrotondamenti in pixel.
+        // One dp of margin absorbs pixel rounding.
         val candidate = min(min(byWidth, byHeight), cap) - 1.dp
-        // A parità di grandezza vince la riga più lunga (meno righe).
+        // At equal size the longer row wins (fewer rows).
         if (candidate >= best.width) best = CardGrid(candidate, columns)
     }
     return best.copy(width = maxOf(best.width, 0.dp))
@@ -450,7 +449,7 @@ private fun TableCards(
     onZoom: (Card) -> Unit,
 ) {
     val staged = ui.staged
-    // Durante la mostra della mossa la carta calata compare accanto a quelle in tavola.
+    // While the move is shown, the played card appears next to those on the table.
     val cards = if (staged != null) view.table + staged.card else view.table
     val candidates = if (options.showLegalCaptures && ui.selected != null) ui.options.flatten().toSet() else emptySet()
     val ratio = deckStyle(deck).ratio
@@ -484,9 +483,9 @@ private fun TableCards(
                                 card.id in candidates -> stringResource(R.string.takeable)
                                 else -> ""
                             }
-                            // La carta giocata arriva da chi la cala; le altre dal mazzo.
+                            // The played card arrives from whoever plays it; the others from the deck.
                             val from = if (staged != null && card == staged.card) Spots.seat(staged.seat) else Spots.STOCK
-                            // Presa: la giocata e le carte catturate volano da chi le prende.
+                            // Capture: the played card and the captured ones fly to whoever takes them.
                             val winner = staged?.takeIf { it.take.isNotEmpty() && (card == it.card || card in it.take) }?.seat
                             PlayingCard(
                                 deck,
@@ -554,7 +553,7 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
         ui.myTurn || view.turn == HUMAN -> stringResource(R.string.turn_yours)
         else -> stringResource(R.string.turn_other, seatName(view.turn, players))
     }
-    // Due righe riservate: il tavolo non cambia misura a ogni messaggio.
+    // Two lines reserved: the table does not change size at every message.
     Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
         Text(
             message,
@@ -680,8 +679,8 @@ private fun Actions(
         ui.options.isEmpty() -> R.string.button_place
         else -> R.string.button_choose
     }
-    // Con le prese evidenziate disattivate il pulsante resta attivo: la scelta si
-    // controlla alla conferma e l'eventuale errore viene spiegato.
+    // With capture highlighting off the button stays enabled: the choice is checked on confirmation and any mistake
+    // is explained.
     val enabled = if (options.showLegalCaptures) ui.canConfirm else ui.myTurn && ui.selected != null
     Row(
         Modifier.fillMaxWidth().padding(vertical = 8.dp),

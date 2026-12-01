@@ -30,11 +30,12 @@ import io.github.lwb89dev.circolo.scopa.ai.ScopaAgents
 import io.github.lwb89dev.circolo.tressette.TressetteConfig
 import io.github.lwb89dev.circolo.tressette.TressetteRules
 import io.github.lwb89dev.circolo.tressette.ai.TressetteAgents
+import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.math.sqrt
 
-/** Esito di una partita visto dal contendente A: vittoria 1, pareggio 0,5. */
+/** Result of a game seen by contender A: win 1, draw 0.5. */
 private data class Game(
     val outcome: Double,
     val pointsA: Int,
@@ -46,18 +47,18 @@ private data class Game(
 
 private data class Result(val outcome: Double, val pointsA: Int, val pointsB: Int)
 
-/** Come far giocare un gioco senza interfaccia. */
+/** How to have a game played without an interface. */
 private class Bench<S : Any, A : Any, E : Any, O : Any>(
     val rules: GameRules<S, A, E, O>,
     val newState: (players: Int, seed: Long) -> S,
     val agent: (String) -> Agent<O, A>,
-    /** Il posto fa parte del contendente A quando A occupa la squadra [teamA]. */
+    /** The seat belongs to contender A when A holds team [teamA]. */
     val isA: (seat: Int, teamA: Int) -> Boolean = { seat, teamA -> seat % 2 == teamA },
     val result: (state: S, log: List<A>, teamA: Int) -> Result,
 ) {
     /**
-     * Una partita. Ogni seme viene giocato due volte a posti scambiati (stesse
-     * smazzate), così la fortuna della distribuzione si compensa in parte.
+     * A game. Each seed is played twice with seats swapped (same deals), so that the luck of the deal partly cancels
+     * out.
      */
     fun play(a: String, b: String, seed: Long, teamA: Int, players: Int): Game {
         val agents = List(players) { seat -> agent(if (isA(seat, teamA)) a else b) }
@@ -67,11 +68,11 @@ private class Bench<S : Any, A : Any, E : Any, O : Any>(
         var violations = 0
         val timesA = ArrayList<Long>()
         val timesB = ArrayList<Long>()
-        // Senza limite di tempo effettivo: i risultati dipendono solo dalle simulazioni.
+        // No effective time limit: results depend only on the simulations.
         val budget = ThinkingBudget(maxTimeMillis = 60_000)
         var steps = 0
         while (match.actor != Actor.Nobody) {
-            check(steps++ < MAX_STEPS) { "partita senza fine, seme $seed" }
+            check(steps++ < MAX_STEPS) { "endless game, seed $seed" }
             val actor = match.actor
             if (actor is Actor.Player) {
                 val observation = rules.observe(match.state, actor.seat)
@@ -114,7 +115,7 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
         },
         result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.totals[teamA], state.totals[1 - teamA]) },
     )
-    // Partita a mano singola; i punti sono quelli della mano (su 120).
+    // Single-hand game; the points are those of the hand (out of 120).
     "briscola" -> Bench(
         rules = BriscolaRules,
         newState = { players, seed -> BriscolaRules.newGame(BriscolaConfig(players = players, firstDealer = (seed % players).toInt())) },
@@ -124,7 +125,7 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             Result(teamOutcome(state.winner, teamA), points[teamA], points[1 - teamA])
         },
     )
-    // Una sola mano (in caso di parità si prosegue); i punti comprendono le accuse.
+    // A single hand (on a tie play goes on); points include declarations.
     "tressette" -> Bench(
         rules = TressetteRules,
         newState = { players, seed ->
@@ -133,7 +134,7 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
         agent = { name -> level(name)?.let(TressetteAgents::of) ?: TressetteAgents.experimental(name) },
         result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.totals[teamA], state.totals[1 - teamA]) },
     )
-    // Venti mani con il banco a rotazione, così tutti lo fanno lo stesso numero di volte.
+    // Twenty hands with a rotating banker, so that everyone is banker the same number of times.
     "setteemezzo" -> Bench(
         rules = SetteRules,
         newState = { players, seed ->
@@ -148,7 +149,7 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             Result(if (a > b) 1.0 else if (a < b) 0.0 else 0.5, a, b)
         },
     )
-    // Partite a eliminazione a 101; i punti sono quelli accumulati (meno è meglio).
+    // Knock-out games at 101; the points are those accumulated (fewer is better).
     "scala40" -> Bench(
         rules = ScalaRules,
         newState = { players, seed -> ScalaRules.newGame(ScalaConfig(players = players, firstDealer = (seed % players).toInt())) },
@@ -160,7 +161,7 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
             Result(winner, a, b)
         },
     )
-    // Partite a 1005; i punti sono quelli di coppia.
+    // Games to 1005; the points are the pair's.
     "burraco" -> Bench(
         rules = BurracoRules,
         newState = { players, seed ->
@@ -169,13 +170,13 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
         agent = { name -> level(name)?.let(BurracoAgents::of) ?: BurracoAgents.experimental(name) },
         result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.scores[teamA], state.scores[1 - teamA]) },
     )
-    else -> error("gioco sconosciuto: $game")
+    else -> error("unknown game: $game")
 }
 
 private fun percentile(sorted: List<Long>, p: Double): Double =
     if (sorted.isEmpty()) 0.0 else sorted[((sorted.size - 1) * p).toInt()] / 1e6
 
-/** Intervallo di Wilson al 95%. */
+/** 95% Wilson interval. */
 private fun wilson(wins: Double, n: Int): Pair<Double, Double> {
     val z = 1.96
     val p = wins / n
@@ -186,14 +187,13 @@ private fun wilson(wins: Double, n: Int): Pair<Double, Double> {
 }
 
 /**
- * Uso: `--game=scopa --pairs=2:1,3:2 --games=2000 --players=2 --seed=40`.
- * I contendenti sono un livello 1–5 o una variante sperimentale. I pareggi
- * contano mezza vittoria.
+ * Usage: `--game=scopa --pairs=2:1,3:2 --games=2000 --players=2 --seed=40`. Contenders are a level 1 to 5 or an
+ * experimental variant. Draws count as half a win.
  */
 fun main(args: Array<String>) {
     val options = args.associate { it.removePrefix("--").substringBefore('=') to it.substringAfter('=') }
     val name = options["game"] ?: "scopa"
-    // Il poker si misura in grandi bui, non in partite vinte.
+    // Poker is measured in big blinds, not in games won.
     if (name == "texas" || name == "poker-italiano") return pokerBenchmark(name, options)
     val pairs = (options["pairs"] ?: "2:1,3:2,4:3,5:4").split(',').map { it.split(':').let { p -> p[0] to p[1] } }
     val games = (options["games"] ?: "400").toInt()
@@ -201,12 +201,12 @@ fun main(args: Array<String>) {
     val baseSeed = (options["seed"] ?: "40").toLong()
     val threads = options["threads"]?.toInt() ?: (Runtime.getRuntime().availableProcessors() / 2).coerceAtLeast(1)
     val bench = bench(name)
-    // Thread "daemon": un errore in una partita fa terminare il processo invece di lasciarlo appeso.
+    // "Daemon" threads: an error in one game ends the process instead of leaving it hanging.
     val pool = Executors.newFixedThreadPool(threads) { task -> Thread(task).apply { isDaemon = true } }
 
-    println("$name, $players giocatori, $games partite per confronto (coppie a posti scambiati), seme $baseSeed, $threads thread.")
+    println("$name, $players players, $games games per comparison (pairs with swapped seats), seed $baseSeed, $threads threads.")
     println()
-    println("| A | B | Punteggio A | IC 95% | Pareggi | Punti medi A–B | Dev. std scarto | A ms media / p95 | B ms media / p95 | Violazioni |")
+    println("| A | B | A's score | 95% CI | Draws | Average points A–B | Std dev of margin | A ms mean / p95 | B ms mean / p95 | Violations |")
     println("|---|---|---:|---|---:|---|---:|---|---|---:|")
     var peak = 0L
     for ((a, b) in pairs) {
@@ -225,6 +225,7 @@ fun main(args: Array<String>) {
         val timesB = results.flatMap { it.timesB }.sorted()
         println(
             "| $a | $b | %.1f%% | %.1f–%.1f%% | %d | %.2f–%.2f | %.2f | %.2f / %.2f | %.2f / %.2f | %d |".format(
+                Locale.ROOT,
                 100 * wins / results.size, 100 * low, 100 * high, draws,
                 results.map { it.pointsA }.average(), results.map { it.pointsB }.average(), deviation,
                 timesA.average() / 1e6, percentile(timesA, 0.95),
@@ -234,7 +235,7 @@ fun main(args: Array<String>) {
         )
     }
     println()
-    println("Heap in uso (campionato a fine confronto, tutti i thread insieme): ${peak / (1024 * 1024)} MiB.")
+    println("Heap in use (sampled at the end of a comparison, all threads together): ${peak / (1024 * 1024)} MiB.")
     pool.shutdown()
     pool.awaitTermination(1, TimeUnit.MINUTES)
 }

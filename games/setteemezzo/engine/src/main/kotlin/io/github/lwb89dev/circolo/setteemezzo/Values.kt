@@ -4,14 +4,14 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Valori in **mezzi punti interi**: sette e mezzo vale 15, una figura 1. */
+/** Values in **whole half points**: seven and a half is 15, a court card 1. */
 object SetteValues {
 
     const val TARGET = 15
 
     fun isMatta(card: Card, matta: Boolean): Boolean = matta && card.suit == Suit.COINS && card.rank == Rank.KING
 
-    /** Il valore di una carta che non sia la matta. */
+    /** The value of a card other than the matta. */
     fun halves(card: Card): Int = when (card.rank) {
         Rank.ACE -> 2
         Rank.TWO -> 4
@@ -21,15 +21,15 @@ object SetteValues {
         Rank.SIX -> 12
         Rank.SEVEN -> 14
         Rank.JACK, Rank.KNIGHT, Rank.QUEEN, Rank.KING -> 1
-        else -> error("carta non prevista: $card")
+        else -> error("unexpected card: $card")
     }
 
-    /** I valori che la matta può assumere: mezzo punto oppure da 1 a 7. */
+    /** The values the matta can take: half a point or 1 to 7. */
     private val MATTA_VALUES = intArrayOf(14, 12, 10, 8, 6, 4, 2, 1)
 
     /**
-     * Il totale della mano. La matta prende il valore che porta il totale più vicino
-     * a sette e mezzo senza sballare (chi la possiede sceglie nel modo migliore).
+     * The hand total. The matta takes the value that brings the total closest to seven and a half without going bust
+     * (its holder chooses the best way).
      */
     fun total(cards: List<Card>, matta: Boolean): Int {
         var sum = 0
@@ -43,10 +43,10 @@ object SetteValues {
 
     fun busted(cards: List<Card>, matta: Boolean): Boolean = total(cards, matta) > TARGET
 
-    /** Sette e mezzo con due carte. */
+    /** Sette e mezzo with two cards. */
     fun reale(cards: List<Card>, matta: Boolean): Boolean = cards.size == 2 && total(cards, matta) == TARGET
 
-    /** Forza per il confronto con il banco: il reale supera gli altri sette e mezzo. */
+    /** Strength for comparison with the banker: the royal beats other sette e mezzo. */
     fun strength(cards: List<Card>, matta: Boolean): Int =
         if (reale(cards, matta)) TARGET + 1 else total(cards, matta)
 }

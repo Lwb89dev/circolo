@@ -89,7 +89,7 @@ internal fun PauseDialog(onResume: () -> Unit, onRules: () -> Unit, onExit: () -
     )
 }
 
-/** Le regole in breve; la stessa pagina è usata dalla sezione «Impara». */
+/** The rules in short; the same page is used by the "Learn" section. */
 @Composable
 fun ScopaRulesText(modifier: Modifier = Modifier) {
     val sections = listOf(
@@ -143,7 +143,7 @@ internal fun RoundDialog(
         else -> R.string.match_lost
     }
     AlertDialog(
-        // Il conteggio si chiude solo con un pulsante, per non perderlo con un tocco distratto.
+        // The count closes only with a button, so as not to lose it to a careless tap.
         onDismissRequest = {},
         modifier = Modifier.testTag("round-dialog"),
         title = { Text(stringResource(title)) },
@@ -187,7 +187,7 @@ internal fun ScoreTable(score: RoundScore, totals: List<Int>, players: Int, onCo
             teams.indices.map { marked(teams[it].primiera?.toString() ?: missing, score.primieraWinner == it) },
         ),
         ScoreLine(stringResource(R.string.score_sweeps), teams.map { it.sweeps.toString() }),
-        // I punti della smazzata salgono uno a uno, poi si sommano al totale.
+        // The points of the hand go up one by one, then are added to the total.
         ScoreLine(stringResource(R.string.score_round), teams.map { it.points.toString() }, separated = true),
         ScoreLine(
             stringResource(R.string.score_total),
@@ -202,7 +202,7 @@ internal fun ScoreTable(score: RoundScore, totals: List<Int>, players: Int, onCo
         Modifier.verticalScroll(rememberScrollState()),
         onCounted,
     ) {
-        // Con quali carte si è fatta la primiera: aiuta a capire il conto.
+        // Which cards made the primiera: it helps to follow the count.
         teams.forEachIndexed { team, result ->
             if (result.primiera != null) {
                 val names = result.primieraCards.map { cardName(it.face) }.joinToString(", ")
@@ -227,7 +227,7 @@ internal fun CorruptedNotice(onExit: () -> Unit, onDelete: () -> Unit) {
         Text(stringResource(R.string.corrupted_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(stringResource(R.string.corrupted_body), Modifier.padding(vertical = 12.dp), textAlign = TextAlign.Center)
         CircoloButton(stringResource(R.string.match_leave), onExit)
-        // Lasciandola salvata si può riprovare con un'altra versione; altrimenti si elimina.
+        // By keeping it saved one can retry with another version; otherwise it is deleted.
         TextButton(onDelete) { Text(stringResource(R.string.corrupted_delete)) }
     }
 }

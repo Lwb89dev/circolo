@@ -17,7 +17,7 @@ import org.junit.Test
 class ScalaAgentsTest {
 
     @Test
-    fun `tutti i livelli giocano solo mosse legali e le mani finiscono`() {
+    fun `all levels play only legal moves and hands end`() {
         Difficulty.entries.forEach { difficulty ->
             val agent = ScalaAgents.of(difficulty)
             val match = Match(ScalaRules, ScalaRules.newGame(ScalaConfig(players = 3, targetScore = 60)))
@@ -25,7 +25,7 @@ class ScalaAgentsTest {
             val random = SplitMix64(9)
             var steps = 0
             while (match.actor != Actor.Nobody) {
-                check(steps++ < 6_000) { "partita senza fine: $difficulty" }
+                check(steps++ < 6_000) { "endless game: $difficulty" }
                 if (match.actor == Actor.Dealer) {
                     match.dealWith(authority)
                     continue
@@ -38,7 +38,7 @@ class ScalaAgentsTest {
     }
 
     @Test
-    fun `la decisione non dipende dalle carte nascoste`() {
+    fun `the decision does not depend on the hidden cards`() {
         val match = Match(ScalaRules, ScalaRules.newGame(ScalaConfig(players = 2)))
         match.dealWith(SeededDeckAuthority(2))
         val state: ScalaState = match.state

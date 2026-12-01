@@ -1,20 +1,20 @@
-# Protocollo multiplayer
+# Multiplayer protocol
 
-**Stato: non progettato.** Non è stato assegnato né scelto alcun *event kind*, e la ricerca sui NIP richiesta prima di definirne non è stata ancora fatta. Questo file raccoglie solo i vincoli, perché il motore attuale non li ostacoli.
+**Status: not designed.** No *event kind* has been assigned or chosen, and the NIP research required before defining any has not been done yet. This file only collects constraints, so that the current engine does not stand in their way.
 
-## Ciò che nel codice è già predisposto
+## What the code already provides
 
-- Le azioni sono serializzabili e passano dalle regole (`GameRules.apply`).
-- Il mescolamento è separato dalle regole (`DeckAuthority`): un host potrà fornire l'ordine generato con un generatore crittografico.
-- Ogni gioco definisce cosa può vedere un posto (`observe`): è la base per decidere cosa inviare a chi.
-- Ogni partita salva la versione del regolamento (`rulesId`).
+- Actions are serialisable and go through the rules (`GameRules.apply`).
+- Shuffling is separate from the rules (`DeckAuthority`): a host will be able to supply an order generated with a cryptographic generator.
+- Every game defines what a seat may see (`observe`): the basis for deciding what to send to whom.
+- Every game records the version of its rule set (`rulesId`).
 
-## Da fare prima di scrivere codice di rete
+## To do before writing network code
 
-1. Leggere NIP-01, 11, 17, 19, 42, 44, 46, 55, 59, 65 e il registro dei *kind*; cercare protocolli di gioco esistenti.
-2. Verificare quali relay accettano eventi effimeri cifrati.
-3. Scrivere la proposta in `docs/protocol/card-game-protocol.md` (formato dei messaggi, serializzazione canonica, sessioni, recupero, vettori di test).
-4. Scrivere il modello delle minacce completo.
-5. Realizzare un relay locale per i test **prima** dell'integrazione con quelli pubblici.
+1. Read NIP-01, 11, 17, 19, 42, 44, 46, 55, 59, 65 and the registry of *kinds*; look for existing game protocols.
+2. Check which relays accept encrypted ephemeral events.
+3. Write the proposal in `docs/protocol/card-game-protocol.md` (message format, canonical serialisation, sessions, recovery, test vectors).
+4. Write the full threat model.
+5. Build a local relay for testing **before** integrating with public ones.
 
-Nessuna pubblicazione di proposte o richieste a registri esterni senza approvazione del titolare.
+No proposal or request is published to external registries without the owner's approval.

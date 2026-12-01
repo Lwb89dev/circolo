@@ -27,7 +27,7 @@ private fun midHand(players: Int, moves: Int, seed: Long = 8): TressetteState {
 class TressetteAgentsTest {
 
     @Test
-    fun `tutti i livelli giocano solo mosse legali`() {
+    fun `all levels play only legal moves`() {
         Difficulty.entries.forEach { difficulty ->
             val agent = TressetteAgents.of(difficulty)
             val budget = ThinkingBudget(effort = 0.1, maxTimeMillis = 60_000)
@@ -51,7 +51,7 @@ class TressetteAgentsTest {
     }
 
     @Test
-    fun `i mondi ipotizzati rispettano carte note e semi mancanti`() {
+    fun `hypothesised worlds respect known cards and missing suits`() {
         for (players in listOf(2, 4)) {
             for (moves in listOf(5, 13, 22)) {
                 val state = midHand(players, moves)
@@ -76,12 +76,12 @@ class TressetteAgentsTest {
     }
 
     @Test
-    fun `la decisione dipende solo dall'osservazione`() {
+    fun `the decision depends only on the observation`() {
         for (difficulty in Difficulty.entries) {
             val state = midHand(players = 4, moves = 6)
             val seat = state.turn
             val observation = TressetteRules.observe(state, seat)
-            // Scambia carte nascoste tra gli altri posti senza toccare ciò che si sa.
+            // Swap hidden cards among the other seats without touching what is known.
             val voids = observation.voids()
             val known = observation.knownCards().values.flatten().toSet()
             val others = (0 until 4).filter { it != seat }

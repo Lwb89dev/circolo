@@ -19,17 +19,17 @@ object BriscolaAgents {
         Difficulty.CHAMPION -> search(worlds = 800, careful = true, exactEndgame = true, prior = 0.004)
     }
 
-    /** Varianti per il benchmark: `mc;mondi;attenta;peso` (il carattere `:` separa i contendenti). */
+    /** Variants for the benchmark: `mc;worlds;careful;weight` (the `:` character separates the contenders). */
     fun experimental(name: String): Agent<BriscolaObservation, BriscolaAction> {
         val parts = name.split(';')
-        require(parts[0] == "mc") { "variante sconosciuta: $name" }
+        require(parts[0] == "mc") { "unknown variant: $name" }
         return search(parts[1].toInt(), parts[2].toBoolean(), exactEndgame = true, prior = parts[3].toDouble())
     }
 
     private fun heuristic(
         choose: (BriscolaObservation, Random) -> Card,
     ): Agent<BriscolaObservation, BriscolaAction> = Agent { observation, _, random ->
-        require(observation.legalPlays().isNotEmpty()) { "non è il turno di questo posto" }
+        require(observation.legalPlays().isNotEmpty()) { "it is not this seat's turn" }
         BriscolaAction.Play(observation.seat, choose(observation, random).id)
     }
 
@@ -43,14 +43,14 @@ object BriscolaAgents {
         if (candidates.size == 1) return@Agent candidates[0]
         val situation = situationOf(observation)
         val determinizer = Determinizer(observation)
-        // A mazzo finito restano al massimo tre carte a testa: si calcola tutto.
+        // With the deck gone there are at most three cards each: compute everything.
         val exact = exactEndgame && observation.stockSize == 0
         MonteCarlo.choose(
             model = BriscolaWorld(careful),
             seat = observation.seat,
             candidates = candidates,
             worlds = when {
-                // In due, a mazzo finito, le carte dell'avversario sono tutte note: basta un mondo.
+                // With two players and the deck gone, all the opponent's cards are known: one world is enough.
                 exact && observation.config.players == 2 -> 1
                 else -> budget.iterations(worlds)
             },

@@ -8,8 +8,8 @@ import io.github.lwb89dev.circolo.poker.suitOf
 import io.github.lwb89dev.circolo.poker.valueOf
 
 /**
- * I gruppi di mani del gioco astratto. Il calcolo è deterministico: la stessa
- * mano finisce sempre nello stesso gruppo, in addestramento come in partita.
+ * The hand groups of the abstract game. The computation is deterministic: the same hand always ends up in the same
+ * group, in training as in play.
  */
 object Buckets {
 
@@ -21,17 +21,17 @@ object Buckets {
     const val DRAW_FIRST = 53
     const val DRAW_SECOND = 54
 
-    /** Quanti gruppi in un giro. */
+    /** How many groups in a round. */
     fun count(variant: PokerVariant, street: Int): Int = if (variant == PokerVariant.TEXAS) {
         intArrayOf(PREFLOP, FLOP, TURN, RIVER)[street]
     } else {
-        // Il cambio si decide con la mano di prima.
+        // The draw is decided with the hand from before.
         if (street == 2) DRAW_SECOND else DRAW_FIRST
     }
 
     // ------------------------------------------------------------- Texas
 
-    /** Le 169 mani iniziali: coppie, dello stesso seme, di semi diversi. */
+    /** The 169 starting hands: pairs, suited, offsuit. */
     fun preflop(a: Int, b: Int): Int {
         val high = maxOf(valueOf(a), valueOf(b))
         val low = minOf(valueOf(a), valueOf(b))
@@ -40,7 +40,7 @@ object Buckets {
         return 13 + index + if (suitOf(a) == suitOf(b)) 0 else 78
     }
 
-    /** SplitMix64 ridotto: il caso dipende solo dalle carte viste. */
+    /** Reduced SplitMix64: the randomness depends only on the cards seen. */
     private class Fixed(var state: Long) {
         fun below(bound: Int): Int {
             state += -0x61c8864680b583ebL
@@ -54,8 +54,8 @@ object Buckets {
     private const val FLOP_SAMPLES = 160
 
     /**
-     * Flop e turn: probabilità di vincere contro una mano a caso (15 fasce) e
-     * quanto spesso la mano migliora di categoria (3 fasce).
+     * Flop and turn: probability of winning against a random hand (15 bands) and how often the hand improves in
+     * category (3 bands).
      */
     fun draws(h0: Int, h1: Int, board: IntArray, size: Int): Int {
         var used = (1L shl h0) or (1L shl h1)
@@ -98,7 +98,7 @@ object Buckets {
         return equity * 3 + potential
     }
 
-    /** River: probabilità esatta contro tutte le mani possibili. */
+    /** River: exact probability against all possible hands. */
     fun river(h0: Int, h1: Int, board: IntArray): Int {
         var used = (1L shl h0) or (1L shl h1)
         for (i in 0 until 5) used = used or (1L shl board[i])
@@ -123,12 +123,12 @@ object Buckets {
         return minOf(RIVER - 1, (score.toLong() * RIVER / (2L * count)).toInt())
     }
 
-    // ------------------------------------------------------------- italiano
+    // ------------------------------------------------------------- Italian
 
-    /** Mazzo da 24 (due giocatori): dal 9 all'asso. */
+    /** 24-card deck (two players): from 9 to ace. */
     const val HEADS_UP_LOWEST = 9
 
-    /** Prima del cambio: punto, carta che conta e progetti. */
+    /** Before the draw: category, card that counts and draws. */
     fun beforeDraw(hand: IntArray, evaluator: ItalianEvaluator): Int {
         val category = evaluator.evaluate(hand).category
         val counts = IntArray(15)
@@ -154,7 +154,7 @@ object Buckets {
         }
     }
 
-    /** Dopo il cambio: punto e carta che conta. */
+    /** After the draw: category and card that counts. */
     fun afterDraw(hand: IntArray, evaluator: ItalianEvaluator): Int {
         val category = evaluator.evaluate(hand).category
         val counts = IntArray(15)
@@ -164,8 +164,8 @@ object Buckets {
     }
 
     /**
-     * Le carte da scartare per cambiarne [count]: si tengono le più utili
-     * (copie, poi compagne di seme o di scala, poi alte).
+     * The cards to discard in order to change [count]: the most useful are kept (copies, then suit or straight
+     * companions, then high ones).
      */
     fun discards(hand: IntArray, count: Int): IntArray {
         val counts = IntArray(15)

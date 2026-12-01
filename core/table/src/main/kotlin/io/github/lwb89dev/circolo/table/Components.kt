@@ -83,7 +83,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
-/** Tocco per scegliere, pressione lunga per ingrandire (anche da TalkBack). */
+/** Tap to choose, long press to enlarge (from TalkBack too). */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun Modifier.tappable(onClick: () -> Unit, onLongClick: () -> Unit): Modifier = combinedClickable(
@@ -92,7 +92,7 @@ fun Modifier.tappable(onClick: () -> Unit, onLongClick: () -> Unit): Modifier = 
     onLongClickLabel = stringResource(R.string.table_button_zoom),
 )
 
-/** Riga di intestazione: menu, punteggio e poche informazioni di contorno. */
+/** Header row: menu, score and a little side information. */
 @Composable
 fun ScoreHeader(
     line: String,
@@ -127,18 +127,18 @@ fun ScoreHeader(
     }
 }
 
-/** Nome di un posto, con un punto quando tocca a lui. */
+/** Name of a seat, with a dot when it is its turn. */
 @Composable
 fun SeatLabel(name: String, active: Boolean, theme: TableTheme, detail: String? = null, modifier: Modifier = Modifier) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        // Il turno è segnato da un punto, non dal solo colore.
+        // The turn is marked by a dot, not by colour alone.
         if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
         detail?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
     }
 }
 
-/** Le carte di un altro posto: coperte, oppure scoperte nella partita guidata. */
+/** Another seat's cards: face down, or face up in the open-card practice game. */
 @Composable
 fun OpponentHand(
     deck: String,
@@ -148,7 +148,7 @@ fun OpponentHand(
     cardHeight: Dp,
     modifier: Modifier = Modifier,
     onZoom: (Card) -> Unit = {},
-    /** Il posto al tavolo, perché le carte partano e arrivino da qui. */
+    /** The seat at the table, so that cards leave and arrive here. */
     seat: Int? = null,
 ) {
     val description = stringResource(R.string.table_hand_count, name, count)
@@ -165,7 +165,7 @@ fun OpponentHand(
             repeat(shown) { index ->
                 val card = open?.getOrNull(index)
                 key(card?.id ?: CardId(-1 - index)) {
-                    // I dorsi stanno a ventaglio, come in mano a qualcuno.
+                    // The card backs are fanned, as in someone's hand.
                     val fan = if (card == null) (index - (shown - 1) / 2f) * 3.5f else 0f
                     PlayingCard(
                         deck,
@@ -190,8 +190,8 @@ fun OpponentHand(
 }
 
 /**
- * Un posto ai lati del tavolo: nome in alto, carte impilate in verticale. È
- * stretto, per lasciare il centro alle carte giocate.
+ * A seat at the side of the table: name on top, cards stacked vertically. It is narrow, to leave the middle to the
+ * cards played.
  */
 @Composable
 fun SideSeat(
@@ -208,7 +208,7 @@ fun SideSeat(
 ) {
     val description = stringResource(R.string.table_hand_count, name, count)
     val shown = open?.size ?: count
-    // Con molte carte la pila si stringe, per non uscire dal tavolo.
+    // With many cards the stack tightens, so as not to leave the table.
     val step = if (shown <= 4) cardHeight * 0.62f else (cardHeight * 2.4f) / (shown - 1)
     Column(
         Modifier.width(cardHeight * deckStyle(deck).ratio + 28.dp)
@@ -252,12 +252,12 @@ fun SideSeat(
 }
 
 /**
- * La mano del giocatore. Le carte si sovrappongono quando non stanno affiancate;
- * oltre [perRow] si dispongono su più file.
+ * The player's hand. Cards overlap when they do not fit side by side; beyond [perRow] they are laid out in several
+ * rows.
  *
- * @param onReorder se presente, le carte si possono trascinare: riceve la carta
- *   e il suo nuovo posto. Chi lo usa offre anche un modo senza trascinamento.
- * @param arrivesFrom da dove vola una carta appena entrata in mano
+ * @param onReorder if present, cards can be dragged: it receives the card and its new position. Whoever uses it also
+ *   offers a way without dragging.
+ * @param arrivesFrom where a card that has just entered the hand flies from
  */
 @Composable
 fun PlayerHand(
@@ -281,8 +281,8 @@ fun PlayerHand(
     val pitch = rowHeight + ROW_GAP
     val glide = LocalPresentation.current.millis(240)
     val feedback = LocalTableFeedback.current
-    // Un solo contenitore per tutte le file: passando da una fila all'altra la
-    // carta scivola, invece di sparire e ricomparire.
+    // A single container for all the rows: moving from one row to another the card slides instead of disappearing and
+    // reappearing.
     BoxWithConstraints(
         modifier.fillMaxWidth().motionAnchor(Spots.seat(HUMAN_SEAT)).padding(top = 12.dp)
             .height(pitch * rows.size - ROW_GAP).testTag("hand"),
@@ -330,8 +330,8 @@ fun PlayerHand(
                                 Modifier
                             } else {
                                 Modifier.pointerInput(card.id, rowSizes, place.index, place.step) {
-                                    // Parte solo con un movimento orizzontale: quello
-                                    // verticale resta allo scorrimento della mano.
+                                    // Starts only with a horizontal movement: the vertical one stays with the
+                                    // scrolling of the hand.
                                     awaitEachGesture {
                                         val down = awaitFirstDown(requireUnconsumed = false)
                                         val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
@@ -347,7 +347,7 @@ fun PlayerHand(
                                                 rowSizes, place.row, place.column, drag.x, drag.y,
                                                 place.step.toPx(), pitch.toPx(),
                                             )
-                                            // Riparte da dove è stata lasciata.
+                                            // Resumes from where it was dropped.
                                             val droppedX = x.value + drag.x.toDp()
                                             val droppedY = y.value + drag.y.toDp()
                                             scope.launch {
@@ -393,7 +393,7 @@ fun PlayerHand(
 
 private val ROW_GAP = 6.dp
 
-/** Il posto di una carta nella mano. */
+/** The position of a card in the hand. */
 private data class HandPlace(
     val card: Card,
     val row: Int,
@@ -405,8 +405,8 @@ private data class HandPlace(
 )
 
 /**
- * Le carte della presa al centro, ciascuna davanti a chi l'ha giocata: posto 0
- * in basso, poi a destra, in alto e a sinistra (in due: in basso e in alto).
+ * The trick cards in the middle, each in front of whoever played it: seat 0 at the bottom, then right, top and left
+ * (with two players: bottom and top).
  */
 @Composable
 fun TrickArea(
@@ -420,7 +420,7 @@ fun TrickArea(
 ) {
     val ratio = deckStyle(deck).ratio
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        // Tre carte in altezza e tre in larghezza devono starci senza coprirsi troppo.
+        // Three cards in height and three in width must fit without covering each other too much.
         val height = minOf(maxCardHeight, maxHeight / 2.1f, maxWidth / (3f * ratio))
         val width = height * ratio
         plays.forEach { (seat, card) ->
@@ -441,7 +441,7 @@ fun TrickArea(
                             .cardSlot(
                                 motionKey(card.id), deck, card.face,
                                 from = Spots.seat(seat),
-                                // Presa chiusa: le carte volano da chi l'ha vinta.
+                                // Trick closed: the cards fly to whoever won it.
                                 exit = winner?.let(Spots::pile),
                                 tilt = thrownTilt(card.id),
                             )
@@ -458,7 +458,7 @@ fun TrickArea(
     }
 }
 
-/** Un messaggio sul tavolo, letto anche da TalkBack. Due righe riservate. */
+/** A message on the table, also read by TalkBack. Two lines reserved. */
 @Composable
 fun StatusLine(message: String, theme: TableTheme, framed: Boolean = false, large: Boolean = false) {
     Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
@@ -481,7 +481,7 @@ fun StatusLine(message: String, theme: TableTheme, framed: Boolean = false, larg
     }
 }
 
-/** Pulsante pieno nel colore dell'ambientazione. */
+/** Filled button in the colour of the table setting. */
 @Composable
 fun TableButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val light = theme == TableTheme.TERRAZZA
@@ -499,7 +499,7 @@ fun TableButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: 
     ) { Text(text, style = MaterialTheme.typography.labelLarge) }
 }
 
-/** Pulsante a contorno, per le azioni secondarie sul tavolo. */
+/** Outlined button, for secondary actions on the table. */
 @Composable
 fun TableOutlinedButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     OutlinedButton(
@@ -512,7 +512,7 @@ fun TableOutlinedButton(text: String, theme: TableTheme, onClick: () -> Unit, mo
     ) { Text(text, style = MaterialTheme.typography.labelLarge) }
 }
 
-/** Riga dei pulsanti sotto la mano. */
+/** Row of buttons below the hand. */
 @Composable
 fun ActionRow(content: @Composable () -> Unit) {
     Row(

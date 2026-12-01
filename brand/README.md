@@ -1,12 +1,12 @@
-# Icona Circolo 40
+# Circolo 40 icon
 
-Il [master PNG](circolo40-squircle.png) è uno squircle con angoli trasparenti e senza contorno. La sagoma è una superellisse di esponente 4, definita da `x⁴ + y⁴ = r⁴`. L’asso di denari e il dorso bordeaux sono un’illustrazione originale generata per il marchio.
+The [master PNG](circolo40-squircle.png) is a squircle with transparent corners and no outline. The shape is a superellipse of exponent 4, defined by `x⁴ + y⁴ = r⁴`. The ace of coins and the burgundy back are an original illustration generated for the brand.
 
 ## Android
 
-Copia il contenuto di `android/res/` nelle risorse del modulo dell’app. Usa `@mipmap/circolo40_launcher` per `android:icon` nel manifest. Se il manifest dichiara anche `android:roundIcon`, usa lo stesso riferimento. Il PNG include già la sagoma ed è disponibile da `mdpi` a `xxxhdpi`. I launcher che applicano una cornice o una forma propria alle icone possono comunque cambiare la presentazione esterna.
+Copy the content of `android/res/` into the app module's resources. Use `@mipmap/circolo40_launcher` for `android:icon` in the manifest. If the manifest also declares `android:roundIcon`, use the same reference. The PNG already includes the shape and is available from `mdpi` to `xxxhdpi`. Launchers that apply their own frame or shape to icons may still change the outer presentation.
 
-Con AndroidX Core SplashScreen, aggiungi al tema di avvio dell’app questi attributi. Sostituisci `@style/Theme.Circolo40` con il tema effettivo dell’app.
+With AndroidX Core SplashScreen, add these attributes to the app's starting theme. Replace `@style/Theme.Circolo40` with the app's actual theme.
 
 ```xml
 <style name="Theme.Circolo40.Starting" parent="Theme.SplashScreen">
@@ -16,6 +16,6 @@ Con AndroidX Core SplashScreen, aggiungi al tema di avvio dell’app questi attr
 </style>
 ```
 
-Assegna il tema di avvio all’activity launcher nel manifest e chiama `installSplashScreen()` prima di `super.onCreate()`. Il PNG dello splash contiene una tela trasparente da 288 dp. Lo squircle è centrato e rientra nel cerchio di sicurezza da 192 dp.
+Assign the starting theme to the launcher activity in the manifest and call `installSplashScreen()` before `super.onCreate()`. The splash PNG holds a 288 dp transparent canvas. The squircle is centred and fits inside the 192 dp safe circle.
 
-Riferimenti Android per [icone adattive](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive) e [splash screen](https://developer.android.com/develop/ui/views/launch/splash-screen).
+Android references for [adaptive icons](https://developer.android.com/develop/ui/compose/system/icon_design_adaptive) and [splash screens](https://developer.android.com/develop/ui/views/launch/splash-screen).

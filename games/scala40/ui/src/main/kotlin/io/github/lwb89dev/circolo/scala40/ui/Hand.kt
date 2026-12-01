@@ -18,21 +18,18 @@ fun sortHand(cards: List<Card>, mode: SortMode): List<Card> = cards.sortedWith(
 )
 
 /**
- * La mano nell'ordine scelto dal giocatore: le carte già disposte restano dove
- * sono, quelle nuove si aggiungono in fondo.
+ * The hand in the order chosen by the player: cards already arranged stay where they are, new ones are added at the
+ * end.
  */
 fun ordered(hand: List<Card>, order: List<CardId>): List<Card> {
-    // Finché il giocatore non sposta nulla, la mano è ordinata per seme.
+    // Until the player moves something, the hand is sorted by suit.
     if (order.isEmpty()) return sortHand(hand, SortMode.BY_SUIT)
     val byId = hand.associateBy { it.id }
     val known = order.mapNotNull { byId[it] }
     return known + hand.filterNot { it.id in order }
 }
 
-/**
- * La combinazione più alta formabile con **tutte** le carte [cards], in
- * qualsiasi ordine, oppure `null`.
- */
+/** The highest meld that can be formed with **all** the cards [cards], in any order, or `null`. */
 fun arrange(cards: List<Card>): Meld? {
     if (cards.size < 3) return null
     val jokers = cards.filter { it.isJoker }
@@ -40,7 +37,7 @@ fun arrange(cards: List<Card>): Meld? {
     val real = cards.filterNot { it.isJoker }
     val orders = ArrayList<List<Card>>()
     orders.add(real)
-    // L'asso può stare in testa o in coda.
+    // The ace can be at the head or at the tail.
     val low = real.sortedBy(::rankOrder)
     orders.add(low)
     orders.add(real.sortedBy { if (it.rank == Rank.ACE) Melds.ACE_HIGH else rankOrder(it) })

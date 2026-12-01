@@ -5,8 +5,8 @@ import io.github.lwb89dev.circolo.cards.CardId
 import kotlinx.serialization.Serializable
 
 /**
- * Tutto e solo ciò che il posto [seat] può sapere: la propria mano, il tavolo,
- * il pozzo degli scarti e le carte che gli altri hanno preso dal pozzo.
+ * All and only what seat [seat] can know: its own hand, the table, the discard pile and the cards others took from
+ * it.
  */
 @Serializable
 data class ScalaObservation(
@@ -23,7 +23,7 @@ data class ScalaObservation(
     val melds: List<Meld>,
     val opened: List<Boolean>,
     val obligations: List<CardId>,
-    /** Per ogni posto, le carte che si sa avere in mano. */
+    /** For each seat, the cards known to be in hand. */
     val known: List<List<Card>>,
     val turnsCompleted: Int,
     val reshuffles: Int,
@@ -33,8 +33,8 @@ data class ScalaObservation(
     val winner: Int?,
 ) {
     /**
-     * La stessa situazione come stato delle regole, con le carte nascoste lasciate
-     * vuote: basta a controllare le mosse del proprio turno senza vedere nulla.
+     * The same situation as a rules state, with hidden cards left blank: enough to check the moves of one's own turn
+     * without seeing anything.
      */
     fun asState(): ScalaState = ScalaState(
         config = config,
@@ -52,13 +52,13 @@ data class ScalaObservation(
         reshuffles = reshuffles,
         scores = scores,
         active = active,
-        // Un mazzo segnaposto: conta solo che non sia vuoto per poter pescare.
+        // A placeholder stock: it only matters that it is not empty, so that one can draw.
         stock = if (stockSize > 0) listOf(PLACEHOLDER) else emptyList(),
     )
 
     fun topDiscard(): Card? = discard.lastOrNull()
 
-    /** Le carte di cui non si conosce la posizione. */
+    /** Cards whose position is unknown. */
     fun unseen(): List<Card> {
         val visible = HashSet<Int>()
         hand.forEach { visible.add(it.id.value) }

@@ -15,7 +15,7 @@ enum class AdviceReason {
     KEEPS_TRUMPS,
 }
 
-/** Perché la carta consigliata è sensata, con ciò che il giocatore può vedere. */
+/** Why the suggested card makes sense, using what the player can see. */
 fun explain(view: BriscolaObservation, card: Card): AdviceReason {
     val trumpSuit = view.trump!!.suit!!
     val points = BriscolaValues.points(card)

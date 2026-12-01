@@ -5,7 +5,7 @@ import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.CardId
 import kotlinx.serialization.Serializable
 
-/** Tutto e solo ciò che il posto [seat] può sapere. */
+/** All and only what seat [seat] can know. */
 @Serializable
 data class PokerObservation(
     val config: PokerConfig,
@@ -18,7 +18,7 @@ data class PokerObservation(
     val hand: List<Card>,
     val handSizes: List<Int>,
     val board: List<Card>,
-    /** Le proprie carte cambiate: nessun altro le ha. */
+    /** One's own changed cards: nobody else has them. */
     val discarded: List<Card>,
     val stacks: List<Int>,
     val bets: List<Int>,
@@ -44,7 +44,7 @@ data class PokerObservation(
 
     val toCall: Int get() = if (turn == seat) minOf(stacks[seat], currentBet - bets[seat]) else 0
 
-    /** La stessa situazione come stato delle regole, senza ciò che non si vede. */
+    /** The same situation as a rules state, without what cannot be seen. */
     fun asState(): PokerState = PokerState(
         config = config,
         phase = phase,

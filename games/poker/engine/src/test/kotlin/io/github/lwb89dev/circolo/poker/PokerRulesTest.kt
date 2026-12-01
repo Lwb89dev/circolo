@@ -37,28 +37,28 @@ private fun PokerRules.act(state: PokerState, action: PokerAction): PokerState {
 private fun PokerRules.rejected(state: PokerState, action: PokerAction): String =
     (apply(state, action) as Outcome.Rejected).violation.code
 
-/** Una carta del mazzo di [state], per costruire situazioni a mano. */
+/** A card from the deck of [state], to build situations by hand. */
 private fun PokerRules.card(state: PokerState, rank: Rank, suit: Suit): Card =
     deck(state).first { it.face == CardFace.Suited(suit, rank) }
 
 class TexasRulesTest {
 
     @Test
-    fun `bui e ordine di parola, in tre e in due`() {
+    fun `blinds and acting order, three-handed and heads-up`() {
         val three = TexasRules.dealt(texas(3))
         assertEquals(listOf(0, 5, 10), three.bets)
-        assertEquals(0, three.turn) // dopo il grande buio
+        assertEquals(0, three.turn) // after the big blind
         val two = TexasRules.dealt(texas(2))
-        assertEquals(listOf(5, 10), two.bets) // il mazziere mette il piccolo
-        assertEquals(0, two.turn) // e parla per primo prima del flop
+        assertEquals(listOf(5, 10), two.bets) // the dealer posts the small one
+        assertEquals(0, two.turn) // and acts first before the flop
         val after = TexasRules.act(TexasRules.act(two, PokerAction.Call(0)), PokerAction.Check(1))
         assertEquals(Street.FLOP, after.street)
         assertEquals(3, after.board.size)
-        assertEquals(1, after.turn) // dopo il flop il mazziere parla per ultimo
+        assertEquals(1, after.turn) // after the flop the dealer acts last
     }
 
     @Test
-    fun `il grande buio può rilanciare quando tutti hanno solo visto`() {
+    fun `the big blind can raise when everyone has only called`() {
         var state = TexasRules.dealt(texas(3))
         state = TexasRules.act(state, PokerAction.Call(0))
         state = TexasRules.act(state, PokerAction.Call(1))
@@ -67,7 +67,7 @@ class TexasRulesTest {
     }
 
     @Test
-    fun `il rilancio minimo è pari all'ultimo`() {
+    fun `the minimum raise equals the last one`() {
         var state = TexasRules.dealt(texas(3))
         assertEquals(PokerViolations.BET_TOO_SMALL, TexasRules.rejected(state, PokerAction.Raise(0, 15)))
         state = TexasRules.act(state, PokerAction.Raise(0, 40))
@@ -75,14 +75,14 @@ class TexasRulesTest {
     }
 
     @Test
-    fun `un all-in sotto il minimo non riapre a chi ha già parlato`() {
+    fun `an all-in below the minimum does not reopen for those who already acted`() {
         var state = TexasRules.dealt(texas(3))
-        // Il posto 1 ha pochissime fiches.
+        // Seat 1 has very few chips.
         state = state.copy(stacks = listOf(state.stacks[0], 45, state.stacks[2]))
         state = TexasRules.act(state, PokerAction.Raise(0, 40))
-        state = TexasRules.act(state, PokerAction.Raise(1, 50)) // tutto: solo 10 in più
+        state = TexasRules.act(state, PokerAction.Raise(1, 50)) // all in: only 10 more
         assertEquals(2, state.turn)
-        assertTrue(TexasRules.raiseRange(state) != null) // non aveva ancora parlato
+        assertTrue(TexasRules.raiseRange(state) != null) // had not acted yet
         state = TexasRules.act(state, PokerAction.Call(2))
         assertEquals(0, state.turn)
         assertNull(TexasRules.raiseRange(state))
@@ -90,9 +90,9 @@ class TexasRulesTest {
     }
 
     @Test
-    fun `piatti laterali, ciascuno al migliore tra chi vi ha messo`() {
+    fun `side pots, each to the best among those who put into it`() {
         var state = TexasRules.dealt(texas(3))
-        // Carte scelte: il corto ha gli assi, gli altri due re e donne.
+        // Chosen cards: the short stack has aces, the other two kings and queens.
         fun c(rank: Rank, suit: Suit) = TexasRules.card(state, rank, suit)
         val hands = listOf(
             listOf(c(Rank.KING, Suit.CUPS), c(Rank.KING, Suit.COINS)),
@@ -113,22 +113,22 @@ class TexasRulesTest {
             muck = emptyList(),
         )
         state = TexasRules.act(state, PokerAction.Raise(0, 300))
-        state = TexasRules.act(state, PokerAction.Call(1)) // all-in per 100
+        state = TexasRules.act(state, PokerAction.Call(1)) // all-in for 100
         val outcome = TexasRules.apply(state, PokerAction.Call(2)) as Outcome.Accepted
         var next = outcome.state
-        // Chi ha ancora fiches bussa fino allo showdown.
+        // Whoever still has chips checks down to the showdown.
         while (next.phase == PokerPhase.BETTING) next = TexasRules.act(next, PokerAction.Check(next.turn))
         val result = requireNotNull(next.lastHand)
         assertEquals(listOf(300, 400), result.pots.map { it.amount })
-        assertEquals(listOf(1), result.pots[0].winners) // gli assi vincono il piatto principale
-        assertEquals(listOf(0), result.pots[1].winners) // i re il laterale
+        assertEquals(listOf(1), result.pots[0].winners) // aces win the main pot
+        assertEquals(listOf(0), result.pots[1].winners) // kings the side pot
         assertEquals(0, result.delta.sum())
     }
 
     private fun PokerState.deckLeft(used: Set<Card>): List<Card> = TexasRules.deck(config).filterNot { it in used }
 
     @Test
-    fun `chi resta solo prende il piatto senza mostrare`() {
+    fun `the last one in takes the pot without showing`() {
         var state = TexasRules.dealt(texas(3))
         state = TexasRules.act(state, PokerAction.Fold(0))
         val outcome = TexasRules.apply(state, PokerAction.Fold(1)) as Outcome.Accepted
@@ -140,7 +140,7 @@ class TexasRulesTest {
     }
 
     @Test
-    fun `non si lascia quando si può bussare`() {
+    fun `one does not fold when one can check`() {
         var state = TexasRules.dealt(texas(2))
         state = TexasRules.act(state, PokerAction.Call(0))
         assertEquals(PokerViolations.NOTHING_TO_CALL, TexasRules.rejected(state, PokerAction.Fold(1)))
@@ -150,7 +150,7 @@ class TexasRulesTest {
 class ItalianPokerRulesTest {
 
     @Test
-    fun `mazzo ridotto, invito e cinque carte`() {
+    fun `short deck, ante and five cards`() {
         val state = ItalianPokerRules.dealt(italian(4))
         assertEquals(32, ItalianPokerRules.deck(state).size)
         assertTrue(state.hands.all { it.size == 5 })
@@ -160,7 +160,7 @@ class ItalianPokerRulesTest {
     }
 
     @Test
-    fun `si apre solo con il requisito, che sale se passano tutti`() {
+    fun `opening needs the requirement, which goes up if everyone passes`() {
         val state = ItalianPokerRules.dealt(italian(2))
         fun c(rank: Rank, suit: Suit) = ItalianPokerRules.card(state, rank, suit)
         val tens = listOf(
@@ -172,16 +172,16 @@ class ItalianPokerRulesTest {
             c(Rank.NINE, Suit.CLUBS), c(Rank.ACE, Suit.CUPS),
         )
         assertTrue(!ItalianPokerRules.canOpen(tens, 0, 9))
-        // «Fanti o meglio»: anche una doppia coppia bassa apre.
+        // "Jacks or better": a low two pair opens too.
         val twoPair = listOf(
             c(Rank.NINE, Suit.CUPS), c(Rank.NINE, Suit.COINS), c(Rank.TEN, Suit.SWORDS),
             c(Rank.TEN, Suit.CLUBS), c(Rank.ACE, Suit.CLUBS),
         )
         assertTrue(ItalianPokerRules.canOpen(twoPair, 2, 9))
         assertTrue(ItalianPokerRules.canOpen(jacks, 0, 9))
-        assertTrue(!ItalianPokerRules.canOpen(jacks, 1, 9)) // ora servono le donne
-        assertTrue(ItalianPokerRules.canOpen(jacks, 3, 9)) // e dopo i re si ricomincia
-        // Quattro di fila dello stesso seme aprono senza coppie.
+        assertTrue(!ItalianPokerRules.canOpen(jacks, 1, 9)) // now queens are needed
+        assertTrue(ItalianPokerRules.canOpen(jacks, 3, 9)) // and after kings it starts over
+        // Four in a row of the same suit open without a pair.
         val draw = listOf(
             c(Rank.NINE, Suit.CUPS), c(Rank.TEN, Suit.CUPS), c(Rank.JACK, Suit.CUPS),
             c(Rank.QUEEN, Suit.CUPS), c(Rank.ACE, Suit.CLUBS),
@@ -199,7 +199,7 @@ class ItalianPokerRulesTest {
     }
 
     @Test
-    fun `dopo l'apertura anche chi aveva passato parla, poi si cambia`() {
+    fun `after the opening those who passed also act, then the draw`() {
         var state = ItalianPokerRules.dealt(italian(3))
         fun c(rank: Rank, suit: Suit) = ItalianPokerRules.card(state, rank, suit)
         val queens = listOf(
@@ -224,13 +224,13 @@ class ItalianPokerRulesTest {
         state = ItalianPokerRules.act(state, PokerAction.Draw(0, state.hands[0].take(4).map { it.id }))
         assertEquals(PokerPhase.BETTING, state.phase)
         assertEquals(Street.SECOND, state.street)
-        assertEquals(2, state.turn) // chi ha aperto
-        // Al piatto: non più di quanto c'è.
+        assertEquals(2, state.turn) // the opener
+        // Pot limit: no more than what is there.
         assertEquals(ItalianPokerRules.pot(state), ItalianPokerRules.raiseRange(state)!!.last)
     }
 
     @Test
-    fun `se il mazzo finisce si rimescolano gli scarti, non i propri`() {
+    fun `if the deck runs out the discards are reshuffled, not one's own`() {
         var state = ItalianPokerRules.dealt(italian(6))
         state = state.copy(phase = PokerPhase.DRAWING, street = Street.DRAW, turn = 1, stock = state.stock.take(2))
         val folded = state.hands[0]
@@ -263,8 +263,8 @@ class PokerPropertyTest {
                 match.dealWith(authority)
             } else {
                 val actions = rules.legalActions(match.state)
-                assertTrue("bloccato: ${match.state.phase} seme $seed", actions.isNotEmpty())
-                // Più spesso si resta in gioco, così si arriva agli showdown.
+                assertTrue("stuck: ${match.state.phase} seed $seed", actions.isNotEmpty())
+                // Players stay in more often, so that showdowns are reached.
                 val passive = actions.filter { it !is PokerAction.Fold }
                 val action = if (random.below(10) < 7) passive[random.below(passive.size)] else actions[random.below(actions.size)]
                 val outcome = match.submit(action)
@@ -272,19 +272,19 @@ class PokerPropertyTest {
                 (outcome as Outcome.Accepted).events.filterIsInstance<PokerEvent.HandEnded>().forEach {
                     hands++
                     if (it.result.shown.isNotEmpty()) showdowns++
-                    // Nessun posto vince più di quanto c'era nei piatti.
+                    // No seat wins more than there was in the pots.
                     assertTrue(it.result.delta.max() <= it.result.pots.sumOf { pot -> pot.amount })
                 }
             }
             val state = match.state
-            assertEquals("fiches perse, seme $seed", total, state.stacks.sum() + state.committed.sum() + state.carried)
+            assertEquals("chips lost, seed $seed", total, state.stacks.sum() + state.committed.sum() + state.carried)
             assertEquals(
-                "carte, seme $seed",
+                "cards, seed $seed",
                 emptyList<String>(),
                 Invariants.cardConservation(rules.deck(state), rules.zones(state)),
             )
         }
-        assertEquals("partita $seed senza fine", Actor.Nobody, match.actor)
+        assertEquals("endless game $seed", Actor.Nobody, match.actor)
         val serializer = ListSerializer(PokerAction.serializer())
         val log = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
         assertEquals(match.state, Match(rules, rules.newGame(config), log).state)
@@ -292,7 +292,7 @@ class PokerPropertyTest {
     }
 
     @Test
-    fun `partite casuali conservano fiches e carte, finiscono e si rigiocano`() {
+    fun `random games conserve chips and cards, end and can be replayed`() {
         for (rules in listOf(TexasRules, ItalianPokerRules)) {
             var hands = 0
             var showdowns = 0
@@ -310,12 +310,12 @@ class PokerPropertyTest {
                 hands += played
                 showdowns += shown
             }
-            assertTrue("${rules.variant}: $hands mani, $showdowns showdown", hands > 250 && showdowns > 100)
+            assertTrue("${rules.variant}: $hands hands, $showdowns showdowns", hands > 250 && showdowns > 100)
         }
     }
 
     @Test
-    fun `l'osservazione non svela carte altrui né il mazzo`() {
+    fun `the observation reveals neither others' cards nor the deck`() {
         var state = TexasRules.dealt(texas(4))
         state = TexasRules.act(state, PokerAction.Call(state.turn))
         val observation = TexasRules.observe(state, state.turn)

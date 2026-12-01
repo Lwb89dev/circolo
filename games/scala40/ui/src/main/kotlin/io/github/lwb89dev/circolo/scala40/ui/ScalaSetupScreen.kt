@@ -33,7 +33,7 @@ fun ScalaSetupScreen(
         tagline = stringResource(R.string.scala_tagline),
         difficulty = difficulty,
         onDifficulty = { difficulty = it },
-        // Tre livelli: i due superiori non sono ancora più forti dell'Esperto.
+        // Three levels: the two higher ones are not yet stronger than Expert.
         levelDetails = listOf(R.string.scala_level_1, R.string.scala_level_2, R.string.scala_level_3)
             .map { stringResource(it) },
         deckName = deckName,

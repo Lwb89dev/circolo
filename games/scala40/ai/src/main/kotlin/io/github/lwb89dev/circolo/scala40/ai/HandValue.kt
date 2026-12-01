@@ -6,14 +6,14 @@ import io.github.lwb89dev.circolo.scala40.MeldFinder
 import io.github.lwb89dev.circolo.scala40.Melds
 import io.github.lwb89dev.circolo.scala40.ScalaConfig
 
-/** Quanto è lontana una mano dalla chiusura: più basso è meglio. */
+/** How far a hand is from going out: lower is better. */
 internal object HandValue {
 
     /**
-     * Con l'apertura contano le carte rimaste fuori (punti e numero); senza, conta
-     * soprattutto quanto manca per arrivare a 40.
+     * After opening, the cards left out count (points and number); before, what mostly counts is how far one is from
+     * 40.
      *
-     * @param table combinazioni a cui si può attaccare
+     * @param table melds one can lay off on
      */
     fun distance(hand: List<Card>, table: List<Meld>, opened: Boolean): Double {
         val melds = MeldFinder.best(hand, keep = 0) { meld -> meld.cards.sumOf(Melds::handPoints) }
@@ -29,7 +29,7 @@ internal object HandValue {
         }
         val points = left.sumOf(Melds::handPoints)
         if (canOpen) return left.size * 6.0 + points * 0.5
-        // Senza apertura: ciò che manca ai 40, poi le carte che non partecipano a nulla.
+        // Not yet open: what is missing to 40, then the cards that take part in nothing.
         val inMelds = melds.sumOf { it.cards.size }
         val pairs = hand.indices.sumOf { i ->
             (i + 1 until hand.size).count { j -> related(hand[i], hand[j]) }

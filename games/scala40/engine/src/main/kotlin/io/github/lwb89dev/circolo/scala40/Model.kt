@@ -9,27 +9,27 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class ScalaConfig(
-    /** Da 2 a 4 giocatori. */
+    /** From 2 to 4 players. */
     val players: Int = 2,
-    /** Chi raggiunge questo punteggio esce: 101 di norma, 201 per partite lunghe. */
+    /** Whoever reaches this score is out: 101 normally, 201 for long games. */
     val targetScore: Int = 101,
     val firstDealer: Int = 0,
-    /** La partita finisce se questo posto viene eliminato (di solito il giocatore umano). */
+    /** The game ends if this seat is eliminated (usually the human player). */
     val stopWhenOut: Int? = null,
     val compositionId: String = DeckCompositions.FRENCH_DOUBLE_108.id,
 ) {
     init {
-        require(players in 2..4) { "Scala Quaranta da 2 a 4 giocatori" }
-        require(targetScore in 1..501) { "Punteggio limite fuori scala" }
-        require(firstDealer in 0 until players) { "Mazziere inesistente" }
-        require(compositionId == DeckCompositions.FRENCH_DOUBLE_108.id) { "Servono due mazzi francesi con i jolly" }
+        require(players in 2..4) { "Scala Quaranta is for 2 to 4 players" }
+        require(targetScore in 1..501) { "Score limit out of range" }
+        require(firstDealer in 0 until players) { "No such dealer" }
+        require(compositionId == DeckCompositions.FRENCH_DOUBLE_108.id) { "Two French decks with jokers are required" }
     }
 
     companion object {
         const val HAND_SIZE = 13
         const val OPENING = 40
 
-        /** Al quarto esaurimento del mazzo la mano si annulla: evita gli stalli senza fine. */
+        /** At the fourth time the stock runs out the hand is void: it avoids endless stalemates. */
         const val MAX_RESHUFFLES = 3
     }
 }
@@ -38,33 +38,33 @@ data class ScalaConfig(
 enum class ScalaPhase {
     AWAITING_DEAL,
 
-    /** Il mazzo è finito: si rimescolano gli scarti. */
+    /** The stock is finished: the discards are reshuffled. */
     AWAITING_RESHUFFLE,
 
-    /** Chi è di turno deve pescare. */
+    /** The player to move must draw. */
     DRAW,
 
-    /** Ha pescato: può calare, attaccare, sostituire, poi scarta. */
+    /** Has drawn: may lay down, lay off, swap, then discards. */
     PLAY,
     MATCH_OVER,
 }
 
 @Serializable
 enum class MeldKind {
-    /** Tris o poker: stesso valore, semi diversi. */
+    /** Set of three or four: same rank, different suits. */
     SET,
 
-    /** Scala: stesso seme in ordine. */
+    /** Run: same suit in order. */
     RUN,
 }
 
 /**
- * Una combinazione sul tavolo.
+ * A meld on the table.
  *
- * @param cards per le scale, in ordine dal basso
- * @param low scala: posizione della prima carta (1 = asso basso, 14 = asso alto);
- *            tris: il valore (1 = asso, 11 = fante, 12 = donna, 13 = re)
- * @param jokerSuit tris con jolly: il seme che il jolly sostituisce
+ * @param cards for runs, in order from the bottom
+ * @param low run: position of the first card (1 = low ace, 14 = high ace); set: the rank (1 = ace, 11 = jack, 12 =
+ *   queen, 13 = king)
+ * @param jokerSuit set with a joker: the suit the joker stands for
  */
 @Serializable
 data class Meld(
@@ -79,26 +79,26 @@ data class Meld(
 
     val suit: Suit? get() = if (kind == MeldKind.RUN) cards.first { !it.isJoker }.suit else null
 
-    /** Scala: la posizione dell'ultima carta. */
+    /** Run: the position of the last card. */
     val high: Int get() = low + cards.size - 1
 
     val points: Int get() = Melds.points(this)
 }
 
-/** Le carte (in ordine, per le scale) di una combinazione da calare. */
+/** The cards (in order, for runs) of a meld to be laid. */
 @Serializable
 data class MeldSpec(val cards: List<CardId>, val jokerSuit: Suit? = null)
 
 @Serializable
 data class ScalaHandResult(
-    /** Chi ha chiuso; `null` se la mano è stata annullata (nessuno prende punti). */
+    /** Who went out; `null` if the hand was void (nobody scores). */
     val closer: Int?,
-    /** Punti presi in questa mano da ciascun posto. */
+    /** Points taken in this hand by each seat. */
     val points: List<Int>,
     val eliminated: List<Int>,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class ScalaState(
     val config: ScalaConfig,
@@ -107,19 +107,19 @@ data class ScalaState(
     val shuffleCount: Int = 0,
     val dealer: Int = config.firstDealer,
     val turn: Int = (config.firstDealer + 1) % config.players,
-    /** Il mazzo coperto; la prima carta è in cima. */
+    /** The face-down stock; the first card is on top. */
     val stock: List<Card> = emptyList(),
-    /** Il pozzo degli scarti; l'ultima carta è in cima. */
+    /** The discard pile; the last card is on top. */
     val discard: List<Card> = emptyList(),
     val hands: List<List<Card>> = List(config.players) { emptyList() },
     val melds: List<Meld> = emptyList(),
     val opened: List<Boolean> = List(config.players) { false },
-    /** Carte che devono finire in una combinazione prima di scartare. */
+    /** Cards that must end up in a meld before discarding. */
     val obligations: List<CardId> = emptyList(),
-    /** Carte pescate dal pozzo e ancora in mano: le hanno viste tutti. */
+    /** Cards drawn from the pile and still in hand: everyone saw them. */
     val shown: List<List<CardId>> = List(config.players) { emptyList() },
     val turnsCompleted: Int = 0,
-    /** Quante volte in questa mano si sono rimescolati gli scarti. */
+    /** How many times the discards have been reshuffled in this hand. */
     val reshuffles: Int = 0,
     val scores: List<Int> = List(config.players) { 0 },
     val active: List<Boolean> = List(config.players) { true },
@@ -129,7 +129,7 @@ data class ScalaState(
 
 @Serializable
 sealed interface ScalaAction {
-    /** Distribuzione o rimescolamento degli scarti. */
+    /** Deal or reshuffle of the discards. */
     @Serializable
     @SerialName("deal")
     data class Deal(val order: List<CardId>) : ScalaAction
@@ -142,17 +142,17 @@ sealed interface ScalaAction {
     @SerialName("draw-discard")
     data class DrawDiscard(val seat: Int) : ScalaAction
 
-    /** Cala combinazioni nuove; per aprire devono valere insieme almeno 40. */
+    /** Lays new melds; to open they must be worth at least 40 together. */
     @Serializable
     @SerialName("lay")
     data class Lay(val seat: Int, val melds: List<MeldSpec>) : ScalaAction
 
-    /** @param high per il jolly in una scala: in cima anziché in fondo */
+    /** @param high for the joker in a run: at the top instead of the bottom */
     @Serializable
     @SerialName("attach")
     data class Attach(val seat: Int, val meld: Int, val card: CardId, val high: Boolean = true) : ScalaAction
 
-    /** Mette [card] al posto del jolly di [meld] e riprende il jolly. */
+    /** Puts [card] in place of the joker of [meld] and takes the joker back. */
     @Serializable
     @SerialName("swap")
     data class Swap(val seat: Int, val meld: Int, val card: CardId) : ScalaAction

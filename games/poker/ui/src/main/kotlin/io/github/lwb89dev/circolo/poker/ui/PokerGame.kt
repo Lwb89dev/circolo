@@ -35,7 +35,7 @@ import kotlinx.serialization.json.JsonElement
 const val TEXAS_GAME_ID = "texas"
 const val POKER_GAME_ID = "poker-italiano"
 
-/** Riepilogo di una partita, per le statistiche. */
+/** Summary of a game, for the statistics. */
 @Serializable
 data class PokerSummary(
     val hands: Int = 0,
@@ -44,7 +44,7 @@ data class PokerSummary(
     val biggest: Int = 0,
 )
 
-/** Quello che i due poker hanno in comune al tavolo. */
+/** What the two poker games share at the table. */
 sealed class PokerTableGame(
     final override val rules: PokerRules,
     final override val gameId: String,
@@ -52,7 +52,7 @@ sealed class PokerTableGame(
 
     final override val actionSerializer: KSerializer<PokerAction> = PokerAction.serializer()
 
-    /** Il tavolo si aggiorna subito: le fiches e le carte si muovono al tocco. */
+    /** The table updates at once: chips and cards move on tap. */
     final override val instant = true
 
     fun encode(config: PokerConfig): JsonElement = Json.encodeToJsonElement(PokerConfig.serializer(), config)
@@ -75,7 +75,7 @@ sealed class PokerTableGame(
 
     override fun adviser(): Agent<PokerObservation, PokerAction> = PokerAgents.of(PokerAgents.LEVELS)
 
-    // Con le carte mostrate ci si ferma a guardare; se tutti hanno lasciato si va avanti.
+    // With cards shown we stop and look; if everyone folded we carry on.
     override fun pauses(events: List<PokerEvent>): Boolean =
         events.any { it is PokerEvent.HandEnded && it.result.shown.isNotEmpty() }
 
@@ -128,10 +128,10 @@ class PokerViewModel(
     private val mutableDiscards = MutableStateFlow<Set<CardId>>(emptySet())
     private val mutableAmount = MutableStateFlow<Int?>(null)
 
-    /** Le carte scelte per il cambio. */
+    /** The cards chosen for the draw. */
     val discards: StateFlow<Set<CardId>> = mutableDiscards.asStateFlow()
 
-    /** La puntata scelta con il cursore; `null` = il minimo. */
+    /** The bet chosen with the slider; `null` = the minimum. */
     val amount: StateFlow<Int?> = mutableAmount.asStateFlow()
 
     init {
@@ -151,7 +151,7 @@ class PokerViewModel(
 
     fun fold() = act(PokerAction.Fold(HUMAN_SEAT))
 
-    /** Bussa o vede, secondo il caso. */
+    /** Checks or calls, as the case may be. */
     fun checkOrCall() {
         val view = table.value.view ?: return
         act(if (view.toCall == 0) PokerAction.Check(HUMAN_SEAT) else PokerAction.Call(HUMAN_SEAT))

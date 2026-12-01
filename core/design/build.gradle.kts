@@ -2,8 +2,8 @@ plugins {
     id("circolo.android.compose")
 }
 
-// Gli asset dei mazzi hanno una sola fonte (decks/ nella radice): qui vengono
-// copiati nel pacchetto sotto assets/decks/, senza i file di lavoro.
+// Deck assets have a single source (decks/ at the root): here they are copied into the package under assets/decks/,
+// without the working files.
 abstract class DeckAssetsTask @Inject constructor(private val files: FileSystemOperations) : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)

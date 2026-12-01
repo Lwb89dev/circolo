@@ -76,7 +76,7 @@ class SetteViewModelTest {
         }
 
     @Test
-    fun `una partita di dieci mani finisce ed entra nelle statistiche`() = runTest(dispatcher) {
+    fun `a ten-hand game ends and enters the statistics`() = runTest(dispatcher) {
         val model = viewModel(setup())
         var turns = 0
         while (!model.table.value.finished) {
@@ -88,7 +88,7 @@ class SetteViewModelTest {
                 else -> model.stand()
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 400) { "la partita non finisce" }
+            check(++turns < 400) { "the game does not end" }
         }
         await(model) { it.finished && it.shown == null }
         withContext(Dispatchers.Default) {
@@ -100,14 +100,14 @@ class SetteViewModelTest {
     }
 
     @Test
-    fun `si può cominciare al banco`() = runTest(dispatcher) {
+    fun `one can start as banker`() = runTest(dispatcher) {
         val model = viewModel(setup(startAsBanker = true))
         val ui = await(model) { it.myTurn || it.pause != null }
         assertEquals(0, ui.view!!.banker)
     }
 
     @Test
-    fun `i totali si scrivono con la mezza`() {
+    fun `totals are written with the half`() {
         assertEquals("½", formatHalves(1))
         assertEquals("7½", formatHalves(15))
         assertEquals("5", formatHalves(10))

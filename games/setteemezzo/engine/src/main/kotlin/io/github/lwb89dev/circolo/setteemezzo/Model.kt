@@ -6,34 +6,34 @@ import io.github.lwb89dev.circolo.cards.DeckCompositions
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Come il banco cambia mano. */
+/** How the bank changes hands. */
 @Serializable
 enum class BankRule {
-    /** Passa a chi fa sette e mezzo reale (con due carte) battendo il banco. */
+    /** It passes to whoever makes a royal sette e mezzo (two cards) beating the banker. */
     TRADITIONAL,
 
-    /** Passa a ogni mano al giocatore successivo: tutti fanno il banco. */
+    /** It passes to the next player every hand: everyone is banker. */
     ROTATING,
 }
 
 @Serializable
 data class SetteConfig(
-    /** Giocatori al tavolo, banco compreso. */
+    /** Players at the table, banker included. */
     val players: Int = 2,
-    /** Quante mani si giocano. */
+    /** How many hands are played. */
     val hands: Int = 10,
     val bankRule: BankRule = BankRule.TRADITIONAL,
-    /** Il re di denari è la matta. */
+    /** The king of coins is the matta. */
     val matta: Boolean = true,
     val firstBanker: Int = 1,
     val compositionId: String = DeckCompositions.LATIN_40.id,
 ) {
     init {
-        require(players in 2..6) { "Sette e mezzo: da 2 a 6 giocatori" }
-        require(hands in 1..200) { "Numero di mani fuori scala" }
-        require(firstBanker in 0 until players) { "Banco inesistente" }
+        require(players in 2..6) { "Sette e mezzo is for 2 to 6 players" }
+        require(hands in 1..200) { "Number of hands out of range" }
+        require(firstBanker in 0 until players) { "No such banker" }
         require(compositionId == DeckCompositions.LATIN_40.id || compositionId == DeckCompositions.FRENCH_40.id) {
-            "Sette e mezzo usa un mazzo da 40 carte"
+            "Sette e mezzo uses a 40-card deck"
         }
     }
 
@@ -49,31 +49,31 @@ enum class SettePhase {
 
 @Serializable
 enum class SeatStatus {
-    /** Deve ancora decidere (o sta pescando). */
+    /** Still has to decide (or is drawing). */
     PLAYING,
     STOOD,
     BUSTED,
 }
 
-/** Le carte di un posto: la prima è coperta, le altre scoperte. */
+/** A seat's cards: the first is face down, the others face up. */
 @Serializable
 data class SetteHand(
     val hidden: Card? = null,
     val open: List<Card> = emptyList(),
     val status: SeatStatus = SeatStatus.PLAYING,
-    /** La carta coperta è stata mostrata a tutti. */
+    /** The face-down card has been shown to everyone. */
     val revealed: Boolean = false,
 ) {
     val cards: List<Card> get() = listOfNotNull(hidden) + open
 }
 
-/** Esito di un giocatore contro il banco in una mano. */
+/** Result of a player against the banker in one hand. */
 @Serializable
 data class PunterResult(
     val seat: Int,
-    /** Punti guadagnati (positivi) o persi (negativi) dal giocatore. */
+    /** Points won (positive) or lost (negative) by the player. */
     val points: Int,
-    /** Sette e mezzo reale: con due carte. */
+    /** Royal sette e mezzo: with two cards. */
     val reale: Boolean,
 )
 
@@ -85,7 +85,7 @@ data class SetteHandResult(
     val nextBanker: Int,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class SetteState(
     val config: SetteConfig,
@@ -94,12 +94,12 @@ data class SetteState(
     val shuffleCount: Int = 0,
     val banker: Int = config.firstBanker,
     val turn: Int = config.nextSeat(config.firstBanker),
-    /** Il mazzo coperto; la prima carta è in cima. */
+    /** The face-down deck; the first card is on top. */
     val stock: List<Card> = emptyList(),
     val seats: List<SetteHand> = List(config.players) { SetteHand() },
     val scores: List<Int> = List(config.players) { 0 },
     val lastHand: SetteHandResult? = null,
-    /** A partita finita, `null` significa parità al primo posto. */
+    /** Once the game is over, `null` means a tie for first place. */
     val winner: Int? = null,
 )
 
@@ -109,12 +109,12 @@ sealed interface SetteAction {
     @SerialName("deal")
     data class Deal(val order: List<CardId>) : SetteAction
 
-    /** «Carta!»: pescare una carta scoperta. */
+    /** "Card!": draw a face-up card. */
     @Serializable
     @SerialName("hit")
     data class Hit(val seat: Int) : SetteAction
 
-    /** «Sto». */
+    /** "I stand". */
     @Serializable
     @SerialName("stand")
     data class Stand(val seat: Int) : SetteAction

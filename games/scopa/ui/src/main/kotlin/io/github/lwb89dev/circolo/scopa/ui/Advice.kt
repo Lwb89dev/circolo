@@ -8,16 +8,16 @@ import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaValues
 import io.github.lwb89dev.circolo.scopa.ai.ScopaAgents
 
-/** Motivi spiegabili di una mossa consigliata, ricavati dalle regole (non da un modello linguistico). */
+/** Explainable reasons for a suggested move, derived from the rules (not from a language model). */
 enum class AdviceReason {
     SWEEP,
     SETTEBELLO,
     COINS,
     SEVEN,
     MANY_CARDS,
-    /** Il tavolo rimasto supera dieci: la scopa non si può fare. */
+    /** The remaining table is over ten: a scopa cannot be made. */
     SAFE_TABLE,
-    /** Il tavolo rimasto si può spazzare: attenzione. */
+    /** The remaining table can be swept: careful. */
     SWEEPABLE_TABLE,
     LAY_LOW,
 }
@@ -26,7 +26,7 @@ data class Advice(val card: CardId, val take: Set<CardId>, val reasons: List<Adv
 
 object ScopaAdvisor {
 
-    /** Consiglio basato solo su ciò che il giocatore vede. */
+    /** Advice based only on what the player sees. */
     fun advise(observation: ScopaObservation, cancelled: () -> Boolean = { false }): Advice {
         val play = ScopaAgents.of(Difficulty.MASTER)
             .decide(observation, ThinkingBudget(maxTimeMillis = 2_000, cancelled = cancelled), SplitMix64(40))

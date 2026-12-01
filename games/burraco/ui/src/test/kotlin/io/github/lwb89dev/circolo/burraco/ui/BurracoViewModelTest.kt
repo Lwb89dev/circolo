@@ -79,7 +79,7 @@ class BurracoViewModelTest {
         }
 
     @Test
-    fun `si pesca, si scarta e il computer risponde`() = runTest(dispatcher) {
+    fun `draw, discard and the computer answers`() = runTest(dispatcher) {
         val model = viewModel(setup(players = 4))
         val first = await(model) { it.myTurn }
         assertEquals(11, first.view!!.hand.size)
@@ -92,13 +92,13 @@ class BurracoViewModelTest {
     }
 
     @Test
-    fun `un gioco sbagliato è spiegato e le carte restano scelte`() = runTest(dispatcher) {
+    fun `a wrong meld is explained and the cards stay chosen`() = runTest(dispatcher) {
         val model = viewModel(setup())
         await(model) { it.myTurn }
         model.drawStock()
         val ui = await(model) { it.myTurn && it.view!!.phase == BurracoPhase.PLAY }
         val hand = ui.view!!.hand
-        // Due sole carte non fanno un gioco.
+        // Two cards alone do not make a meld.
         model.toggle(hand[0])
         model.toggle(hand[1])
         model.lay()
@@ -107,7 +107,7 @@ class BurracoViewModelTest {
     }
 
     @Test
-    fun `l'ordine scelto resta finché non si riordina`() = runTest(dispatcher) {
+    fun `the chosen order stays until the hand is sorted again`() = runTest(dispatcher) {
         val model = viewModel(setup())
         val hand = await(model) { it.myTurn }.view!!.hand
         val bySuit = sortHand(hand, SortMode.BY_SUIT)
@@ -122,7 +122,7 @@ class BurracoViewModelTest {
     }
 
     @Test
-    fun `una partita intera finisce ed entra nelle statistiche`() = runTest(dispatcher) {
+    fun `a whole game ends and enters the statistics`() = runTest(dispatcher) {
         val model = viewModel(setup(target = 300))
         var turns = 0
         while (!model.table.value.finished) {
@@ -131,7 +131,7 @@ class BurracoViewModelTest {
                 ui.finished -> break
                 ui.pause != null -> model.proceed()
                 else -> {
-                    // Cala quel che può, poi scarta; in pesca prende sempre dal tallone.
+                    // Lays down what it can, then discards; always draws from the stock.
                     val view = ui.view!!
                     val actions = BurracoRules.legalActions(view.asState())
                     val action = actions.firstOrNull { it is BurracoAction.DrawStock }
@@ -143,7 +143,7 @@ class BurracoViewModelTest {
                 }
             }
             testScheduler.advanceUntilIdle()
-            check(++turns < 3_000) { "la partita non finisce" }
+            check(++turns < 3_000) { "the game does not end" }
         }
         await(model) { it.finished && it.shown == null }
         withContext(Dispatchers.Default) {

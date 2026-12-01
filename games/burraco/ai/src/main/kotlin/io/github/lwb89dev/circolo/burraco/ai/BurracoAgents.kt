@@ -7,21 +7,17 @@ import io.github.lwb89dev.circolo.burraco.BurracoObservation
 import io.github.lwb89dev.circolo.burraco.BurracoPhase
 
 /**
- * Quattro livelli distinti (Principiante, Occasionale, Esperto, Maestro). Il
- * Campione gioca come il Maestro finché non se ne trova uno più forte.
+ * Four distinct levels (Beginner, Casual, Expert, Master). Champion plays like Master until a stronger one is found.
  */
 object BurracoAgents {
 
-    /** I livelli che l'app può proporre. */
+    /** The levels the app can offer. */
     const val LEVELS = 4
 
     fun of(difficulty: Difficulty): Agent<BurracoObservation, BurracoAction> =
         agent(difficulty) { players -> Weights.of(difficulty, players) }
 
-    /**
-     * Esperto con pesi diversi, per il benchmark: `wild=80;danger=20;...`.
-     * Non fa parte dell'app.
-     */
+    /** Expert with different weights, for the benchmark: `wild=80;danger=20;...`. Not part of the app. */
     fun experimental(spec: String): Agent<BurracoObservation, BurracoAction> {
         val values = spec.split(';').associate { it.substringBefore('=') to it.substringAfter('=').toDouble() }
         return agent(Difficulty.EXPERT) { players ->
@@ -48,7 +44,7 @@ object BurracoAgents {
             require(
                 observation.turn == observation.seat &&
                     (observation.phase == BurracoPhase.DRAW || observation.phase == BurracoPhase.PLAY),
-            ) { "non è il turno di questo posto" }
+            ) { "it is not this seat's turn" }
             Player(observation, difficulty, random, weights(observation.config.players)).decide()
         }
 }

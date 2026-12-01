@@ -9,8 +9,8 @@ import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 
 /**
- * Briscola classica, versione 1. Regolamento in `docs/rules/briscola.md`.
- * Cambiare il comportamento richiede una nuova versione in [rulesId].
+ * Classic Briscola, version 1. Rules in `docs/rules/briscola.md`. Changing the behaviour requires a new version in
+ * [rulesId].
  */
 object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, BriscolaObservation> {
 
@@ -32,7 +32,7 @@ object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, B
 
     override fun dealAction(order: List<CardId>): BriscolaAction = BriscolaAction.Deal(order)
 
-    // Non c'è obbligo di rispondere al seme: ogni carta in mano è giocabile.
+    // There is no obligation to follow suit: every card in hand can be played.
     override fun legalActions(state: BriscolaState): List<BriscolaAction> =
         if (state.phase != BriscolaPhase.PLAYING) {
             emptyList()
@@ -53,7 +53,7 @@ object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, B
         state.hands.forEachIndexed { seat, hand -> put("hand$seat", hand) }
         put("current", state.current.map { it.card })
         put("tricks", state.tricks.flatMap { trick -> trick.plays.map { it.card } })
-        // Prima della prima smazzata il mazzo è ancora intero nelle mani del mazziere.
+        // Before the first deal the whole deck is still in the dealer's hands.
         if (values.all { it.isEmpty() }) put("deck", deck(state))
     }
 
@@ -67,7 +67,7 @@ object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, B
         }
         val cards = action.order.map { byId.getValue(it) }
         val config = state.config
-        // Una carta alla volta, tre giri, cominciando da chi segue il mazziere.
+        // One card at a time, three rounds, starting with the player after the dealer.
         val hands = List(config.players) { ArrayList<Card>(BriscolaConfig.HAND_SIZE) }
         var index = 0
         repeat(BriscolaConfig.HAND_SIZE) {
@@ -77,7 +77,7 @@ object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, B
                 seat = config.nextSeat(seat)
             }
         }
-        // La carta successiva si scopre: dà il seme di briscola e si pesca per ultima.
+        // The next card is turned up: it gives the trump suit and is drawn last.
         val trump = cards[index]
         val stock = cards.subList(index + 1, cards.size) + trump
         val next = state.copy(
@@ -157,7 +157,7 @@ object BriscolaRules : GameRules<BriscolaState, BriscolaAction, BriscolaEvent, B
         events.add(BriscolaEvent.HandScored(result, handsWon))
 
         val matchWinner = handsWon.indices.firstOrNull { handsWon[it] >= config.handsToWin }
-        // La partita singola finisce anche in pareggio; al meglio di più mani si prosegue.
+        // The single game may end in a draw; in best-of series play goes on.
         val over = matchWinner != null || config.handsToWin == 1
         var next = state.copy(handsWon = handsWon, lastHand = result, handIndex = state.handIndex + 1)
         next = if (over) {

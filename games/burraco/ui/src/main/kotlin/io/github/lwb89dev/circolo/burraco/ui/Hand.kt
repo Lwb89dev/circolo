@@ -7,7 +7,7 @@ import io.github.lwb89dev.circolo.cards.Rank
 
 enum class SortMode { BY_SUIT, BY_RANK }
 
-/** Prima le matte (jolly, poi pinelle), poi il resto. */
+/** Wilds first (jokers, then pinelle), then the rest. */
 private fun group(card: Card): Int = when {
     card.isJoker -> 0
     card.rank == Rank.TWO -> 1
@@ -24,8 +24,8 @@ fun sortHand(cards: List<Card>, mode: SortMode): List<Card> = cards.sortedWith(
 )
 
 /**
- * La mano com'è disposta: secondo [mode] finché il giocatore non sposta nulla,
- * poi nell'ordine [custom], con le carte nuove in fondo.
+ * The hand as laid out: according to [mode] until the player moves something, then in the order [custom], with new
+ * cards at the end.
  */
 fun ordered(hand: List<Card>, mode: SortMode, custom: List<CardId>): List<Card> {
     if (custom.isEmpty()) return sortHand(hand, mode)

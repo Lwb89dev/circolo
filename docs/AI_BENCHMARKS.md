@@ -1,203 +1,203 @@
-# Benchmark dell'IA
+# AI benchmarks
 
-Misure del 2026-11-30, strumento `tools/ai-benchmark`. Output grezzo in [`benchmarks/`](benchmarks/).
+Measured on 2026-11-30 with `tools/ai-benchmark`. Raw output in [`benchmarks/`](benchmarks/).
 
-## Metodo
+## Method
 
-- Partite complete (Scopa a 11 punti, Briscola a mano singola), senza interfaccia; ogni mossa passa dalle regole vere.
-- Per ogni seme si giocano **due partite a posti scambiati** con le stesse smazzate, per ridurre il peso della fortuna.
-- Seme base 40: i risultati sono ripetibili (le simulazioni si contano; il tempo massimo qui non interviene).
-- Intervallo di confidenza di Wilson al 95%.
-- Macchina: AMD Ryzen 9 8940HX (16 core, 32 thread), 28 partite in parallelo, JDK 21.
+- Complete games (Scopa to 11 points, Briscola single hand), without an interface; every move goes through the real rules.
+- For each seed **two games with swapped seats** are played with the same deals, to reduce the weight of luck.
+- Base seed 40: results are repeatable (simulations are counted; the time limit plays no part here).
+- 95% Wilson confidence interval.
+- Machine: AMD Ryzen 9 8940HX (16 cores, 32 threads), 28 games in parallel, JDK 21.
 
 ```bash
 ./gradlew :tools:ai-benchmark:run --args="--games=1000 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:3,5:1,ismcts:4"
 ./gradlew :tools:ai-benchmark:run --args="--games=400 --players=4 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:1"
 ```
 
-## Scopa in due (1.000 partite per riga)
+## Two-player Scopa (1,000 games per row)
 
-| A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
+| A against B | A's wins | 95% CI | Average points | A: mean ms / p95 | Violations |
 |---|---:|---|---|---|---:|
-| Occasionale – Principiante | 75,4% | 72,6–78,0 | 11,32 – 7,65 | 0,07 / 0,12 | 0 |
-| Esperto – Occasionale | 59,6% | 56,5–62,6 | 10,24 – 8,91 | 0,13 / 0,37 | 0 |
-| Maestro – Esperto | 66,4% | 63,4–69,3 | 10,69 – 8,25 | 6,5 / 16,8 | 0 |
-| Campione – Maestro | 62,4% | 59,4–65,3 | 10,48 – 8,88 | 88 / 258 | 0 |
-| Campione – Esperto | 73,3% | 70,5–75,9 | 11,10 – 7,84 | 87 / 256 | 0 |
-| Campione – Principiante | 93,4% | 91,7–94,8 | 12,25 – 5,35 | 87 / 255 | 0 |
-| *IS-MCTS – Maestro* | 60,6% | 57,5–63,6 | 10,51 – 8,99 | 299 / 712 | 0 |
+| Casual – Beginner | 75.4% | 72.6–78.0 | 11.32 – 7.65 | 0.07 / 0.12 | 0 |
+| Expert – Casual | 59.6% | 56.5–62.6 | 10.24 – 8.91 | 0.13 / 0.37 | 0 |
+| Master – Expert | 66.4% | 63.4–69.3 | 10.69 – 8.25 | 6.5 / 16.8 | 0 |
+| Champion – Master | 62.4% | 59.4–65.3 | 10.48 – 8.88 | 88 / 258 | 0 |
+| Champion – Expert | 73.3% | 70.5–75.9 | 11.10 – 7.84 | 87 / 256 | 0 |
+| Champion – Beginner | 93.4% | 91.7–94.8 | 12.25 – 5.35 | 87 / 255 | 0 |
+| *IS-MCTS – Master* | 60.6% | 57.5–63.6 | 10.51 – 8.99 | 299 / 712 | 0 |
 
-## Scopa in quattro, a coppie (400 partite per riga)
+## Four-player Scopa, in pairs (400 games per row)
 
-| A contro B | Vittorie di A | IC 95% | Punti medi | A: ms medi / p95 | Violazioni |
+| A against B | A's wins | 95% CI | Average points | A: mean ms / p95 | Violations |
 |---|---:|---|---|---|---:|
-| Occasionale – Principiante | 78,8% | 74,5–82,5 | 11,51 – 7,23 | 0,08 / 0,17 | 0 |
-| Esperto – Occasionale | 55,8% | 50,9–60,5 | 9,97 – 9,18 | 0,18 / 0,47 | 0 |
-| Maestro – Esperto | 60,3% | 55,4–64,9 | 10,29 – 8,85 | 6,9 / 17,0 | 0 |
-| Campione – Maestro | 66,8% | 62,0–71,2 | 10,82 – 8,56 | 386 / 2.096 | 0 |
-| Campione – Principiante | 91,0% | 87,8–93,4 | 12,32 – 5,69 | 388 / 2.062 | 0 |
+| Casual – Beginner | 78.8% | 74.5–82.5 | 11.51 – 7.23 | 0.08 / 0.17 | 0 |
+| Expert – Casual | 55.8% | 50.9–60.5 | 9.97 – 9.18 | 0.18 / 0.47 | 0 |
+| Master – Expert | 60.3% | 55.4–64.9 | 10.29 – 8.85 | 6.9 / 17.0 | 0 |
+| Champion – Master | 66.8% | 62.0–71.2 | 10.82 – 8.56 | 386 / 2,096 | 0 |
+| Champion – Beginner | 91.0% | 87.8–93.4 | 12.32 – 5.69 | 388 / 2,062 | 0 |
 
-Ogni livello batte quello immediatamente inferiore con l'intervallo sopra il 50%. Il passo più debole è Esperto–Occasionale in quattro (limite inferiore 50,9%): lì c'è margine di miglioramento.
+Every level beats the one immediately below with the interval above 50%. The weakest step is Expert–Casual with four players (lower bound 50.9%): there is room for improvement there.
 
-La Scopa ha molta fortuna: il livello più alto **non** vince ogni partita.
+Scopa has a lot of luck: the highest level does **not** win every game.
 
-## Memoria
+## Memory
 
-Heap in uso campionato a fine confronto, con 28 partite in parallelo: 826 MiB in due, 405 MiB in quattro. È un valore d'insieme della macchina virtuale, non il consumo di una singola decisione. L'app, ferma al tavolo, usa circa 44 MB (vedi [TEST_REPORT.md](TEST_REPORT.md)).
+Heap in use sampled at the end of a comparison, with 28 games in parallel: 826 MiB two-player, 405 MiB four-player. It is a figure for the whole virtual machine, not the cost of a single decision. The app, idle at the table, uses about 44 MB (see [TEST_REPORT.md](TEST_REPORT.md)).
 
 ## Briscola
 
-Misure del 2026-11-30, mano singola, seme 40, pareggi contati mezza vittoria. Output grezzo: [`briscola-2-giocatori.txt`](benchmarks/briscola-2-giocatori.txt), [`briscola-4-giocatori.txt`](benchmarks/briscola-4-giocatori.txt).
+Measured on 2026-11-30, single hand, seed 40, draws counted as half a win. Raw output: [`briscola-2-players.txt`](benchmarks/briscola-2-players.txt), [`briscola-4-players.txt`](benchmarks/briscola-4-players.txt).
 
-| A contro B | In due (1.000) | IC 95% | In quattro (600) | IC 95% |
+| A against B | Two (1,000) | 95% CI | Four (600) | 95% CI |
 |---|---:|---|---:|---|
-| Occasionale – Principiante | 71,6% | 68,7–74,3 | 60,3% | 56,4–64,2 |
-| Esperto – Occasionale | 62,7% | 59,6–65,6 | 61,8% | 57,8–65,6 |
-| Maestro – Esperto | 63,3% | 60,2–66,2 | 67,8% | 64,0–71,4 |
-| Campione – Maestro | 58,3% | 55,2–61,3 | 55,1% | 51,1–59,0 |
-| Campione – Principiante | 93,0% | 91,2–94,4 | 87,0% | 84,1–89,5 |
+| Casual – Beginner | 71.6% | 68.7–74.3 | 60.3% | 56.4–64.2 |
+| Expert – Casual | 62.7% | 59.6–65.6 | 61.8% | 57.8–65.6 |
+| Master – Expert | 63.3% | 60.2–66.2 | 67.8% | 64.0–71.4 |
+| Champion – Master | 58.3% | 55.2–61.3 | 55.1% | 51.1–59.0 |
+| Champion – Beginner | 93.0% | 91.2–94.4 | 87.0% | 84.1–89.5 |
 
-Zero mosse illegali. Tempo per mossa del Campione: 83 ms medi e 185 ms al 95° percentile in due, 137 e 306 ms in quattro (PC, 28 partite in parallelo).
+Zero illegal moves. Champion's time per move: 83 ms mean and 185 ms at the 95th percentile with two players, 137 and 306 ms with four (PC, 28 games in parallel).
 
 ```bash
 ./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:3,5:1"
 ./gradlew :tools:ai-benchmark:run --args="--game=briscola --players=4 --games=600 --threads=28 --pairs=2:1,3:2,4:3,5:4,5:1"
 ```
 
-**Messa a punto:** il primo Esperto in quattro non batteva l'Occasionale (48,5%). La causa era il peso troppo basso dato alle briscole; con un peso diverso per due e per quattro giocatori ora lo batte in entrambi i casi.
+**Tuning:** the first Expert did not beat Casual with four players (48.5%). The cause was too little weight given to trumps; with different weights for two and four players it now beats it in both cases.
 
 ## Tressette
 
-Misure del 2026-11-30, una mano (a parità si continua), seme 40. Output grezzo: [`tressette-4-giocatori.txt`](benchmarks/tressette-4-giocatori.txt), [`tressette-2-giocatori.txt`](benchmarks/tressette-2-giocatori.txt).
+Measured on 2026-11-30, one hand (on a tie play goes on), seed 40. Raw output: [`tressette-4-players.txt`](benchmarks/tressette-4-players.txt), [`tressette-2-players.txt`](benchmarks/tressette-2-players.txt).
 
-| A contro B (1.000 partite) | In quattro | IC 95% | In due | IC 95% |
+| A against B (1,000 games) | Four | 95% CI | Two | 95% CI |
 |---|---:|---|---:|---|
-| Occasionale – Principiante | 68,7% | 65,8–71,5 | 72,8% | 70,0–75,5 |
-| Esperto – Occasionale | 52,6% | 49,5–55,7 | 52,8% | 49,7–55,9 |
-| Maestro – Esperto | 64,5% | 61,5–67,4 | 67,4% | 64,4–70,2 |
-| Campione – Maestro | 57,2% | 54,1–60,2 | 59,4% | 56,3–62,4 |
-| Campione – Principiante | 82,2% | 79,7–84,4 | 84,2% | 81,8–86,3 |
+| Casual – Beginner | 68.7% | 65.8–71.5 | 72.8% | 70.0–75.5 |
+| Expert – Casual | 52.6% | 49.5–55.7 | 52.8% | 49.7–55.9 |
+| Master – Expert | 64.5% | 61.5–67.4 | 67.4% | 64.4–70.2 |
+| Champion – Master | 57.2% | 54.1–60.2 | 59.4% | 56.3–62.4 |
+| Champion – Beginner | 82.2% | 79.7–84.4 | 84.2% | 81.8–86.3 |
 
-Zero mosse illegali. Campione: 55 ms medi e 190 ms al 95° percentile in quattro, 87 e 243 ms in due.
+Zero illegal moves. Champion: 55 ms mean and 190 ms at the 95th percentile with four, 87 and 243 ms with two.
 
-**Il passo più debole di tutto il progetto è Esperto – Occasionale** (intervallo che tocca il 50% su 1.000 partite; su 2.000 la stessa politica dava 54%, intervallo 52–56). Provate e scartate perché peggiorative: incassare i comandi appena possibile, evitare i semi in cui l'avversario è vuoto, uscire basso nel seme dove si ha il tre o il due. La prima versione dell'Esperto perdeva contro l'Occasionale (37,5% in due) per una stima del rischio che attribuiva all'avversario anche le carte del mazzo.
+**The weakest step in the whole project is Expert – Casual** (the interval touches 50% over 1,000 games; over 2,000 the same policy gave 54%, interval 52–56). Tried and rejected because they made it worse: cashing commanding cards as early as possible, avoiding suits where the opponent is void, leading low in the suit where one holds the three or the two. The first Expert lost to Casual (37.5% two-player) because of a risk estimate that also gave the opponent the cards in the deck.
 
 ## Sette e mezzo
 
-Misure del 2026-11-30: partite di 20 mani, uno contro uno, banco a rotazione, 2.000 partite a riga, pareggi contati mezza vittoria. Output grezzo: [`setteemezzo-2-giocatori.txt`](benchmarks/setteemezzo-2-giocatori.txt).
+Measured on 2026-11-30: games of 20 hands, one against one, rotating banker, 2,000 games per row, ties counted as half a win. Raw output: [`setteemezzo-2-players.txt`](benchmarks/setteemezzo-2-players.txt).
 
-| A contro B | Punteggio di A | IC 95% | Punti medi in più |
+| A against B | A's score | 95% CI | Extra points on average |
 |---|---:|---|---:|
-| Occasionale – Principiante | 56,4% | 54,2–58,5 | 1,6 |
-| Esperto – Occasionale | 52,2% | 50,0–54,4 | 0,5 |
-| Maestro – Esperto | 52,9% | 50,7–55,1 | 0,9 |
-| Campione – Maestro | 51,0% | 48,8–53,1 | 0,3 |
-| Campione – Occasionale | 55,0% | 52,8–57,2 | 1,1 |
-| Campione – Principiante | 59,7% | 57,5–61,8 | 2,4 |
+| Casual – Beginner | 56.4% | 54.2–58.5 | 1.6 |
+| Expert – Casual | 52.2% | 50.0–54.4 | 0.5 |
+| Master – Expert | 52.9% | 50.7–55.1 | 0.9 |
+| Champion – Master | 51.0% | 48.8–53.1 | 0.3 |
+| Champion – Casual | 55.0% | 52.8–57.2 | 1.1 |
+| Champion – Beginner | 59.7% | 57.5–61.8 | 2.4 |
 
-**È un gioco quasi tutto di fortuna:** anche la strategia migliore vince poco più della metà delle partite. Il Campione **non è distinguibile** dal Maestro. La regola «pesca sotto il cinque» (Occasionale) è già molto buona; le prime versioni a valore atteso la battevano di rado o ci perdevano, perché immaginavano che chi si era fermato potesse avere pochissimo.
+**It is a game of almost pure luck:** even the best strategy wins little more than half of the games. Champion is **not distinguishable** from Master. The rule "draw below five" (Casual) is already very good; the first expected-value versions rarely beat it or lost to it, because they imagined that whoever had stood could have very little.
 
 ## Scala Quaranta
 
-Misure del 2026-11-30: partite a eliminazione a 101, in due, 1.000 a riga. I punti sono le penalità accumulate (meno è meglio). Output grezzo: [`scala40-2-giocatori.txt`](benchmarks/scala40-2-giocatori.txt).
+Measured on 2026-11-30: knock-out games at 101, two players, 1,000 per row. Points are accumulated penalties (fewer is better). Raw output: [`scala40-2-players.txt`](benchmarks/scala40-2-players.txt).
 
-| A contro B | Vittorie di A | IC 95% | Penalità medie A – B |
+| A against B | A's wins | 95% CI | Average penalties A – B |
 |---|---:|---|---|
-| Occasionale – Principiante | 96,1% | 94,7–97,1 | 13 – 132 |
-| Esperto – Occasionale | 66,9% | 63,9–69,7 | 62 – 104 |
-| Esperto – Principiante | 99,1% | 98,3–99,5 | 6 – 135 |
+| Casual – Beginner | 96.1% | 94.7–97.1 | 13 – 132 |
+| Expert – Casual | 66.9% | 63.9–69.7 | 62 – 104 |
+| Expert – Beginner | 99.1% | 98.3–99.5 | 6 – 135 |
 
-Zero mosse illegali. Esperto: 0,67 ms medi, 3 ms al 95° percentile.
+Zero illegal moves. Expert: 0.67 ms mean, 3 ms at the 95th percentile.
 
-**Solo tre livelli.** Per Maestro e Campione sono state provate: simulazione di pescate future, conto esatto della prima pescata con una seconda simulata, e cinque modifiche di stile (attaccare tutto, spendere il jolly, pesare di più i punti o il potenziale, scegliere le combinazioni più lunghe, non nutrire l'avversario). Nessuna ha battuto l'Esperto in modo significativo (41–51%), quindi l'app non le offre.
+**Only three levels.** For Master and Champion these were tried: simulating future draws, an exact count of the first draw with a simulated second one, and five changes of style (lay off everything, spend the joker, weigh points or potential more, choose the longest melds, do not feed the opponent). None beat Expert significantly (41–51%), so the app does not offer them.
 
 ## Burraco
 
-Misure del 2026-11-30: partite a 1005, 2.000 a riga. Output grezzi: [`burraco-2-giocatori.txt`](benchmarks/burraco-2-giocatori.txt), [`burraco-4-giocatori.txt`](benchmarks/burraco-4-giocatori.txt).
+Measured on 2026-11-30: games to 1005, 2,000 per row. Raw output: [`burraco-2-players.txt`](benchmarks/burraco-2-players.txt), [`burraco-4-players.txt`](benchmarks/burraco-4-players.txt).
 
-| A contro B | Due: vittorie di A | IC 95% | Quattro: vittorie di A | IC 95% |
+| A against B | Two: A's wins | 95% CI | Four: A's wins | 95% CI |
 |---|---:|---|---:|---|
-| Occasionale – Principiante | 87,0% | 85,5–88,4 | 87,4% | 85,8–88,7 |
-| Esperto – Occasionale | 89,9% | 88,5–91,1 | 58,2% | 56,0–60,3 |
-| Maestro – Esperto | 69,5% | 67,4–71,5 | 68,5% | 66,4–70,4 |
-| Maestro – Principiante | 93,5% | 92,3–94,5 | 93,8% | 92,7–94,8 |
+| Casual – Beginner | 87.0% | 85.5–88.4 | 87.4% | 85.8–88.7 |
+| Expert – Casual | 89.9% | 88.5–91.1 | 58.2% | 56.0–60.3 |
+| Master – Expert | 69.5% | 67.4–71.5 | 68.5% | 66.4–70.4 |
+| Master – Beginner | 93.5% | 92.3–94.5 | 93.8% | 92.7–94.8 |
 
-Zero mosse illegali; tempi medi sotto 0,25 ms a decisione, 95° percentile intorno a 1 ms.
+Zero illegal moves; mean times under 0.25 ms per decision, 95th percentile around 1 ms.
 
-Cosa è emerso mettendo a punto i pesi (confronti da 2.000–4.000 partite, non salvati):
+What came out of tuning the weights (comparisons of 2,000 to 4,000 games, not saved):
 
-- **In due conviene raccogliere sempre il monte** da due carte in su: con quella sola regola l'Esperto batte la versione che sceglie caso per caso circa 80 a 20.
-- **In quattro è il contrario:** raccogliere sempre perde contro l'Occasionale (44%). L'Esperto a coppie raccoglie solo se le carte utili superano quelle da tenere.
-- Non scambiare mai a vuoto una carta singola: due avversari che lo fanno chiudono ogni mano in stallo e la partita non finisce.
-- Il Campione non è offerto: non c'è ancora una variante più forte del Maestro.
+- **With two players it pays to always pick up the pile** from two cards up: with that rule alone Expert beats the version that chooses case by case about 80 to 20.
+- **With four it is the opposite:** always picking up loses to Casual (44%). Expert in pairs picks up only if the useful cards outnumber those to be held.
+- Never swap a single card for nothing: two opponents doing that end every hand in a stalemate and the game never finishes.
+- Champion is not offered: there is no variant stronger than Master yet.
 
 ## Poker
 
-Misure del 2026-12-01. Unità: **bb/100**, grandi bui (o inviti) vinti da A ogni 100 mani. Ogni confronto: 300 sessioni da 100 mani, rigiocate a posti scambiati con le stesse carte, con lo sforzo di calcolo del tavolo; le fiches si ricaricano a ogni mano. L'intervallo al 95% è sulle sessioni: se comprende lo zero, la differenza **non è dimostrata**.
+Measured on 2026-12-01. Unit: **bb/100**, big blinds (or antes) won by A per 100 hands. Each comparison: 300 sessions of 100 hands, replayed with swapped seats and the same cards, with the compute effort used at the table; chips are refilled every hand. The 95% interval is over sessions: if it includes zero, the difference is **not demonstrated**.
 
 ```bash
 ./gradlew :tools:ai-benchmark:run --args="--game=texas --games=300 --hands=100 --effort=1.0 --pairs=2:1,3:2,4:3,5:4,6:5,7:6,7:5,7:4,7:1"
-# poker all'italiana: --game=poker-italiano; 25 bui: --stack=25; in quattro: --players=4 --games=100
-# provocatori: --pairs=6:maniaco,7:maniaco,6:punta,7:punta,6:vede,7:vede
+# Italian poker: --game=poker-italiano; 25 blinds: --stack=25; four-handed: --players=4 --games=100
+# probes: --pairs=6:maniac,7:maniac,6:bettor,7:bettor,6:caller,7:caller
 ```
 
-Uno contro uno, a 100 bui, ogni livello batte il precedente con l'intervallo tutto sopra lo zero, in entrambi i poker. Il margine del 7 sul 6 è netto nel Texas (+30,6), più piccolo all'italiana (+10,8).
+Heads-up at 100 blinds every level beats the one before with the whole interval above zero, in both pokers. The margin of 7 over 6 is clear in Texas (+30.6), smaller in the Italian game (+10.8).
 
-### Uno contro uno, 100 bui
+### Heads-up, 100 blinds
 
-| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+| A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
 |---|---:|---|---:|---|
-| 2 contro 1 | +161,1 | +152,5 … +169,8 | +142,0 | +139,0 … +145,0 |
-| 3 contro 2 | +95,7 | +85,3 … +106,2 | +46,8 | +42,5 … +51,1 |
-| 4 contro 3 | +52,3 | +47,3 … +57,2 | +12,8 | +1,2 … +24,4 |
-| 5 contro 4 | +66,9 | +61,1 … +72,7 | +86,4 | +79,3 … +93,6 |
-| 6 contro 5 | +26,8 | +21,9 … +31,7 | +13,1 | +9,5 … +16,8 |
-| 7 contro 6 | +30,6 | +22,4 … +38,7 | +10,8 | +4,8 … +16,9 |
-| 7 contro 5 | +17,8 | +11,5 … +24,1 | +9,5 | +3,4 … +15,6 |
-| 7 contro 4 | +44,7 | +36,2 … +53,1 | +27,9 | +18,7 … +37,0 |
-| 7 contro 1 | +184,9 | +173,3 … +196,5 | +168,9 | +163,4 … +174,3 |
+| 2 vs 1 | +161.1 | +152.5 … +169.8 | +142.0 | +139.0 … +145.0 |
+| 3 vs 2 | +95.7 | +85.3 … +106.2 | +46.8 | +42.5 … +51.1 |
+| 4 vs 3 | +52.3 | +47.3 … +57.2 | +12.8 | +1.2 … +24.4 |
+| 5 vs 4 | +66.9 | +61.1 … +72.7 | +86.4 | +79.3 … +93.6 |
+| 6 vs 5 | +26.8 | +21.9 … +31.7 | +13.1 | +9.5 … +16.8 |
+| 7 vs 6 | +30.6 | +22.4 … +38.7 | +10.8 | +4.8 … +16.9 |
+| 7 vs 5 | +17.8 | +11.5 … +24.1 | +9.5 | +3.4 … +15.6 |
+| 7 vs 4 | +44.7 | +36.2 … +53.1 | +27.9 | +18.7 … +37.0 |
+| 7 vs 1 | +184.9 | +173.3 … +196.5 | +168.9 | +163.4 … +174.3 |
 
-### Uno contro uno, 25 bui
+### Heads-up, 25 blinds
 
-| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+| A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
 |---|---:|---|---:|---|
-| 7 contro 6 | +8,3 | +4,3 … +12,2 | +19,8 | +16,4 … +23,2 |
-| 7 contro 5 | +6,4 | +3,2 … +9,7 | +18,0 | +14,4 … +21,6 |
-| 7 contro 4 | +13,8 | +9,9 … +17,8 | +26,2 | +21,9 … +30,4 |
-| 7 contro 1 | +121,5 | +114,8 … +128,1 | +168,1 | +163,6 … +172,7 |
+| 7 vs 6 | +8.3 | +4.3 … +12.2 | +19.8 | +16.4 … +23.2 |
+| 7 vs 5 | +6.4 | +3.2 … +9.7 | +18.0 | +14.4 … +21.6 |
+| 7 vs 4 | +13.8 | +9.9 … +17.8 | +26.2 | +21.9 … +30.4 |
+| 7 vs 1 | +121.5 | +114.8 … +128.1 | +168.1 | +163.6 … +172.7 |
 
-### In quattro (A in un posto, B negli altri tre)
+### Four-handed (A in one seat, B in the other three)
 
-| A contro B | Texas: bb/100 | IC 95% | Italiano: bb/100 | IC 95% |
+| A against B | Texas: bb/100 | 95% CI | Italian: bb/100 | 95% CI |
 |---|---:|---|---:|---|
-| 2 contro 1 | +1021,6 | +970,7 … +1072,5 | +612,2 | +592,9 … +631,6 |
-| 4 contro 2 | +266,4 | +242,7 … +290,2 | +291,8 | +270,5 … +313,1 |
-| 6 contro 4 | +98,1 | +85,8 … +110,4 | +122,3 | +109,0 … +135,6 |
-| 7 contro 6 | +1,8 | −6,1 … +9,6 | −7,8 | −15,9 … +0,2 |
+| 2 vs 1 | +1021.6 | +970.7 … +1072.5 | +612.2 | +592.9 … +631.6 |
+| 4 vs 2 | +266.4 | +242.7 … +290.2 | +291.8 | +270.5 … +313.1 |
+| 6 vs 4 | +98.1 | +85.8 … +110.4 | +122.3 | +109.0 … +135.6 |
+| 7 vs 6 | +1.8 | −6.1 … +9.6 | −7.8 | −15.9 … +0.2 |
 
-In quattro il 7 **non è più forte del 6**: la strategia addestrata è solo per l'uno contro uno.
+Four-handed, level 7 is **not stronger than level 6**: the trained strategy is heads-up only.
 
-### Contro stili estremi
+### Against extreme styles
 
-Tre «provocatori» prevedibili: **maniaco** (rilancia il piatto sei volte su dieci, non lascia mai), **punta** (attacca quando può parlare per primo, lascia ai contrattacchi senza una coppia), **vede** (non rilancia e non lascia mai).
+Three predictable "probes": **maniac** (raises the pot six times out of ten, never folds), **bettor** (attacks when able to act first, folds to a counter-attack without a pair), **caller** (never raises and never folds).
 
-| Avversario | Texas: 6 | Texas: 7 | Italiano: 6 | Italiano: 7 |
+| Opponent | Texas: 6 | Texas: 7 | Italian: 6 | Italian: 7 |
 |---|---:|---:|---:|---:|
-| maniaco | +599,4 | +252,3 | +1042,0 | +141,9 |
-| punta | +37,3 | +119,5 | +99,7 | +63,6 |
-| vede | +479,8 | +162,8 | +791,5 | +196,7 |
+| maniac | +599.4 | +252.3 | +1042.0 | +141.9 |
+| bettor | +37.3 | +119.5 | +99.7 | +63.6 |
+| caller | +479.8 | +162.8 | +791.5 | +196.7 |
 
-Qui nessuno dei due perde (tutti gli intervalli sono sopra lo zero). Contro chi non lascia mai, **il 6 guadagna molto più del 7**; contro «punta» succede lo stesso all'italiana, mentre nel Texas è il 7 a guadagnare di più. Il 7 segue una strategia fissa, che non cambia in base a chi ha davanti: è pensata per non farsi sfruttare più che per spremere. Quanto la sfrutterebbe un avversario che la studia **non è stato misurato**.
+Neither loses here (all intervals are above zero). Against players who never fold, **level 6 earns far more than level 7**; against "bettor" the same happens in the Italian game, while in Texas it is level 7 that earns more. Level 7 follows a fixed strategy that does not change with the opponent: it is built not to be exploited rather than to squeeze. How much an opponent who studies it could exploit it **has not been measured**.
 
-### Un difetto trovato con il benchmark
+### A flaw found by the benchmark
 
-La prima versione del 7 all'italiana risultava pari al 6 (+0,7 bb/100, intervallo −7,4 … +8,7). Scomponendo le mani si è visto che nel 2,9% la situazione usciva dall'albero ridotto (quasi sempre un terzo rilancio nel primo giro) e che lì, ripiegando sul gioco del 6, perdeva in media 6 inviti per mano. L'albero all'italiana ora ammette quattro rilanci ed è stato riaddestrato: nella stessa diagnosi (40.000 mani contro il 6) il ripiego non scatta più, e il vantaggio è quello in tabella. Il rovescio: contro il «maniaco» il 7 all'italiana ora guadagna meno di prima (+141,9 invece di +293,7), perché quei rilanci non passano più al gioco del 6.
+The first version of the Italian level 7 came out equal to level 6 (+0.7 bb/100, interval −7.4 … +8.7). Breaking the hands down showed that in 2.9% of them the situation left the reduced tree (almost always a third raise in the first round) and that there, falling back on level 6 play, it lost 6 antes per hand on average. The Italian tree now allows four raises and was retrained: in the same diagnosis (40,000 hands against level 6) the fallback no longer triggers, and the advantage is the one in the table. The flip side: against the "maniac" the Italian level 7 now earns less than before (+141.9 instead of +293.7), because those raises no longer go to level 6 play.
 
-## Cosa questi numeri non dicono
+## What these numbers do not say
 
-- **Tempi su telefono.** Il Campione in quattro arriva a circa 2 s al 95° percentile su questo PC (con molti thread in concorrenza). Su un telefono lento può toccare il tetto di 3 s: in quel caso la ricerca si ferma prima, con meno mondi simulati, e gioca un po' peggio. Da misurare su dispositivi veri.
-- **Forza contro persone.** Non è stata misurata.
+- **Timing on a phone.** The four-player Champion reaches about 2 s at the 95th percentile on this PC (with many threads competing). On a slow phone it may hit the 3 s cap: the search then stops earlier, with fewer simulated worlds, and plays a little worse. To be measured on real devices.
+- **Strength against people.** Not measured.
 
-## Scelte fatte con il benchmark
+## Choices made with the benchmark
 
-Per il livello Campione sono state confrontate varianti (400 partite contro il Maestro): Monte Carlo con 384 mondi (64,8–65,5%), ibrido IS-MCTS con finale esatto (61,8%), 96 mondi con simulazioni semplici (57,3%). Si è tenuto il Monte Carlo a 384 mondi con peso ridotto dell'euristica.
+For the Champion level variants were compared (400 games against Master): Monte Carlo with 384 worlds (64.8–65.5%), an IS-MCTS hybrid with exact endgame (61.8%), 96 worlds with simple simulations (57.3%). Monte Carlo with 384 worlds and a reduced heuristic weight was kept.

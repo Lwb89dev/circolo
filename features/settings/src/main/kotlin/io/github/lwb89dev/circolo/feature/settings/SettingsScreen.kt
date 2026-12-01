@@ -39,7 +39,7 @@ import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.AnimationSpeed
 import io.github.lwb89dev.circolo.persistence.UserSettings
 
-/** Esito di esportazione o importazione, da mostrare all'utente. */
+/** Outcome of export or import, to show to the user. */
 sealed interface DataMessage {
     data object Exported : DataMessage
     data class Imported(val results: Int, val matches: Int) : DataMessage
@@ -48,7 +48,7 @@ sealed interface DataMessage {
 
 data class SettingsActions(
     val update: ((UserSettings) -> UserSettings) -> Unit,
-    /** Scrive l'esportazione nel documento scelto dall'utente. */
+    /** Writes the export into the document chosen by the user. */
     val export: (android.net.Uri) -> Unit,
     val import: (android.net.Uri) -> Unit,
     val clearStatistics: () -> Unit,

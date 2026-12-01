@@ -5,12 +5,12 @@ import io.github.lwb89dev.circolo.cards.Suit
 
 object ScopaScoring {
 
-    /** La miglior carta di ogni seme; meno di quattro elementi se manca un seme. */
+    /** The best card of each suit; fewer than four elements if a suit is missing. */
     fun primieraCards(cards: List<Card>): List<Card> = Suit.entries.mapNotNull { suit ->
         cards.filter { it.suit == suit }.maxByOrNull { ScopaValues.primiera(it) }
     }
 
-    /** Totale di primiera, `null` se non ci sono tutti e quattro i semi. */
+    /** Primiera total, `null` if not all four suits are there. */
     fun primiera(cards: List<Card>): Int? {
         val best = primieraCards(cards)
         return if (best.size < Suit.entries.size) null else best.sumOf { ScopaValues.primiera(it) }
@@ -22,7 +22,7 @@ object ScopaScoring {
         val settebelloWinner = captured.indexOfFirst { pile -> pile.any(ScopaValues::isSettebello) }
             .takeIf { it >= 0 }
         val primes = captured.map(::primiera)
-        // Chi non ha tutti i semi non concorre; a parità il punto non si assegna.
+        // Whoever lacks a suit does not compete; on a tie the point is not awarded.
         val primieraWinner = strictBest(primes.map { it ?: 0 })
         val teams = captured.indices.map { team ->
             val points = listOf(cardsWinner, coinsWinner, settebelloWinner, primieraWinner).count { it == team } +

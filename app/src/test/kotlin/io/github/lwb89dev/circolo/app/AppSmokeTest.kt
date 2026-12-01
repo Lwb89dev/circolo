@@ -28,9 +28,9 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Il percorso principale attraverso l'app vera: onboarding, home, partita. */
+/** The main path through the real app: onboarding, home, a game. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [36], qualifiers = "it-w411dp-h891dp-xhdpi")
+@Config(sdk = [36], qualifiers = "w411dp-h891dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @OptIn(ExperimentalTestApi::class)
 class AppSmokeTest {
@@ -40,7 +40,7 @@ class AppSmokeTest {
 
     private fun waitFor(tag: String) = compose.waitUntilAtLeastOneExists(hasTestTag(tag), timeoutMillis = 20_000)
 
-    /** L'onboarding può essere già stato saltato da un altro test dello stesso processo. */
+    /** Another test in the same process may already have skipped the onboarding. */
     private fun enterHome() {
         compose.waitUntil(20_000) {
             compose.onAllNodesWithTag("onboarding-skip").fetchSemanticsNodes().isNotEmpty() ||
@@ -53,7 +53,7 @@ class AppSmokeTest {
     }
 
     @Test
-    fun `dal benvenuto alla prima giocata e ritorno`() {
+    fun `from the welcome screen to the first move and back`() {
         enterHome()
         compose.onNodeWithTag("home-collection").performScrollTo().performClick()
         waitFor("deck-napoletane")
@@ -65,7 +65,7 @@ class AppSmokeTest {
         waitFor("start")
         compose.onNodeWithTag("start").performScrollTo().performClick()
 
-        // La partita è distribuita e tocca (prima o poi) al giocatore.
+        // The cards are dealt and sooner or later it is the player's turn.
         waitFor("scopa-table")
         waitFor("hand")
         compose.waitUntil(30_000) {
@@ -73,33 +73,33 @@ class AppSmokeTest {
         }
         compose.onNodeWithTag("score").assertIsDisplayed()
 
-        // TalkBack: ogni carta in mano ha un nome, si può attivare e ingrandire.
-        val inHand = hasContentDescription("nella tua mano", substring = true)
+        // TalkBack: every card in hand has a name and can be activated and enlarged.
+        val inHand = hasContentDescription("in your hand", substring = true)
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 3 }
         val mine = compose.onAllNodes(inHand)
         mine.assertCountEquals(3)
         mine.onFirst().assertHasClickAction().assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))
 
-        // Menu → esci: la partita resta e la home propone di riprenderla.
+        // Menu, then leave: the game is kept and the home screen offers to resume it.
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
     }
 
-    /** Ogni gioco del tavolo comune si apre dalla home e arriva al turno del giocatore. */
+    /** Every shared-table game opens from the home screen and reaches the player's turn. */
     @Test
-    fun `la briscola si apre e si gioca`() = openAndPlay("briscola", "briscola-table")
+    fun `briscola opens and can be played`() = openAndPlay("briscola", "briscola-table")
 
     @Test
-    fun `il tressette si apre e si gioca`() = openAndPlay("tressette", "tressette-table")
+    fun `tressette opens and can be played`() = openAndPlay("tressette", "tressette-table")
 
     @Test
-    fun `il sette e mezzo si apre e si gioca`() {
+    fun `sette e mezzo opens and can be played`() {
         enterHome()
         compose.onNodeWithTag("home-play-setteemezzo").performScrollTo().performClick()
         waitFor("start")
         compose.onNodeWithTag("start").performScrollTo().performClick()
         waitFor("sette-table")
-        // Prima o poi tocca al giocatore: allora «Sto» si può premere.
+        // Sooner or later it is the player's turn, and then "Stand" can be pressed.
         compose.waitUntil(30_000) {
             compose.onAllNodes(hasTestTag("stand") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
         }
@@ -109,7 +109,7 @@ class AppSmokeTest {
     }
 
     @Test
-    fun `la scala quaranta si apre e si pesca`() {
+    fun `scala quaranta opens and a card can be drawn`() {
         enterHome()
         compose.onNodeWithTag("home-play-scala40").performScrollTo().performClick()
         waitFor("start")
@@ -117,24 +117,24 @@ class AppSmokeTest {
         waitFor("scala-table")
         compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("advice") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("draw-stock").performClick()
-        val inHand = hasContentDescription("nella tua mano", substring = true)
+        val inHand = hasContentDescription("in your hand", substring = true)
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 14 }
 
-        // Le carte della mano, nell'ordine in cui si vedono.
+        // The cards in hand, in the order they appear.
         fun order(): List<Int> = compose.onAllNodes(inHand).fetchSemanticsNodes()
             .sortedWith(compareBy({ it.boundsInRoot.top }, { it.boundsInRoot.left }))
             .map { it.id }
         val before = order()
-        // Trascinata verso destra, la prima carta cambia posto.
+        // Dragged to the right, the first card changes place.
         compose.onAllNodes(inHand)[0].performTouchInput {
             swipe(Offset(width * 0.2f, centerY), Offset(width * 0.2f + width * 3f, centerY), durationMillis = 400)
         }
         compose.waitForIdle()
-        assertTrue("ordine invariato", order().indexOf(before.first()) > 0)
+        assertTrue("order unchanged", order().indexOf(before.first()) > 0)
     }
 
     @Test
-    fun `il burraco si apre e si pesca`() {
+    fun `burraco opens and a card can be drawn`() {
         enterHome()
         compose.onNodeWithTag("home-play-burraco").performScrollTo().performClick()
         waitFor("start")
@@ -142,28 +142,28 @@ class AppSmokeTest {
         waitFor("burraco-table")
         compose.waitUntil(30_000) { compose.onAllNodes(hasTestTag("advice") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("draw-stock").performClick()
-        val inHand = hasContentDescription("nella tua mano", substring = true)
+        val inHand = hasContentDescription("in your hand", substring = true)
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().size == 12 }
     }
 
     @Test
-    fun `il texas si apre e si vede la puntata`() = openAndPlayPoker("texas")
+    fun `Texas opens and the bet can be called`() = openAndPlayPoker("texas")
 
     @Test
-    fun `il poker all'italiana si apre e si parla`() = openAndPlayPoker("poker-italiano")
+    fun `Italian poker opens and the player can speak`() = openAndPlayPoker("poker-italiano")
 
     @Test
-    fun `la partita in sospeso dice il livello scelto, anche il settimo`() {
+    fun `the game in progress names the chosen level, the seventh included`() {
         enterHome()
         compose.onNodeWithTag("home-play-texas").performScrollTo().performClick()
         waitFor("start")
-        compose.onNodeWithText("Estremo").performScrollTo().performClick()
+        compose.onNodeWithText("Extreme").performScrollTo().performClick()
         compose.onNodeWithTag("start").performScrollTo().performClick()
         waitFor("poker-table")
         compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
-        compose.onNodeWithText("Esci (la partita resta salvata)").performClick()
+        compose.onNodeWithText("Leave (the game stays saved)").performClick()
         waitFor("home-resume")
-        compose.onNodeWithText("Estremo · 4 giocatori").assertExists()
+        compose.onNodeWithText("Extreme · 4 players").assertExists()
     }
 
     private fun openAndPlayPoker(game: String) {
@@ -187,11 +187,11 @@ class AppSmokeTest {
         waitFor("hand")
         compose.waitUntil(30_000) { compose.onAllNodesWithTag("advice").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("score").assertIsDisplayed()
-        val inHand = hasContentDescription("nella tua mano", substring = true)
+        val inHand = hasContentDescription("in your hand", substring = true)
         compose.waitUntil(30_000) { compose.onAllNodes(inHand).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(inHand).onFirst().assertHasClickAction()
             .assert(SemanticsMatcher.keyIsDefined(SemanticsActions.OnLongClick))
-        // La prima carta giocabile si gioca con due tocchi.
+        // The first playable card is played with two taps.
         compose.onAllNodes(inHand).onFirst().performClick()
         compose.onNodeWithTag("confirm").performClick()
         compose.waitForIdle()

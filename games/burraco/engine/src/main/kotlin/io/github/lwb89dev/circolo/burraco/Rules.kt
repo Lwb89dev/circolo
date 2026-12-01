@@ -8,10 +8,7 @@ import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 
-/**
- * Burraco secondo il Codice di gara F.I.Bur. 2026, versione 1.
- * Regole e scelte in `docs/rules/burraco.md`.
- */
+/** Burraco according to the 2026 F.I.Bur. competition code, version 1. Rules and choices in `docs/rules/burraco.md`. */
 object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, BurracoObservation> {
 
     override val rulesId: String = "burraco-fibur/1"
@@ -43,7 +40,7 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
         if (values.all { it.isEmpty() }) put("deck", deck(state))
     }
 
-    /** La coppia ha almeno un burraco sul tavolo? */
+    /** Does the pair have at least one burraco on the table? */
     fun hasBurraco(state: BurracoState, side: Int): Boolean = state.melds.any { it.side == side && it.burraco != null }
 
     override fun apply(state: BurracoState, action: BurracoAction): Outcome<BurracoState, BurracoEvent> =
@@ -170,8 +167,8 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
     }
 
     /**
-     * Dopo aver messo carte in tavola: pozzetto al volo se la mano è vuota,
-     * altrimenti deve restare uno scarto che si possa fare.
+     * After putting cards on the table: pozzetto "on the fly" if the hand is empty, otherwise there must remain a
+     * legal discard.
      */
     private fun afterMeld(
         state: BurracoState,
@@ -197,12 +194,12 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
         )
     }
 
-    /** Perché non si può scartare [card] adesso, oppure `null`. */
+    /** Why [card] cannot be discarded now, or `null`. */
     fun discardViolation(state: BurracoState, card: Card): String? {
         val seat = state.turn
         val side = state.config.side(seat)
         if (card.id == state.lockedDiscard) return BurracoViolations.DISCARD_TAKEN
-        // L'ultima carta di chi ha già il pozzetto è una chiusura.
+        // The last card of someone who already has the pozzetto is a going out.
         if (state.hands[seat].size == 1 && state.taken[side]) {
             if (!hasBurraco(state, side)) return BurracoViolations.NO_BURRACO
             if (Melds.isWild(card)) return BurracoViolations.CLOSE_WITH_WILD
@@ -252,7 +249,7 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
                 closing = if (closer != null && config.side(closer) == side) BurracoConfig.CLOSING_BONUS else 0,
                 hand = state.hands.indices.filter { config.side(it) == side }
                     .sumOf { seat -> state.hands[seat].sumOf(Melds::cardPoints) },
-                // Se nessuno è andato a pozzetto, la penalità non si conta.
+                // If nobody went to the pozzetto, the penalty is not counted.
                 pozzetto = if (!state.taken[side] && state.taken.any { it }) BurracoConfig.MISSING_POZZETTO else 0,
             )
         }
@@ -287,7 +284,7 @@ object BurracoRules : GameRules<BurracoState, BurracoAction, BurracoEvent, Burra
     private fun playCandidates(state: BurracoState): List<BurracoAction> {
         val seat = state.turn
         val hand = state.hands[seat]
-        // Tra due copie uguali basta proporne una; prima quella che si può scartare.
+        // Between two equal copies it is enough to offer one; first the one that can be discarded.
         val distinct = hand.sortedBy { it.id == state.lockedDiscard }.distinctBy { it.face }
         val actions = ArrayList<BurracoAction>()
         MeldFinder.candidates(hand).forEach { meld -> actions.add(BurracoAction.Lay(seat, meld.cards.map { it.id })) }

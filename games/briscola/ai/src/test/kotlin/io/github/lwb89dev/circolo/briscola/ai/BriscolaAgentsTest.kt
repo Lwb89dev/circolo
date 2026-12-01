@@ -53,7 +53,7 @@ class BriscolaAgentsTest {
                 val state = midGame(seed = 21, players = 2, moves = moves)
                 val seat = state.turn
                 val observation = BriscolaRules.observe(state, seat)
-                // Scambia le carte nascoste: mano avversaria e mazzo, briscola scoperta esclusa.
+                // Swaps the hidden cards: opposing hand and deck, face-up trump excluded.
                 val hidden = (state.hands[1 - seat] + state.stock.dropLast(1)).reversed()
                 val other = hidden.take(state.hands[1 - seat].size)
                 val altered = state.copy(

@@ -3,9 +3,8 @@ package io.github.lwb89dev.circolo.scopa
 import io.github.lwb89dev.circolo.cards.Card
 
 /**
- * Le prese possibili. Se sul tavolo c'è almeno una carta di pari valore, le
- * uniche prese ammesse sono quelle singole; altrimenti valgono tutte le
- * combinazioni di due o più carte la cui somma è il valore giocato.
+ * The possible captures. If there is at least one card of equal value on the table, only single captures are allowed;
+ * otherwise all combinations of two or more cards whose sum is the value played are valid.
  */
 object Captures {
 
@@ -28,7 +27,7 @@ object Captures {
         return found
     }
 
-    /** Spiega perché la scelta [take] non è ammessa; `null` se è legale. */
+    /** Explains why the choice [take] is not allowed; `null` if it is legal. */
     fun violation(table: List<Card>, played: Card, take: List<Card>): String? {
         val value = ScopaValues.capture(played)
         val options = options(table, value)

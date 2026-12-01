@@ -14,12 +14,12 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
 
-/** Una partita salvata: impostazioni più registro delle azioni (tabella a parte). */
+/** A saved game: settings plus action log (separate table). */
 @Entity(tableName = "matches")
 data class MatchEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val gameId: String,
-    /** Versione del regolamento con cui è stata giocata. */
+    /** Version of the rule set it was played with. */
     val rulesId: String,
     val configJson: String,
     val seed: Long,
@@ -37,16 +37,16 @@ data class MatchEntity(
 )
 data class ActionEntity(val matchId: Long, val seq: Int, val json: String)
 
-/** Esito di una partita conclusa: alimenta le statistiche. */
+/** Result of a finished game: feeds the statistics. */
 @Entity(tableName = "results", indices = [Index("gameId")])
 data class ResultEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val gameId: String,
     val rulesId: String,
     val finishedAt: Long,
-    /** `win`, `loss` o `draw`. */
+    /** `win`, `loss` or `draw`. */
     val outcome: String,
-    /** `offline` (contro il computer) o in futuro `multiplayer`. */
+    /** `offline` (against the computer) or, in the future, `multiplayer`. */
     val mode: String,
     val difficulty: Int,
     val deckId: String,
@@ -54,7 +54,7 @@ data class ResultEntity(
     val score: Int,
     val opponentScore: Int,
     val durationMillis: Long,
-    /** Dati specifici del gioco, per esempio scope e primiere. */
+    /** Game-specific data, for example sweeps and primiera points. */
     val detailsJson: String,
 )
 
@@ -78,7 +78,7 @@ interface MatchDao {
     @Query("SELECT * FROM match_actions WHERE matchId = :matchId ORDER BY seq")
     suspend fun actions(matchId: Long): List<ActionEntity>
 
-    // Un doppione di (matchId, seq) è un errore di programmazione: meglio fallire.
+    // A duplicate (matchId, seq) is a programming error: better to fail.
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertActions(actions: List<ActionEntity>)
 
@@ -116,7 +116,7 @@ abstract class CircoloDatabase : RoomDatabase() {
     abstract fun results(): ResultDao
 
     companion object {
-        // Nessuna migrazione distruttiva: ogni cambio di schema avrà la sua migrazione.
+        // No destructive migration: every schema change will have its own migration.
         fun open(context: Context): CircoloDatabase =
             Room.databaseBuilder(context, CircoloDatabase::class.java, "circolo.db").build()
 

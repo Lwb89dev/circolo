@@ -4,18 +4,15 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/**
- * Gerarchia 3 > 2 > asso > re > cavallo > fante > 7 > 6 > 5 > 4 e punti in
- * **terzi interi**: nessun numero con la virgola.
- */
+/** Ranking 3 > 2 > ace > king > knight > jack > 7 > 6 > 5 > 4 and points in **whole thirds**: no decimals. */
 object TressetteValues {
 
     const val THIRDS_PER_POINT = 3
 
-    /** Il punto dell'ultima presa. */
+    /** The point for the last trick. */
     const val LAST_TRICK_THIRDS = 3
 
-    /** Terzi totali in una mano: 11 punti e due terzi. */
+    /** Total thirds in a hand: 11 points and two thirds. */
     const val TOTAL_THIRDS = 35
 
     fun thirds(card: Card): Int = when (card.rank) {
@@ -37,10 +34,10 @@ object TressetteValues {
         Rank.SIX -> 3
         Rank.FIVE -> 2
         Rank.FOUR -> 1
-        else -> error("carta non prevista nel Tressette: $rank")
+        else -> error("card not used in Tressette: $rank")
     }
 
-    /** Vince la carta più alta del seme di uscita. */
+    /** The highest card of the suit led wins. */
     fun winning(plays: List<TrickPlay>): TrickPlay {
         val led = plays.first().card.suit
         var best = plays.first()
@@ -50,10 +47,10 @@ object TressetteValues {
         return best
     }
 
-    /** Carte basse, ammesse per lo «striscio»: dal re in giù. */
+    /** Low cards, allowed for the "striscio": king or lower. */
     fun isLow(card: Card): Boolean = strength(card) <= strength(Rank.KING)
 
-    /** Le accuse possibili con [hand], per il posto [seat]. */
+    /** The declarations possible with [hand], for seat [seat]. */
     fun declarations(hand: List<Card>, seat: Int): List<Declaration> = buildList {
         Suit.entries.forEach { suit ->
             val napoletana = listOf(Rank.ACE, Rank.TWO, Rank.THREE)

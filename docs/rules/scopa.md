@@ -1,98 +1,95 @@
-# Scopa — regolamento implementato
+# Scopa — implemented rules
 
-**Identificativo:** `scopa-classica/1` (salvato in ogni partita; cambiare le regole richiede una nuova versione).
+**Identifier:** `scopa-classica/1` (saved in every game; changing the rules requires a new version).
 
-## Fonte
+## Source
 
-John McLeod, *Scopa*, <https://www.pagat.com/fishing/scopa.html> (consultata il 2026-11-29, pagina aggiornata al 2026-11-01).
+John McLeod, *Scopa*, <https://www.pagat.com/fishing/scopa.html> (consulted 2026-11-29, page updated 2026-11-01).
 
-## Giocatori e mazzo
+## Players and deck
 
-- 2 giocatori, oppure 4 in due coppie fisse (posti opposti: 0+2 contro 1+3).
-- 40 carte: asso, 2–7, fante, cavallo, re per seme. Con i mazzi a semi francesi la donna prende il posto del cavallo.
+- 2 players, or 4 in two fixed pairs (opposite seats: 0+2 against 1+3).
+- 40 cards: ace, 2–7, jack, knight, king in each suit. With French-suited decks the queen takes the knight's place.
 
-## Valori di presa
+## Capture values
 
-Asso 1 · 2–7 il numero · fante 8 · cavallo o donna 9 · re 10.
+Ace 1 · 2–7 their number · jack 8 · knight or queen 9 · king 10.
 
-## Preparazione e distribuzione
+## Setup and deal
 
-1. Il primo mazziere è scelto a caso (nell'app: dal seme della partita).
-2. Una carta alla volta, tre giri, a partire da chi segue il mazziere; poi quattro carte scoperte in tavola.
-3. Se tra le quattro carte in tavola ci sono **tre o quattro re**, si rimescola e distribuisce di nuovo **lo stesso mazziere**.
-4. Quando tutti hanno finito le tre carte se ne distribuiscono altre tre a testa, senza aggiungerne in tavola.
-5. Dopo ogni smazzata il mazziere passa al giocatore successivo.
+1. The first dealer is chosen at random (in the app: from the game's seed).
+2. One card at a time, three rounds, starting with the player after the dealer; then four cards face up on the table.
+3. If the four table cards include **three or four kings**, **the same dealer** reshuffles and deals again.
+4. When everyone has played the three cards, three more are dealt to each, without adding any to the table.
+5. After every hand the deal passes to the next player.
 
-Il gioco va in senso antiorario: sullo schermo, dopo di te muove chi sta alla tua destra. Il taglio del mazzo non è modellato: non cambia le probabilità.
+Play goes anticlockwise: on screen, the player on your right moves after you. Cutting the deck is not modelled: it does not change the probabilities.
 
-## Il turno: azioni legali
+## The turn: legal actions
 
-Si gioca esattamente una carta.
+Exactly one card is played.
 
-1. Se in tavola c'è una o più carte **di pari valore**, si deve prendere **una** di quelle (a scelta).
-2. Altrimenti, se una combinazione di due o più carte ha **somma uguale**, si deve prenderne una (a scelta).
-3. Altrimenti la carta resta in tavola.
+1. If the table holds one or more cards **of equal value**, you must take **one** of them (your choice).
+2. Otherwise, if a combination of two or more cards has an **equal sum**, you must take one such combination (your choice).
+3. Otherwise the card stays on the table.
 
-La presa è **obbligatoria**: non si può calare una carta che permette di prendere. Si è però liberi di scegliere quale carta della mano giocare.
+Capturing is **mandatory**: you may not simply put down a card that can capture. You are free, though, to choose which card of your hand to play.
 
-| Codice di rifiuto | Quando |
+| Rejection code | When |
 |---|---|
-| `scopa.must-capture` | si vuole calare una carta che può prendere |
-| `scopa.must-take-single` | si vuole prendere una somma quando c'è la carta uguale |
-| `scopa.take-only-one` | si vogliono prendere due carte di pari valore insieme |
-| `scopa.sum-mismatch` | le carte scelte non fanno il valore giocato |
-| `scopa.not-your-turn`, `scopa.card-not-in-hand`, `scopa.card-not-on-table`, `scopa.wrong-phase`, `scopa.invalid-deck` | azioni impossibili |
+| `scopa.must-capture` | you try to put down a card that can capture |
+| `scopa.must-take-single` | you try to take a sum when the equal card is there |
+| `scopa.take-only-one` | you try to take two cards of equal value together |
+| `scopa.sum-mismatch` | the chosen cards do not make the value played |
+| `scopa.not-your-turn`, `scopa.card-not-in-hand`, `scopa.card-not-on-table`, `scopa.wrong-phase`, `scopa.invalid-deck` | impossible actions |
 
-## Scopa
+## Scopa (sweep)
 
-Prendere tutte le carte in tavola vale **1 punto**. Eccezione: l'**ultima giocata della smazzata** non fa mai scopa.
+Taking all the cards on the table is worth **1 point**. Exception: the **last play of the hand** never makes a scopa.
 
-## Fine della smazzata e punteggio
+## End of the hand and scoring
 
-Le carte rimaste in tavola vanno alla squadra che ha fatto l'ultima presa (non è una scopa).
+Cards left on the table go to the team that made the last capture (this is not a scopa).
 
-| Punto | A chi | A parità |
+| Point | To whom | On a tie |
 |---|---|---|
-| Carte | più carte | nessuno |
-| Denari | più denari | nessuno |
-| Settebello | chi ha il 7 di denari | — |
-| Primiera | primiera più alta | nessuno |
+| Cards | most cards | nobody |
+| Coins | most coins | nobody |
+| Settebello | whoever holds the 7 of coins | — |
+| Primiera | highest primiera | nobody |
 | Scope | 1 per scopa | — |
 
-**Primiera:** la carta migliore di ogni seme, con questi valori: 7 = 21, 6 = 18, asso = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, figure = 10. Chi non ha tutti e quattro i semi non concorre.
+**Primiera:** the best card of each suit, with these values: 7 = 21, 6 = 18, ace = 16, 5 = 15, 4 = 14, 3 = 13, 2 = 12, court cards = 10. Whoever lacks any of the four suits does not compete.
 
-## Vittoria
+## Winning
 
-Si vince raggiungendo l'obiettivo (11 di norma; l'app offre anche 16 e 21) con il totale più alto. Se più squadre lo raggiungono, vince la più alta; **a parità si gioca un'altra smazzata**.
+The game is won by reaching the target (11 normally; the app also offers 16 and 21) with the highest total. If several teams reach it, the highest wins; **on a tie another hand is played**.
 
-## Interpretazioni del progetto
+## Project interpretations
 
-La fonte non tratta questi casi in modo esplicito:
+The source does not cover these cases explicitly:
 
-- Se una sola squadra ha una primiera completa, prende il punto (deriva dalla regola «chi non ha tutti i semi non concorre»).
-- Se nessuna l'ha, il punto non si assegna.
-- Una smazzata senza alcuna presa è **impossibile**: finché non si prende, in tavola non possono esserci due carte giocate di pari valore, quindi al massimo dieci valori diversi; con 40 carte una presa avviene necessariamente.
+- If only one team has a complete primiera, it takes the point (it follows from "whoever lacks a suit does not compete").
+- If none has it, the point is not awarded.
+- A hand without any capture is **impossible**: until someone captures, the table cannot hold two played cards of equal value, so at most ten different values; with 40 cards a capture necessarily happens.
 
-## Esempi (tavola A, 3, 4, 5, 7)
+## Examples (table A, 3, 4, 5, 7)
 
-| Giochi | Puoi prendere |
+| You play | You may take |
 |---|---|
-| 3 | il 3 |
-| 5 | il 5 (non A+4) |
+| 3 | the 3 |
+| 5 | the 5 (not A+4) |
 | 6 | A+5 |
-| 8 | 5+3, 4+3+A oppure 7+A |
-| 9 | 4+5 oppure A+3+5 |
+| 8 | 5+3, 4+3+A or 7+A |
+| 9 | 4+5 or A+3+5 |
 
-## Varianti non implementate
+## Variants not implemented
 
-Scopone, asso pigliatutto, scopa d'assi, scopa di quindici, re bello, napola, scalette, bazzica, piva, *chiamarsi fuori*, valori di primiera alternativi. Non sono mescolate alle regole base; ognuna richiederà un proprio regolamento.
+Scopone, asso pigliatutto, scopa d'assi, scopa di quindici, re bello, napola, scalette, bazzica, piva, *chiamarsi fuori*, alternative primiera values. They are not mixed into the base rules; each would need rules of its own.
 
-## Test di riferimento
+## Reference tests
 
 `games/scopa/engine/src/test/kotlin/…`:
 
-- `CaptureTest` — esempi di presa e codici di rifiuto.
-- `ScopaPlayTest` — obbligo di presa, scopa, ultima giocata, carte residue, ridistribuzione delle mani.
-- `ScopaDealTest` — distribuzione, tre re, mazzo non valido.
-- `ScopaScoringTest`, `ScopaMatchEndTest` — punteggi, parità, fine partita.
-- `ScopaPropertyTest` — 1.500 partite casuali (a 2 e a 4, latine e francesi) con conservazione delle carte verificata a ogni mossa, replay e serializzazione.
+- `ScopaRulesTest` — capture examples and rejection codes, mandatory capture, scopa, last play, remaining cards, deal and three kings, scoring, ties and end of game.
+- `ScopaPropertyTest` — 1,500 random games (2 and 4 players, Latin and French) with card conservation checked at every move, replay and serialisation.

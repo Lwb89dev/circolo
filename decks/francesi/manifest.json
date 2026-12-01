@@ -9,12 +9,24 @@
     54
   ],
   "courtNames": [
-    "fante",
-    "donna",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "queen",
+      "it": "donna"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "openQuestions": [
-    "Nel mazzo ci sono due jolly, uno in bianco e nero e uno a colori."
+    {
+      "en": "The deck has two jokers, one in black and white and one in colour.",
+      "it": "Nel mazzo ci sono due jolly, uno in bianco e nero e uno a colori."
+    }
   ],
   "sources": [
     {
@@ -27,21 +39,27 @@
     }
   ],
   "history": {
-    "it": "Il disegno «inglese», il più diffuso al mondo per le carte a semi francesi, con le figure a due teste. È quello con cui in Italia si giocano comunemente Scala Quaranta e Burraco.",
-    "en": "The “English” pattern, the most widespread French-suited design in the world, with double-headed court cards. It is the one commonly used in Italy for Scala Quaranta and Burraco."
+    "en": "The “English” pattern, the most widespread French-suited design in the world, with double-headed court cards. It is the one commonly used in Italy for Scala Quaranta and Burraco.",
+    "it": "Il disegno «inglese», il più diffuso al mondo per le carte a semi francesi, con le figure a due teste. È quello con cui in Italia si giocano comunemente Scala Quaranta e Burraco."
   },
   "assets": {
     "version": 1,
     "review": "pending-review",
     "author": {
-      "it": "Dmitry Fomin; composizione e jolly di Loren Osborn",
-      "en": "Dmitry Fomin; sheet and jokers by Loren Osborn"
+      "en": "Dmitry Fomin; sheet and jokers by Loren Osborn",
+      "it": "Dmitry Fomin; composizione e jolly di Loren Osborn"
     },
-    "date": "2024",
-    "license": "CC0 1.0 (pubblico dominio)",
+    "date": {
+      "en": "2024",
+      "it": "2024"
+    },
+    "license": {
+      "en": "CC0 1.0 (public domain)",
+      "it": "CC0 1.0 (pubblico dominio)"
+    },
     "licenseNote": {
-      "it": "Dedicato al pubblico dominio dagli autori.",
-      "en": "Dedicated to the public domain by its authors."
+      "en": "Dedicated to the public domain by its authors.",
+      "it": "Dedicato al pubblico dominio dagli autori."
     },
     "widthPx": 520,
     "heightPx": 781,

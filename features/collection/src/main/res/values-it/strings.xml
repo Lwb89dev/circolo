@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="collection_title">Collezione dei mazzi</string>
+    <string name="collection_intro">Mazzi con immagini complete: %1$d su %2$d. Gli altri hanno la scheda, in attesa di immagini fedeli e libere.</string>
+    <string name="collection_ready">Pronti per il tavolo</string>
+    <string name="family_italian">Semi italiani</string>
+    <string name="family_spanish">Semi spagnoli</string>
+    <string name="family_french">Semi francesi</string>
+    <string name="family_german">Semi tedeschi</string>
+    <string name="deck_ready">Completo</string>
+    <string name="deck_missing">Immagini non ancora disponibili</string>
+    <string name="deck_favorite">Il tuo mazzo</string>
+    <string name="deck_family">Semi</string>
+    <string name="deck_regions">Diffusione</string>
+    <string name="deck_cards">Carte</string>
+    <string name="deck_courts">Figure</string>
+    <string name="deck_size">Dimensioni</string>
+    <string name="deck_size_value">%1$d × %2$d mm</string>
+    <string name="deck_history">Storia</string>
+    <string name="deck_curiosities">Curiosità</string>
+    <string name="deck_games">Giochi compatibili</string>
+    <string name="deck_all_cards">Tutte le carte</string>
+    <string name="deck_set_favorite">Usa questo mazzo</string>
+    <string name="deck_is_favorite">È il mazzo in uso</string>
+    <string name="deck_provenance">Provenienza delle immagini</string>
+    <string name="deck_author">Autore</string>
+    <string name="deck_license">Licenza</string>
+    <string name="deck_pending_review">Qualità degli asset in attesa di approvazione.</string>
+    <string name="deck_open_questions">Da verificare</string>
+    <string name="deck_sources">Fonti</string>
+    <string name="game_scopa">Scopa</string>
+    <string name="game_briscola">Briscola</string>
+    <string name="game_tressette">Tressette</string>
+    <string name="game_setteemezzo">Sette e Mezzo</string>
+    <string name="game_scala40">Scala Quaranta</string>
+    <string name="game_burraco">Burraco</string>
+    <string name="game_texas">Texas Hold\'em</string>
+    <string name="game_poker">Poker all\'italiana</string>
+    <string name="compat_authentic">Sì</string>
+    <string name="compat_adapted">Con adattamento</string>
+    <string name="compat_unverified">Da verificare</string>
+    <string name="compat_no">No</string>
+</resources>

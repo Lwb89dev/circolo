@@ -3,7 +3,7 @@ package io.github.lwb89dev.circolo.table
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 
-/** Quanti livelli hanno un nome; ogni gioco ne usa i primi. */
+/** How many levels have a name; each game uses the first ones. */
 const val NAMED_LEVELS = 7
 
 @Composable
@@ -15,8 +15,8 @@ fun difficultyName(level: Int): String = stringResource(
 )
 
 /**
- * Il nome di un posto. In quattro si gioca a coppie salvo diversa indicazione
- * ([partnership] = `false`: ognuno per sé).
+ * The name of a seat. Four players play in pairs unless stated otherwise ([partnership] = `false`: everyone for
+ * themselves).
  */
 @Composable
 fun seatName(seat: Int, players: Int, partnership: Boolean = players == 4): String = when {

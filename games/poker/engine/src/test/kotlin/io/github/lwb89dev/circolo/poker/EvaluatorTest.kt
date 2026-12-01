@@ -5,7 +5,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Tutte le combinazioni di cinque carte tra [codes]. */
+/** All five-card combinations among [codes]. */
 private inline fun hands(codes: IntArray, visit: (IntArray) -> Unit) {
     val hand = IntArray(5)
     val n = codes.size
@@ -21,7 +21,7 @@ private inline fun hands(codes: IntArray, visit: (IntArray) -> Unit) {
 
 private fun deck(lowest: Int) = (lowest..14).flatMap { value -> (0..3).map { value * 4 + it } }.toIntArray()
 
-/** «As Kh Td» come codici: picche s, cuori h, quadri d, fiori c. */
+/** "As Kh Td" as codes: spades s, hearts h, diamonds d, clubs c. */
 private fun cards(text: String): IntArray = text.split(' ').map { card ->
     val value = "23456789TJQKA".indexOf(card[0]) + 2
     val suit = "scdh".indexOf(card[1])
@@ -31,7 +31,7 @@ private fun cards(text: String): IntArray = text.split(' ').map { card ->
 class EvaluatorTest {
 
     @Test
-    fun `tutte le mani francesi hanno le frequenze note`() {
+    fun `all French hands have the known frequencies`() {
         val counts = IntArray(HandCategory.entries.size)
         hands(deck(2)) { counts[TexasEvaluator.category(TexasEvaluator.evaluate(it)).ordinal]++ }
         assertEquals(
@@ -41,16 +41,16 @@ class EvaluatorTest {
     }
 
     @Test
-    fun `tutte le mani del mazzo da trentadue hanno le frequenze calcolate`() {
+    fun `all hands of the thirty-two card deck have the computed frequencies`() {
         val evaluator = ItalianEvaluator(7)
         val counts = IntArray(HandCategory.entries.size)
         hands(deck(7)) { counts[evaluator.evaluate(it).category.ordinal]++ }
-        // Colore (204) più raro del full (1344): per questo vale di più.
+        // Flush (204) rarer than full house (1344): that is why it is worth more.
         assertEquals(listOf(52_020, 107_520, 24_192, 10_752, 5_100, 204, 1_344, 224, 20), counts.toList())
     }
 
     @Test
-    fun `con sette carte vale la migliore delle ventuno combinazioni`() {
+    fun `with seven cards the best of the twenty-one combinations counts`() {
         val all = deck(2)
         val random = SplitMix64(11)
         repeat(20_000) {
@@ -62,20 +62,20 @@ class EvaluatorTest {
     }
 
     @Test
-    fun `confronti del Texas`() {
+    fun `Texas comparisons`() {
         fun strength(text: String) = TexasEvaluator.evaluate(cards(text))
         assertTrue(strength("As 2d 3h 4c 5s") < strength("2s 3d 4h 5c 6s"))
         assertTrue(strength("Ks Kd Kh 2c 2s") > strength("As Qs 9s 5s 3s"))
         assertTrue(strength("As Ad 9h 9c Ks") > strength("As Ad 9h 9c Qs"))
         assertEquals(strength("As Kd Qh Jc 9s"), strength("Ah Kc Qs Jd 9h"))
-        // Due full: conta il tris.
+        // Two full houses: the three of a kind counts.
         assertTrue(strength("3s 3d 3h 2c 2s Ad Ah") > strength("3s 3d 2h 2c 2d Ks Kh"))
     }
 
     private fun italian(text: String, lowest: Int = 7) = ItalianEvaluator(lowest).evaluate(cards(text))
 
     @Test
-    fun `colore sopra il full e scala minima con l'asso`() {
+    fun `flush above full house and lowest straight with the ace`() {
         val evaluator = ItalianEvaluator(7)
         val flush = italian("Ah Kh Th 9h 7h")
         val full = italian("As Ac Ad Kc Ks")
@@ -86,7 +86,7 @@ class EvaluatorTest {
     }
 
     @Test
-    fun `i semi decidono tra punti uguali, cuori in testa`() {
+    fun `suits decide between equal hands, hearts first`() {
         val evaluator = ItalianEvaluator(7)
         val hearts = italian("Ah Ac Kd Qs 9d")
         val spades = italian("As Ad Kc Qc 9c")
@@ -95,7 +95,7 @@ class EvaluatorTest {
     }
 
     @Test
-    fun `la minima batte la massima, la massima la media, la media la minima`() {
+    fun `the lowest beats the highest, the highest the middle one, the middle one the lowest`() {
         val evaluator = ItalianEvaluator(7)
         val minimum = italian("Ah 7h 8h 9h Th")
         val medium = italian("8s 9s Ts Js Qs")

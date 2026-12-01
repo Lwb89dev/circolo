@@ -81,10 +81,10 @@ import io.github.lwb89dev.circolo.scala40.ui.R as ScalaR
 import io.github.lwb89dev.circolo.setteemezzo.ui.R as SetteR
 import io.github.lwb89dev.circolo.tressette.ui.R as TressetteR
 
-/** Il mazzo con cui si gioca: il preferito se compatibile, altrimenti quello predefinito. */
+/** The deck to play with: the favourite one if compatible, otherwise the default. */
 data class DeckChoice(val id: String, val name: String, val compositionId: String)
 
-/** Ciò che serve a un tavolo, oltre alle impostazioni della partita. */
+/** What a table needs besides the game settings. */
 class TableDependencies(
     val store: GameStore,
     val pace: Long,
@@ -92,7 +92,7 @@ class TableDependencies(
     val assistant: Boolean,
 )
 
-/** Un gioco del tavolo comune, descritto per home, navigazione e statistiche. */
+/** A game on the shared table, described for home, navigation and statistics. */
 interface GameEntry {
     val id: String
     val game: GameId
@@ -103,7 +103,7 @@ interface GameEntry {
 
     @get:StringRes val description: Int
 
-    /** Tre carte del mazzo che illustrano la scheda in home. */
+    /** Three cards of the deck that illustrate the home card. */
     val fan: List<CardFace>
 
     fun defaultSetup(deck: DeckChoice): TableSetup
@@ -119,7 +119,7 @@ interface GameEntry {
         onStart: (TableSetup) -> Unit,
     )
 
-    /** @param launch `null` per riprendere la partita salvata */
+    /** @param launch `null` to resume the saved game */
     @Composable
     fun TableScreen(launch: TableSetup?, dependencies: TableDependencies, onExit: () -> Unit, onRematch: (TableSetup) -> Unit)
 
@@ -128,11 +128,11 @@ interface GameEntry {
 
     @get:StringRes val rulesTitle: Int
 
-    /** Una riga che descrive la partita in sospeso. */
+    /** One line describing the game in progress. */
     @Composable
     fun resumeDetail(saved: SavedTable, difficulty: Int): String
 
-    /** Righe di statistiche proprie del gioco, come (etichetta, valore). */
+    /** Game-specific statistics rows, as (label, value). */
     @Composable
     fun statistics(results: List<ResultEntity>): List<Pair<String, String>>
 }
@@ -473,7 +473,7 @@ object BurracoEntry : GameEntry {
     }
 }
 
-/** I due poker: cambiano regole, nomi e disegno della scheda. */
+/** The two poker games: rules, names and card artwork differ. */
 sealed class PokerEntry(
     private val table: PokerTableGame,
     private val variant: PokerVariant,
@@ -563,10 +563,7 @@ object ItalianPokerEntry : PokerEntry(ItalianGame, PokerVariant.ITALIAN) {
     override fun RulesText() = ItalianPokerRulesText()
 }
 
-/**
- * Dopo che il sistema ha chiuso il processo, una partita "nuova" già creata va
- * ripresa, non ricominciata.
- */
+/** After the system has killed the process, a "new" game that was already created must be resumed, not restarted. */
 private fun androidx.lifecycle.viewmodel.CreationExtras.resumeOr(launch: TableSetup?): TableSetup? {
     val handle = createSavedStateHandle()
     val started = handle.get<Boolean>(STARTED) == true
@@ -582,7 +579,7 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
     null
 }
 
-/** I giochi del tavolo comune, nell'ordine della home. La Scopa ha schermate proprie. */
+/** The games on the shared table, in home screen order. Scopa has its own screens. */
 val GAME_CATALOG: List<GameEntry> =
     listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry)
 

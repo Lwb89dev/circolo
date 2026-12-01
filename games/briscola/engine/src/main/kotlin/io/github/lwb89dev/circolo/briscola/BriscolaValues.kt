@@ -4,7 +4,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Valori e gerarchia: asso, tre, re, cavallo (o donna), fante, 7, 6, 5, 4, 2. */
+/** Values and ranking: ace, three, king, knight (or queen), jack, 7, 6, 5, 4, 2. */
 object BriscolaValues {
 
     const val TOTAL_POINTS = 120
@@ -18,7 +18,7 @@ object BriscolaValues {
         else -> 0
     }
 
-    /** Forza dentro il seme: più alta vince. */
+    /** Strength within the suit: higher wins. */
     fun strength(card: Card): Int = when (card.rank) {
         Rank.ACE -> 10
         Rank.THREE -> 9
@@ -30,15 +30,12 @@ object BriscolaValues {
         Rank.FIVE -> 3
         Rank.FOUR -> 2
         Rank.TWO -> 1
-        else -> error("carta non prevista nella Briscola: $card")
+        else -> error("card not used in Briscola: $card")
     }
 
     fun isCarico(card: Card): Boolean = card.rank == Rank.ACE || card.rank == Rank.THREE
 
-    /**
-     * Chi vince la presa: la briscola più alta se ne è stata giocata almeno una,
-     * altrimenti la carta più alta del seme di chi è uscito per primo.
-     */
+    /** Who wins the trick: the highest trump if at least one was played, otherwise the highest card of the suit led. */
     fun winning(plays: List<PlayedCard>, trumpSuit: Suit): PlayedCard {
         var best = plays.first()
         for (index in 1 until plays.size) {
@@ -47,7 +44,7 @@ object BriscolaValues {
         return best
     }
 
-    /** [challenger], giocata dopo [best], la supera? */
+    /** Does [challenger], played after [best], beat it? */
     fun beats(challenger: Card, best: Card, trumpSuit: Suit): Boolean = when {
         challenger.suit == best.suit -> strength(challenger) > strength(best)
         else -> challenger.suit == trumpSuit

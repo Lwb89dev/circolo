@@ -87,7 +87,7 @@ class PokerViewModelTest {
     private fun Ui.mine() = myTurn && pause == null
 
     @Test
-    fun `a Texas si vede o si bussa e il computer risponde`() = runTest(dispatcher) {
+    fun `in Texas one calls or checks and the computer answers`() = runTest(dispatcher) {
         val model = viewModel(TexasGame, setup(TexasGame))
         val first = await(model) { it.mine() }
         assertEquals(2, first.view!!.hand.size)
@@ -97,7 +97,7 @@ class PokerViewModelTest {
     }
 
     @Test
-    fun `la puntata scelta col cursore è quella che parte`() = runTest(dispatcher) {
+    fun `the bet chosen with the slider is the one that goes`() = runTest(dispatcher) {
         val model = viewModel(TexasGame, setup(TexasGame))
         val first = await(model) { it.mine() }
         val range = TexasGame.rules.raiseRange(first.view!!.asState())!!
@@ -105,21 +105,21 @@ class PokerViewModelTest {
         model.setAmount(wanted)
         assertEquals(wanted, model.amount.value)
         model.raise(wanted)
-        // Dopo la mossa il cursore torna al minimo.
+        // After the move the slider goes back to the minimum.
         assertEquals(null, model.amount.value)
         val after = await(model) { ui -> ui.view!!.history.any { it.seat == 0 && it.to == wanted } || ui.view!!.handIndex > 0 }
         assertTrue(after.violation == null)
     }
 
     @Test
-    fun `al poker all'italiana si scelgono al massimo quattro carte da cambiare`() = runTest(dispatcher) {
+    fun `in Italian poker at most four cards can be chosen for the draw`() = runTest(dispatcher) {
         val model = viewModel(ItalianGame, setup(ItalianGame))
         var ui = await(model) { it.mine() }
         assertEquals(5, ui.view!!.hand.size)
         var guard = 0
-        // Si passa, si vede e si bussa finché non tocca cambiare.
+        // Pass, call and check until it is time to draw.
         while (ui.view!!.phase != PokerPhase.DRAWING) {
-            check(++guard < 60) { "non si arriva mai al cambio" }
+            check(++guard < 60) { "the draw is never reached" }
             if (ui.pause != null) model.proceed() else model.checkOrCall()
             testScheduler.advanceUntilIdle()
             ui = await(model) { !it.busy && (it.myTurn || it.pause != null) }
@@ -136,7 +136,7 @@ class PokerViewModelTest {
     }
 
     @Test
-    fun `una partita intera finisce ed entra nelle statistiche, in entrambi i poker`() = runTest(dispatcher) {
+    fun `a whole game ends and enters the statistics, in both pokers`() = runTest(dispatcher) {
         val random = Random(4)
         for ((game, players) in listOf(TexasGame to 4, ItalianGame to 2)) {
             val model = viewModel(game, setup(game, players = players, difficulty = 6, handLimit = 6))
@@ -149,7 +149,7 @@ class PokerViewModelTest {
                     ui.pause != null -> model.proceed()
                     else -> {
                         val legal = game.rules.legalActions(ui.view!!.asState())
-                        // Prudente: di rado lascia, mai rilancia, così la partita arriva in fondo.
+                        // Cautious: rarely folds, never raises, so the game gets to the end.
                         val action = legal.firstOrNull { it is PokerAction.Check }
                             ?: legal.firstOrNull { it is PokerAction.Call && random.nextBoolean() }
                             ?: legal.firstOrNull { it is PokerAction.Draw }
@@ -159,7 +159,7 @@ class PokerViewModelTest {
                     }
                 }
                 testScheduler.advanceUntilIdle()
-                check(++turns < 2_000) { "la partita non finisce" }
+                check(++turns < 2_000) { "the game does not end" }
             }
             await(model) { it.finished && it.shown == null }
             withContext(Dispatchers.Default) {
@@ -168,7 +168,7 @@ class PokerViewModelTest {
             val result = store.allResults.first().single { it.gameId == game.gameId }
             assertTrue(result.outcome in setOf("win", "loss", "draw"))
             val summary = Json.decodeFromString(PokerSummary.serializer(), result.detailsJson)
-            assertTrue("mani: ${summary.hands}", summary.hands in 1..6)
+            assertTrue("hands: ${summary.hands}", summary.hands in 1..6)
         }
     }
 }

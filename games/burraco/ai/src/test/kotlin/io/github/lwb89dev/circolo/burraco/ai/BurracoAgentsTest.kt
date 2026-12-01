@@ -31,12 +31,12 @@ class BurracoAgentsTest {
         val randoms = levels.indices.map { SplitMix64(seed * 10 + it) }
         var steps = 0
         while (match.actor != Actor.Nobody) {
-            check(steps++ < 5_000) { "partita senza fine, seme $seed" }
+            check(steps++ < 5_000) { "endless game, seed $seed" }
             val actor = match.actor
             if (actor is Actor.Player) {
                 val observation = BurracoRules.observe(match.state, actor.seat)
                 val action = agents[actor.seat].decide(observation, ThinkingBudget(), randoms[actor.seat])
-                assertTrue("mossa illegale $action", match.submit(action) is Outcome.Accepted)
+                assertTrue("illegal move $action", match.submit(action) is Outcome.Accepted)
             } else {
                 match.dealWith(authority)
             }
@@ -45,7 +45,7 @@ class BurracoAgentsTest {
     }
 
     @Test
-    fun `tutti i livelli giocano partite intere senza mosse illegali`() {
+    fun `all levels play whole games without illegal moves`() {
         repeat(12) { game ->
             val players = if (game % 2 == 0) 2 else 4
             val levels = List(players) { Difficulty.entries[(game + it) % 5] }
@@ -54,13 +54,13 @@ class BurracoAgentsTest {
     }
 
     @Test
-    fun `a parità di semi le partite si ripetono identiche`() {
+    fun `with equal seeds games repeat identically`() {
         val levels = listOf(Difficulty.EXPERT, Difficulty.CASUAL)
         assertEquals(play(levels, 3).log, play(levels, 3).log)
     }
 
     @Test
-    fun `l'esperto batte il principiante`() {
+    fun `the expert beats the beginner`() {
         var wins = 0
         repeat(20) { game ->
             val expertSeat = game % 2

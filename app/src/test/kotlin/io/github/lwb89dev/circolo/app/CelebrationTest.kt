@@ -26,14 +26,14 @@ class CelebrationTest {
 
     private fun visible() = compose.onAllNodesWithTag("celebration").fetchSemanticsNodes().size
 
-    /** Avanza il tempo un fotogramma alla volta, lasciando applicare ogni cambio di stato. */
+    /** Advances time one frame at a time, letting every state change apply. */
     private fun pass(millis: Int) = repeat(millis / 16) {
         compose.mainClock.advanceTimeByFrame()
         compose.waitForIdle()
     }
 
     @Test
-    fun `la festa dura più del segnale e poi sparisce da sola`() {
+    fun `the celebration outlasts the signal and then disappears by itself`() {
         var event by mutableStateOf<Any?>(null)
         compose.mainClock.autoAdvance = false
         compose.setContent { CircoloTheme(Presentation()) { Celebration(event, "Scopa!") } }
@@ -43,7 +43,7 @@ class CelebrationTest {
         compose.runOnUiThread { event = Any() }
         pass(300)
         assertEquals(1, visible())
-        // La mossa è finita, ma la festa continua.
+        // The move is over, but the celebration goes on.
         compose.runOnUiThread { event = null }
         pass(300)
         assertEquals(1, visible())

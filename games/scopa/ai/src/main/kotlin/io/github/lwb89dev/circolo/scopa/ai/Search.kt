@@ -10,19 +10,19 @@ import io.github.lwb89dev.circolo.scopa.ScopaState
 import io.github.lwb89dev.circolo.scopa.ScopaValues
 import kotlin.random.Random
 
-/** Le simulazioni passano dalle stesse regole della partita vera. */
+/** Simulations go through the same rules as the real game. */
 internal fun ScopaState.play(action: ScopaAction.Play): ScopaState =
     when (val outcome = ScopaRules.apply(this, action)) {
         is Outcome.Accepted -> outcome.state
-        is Outcome.Rejected -> error("mossa illegale in simulazione: ${outcome.violation.code}")
+        is Outcome.Rejected -> error("illegal move in simulation: ${outcome.violation.code}")
     }
 
 internal fun ScopaState.plays(): List<ScopaAction.Play> =
     ScopaRules.legalPlays(turn, hands[turn], table)
 
 /**
- * Utilità di una smazzata conclusa: differenza di punti, con un premio forte se
- * quella smazzata chiude la partita (così il rischio dipende dal punteggio).
+ * Utility of a finished hand: point difference, with a strong bonus if that hand ends the game (so that risk depends
+ * on the score).
  */
 internal fun ScopaState.utility(team: Int): Double {
     val score = requireNotNull(lastRound)
@@ -33,7 +33,7 @@ internal fun ScopaState.utility(team: Int): Double {
 
 private const val MATCH_BONUS = 4.0
 
-/** Politica di simulazione: guarda solo la mano di chi muove e il tavolo. */
+/** Playout policy: looks only at the mover's hand and the table. */
 internal object Playout {
 
     fun run(start: ScopaState, random: Random, careful: Boolean): ScopaState {
@@ -75,8 +75,8 @@ internal object Playout {
 }
 
 /**
- * Finale a carte note: quando il mazzo è finito e il mondo è fissato, si esplora
- * tutto l'albero (alfa-beta) invece di stimare.
+ * Open-card endgame: when the deck is gone and the world is fixed, the whole tree is explored (alpha-beta) instead of
+ * estimating.
  */
 internal object EndgameSolver {
 
@@ -103,7 +103,7 @@ internal object EndgameSolver {
     private const val INFINITY = 1_000.0
 }
 
-/** Adattatore per la ricerca IS-MCTS generica. */
+/** Adapter for the generic IS-MCTS search. */
 internal class ScopaSearchModel : SearchModel<ScopaState, ScopaAction.Play> {
     override fun player(state: ScopaState): Int = if (state.phase == ScopaPhase.PLAYING) state.turn else -1
 

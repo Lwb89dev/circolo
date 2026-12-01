@@ -1,41 +1,41 @@
-# Brief: mazzo Piacentine (per Codex + ImageGen)
+# Brief: the Piacentine deck (for Codex + ImageGen)
 
-> **Superato (2026-11-30):** le Piacentine sono state ricavate da un mazzo storico (BnF, circa 1800), vedi `docs/CARD_SOURCES.md`. Il brief resta per la storia.
+> **Superseded (2026-11-30):** the Piacentine were taken from a historical deck (BnF, about 1800), see `docs/CARD_SOURCES.md`. The brief is kept for the record.
 
-**Stato:** il quality gate non è superato perché mancano immagini utilizzabili. Questo brief non basta da solo: **serve prima un riferimento storico** (vedi sotto). Senza, il risultato non può essere giudicato fedele e non va incluso.
+**Status:** the quality gate is not passed because usable images are missing. This brief is not enough on its own: **a historical reference is needed first** (see below). Without it the result cannot be judged faithful and must not be included.
 
-## Riferimento obbligatorio
+## Required reference
 
-Un mazzo piacentino a **figure intere** anteriore al 1950 (scansione propria o da collezione con riuso consentito), oppure foto di un esemplare d'epoca. Salvare le immagini in `tools/card-generator/references/files/` e registrarle in `references/sources.json` con provenienza e diritti.
+A **full-figure** Piacentine deck older than 1950 (own scan or from a collection that allows reuse), or a photo of a period copy. Save the images in `tools/card-generator/references/files/` and record them in `references/sources.json` with provenance and rights.
 
-Non usare come modello i mazzi Modiano, Dal Negro, Armanino o altri in commercio.
+Do not use Modiano, Dal Negro, Armanino or other decks on sale as models.
 
-## Fatti da rispettare (documentati)
+## Facts to respect (documented)
 
-- Semi spagnoli: denari, coppe, spade, bastoni.
-- 40 carte: asso, 2–7, fante, cavallo, re.
-- Figure intere nei disegni anteriori al 1950 circa; il tipo «moderno» le ha a due teste.
-- Dimensioni indicate: 50 × 94 mm (dato da confermare sul riferimento).
+- Spanish suits: coins, cups, swords, clubs.
+- 40 cards: ace, 2 to 7, jack, knight, king.
+- Full figures in designs older than about 1950; the "modern" type has them double-headed.
+- Size given: 50 × 94 mm (to be confirmed on the reference).
 
-Da verificare sul riferimento, **non da dare per acquisito**: i soprannomi dell'asso di denari (aquila, «la polla») e dell'asso di spade («l'angiolino»).
+To be checked on the reference, **not to be taken for granted**: the nicknames of the ace of coins (eagle, "la polla") and of the ace of swords ("l'angiolino").
 
-## Richiesta
+## Request
 
-- 40 fronti + 1 dorso, coerenti per tratto, palette, spessore della linea e posizione dei semi.
-- Disegni fedeli al riferimento: numero e disposizione dei semi, pose, abiti, armi, cavalli. Niente reinterpretazioni, niente testo aggiunto, niente effetto pergamena.
-- Fondo chiaro come l'originale, cornice se presente nel riferimento.
-- PNG 8 bit sRGB senza trasparenza, rapporto pari al riferimento, lato lungo 1024–1536 px.
-- Nomi: `coins_ace`, `coins_2` … `coins_7`, `coins_jack`, `coins_knight`, `coins_king`; poi `cups_*`, `swords_*`, `clubs_*`; `back`.
+- 40 fronts + 1 back, consistent in line, palette, stroke width and position of the suit signs.
+- Drawings faithful to the reference: number and arrangement of the signs, poses, clothes, weapons, horses. No reinterpretation, no added text, no parchment effect.
+- Light background like the original, frame if present in the reference.
+- 8-bit sRGB PNG without transparency, ratio equal to the reference, long side 1024–1536 px.
+- Names: `coins_ace`, `coins_2` … `coins_7`, `coins_jack`, `coins_knight`, `coins_king`; then `cups_*`, `swords_*`, `clubs_*`; `back`.
 
-## Primo lotto (quality gate)
+## First batch (quality gate)
 
-Asso di denari, 2 di coppe, 7 di spade, fante di bastoni, cavallo di spade, re di denari, dorso. Confrontare affiancati con il riferimento **prima** di produrre il resto: se la differenza è evidente a chi gioca con le piacentine, fermarsi.
+Ace of coins, 2 of cups, 7 of swords, jack of clubs, knight of swords, king of coins, back. Compare side by side with the reference **before** producing the rest: if the difference is obvious to someone who plays with Piacentine cards, stop.
 
-## Integrazione
+## Integration
 
-1. Mettere i PNG approvati in `tools/card-generator/incoming/piacentine/`.
-2. Estendere il generatore perché li converta in WebP e miniature (oggi legge solo ritagli da scansioni).
-3. Aggiungere `assets` al manifest `decks/piacentine/manifest.json`, dichiarando che le immagini sono **generate**, da quale riferimento, e con quale licenza.
-4. `npm run validate` e `./gradlew :core:cards:test`.
+1. Put the approved PNGs in `tools/card-generator/incoming/piacentine/`.
+2. Extend the generator to convert them to WebP and thumbnails (today it only reads crops from scans).
+3. Add `assets` to the `decks/piacentine/manifest.json` manifest, declaring that the images are **generated**, from which reference, and under which licence.
+4. `npm run validate` and `./gradlew :core:cards:test`.
 
-Il motore e l'interfaccia non vanno toccati: il mazzo compare da solo nella collezione e diventa selezionabile.
+Engine and interface need no changes: the deck appears by itself in the collection and becomes selectable.

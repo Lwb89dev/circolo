@@ -1,0 +1,8 @@
+poker-italiano, 2 players, 300 sessions of 100 hands per comparison, replayed from every seat; effort 1.0, 25 bb refilled every hand.
+
+| A | B | A's bb/100 | 95% CI | A mean ms | Violations |
+|---|---|---:|---|---:|---:|
+| 7 | 6 | +19.8 | +16.4 … +23.2 | 0.06 | 0 |
+| 7 | 5 | +18.0 | +14.4 … +21.6 | 0.01 | 0 |
+| 7 | 4 | +26.2 | +21.9 … +30.4 | 0.01 | 0 |
+| 7 | 1 | +168.1 | +163.6 … +172.7 | 0.00 | 0 |

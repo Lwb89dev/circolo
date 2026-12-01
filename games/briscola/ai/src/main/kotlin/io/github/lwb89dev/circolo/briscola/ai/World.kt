@@ -23,7 +23,7 @@ internal fun situationOf(observation: BriscolaObservation): Situation = Situatio
     stockSize = observation.stockSize,
 )
 
-/** La stessa situazione vista da chi muove in un mondo ipotizzato. */
+/** The same situation seen by the mover in a hypothesised world. */
 private fun situationOf(state: BriscolaState): Situation {
     val seat = state.turn
     val unseen = ArrayList<Card>()
@@ -41,7 +41,7 @@ private fun situationOf(state: BriscolaState): Situation {
     )
 }
 
-/** Le simulazioni passano dalle stesse regole della partita vera. */
+/** Simulations go through the same rules as the real game. */
 internal class BriscolaWorld(private val careful: Boolean) : WorldModel<BriscolaState, BriscolaAction> {
 
     override fun player(state: BriscolaState): Int = if (state.phase == BriscolaPhase.PLAYING) state.turn else -1
@@ -51,10 +51,10 @@ internal class BriscolaWorld(private val careful: Boolean) : WorldModel<Briscola
     override fun next(state: BriscolaState, action: BriscolaAction): BriscolaState =
         when (val outcome = BriscolaRules.apply(state, action)) {
             is Outcome.Accepted -> outcome.state
-            is Outcome.Rejected -> error("mossa illegale in simulazione: ${outcome.violation.code}")
+            is Outcome.Rejected -> error("illegal move in simulation: ${outcome.violation.code}")
         }
 
-    /** Conta soprattutto vincere la mano; il margine serve a distinguere il resto. */
+    /** Winning the hand counts most; the margin serves to tell the rest apart. */
     override fun value(state: BriscolaState, seat: Int): Double {
         val points = requireNotNull(state.lastHand).points[state.config.teamOf(seat)]
         val margin = points - BriscolaValues.TOTAL_POINTS / 2
@@ -68,7 +68,7 @@ internal class BriscolaWorld(private val careful: Boolean) : WorldModel<Briscola
         val card = when {
             situation.hand.size == 1 -> situation.hand[0]
             careful -> expertChoice(situation, random)
-            // Un poco di rumore evita simulazioni tutte uguali.
+            // A little noise avoids identical simulations.
             random.nextDouble() < 0.1 -> situation.hand[random.nextInt(situation.hand.size)]
             else -> casualChoice(situation)
         }
@@ -77,8 +77,8 @@ internal class BriscolaWorld(private val careful: Boolean) : WorldModel<Briscola
 }
 
 /**
- * Costruisce mondi plausibili dalla sola osservazione. Chi, potendolo, ha
- * lasciato una presa ricca probabilmente ha poche briscole.
+ * Builds plausible worlds from the observation alone. Whoever left a rich trick when they could have taken it
+ * probably has few trumps.
  */
 internal class Determinizer(private val observation: BriscolaObservation) {
 

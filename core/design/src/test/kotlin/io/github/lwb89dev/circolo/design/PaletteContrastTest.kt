@@ -5,7 +5,7 @@ import androidx.compose.ui.graphics.luminance
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Rapporto di contrasto WCAG. */
+/** WCAG contrast ratio. */
 private fun contrast(a: Color, b: Color): Float {
     val high = maxOf(a.luminance(), b.luminance())
     val low = minOf(a.luminance(), b.luminance())
@@ -20,31 +20,31 @@ class PaletteContrastTest {
     }
 
     @Test
-    fun `i testi sulle superfici dei menu sono leggibili`() {
+    fun `text on menu surfaces is readable`() {
         listOf(Palette.Paper, Palette.PaperLight, Palette.Ivory).forEach { background ->
-            assertReadable(Palette.Ink, background, "inchiostro su carta")
-            assertReadable(Palette.Bordeaux, background, "bordeaux su carta")
-            assertReadable(Palette.Felt, background, "verde su carta")
+            assertReadable(Palette.Ink, background, "ink on paper")
+            assertReadable(Palette.Bordeaux, background, "burgundy on paper")
+            assertReadable(Palette.Felt, background, "green on paper")
         }
-        assertReadable(Palette.Faded, Palette.Paper, "testo secondario")
-        assertReadable(Palette.PaperLight, Palette.Felt, "testo sui pulsanti")
+        assertReadable(Palette.Faded, Palette.Paper, "secondary text")
+        assertReadable(Palette.PaperLight, Palette.Felt, "text on buttons")
     }
 
     @Test
-    fun `i testi sul verde sono leggibili`() {
+    fun `text on green is readable`() {
         listOf(Palette.Felt, Palette.DeepGreen).forEach { background ->
-            assertReadable(Palette.Ivory, background, "avorio sul verde")
-            assertReadable(Palette.BrassLight, background, "ottone chiaro sul verde")
+            assertReadable(Palette.Ivory, background, "ivory on green")
+            assertReadable(Palette.BrassLight, background, "light brass on green")
         }
-        assertReadable(Palette.BordeauxLight, Palette.DeepGreen, "bordeaux chiaro sul verde scuro")
+        assertReadable(Palette.BordeauxLight, Palette.DeepGreen, "light burgundy on dark green")
     }
 
     @Test
-    fun `ogni ambientazione ha testo e accento leggibili`() {
+    fun `every table setting has readable text and accent`() {
         TableTheme.entries.forEach { theme ->
-            assertReadable(theme.onTable, theme.base, "testo su ${theme.key}")
-            // L'accento segna turno e selezione (elementi grafici: minimo 3).
-            assertReadable(theme.accent, theme.base, "accento su ${theme.key}", minimum = 3f)
+            assertReadable(theme.onTable, theme.base, "text on ${theme.key}")
+            // The accent marks turn and selection (graphical elements, minimum 3).
+            assertReadable(theme.accent, theme.base, "accent on ${theme.key}", minimum = 3f)
         }
     }
 }

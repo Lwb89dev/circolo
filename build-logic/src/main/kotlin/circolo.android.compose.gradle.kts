@@ -1,4 +1,4 @@
-// Libreria Android con Jetpack Compose e test UI su JVM (Robolectric).
+// Android library with Jetpack Compose and JVM UI tests (Robolectric).
 plugins {
     id("circolo.android.library")
     id("org.jetbrains.kotlin.plugin.compose")

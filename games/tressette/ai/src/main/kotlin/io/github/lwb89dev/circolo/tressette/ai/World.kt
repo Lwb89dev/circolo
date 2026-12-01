@@ -15,7 +15,7 @@ import io.github.lwb89dev.circolo.tressette.Trick
 import io.github.lwb89dev.circolo.tressette.TrickPlay
 import kotlin.random.Random
 
-/** Il seme chiesto dal compagno bussando, finché nessuno della coppia lo ha ripreso. */
+/** The suit the partner asked for by knocking, until someone of the pair has led it back. */
 private fun partnerSuit(tricks: List<Trick>, seat: Int, players: Int): Suit? {
     if (players != 4) return null
     val partner = (seat + 2) % players
@@ -45,7 +45,7 @@ internal fun situationOf(observation: TressetteObservation): Situation {
     )
 }
 
-/** La stessa situazione vista da chi muove in un mondo ipotizzato. */
+/** The same situation seen by the mover in a hypothesised world. */
 private fun situationOf(state: TressetteState, voids: List<Set<Suit>>): Situation {
     val seat = state.turn
     val outstanding = ArrayList<Card>()
@@ -65,9 +65,9 @@ private fun situationOf(state: TressetteState, voids: List<Set<Suit>>): Situatio
 }
 
 /**
- * Le simulazioni passano dalle stesse regole della partita vera.
+ * Simulations go through the same rules as the real game.
  *
- * @param voids semi mancanti già noti al momento della decisione
+ * @param voids missing suits already known when deciding
  */
 internal class TressetteWorld(
     private val careful: Boolean,
@@ -78,14 +78,14 @@ internal class TressetteWorld(
 
     override fun actions(state: TressetteState): List<TressetteAction> {
         val hand = TressetteRules.playable(state.hands[state.turn], state.current)
-        // Nella ricerca i segni non cambiano le carte: si trascurano.
+        // In the search signals do not change the cards: they are ignored.
         return distinct(hand).map { TressetteAction.Play(state.turn, it.id) }
     }
 
     override fun next(state: TressetteState, action: TressetteAction): TressetteState =
         when (val outcome = TressetteRules.apply(state, action)) {
             is Outcome.Accepted -> outcome.state
-            is Outcome.Rejected -> error("mossa illegale in simulazione: ${outcome.violation.code}")
+            is Outcome.Rejected -> error("illegal move in simulation: ${outcome.violation.code}")
         }
 
     override fun value(state: TressetteState, seat: Int): Double {
@@ -116,8 +116,8 @@ internal class TressetteWorld(
 }
 
 /**
- * Tra carte equivalenti (stesso seme, stessi punti, contigue in forza) basta
- * provarne una: si accorcia molto l'albero del finale.
+ * Among equivalent cards (same suit, same points, adjacent in strength) it is enough to try one: the endgame tree
+ * gets much shorter.
  */
 internal fun distinct(cards: List<Card>): List<Card> {
     val sorted = cards.sortedWith(compareBy({ it.suit!!.ordinal }, { TressetteValues.strength(it) }))
@@ -135,8 +135,8 @@ internal fun distinct(cards: List<Card>): List<Card> {
 }
 
 /**
- * Costruisce mondi compatibili con ciò che si sa: carte mostrate al posto giusto,
- * semi mancanti rispettati, nessuna accusa che non è stata fatta.
+ * Builds worlds compatible with what is known: shown cards in the right place, missing suits respected, no
+ * declaration that was not made.
  */
 internal class Determinizer(private val observation: TressetteObservation) {
 
@@ -153,7 +153,7 @@ internal class Determinizer(private val observation: TressetteObservation) {
             if (fallback == null) fallback = world
             if (consistentDeclarations(world)) return world
         }
-        // Dopo molti tentativi si accetta un mondo che rispetti almeno i semi mancanti.
+        // After many attempts a world that respects at least the missing suits is accepted.
         return fallback ?: requireNotNull(deal(random, ignoreVoids = true))
     }
 
@@ -167,7 +167,7 @@ internal class Determinizer(private val observation: TressetteObservation) {
         }
         var stockRoom = observation.stockSize
         val stock = ArrayList<Card>(stockRoom)
-        // Prima le carte con meno posti possibili, per non restare bloccati.
+        // First the cards with the fewest possible places, so as not to get stuck.
         val ordered = unseen.shuffled(random).sortedBy { card ->
             others.count { room[it] > 0 && (ignoreVoids || card.suit !in voids[it]) }
         }
@@ -208,8 +208,8 @@ internal class Determinizer(private val observation: TressetteObservation) {
     }
 
     /**
-     * In quattro le accuse sono dette alla fine della prima presa: chi non ha
-     * accusato non aveva, nella mano di partenza, combinazioni da accusare.
+     * With four players declarations are made at the end of the first trick: whoever declared nothing had no
+     * combination to declare in their starting hand.
      */
     private fun consistentDeclarations(world: TressetteState): Boolean {
         if (players != 4 || !observation.config.declarations || observation.tricks.isEmpty()) return true

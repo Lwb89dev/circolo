@@ -1,24 +1,24 @@
 # Roadmap
 
-Le fasi seguono il progetto originale. Lo stato dettagliato è in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-| Fase | Contenuto | Stato |
+| Phase | Content | Status |
 |---|---|---|
-| 0 — Fondamenta | architettura, motore, design system, manifest, documentazione | fatta |
-| 1 — Scopa | motore, IA, tavolo, tutorial, salvataggio, statistiche, Napoletane e Piacentine, test | fatta, resta la rifinitura |
-| 2 — Briscola, Tressette, Sette e Mezzo | | fatta, senza tutorial guidato |
-| 3 — Scala Quaranta, Burraco | mazzo francese, gestione della mano | fatta, senza tutorial guidato |
-| 4 — Collezione regionale | 16 mazzi con immagini | 4 regionali su 16, più le francesi |
-| 5 — Multiplayer Nostr | | da fare (prima la ricerca sui NIP) |
-| 6 — Rifinitura | audio, animazioni, accessibilità, tablet | in parte |
-| 7 — Distribuzione | firma, build riproducibili, SBOM, pubblicazione su Zapstore | da fare |
+| 0 — Foundations | architecture, engine, design system, manifests, documentation | done |
+| 1 — Scopa | engine, AI, table, tutorial, saving, statistics, Napoletane and Piacentine, tests | done, polish remains |
+| 2 — Briscola, Tressette, Sette e Mezzo | | done, no guided tutorial |
+| 3 — Scala Quaranta, Burraco | French deck, hand management | done, no guided tutorial |
+| 4 — Regional collection | 16 decks with artwork | 4 regional out of 16, plus the French one |
+| 5 — Nostr multiplayer | | to do (NIP research first) |
+| 6 — Polish | audio, animations, accessibility, tablets | partly |
+| 7 — Distribution | signing, reproducible builds, SBOM, publication on Zapstore | to do |
 
-## Prossimi passi consigliati
+## Suggested next steps
 
-1. **Approvare o respingere** i mazzi (`docs/art/`) e rileggere le note sui diritti in `CARD_SOURCES.md`.
-2. **Provare i giochi su un telefono vero**, soprattutto Scala Quaranta e Burraco con mani lunghe; TalkBack, caratteri grandi, tablet.
-3. **Tutorial guidati** per i cinque giochi che hanno solo le regole scritte.
-4. Animazioni di distribuzione e presa, audio.
-5. Spostare la Scopa sul tavolo comune (`core/table`).
-6. Immagini per gli altri 12 mazzi regionali: servono fonti con riuso consentito (o scansioni proprie).
-7. Multiplayer Nostr (prima la ricerca sui NIP), poi firma e pubblicazione su Zapstore.
+1. **Approve or reject** the decks (`docs/art/`) and reread the notes on rights in `CARD_SOURCES.md`.
+2. **Try the games on a real phone**, especially Scala Quaranta and Burraco with long hands; TalkBack, large fonts, tablets.
+3. **Guided tutorials** for the five games that only have written rules.
+4. Deal and trick animations, audio.
+5. Move Scopa to the shared table (`core/table`).
+6. Artwork for the other 12 regional decks: sources that allow reuse are needed (or own scans).
+7. Nostr multiplayer (NIP research first), then signing and publication on Zapstore.

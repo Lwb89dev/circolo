@@ -1,0 +1,11 @@
+tressette, 2 players, 1000 games per comparison (pairs with swapped seats), seed 40, 28 threads.
+
+| A | B | A's score | 95% CI | Draws | Average points A–B | Std dev of margin | A ms mean / p95 | B ms mean / p95 | Violations |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 72.8% | 70.0–75.5% | 0 | 10.76–6.64 | 7.62 | 0.18 / 0.36 | 0.17 / 0.34 | 0 |
+| 3 | 2 | 52.8% | 49.7–55.9% | 0 | 10.06–9.39 | 8.57 | 0.05 / 0.18 | 0.02 / 0.16 | 0 |
+| 4 | 3 | 67.4% | 64.4–70.2% | 0 | 10.82–7.66 | 7.50 | 7.98 / 28.76 | 0.01 / 0.03 | 0 |
+| 5 | 4 | 59.4% | 56.3–62.4% | 0 | 10.15–8.48 | 8.18 | 87.08 / 243.47 | 8.13 / 30.50 | 0 |
+| 5 | 1 | 84.2% | 81.8–86.3% | 0 | 11.59–5.52 | 6.69 | 84.88 / 241.69 | 0.02 / 0.05 | 0 |
+
+Heap in use (sampled at the end of a comparison, all threads together): 496 MiB.

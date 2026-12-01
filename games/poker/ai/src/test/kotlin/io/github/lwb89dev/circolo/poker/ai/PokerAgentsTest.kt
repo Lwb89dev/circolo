@@ -26,12 +26,12 @@ class PokerAgentsTest {
         val randoms = levels.indices.map { SplitMix64(seed * 10 + it) }
         var steps = 0
         while (match.actor != Actor.Nobody) {
-            check(steps++ < 20_000) { "partita senza fine" }
+            check(steps++ < 20_000) { "endless game" }
             val actor = match.actor
             if (actor is Actor.Player) {
                 val observation = rules.observe(match.state, actor.seat)
                 val action = agents[actor.seat].decide(observation, ThinkingBudget(effort = 0.2), randoms[actor.seat])
-                assertTrue("mossa illegale al livello ${levels[actor.seat]}: $action", match.submit(action) is Outcome.Accepted)
+                assertTrue("illegal move at level ${levels[actor.seat]}: $action", match.submit(action) is Outcome.Accepted)
             } else {
                 match.dealWith(authority)
             }
@@ -40,7 +40,7 @@ class PokerAgentsTest {
     }
 
     @Test
-    fun `tutti i livelli giocano senza mosse illegali, in ogni gioco e numero di giocatori`() {
+    fun `all levels play without illegal moves, in every game and number of players`() {
         for (rules in listOf(TexasRules, ItalianPokerRules)) {
             for (players in 2..6) {
                 play(rules, List(players) { 1 + (players + it) % 7 }, seed = players.toLong(), hands = 12)
@@ -49,26 +49,26 @@ class PokerAgentsTest {
     }
 
     @Test
-    fun `a parità di semi la partita si ripete`() {
+    fun `with equal seeds the game repeats`() {
         val levels = listOf(6, 4, 2)
         assertEquals(play(TexasRules, levels, 5, 10), play(TexasRules, levels, 5, 10))
         assertEquals(play(ItalianPokerRules, levels, 5, 10), play(ItalianPokerRules, levels, 5, 10))
     }
 
     @Test
-    fun `lo scarto standard tiene le coppie e i progetti`() {
-        // Coppia di nove: si cambiano le altre tre.
+    fun `the standard discard keeps pairs and draws`() {
+        // Pair of nines: the other three are changed.
         val pair = intArrayOf(9 * 4, 9 * 4 + 1, 7 * 4, 11 * 4, 14 * 4)
         assertEquals(setOf(7 * 4, 11 * 4, 14 * 4), standardDiscards(pair, 7).toSet())
-        // Quattro cuori: una sola carta.
+        // Four hearts: a single card.
         val flushDraw = intArrayOf(8 * 4 + 3, 10 * 4 + 3, 12 * 4 + 3, 14 * 4 + 3, 7 * 4)
         assertEquals(listOf(7 * 4), standardDiscards(flushDraw, 7).toList())
         assertTrue(Preflop.percentile.max() > 0.99f)
     }
 
     @Test
-    fun `l'equità degli assi contro una mano a caso è alta`() {
+    fun `the equity of aces against a random hand is high`() {
         val equity = Equity.texas(intArrayOf(14 * 4, 14 * 4 + 1), IntArray(0), listOf(null), 4_000, Random(1))
-        assertTrue("equità $equity", equity in 0.82..0.88)
+        assertTrue("equity $equity", equity in 0.82..0.88)
     }
 }

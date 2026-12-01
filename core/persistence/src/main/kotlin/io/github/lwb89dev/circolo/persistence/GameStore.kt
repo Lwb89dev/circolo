@@ -8,24 +8,24 @@ import kotlinx.serialization.json.Json
 
 data class SavedMatch(val match: MatchEntity, val actions: List<String>)
 
-/** Salvataggio, ripristino e archivio dei risultati, indipendenti dal gioco. */
+/** Saving, restoring and archiving results, independent of the game. */
 class GameStore(private val database: CircoloDatabase) {
 
     private val matches = database.matches()
     private val results = database.results()
 
-    /** L'ultima partita lasciata a metà, di qualunque gioco. */
+    /** The last game left halfway, of any title. */
     val latestMatch: Flow<MatchEntity?> = matches.observeLatest()
 
     val allResults: Flow<List<ResultEntity>> = results.observeAll()
 
-    /** Inizia una partita, sostituendo quella in sospeso dello stesso gioco. */
+    /** Starts a game, replacing the pending one of the same title. */
     suspend fun start(match: MatchEntity): Long = database.withTransaction {
         matches.deleteGame(match.gameId)
         matches.insert(match)
     }
 
-    /** Aggiunge le azioni dalla posizione [fromSeq]: va chiamata dopo ogni azione confermata. */
+    /** Appends the actions from position [fromSeq]: to be called after every confirmed action. */
     suspend fun append(matchId: Long, fromSeq: Int, actions: List<String>, updatedAt: Long, playedMillis: Long) {
         database.withTransaction {
             if (actions.isNotEmpty()) {
@@ -41,7 +41,7 @@ class GameStore(private val database: CircoloDatabase) {
 
     suspend fun discard(matchId: Long) = matches.delete(matchId)
 
-    /** Registra l'esito e toglie la partita da quelle in sospeso, in un'unica transazione. */
+    /** Records the result and removes the game from the pending ones, in a single transaction. */
     suspend fun finish(matchId: Long, result: ResultEntity) {
         database.withTransaction {
             results.insert(result)
@@ -61,20 +61,19 @@ class GameStore(private val database: CircoloDatabase) {
     }
 
     /**
-     * Importa un file prodotto da [export]. I risultati già presenti (stesso gioco
-     * e stesso istante) non si duplicano; una partita in sospeso importata non
-     * sovrascrive quella in corso.
+     * Imports a file produced by [export]. Results already present (same game and same instant) are not duplicated;
+     * an imported pending game does not overwrite the current one.
      */
     suspend fun import(text: String): ImportReport {
         val bundle = try {
             JSON.decodeFromString(ExportBundle.serializer(), text)
         } catch (e: SerializationException) {
-            throw ImportException("File non riconosciuto", e)
+            throw ImportException("File not recognised", e)
         } catch (e: IllegalArgumentException) {
-            throw ImportException("File non riconosciuto", e)
+            throw ImportException("File not recognised", e)
         }
-        if (bundle.format != FORMAT) throw ImportException("Non è un file di Circolo")
-        if (bundle.version != VERSION) throw ImportException("Versione non supportata: ${bundle.version}")
+        if (bundle.format != FORMAT) throw ImportException("Not a Circolo file")
+        if (bundle.version != VERSION) throw ImportException("Unsupported version: ${bundle.version}")
         return database.withTransaction {
             var addedResults = 0
             var addedMatches = 0
@@ -106,7 +105,7 @@ class ImportException(message: String, cause: Throwable? = null) : Exception(mes
 
 data class ImportReport(val results: Int, val matches: Int)
 
-/** Formato di esportazione versionato. Non contiene identità né chiavi. */
+/** Versioned export format. It contains no identities or keys. */
 @Serializable
 data class ExportBundle(
     val format: String = GameStore.FORMAT,

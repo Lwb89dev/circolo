@@ -17,8 +17,8 @@ private val deck = BriscolaRules.deck(BriscolaConfig())
 private fun card(suit: Suit, rank: Rank): Card = deck.first { it.face == CardFace.Suited(suit, rank) }
 
 /**
- * Un mazzo ordinato a mano: [first] sono le carte in cima, il resto segue.
- * In due, con mazziere 0: le prime sei vanno alternate a 1 e 0, la settima è la briscola.
+ * A hand-ordered deck: [first] are the top cards, the rest follows. With two players and dealer 0, the first six
+ * alternate between 1 and 0, the seventh is the trump.
  */
 private fun order(vararg first: Card) = (first.toList() + deck.filterNot { it in first }).map { it.id }
 
@@ -36,7 +36,7 @@ private fun Match<BriscolaState, BriscolaAction, BriscolaEvent, BriscolaObservat
 
 class BriscolaRulesTest {
 
-    // Seat 1 riceve le carte 0, 2, 4; il posto 0 le 1, 3, 5; la settima è la briscola.
+    // Seat 1 gets cards 0, 2, 4; seat 0 gets 1, 3, 5; the seventh is the trump.
     private val seat1 = listOf(card(Suit.CUPS, Rank.ACE), card(Suit.COINS, Rank.TWO), card(Suit.SWORDS, Rank.KING))
     private val seat0 = listOf(card(Suit.CUPS, Rank.THREE), card(Suit.CLUBS, Rank.ACE), card(Suit.SWORDS, Rank.FOUR))
     private val trump = card(Suit.COINS, Rank.FIVE)
@@ -60,8 +60,8 @@ class BriscolaRulesTest {
     @Test
     fun stesso_seme_vince_la_più_alta_con_il_tre_sopra_il_re() {
         val match = standard()
-        match.play(1, seat1[0]) // asso di coppe
-        val events = match.play(0, seat0[0]) // tre di coppe: più basso dell'asso
+        match.play(1, seat1[0]) // ace of cups
+        val events = match.play(0, seat0[0]) // three of cups: lower than the ace
         val taken = events.filterIsInstance<BriscolaEvent.TrickTaken>().single().trick
         assertEquals(1, taken.winner)
         assertEquals(21, taken.points)
@@ -70,8 +70,8 @@ class BriscolaRulesTest {
     @Test
     fun seme_diverso_senza_briscola_vince_chi_è_uscito() {
         val match = standard()
-        match.play(1, seat1[2]) // re di spade
-        val taken = match.play(0, seat0[1]).filterIsInstance<BriscolaEvent.TrickTaken>().single().trick // asso di bastoni
+        match.play(1, seat1[2]) // king of swords
+        val taken = match.play(0, seat0[1]).filterIsInstance<BriscolaEvent.TrickTaken>().single().trick // ace of clubs
         assertEquals(1, taken.winner)
         assertEquals(15, taken.points)
     }
@@ -79,7 +79,7 @@ class BriscolaRulesTest {
     @Test
     fun la_briscola_più_bassa_batte_l_asso_di_un_altro_seme() {
         val match = standard()
-        match.play(1, seat1[1]) // due di denari, briscola
+        match.play(1, seat1[1]) // two of coins, trump
         val taken = match.play(0, seat0[1]).filterIsInstance<BriscolaEvent.TrickTaken>().single().trick
         assertEquals(1, taken.winner)
     }
@@ -89,7 +89,7 @@ class BriscolaRulesTest {
         val match = standard()
         match.play(1, seat1[2])
         val stockBefore = match.state.stock
-        val events = match.play(0, seat0[2]) // quattro di spade: vince il re, posto 1
+        val events = match.play(0, seat0[2]) // four of swords: the king wins, seat 1
         val drawn = events.filterIsInstance<BriscolaEvent.Drawn>().single()
         assertEquals(listOf(1, 0), drawn.seats)
         assertNull(drawn.trumpTakenBy)
@@ -111,7 +111,7 @@ class BriscolaRulesTest {
         val state = match.state
         assertTrue(state.stock.isEmpty())
         assertEquals(trumpTaker, state.trumpDrawnBy)
-        // L'avversario sa dov'è la briscola scoperta: non è tra le carte ignote.
+        // The opponent knows where the face-up trump is: it is not among the unknown cards.
         val observer = 1 - trumpTaker
         val observation = BriscolaRules.observe(state, observer)
         assertTrue(trump !in observation.unseen() || trump in state.stock)

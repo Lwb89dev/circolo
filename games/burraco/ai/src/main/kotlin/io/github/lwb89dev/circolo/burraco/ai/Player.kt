@@ -17,32 +17,32 @@ import kotlin.math.abs
 import kotlin.random.Random
 
 /**
- * I pesi di Esperto e Maestro. Sono diversi in due e a coppie: raccogliere
- * sempre il monte paga uno contro uno, ma non in quattro (vedi AI_DESIGN).
+ * The weights of Expert and Master. They differ between two players and pairs: always picking up the pile pays off
+ * one against one, but not with four (see AI_DESIGN).
  */
 internal data class Weights(
-    /** Quanto costa spendere una matta che non chiude un burraco. */
+    /** Cost of spending a wild card that does not complete a burraco. */
     val wild: Double = 60.0,
-    /** Quanto costa sporcare un gioco pulito che poteva diventare burraco. */
+    /** Cost of dirtying a clean meld that could have become a burraco. */
     val dirty: Double = 60.0,
-    /** Quanto pesa scartare una carta che si lega al gioco avversario. */
+    /** How much it matters to discard a card that fits an opposing meld. */
     val danger: Double = 40.0,
-    /** Il monte di almeno [always] carte si raccoglie comunque. */
+    /** A pile of at least [always] cards is picked up anyway. */
     val always: Double = 100.0,
-    /** Altrimenti: carte utili, meno [junk] per ogni carta inutile, sopra [take]. */
+    /** Otherwise: useful cards, minus [junk] for each useless one, above [take]. */
     val take: Double = 0.0,
     val junk: Double = 1.0,
-    /** Con l'altra coppia vicina alla chiusura, il monte più grande che si raccoglie. */
+    /** With the other pair close to going out, the largest pile that is still picked up. */
     val urgentPile: Double = 100.0,
-    /** Quanto trattiene, nello scarto, la presenza di carte vicine in mano. */
+    /** How strongly nearby cards in hand hold back a discard. */
     val keep: Double = 12.0,
-    /** Peso dei punti nello scarto quando non c'è fretta. */
+    /** Weight of points in the discard when there is no hurry. */
     val points: Double = 0.2,
-    /** Premio (o, negativo, penalità) per le carte affini già nel monte. */
+    /** Bonus (or, if negative, penalty) for related cards already in the pile. */
     val pile: Double = 1.5,
-    /** Quanto vale arrivare al pozzetto. */
+    /** How much reaching the pozzetto is worth. */
     val pozzetto: Double = 80.0,
-    /** Premio per ogni carta aggiunta a un gioco che si avvicina a 7. */
+    /** Bonus for each card added to a meld that is approaching 7. */
     val growth: Double = 6.0,
 ) {
     companion object {
@@ -58,7 +58,7 @@ internal data class Weights(
     }
 }
 
-/** Decide una mossa alla volta, guardando solo l'osservazione del proprio posto. */
+/** Decides one move at a time, looking only at the observation of its own seat. */
 internal class Player(
     private val observation: BurracoObservation,
     private val level: Difficulty,
@@ -73,7 +73,7 @@ internal class Player(
     private val theirs = observation.melds.filter { it.side != side }
     private val taken = observation.taken[side]
 
-    /** L'altra coppia può chiudere presto: conviene scaricare tutto. */
+    /** The other pair can go out soon: better to unload everything. */
     private val urgent: Boolean = observation.taken[1 - side] &&
         theirs.any { it.burraco != null } &&
         observation.handSizes.indices.any { observation.config.side(it) != side && observation.handSizes[it] <= 4 }
@@ -82,7 +82,7 @@ internal class Player(
 
     fun decide(): BurracoAction = if (observation.phase == BurracoPhase.DRAW) draw() else play()
 
-    // --- Pescare o raccogliere ------------------------------------------------
+    // --- Draw or pick up ------------------------------------------------------
 
     private fun draw(): BurracoAction {
         val stock = BurracoAction.DrawStock(seat)
@@ -97,14 +97,13 @@ internal class Player(
         return if (worth) take else stock
     }
 
-    /** La carta si lega subito, o apre un gioco con quelle in mano. */
+    /** The card fits at once, or opens a meld with those in hand. */
     private fun usableNow(card: Card): Boolean = own.any { Melds.attach(it, card) != null } ||
         MeldFinder.candidates(hand + card).any { meld -> meld.cards.any { it.id == card.id } }
 
     /**
-     * Il monte si raccoglie quasi sempre: più carte vuol dire più giochi (nel
-     * benchmark è la scelta che pesa di più). Una carta sola si prende solo se
-     * serve: cambiarla a vuoto non porta a nulla.
+     * The pile is almost always picked up: more cards mean more melds (in the benchmark it is the choice that weighs
+     * most). A single card is taken only if needed: swapping it for nothing leads nowhere.
      */
     private fun wantsPile(): Boolean {
         val pile = observation.discard
@@ -117,7 +116,7 @@ internal class Player(
         }
     }
 
-    /** Quante carte del monte servirebbero, meno quelle che resterebbero in mano. */
+    /** How many cards of the pile would be needed, minus those that would remain in hand. */
     private fun usefulness(): Double {
         val pile = observation.discard
         val melds = MeldFinder.candidates(hand + pile)
@@ -128,7 +127,7 @@ internal class Player(
         }
     }
 
-    // --- Giocare --------------------------------------------------------------
+    // --- Play -----------------------------------------------------------------
 
     private fun play(): BurracoAction {
         val action = when (level) {
@@ -139,7 +138,7 @@ internal class Player(
         return action ?: discard()
     }
 
-    /** Aperture e legature legali. */
+    /** Legal openings and lay-offs. */
     private fun options(): List<BurracoAction> {
         val actions = ArrayList<BurracoAction>()
         MeldFinder.candidates(hand).forEach { meld -> actions.add(BurracoAction.Lay(seat, meld.cards.map { it.id })) }
@@ -175,7 +174,7 @@ internal class Player(
         var value = cards.sumOf(Melds::cardPoints).toDouble()
         val gain = (result.burraco?.points ?: 0) - (before?.burraco?.points ?: 0)
         value += gain
-        // Un gioco lungo è un burraco in arrivo.
+        // A long meld is a burraco on the way.
         if (result.cards.size in 4..6) value += (result.cards.size - (before?.cards?.size ?: 2)) * weights.growth
 
         val left = hand.size - cards.size
@@ -187,20 +186,20 @@ internal class Player(
             if (before != null && before.wild == null && before.cards.size >= 4) cost += weights.dirty
             value -= cost
         }
-        // Un burraco sporcato vale meno di quello pulito che si poteva fare.
+        // A dirtied burraco is worth less than the clean one that could have been made.
         if (gain < 0) value += gain
         if (toPozzetto) value += weights.pozzetto
         if (urgent) value += cards.sumOf(Melds::cardPoints)
         return value
     }
 
-    // --- Scartare -------------------------------------------------------------
+    // --- Discard --------------------------------------------------------------
 
     private fun discard(): BurracoAction {
         val legalCards = hand.filter { legal(BurracoAction.Discard(seat, it.id)) }
-        check(legalCards.isNotEmpty()) { "nessuno scarto legale" }
+        check(legalCards.isNotEmpty()) { "no legal discard" }
         val card = when (level) {
-            // A volte ragiona sullo scarto, a volte butta una carta a caso.
+            // Sometimes it thinks about the discard, sometimes it throws a random card.
             Difficulty.BEGINNER -> if (random.nextBoolean()) {
                 legalCards.maxBy { casualScore(it) }
             } else {
@@ -220,14 +219,14 @@ internal class Player(
     private fun expertScore(card: Card): Double {
         if (Melds.isWild(card)) return -1_000.0 - Melds.cardPoints(card)
         var score = -partners(card) * weights.keep
-        // Vicina a un proprio gioco: potrebbe legarsi tra poco.
+        // Close to one of its own melds: it could fit in soon.
         if (own.any { near(it, card) }) score -= 10.0
         if (theirs.any { Melds.attach(it, card) != null }) score -= weights.danger
         val next = (seat + 1) % observation.config.players
         if (observation.config.side(next) != side) {
             score -= observation.known[next].count { related(it, card) } * 8.0
         }
-        // Chi raccoglie prende tutto il monte: contano le carte affini che ci sono già.
+        // Whoever picks up takes the whole pile: related cards already there count.
         score += observation.discard.count { related(it, card) } * weights.pile
         score += Melds.cardPoints(card) * if (urgent) 2.0 else weights.points
         return score
@@ -246,7 +245,7 @@ internal class Player(
         val first = Melds.position(a.rank!!)
         val second = Melds.position(b.rank!!)
         if (abs(first - second) in 1..2) return true
-        // L'asso fa coppia anche con donna e re.
+        // The ace also pairs with queen and king.
         return (a.rank == Rank.ACE && second >= Melds.ACE_HIGH - 2) || (b.rank == Rank.ACE && first >= Melds.ACE_HIGH - 2)
     }
 }

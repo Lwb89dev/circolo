@@ -7,30 +7,51 @@
   "family": "french",
   "order": 4,
   "regions": [
-    "Toscana"
+    {
+      "en": "Tuscany",
+      "it": "Toscana"
+    }
   ],
   "composition": "french-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "fante",
-    "donna",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "queen",
+      "it": "donna"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 56,
     "height": 88
   },
   "openQuestions": [
-    "Il formato delle Fiorentine differisce dalle Toscane secondo la stessa fonte.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    {
+      "en": "The size of the Fiorentine differs from the Toscane according to the same source.",
+      "it": "Il formato delle Fiorentine differisce dalle Toscane secondo la stessa fonte."
+    },
+    {
+      "en": "An image source with a compatible licence is still to be found: no artwork included.",
+      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -39,7 +60,10 @@
     {
       "title": "John McLeod (pagat.com), «Scopa»",
       "url": "https://www.pagat.com/fishing/scopa.html",
-      "note": "Composizione da 40 carte e valore delle figure."
+      "note": {
+        "en": "40-card composition and value of the court cards.",
+        "it": "Composizione da 40 carte e valore delle figure."
+      }
     }
   ]
 }

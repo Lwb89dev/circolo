@@ -21,13 +21,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Preferenze di presentazione che i componenti leggono ovunque. */
+/** Presentation preferences that components read everywhere. */
 data class Presentation(
     val highContrast: Boolean = false,
     val reducedMotion: Boolean = false,
-    /** Moltiplicatore della durata delle animazioni (rapida < 1 < rilassata). */
+    /** Multiplier of animation duration (fast < 1 < relaxed). */
     val motionScale: Float = 1f,
-    /** Sovraimpressione con valore e seme sulle carte, per chi fatica a leggerle. */
+    /** Overlay with value and suit on the cards, for those who find them hard to read. */
     val cardLabels: Boolean = false,
 ) {
     fun millis(base: Int): Int = if (reducedMotion) 0 else (base * motionScale).toInt()
@@ -43,7 +43,7 @@ private fun variable(res: Int, weight: Int, style: FontStyle = FontStyle.Normal)
     variationSettings = FontVariation.Settings(FontVariation.weight(weight)),
 )
 
-/** Titoli: EB Garamond. Font inclusi nell'app, mai scaricati. */
+/** Titles: EB Garamond. Fonts bundled in the app, never downloaded. */
 val TitleFont = FontFamily(
     variable(R.font.eb_garamond, 500),
     variable(R.font.eb_garamond, 600),
@@ -51,7 +51,7 @@ val TitleFont = FontFamily(
     variable(R.font.eb_garamond_italic, 500, FontStyle.Italic),
 )
 
-/** Testo, numeri e comandi: Source Sans 3. */
+/** Text, numbers and controls: Source Sans 3. */
 val TextFont = FontFamily(
     variable(R.font.source_sans, 400),
     variable(R.font.source_sans, 600),

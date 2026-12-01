@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="tressette_name">Tressette</string>
+    <string name="tressette_tagline">Si risponde al seme, il tre comanda e i punti si contano in terzi.</string>
+
+    <string name="tressette_players_4">A coppie, in quattro</string>
+    <string name="tressette_players_4_detail">Con segni al compagno e accuse</string>
+    <string name="tressette_players_2">Uno contro uno</string>
+    <string name="tressette_players_2_detail">Si pesca dal mazzo e si mostra la carta pescata</string>
+    <string name="tressette_setup_target">Punti per vincere</string>
+    <string name="tressette_setup_declarations">Accuse</string>
+    <string name="tressette_setup_declarations_detail">Napoletana, tre o quattro carte uguali (3, 2, assi)</string>
+
+    <string name="tressette_level_1">Risponde al seme e poco più</string>
+    <string name="tressette_level_2">Guarda la presa in tavola</string>
+    <string name="tressette_level_3">Conta le carte, dà segni e li ascolta</string>
+    <string name="tressette_level_4">Ragiona sulle carte che puoi avere</string>
+    <string name="tressette_level_5">Simula molte mani e calcola il finale. Non vede le tue carte.</string>
+
+    <string name="tressette_score_line">%1$s %2$d · %3$s %4$d</string>
+    <string name="tressette_target">a %1$d</string>
+    <string name="tressette_stock">Mazzo: %1$d</string>
+    <string name="tressette_trick_number">Presa %1$d/10</string>
+    <string name="tressette_tricks_line" tools:ignore="PluralsCandidate">prese %1$d, agli altri %2$d</string>
+    <string name="tressette_trick_taken">%1$s prende</string>
+    <string name="tressette_played">%1$s gioca %2$s</string>
+    <string name="tressette_played_signal">%1$s esce con %2$s: «%3$s»</string>
+    <string name="tressette_your_turn_signal">%1$s ha detto «%2$s». Tocca a te.</string>
+    <string name="tressette_drew">%1$s pesca %2$s</string>
+    <string name="tressette_declares" tools:ignore="PluralsCandidate">%1$s accusa %2$s (+%3$d)</string>
+    <string name="tressette_napoletana">la napoletana a %1$s</string>
+    <string name="tressette_three_of">tre carte di %1$s</string>
+    <string name="tressette_four_of">quattro carte di %1$s</string>
+    <string name="tressette_signal_busso">Busso</string>
+    <string name="tressette_signal_striscio">Striscio</string>
+    <string name="tressette_signal_volo">Volo</string>
+    <string name="tressette_must_follow">Devi rispondere al seme di uscita.</string>
+    <string name="tressette_not_allowed">Mossa non ammessa.</string>
+
+    <string name="tressette_advice_play">gioca %1$s, %2$s</string>
+    <string name="tressette_advice_win">prendi la mano</string>
+    <string name="tressette_advice_partner">dai punti al compagno, che sta prendendo</string>
+    <string name="tressette_advice_discard">cedi una carta che costa poco</string>
+    <string name="tressette_advice_boss">in quel seme comandi tu</string>
+    <string name="tressette_advice_lead">esci senza scoprirti</string>
+
+    <string name="tressette_hand_over">Fine della mano</string>
+    <string name="tressette_cards_points">Prese</string>
+    <string name="tressette_declared_points">Accuse</string>
+    <string name="tressette_hand_points">Mano</string>
+    <string name="tressette_total">Totale</string>
+    <string name="tressette_last_trick_note">Il punto dell\'ultima presa è andato a: %1$s.</string>
+
+    <string name="tressette_rules_title">Regole del Tressette</string>
+    <string name="tressette_rules_goal_title">Obiettivo</string>
+    <string name="tressette_rules_goal">Raggiungere per primi il punteggio scelto sommando i punti delle prese e delle accuse.</string>
+    <string name="tressette_rules_values_title">Forza e punti</string>
+    <string name="tressette_rules_values">Dalla più forte: 3, 2, asso, re, cavallo, fante, 7, 6, 5, 4. L\'asso vale 1 punto; 3, 2 e figure un terzo; l\'ultima presa 1. Le frazioni si scartano a fine mano: le prese valgono 11 punti in tutto.</string>
+    <string name="tressette_rules_trick_title">La presa</string>
+    <string name="tressette_rules_trick">Chi segue deve rispondere al seme, se può. Vince la carta più forte del seme di uscita. Non c\'è briscola.</string>
+    <string name="tressette_rules_declare_title">Accuse</string>
+    <string name="tressette_rules_declare">Napoletana (3, 2 e asso dello stesso seme) 3 punti; tre carte di 3, 2 o asso 3 punti; quattro 4 punti. In quattro si dichiarano dopo la prima presa.</string>
+    <string name="tressette_rules_signals_title">Segni, in quattro</string>
+    <string name="tressette_rules_signals">Solo chi esce, e solo se è vero. Busso: ho la carta più alta rimasta, giocami la tua più alta. Striscio: ho altre carte basse di quel seme. Volo: non ne ho più.</string>
+    <string name="tressette_rules_two_title">In due</string>
+    <string name="tressette_rules_two">Dopo ogni presa si pesca, prima chi ha preso, e la carta pescata si mostra. Le accuse si possono completare pescando.</string>
+    <string name="tressette_trick_taken_you">Prendi tu</string>
+    <string name="tressette_played_you">Giochi %1$s</string>
+    <string name="tressette_played_signal_you">Esci con %1$s: «%2$s»</string>
+    <string name="tressette_drew_you">Peschi %1$s</string>
+    <string name="tressette_declares_you">Accusi %1$s (+%2$d)</string>
+    <string name="tressette_cheer_napoletana">Napoletana!</string>
+</resources>

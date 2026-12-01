@@ -3,7 +3,7 @@ package io.github.lwb89dev.circolo.setteemezzo.ai
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.setteemezzo.SetteValues
 
-/** Le carte ignote contano solo per il valore: figure, da 1 a 7, e la matta. */
+/** Unknown cards matter only for their value: court cards, 1 to 7, and the matta. */
 internal const val KINDS = 9
 internal const val FIGURE = 0
 internal const val MATTA = 8
@@ -15,7 +15,7 @@ internal fun kindOf(card: Card, matta: Boolean): Int = when {
 
 private fun halvesOf(kind: Int): Int = if (kind == FIGURE) 1 else kind * 2
 
-/** Una mano ridotta a ciò che serve: somma fissa, presenza della matta, numero di carte. */
+/** A hand reduced to what is needed: fixed sum, presence of the matta, number of cards. */
 internal data class Total(val sum: Int = 0, val wild: Boolean = false, val cards: Int = 0) {
     fun plus(kind: Int): Total =
         if (kind == MATTA) copy(wild = true, cards = cards + 1) else copy(sum = sum + halvesOf(kind), cards = cards + 1)
@@ -31,7 +31,7 @@ internal data class Total(val sum: Int = 0, val wild: Boolean = false, val cards
 
     val reale: Boolean get() = cards == 2 && value == SetteValues.TARGET
 
-    /** Il reale supera ogni altro sette e mezzo. */
+    /** The royal beats any other sette e mezzo. */
     val strength: Int get() = if (reale) SetteValues.TARGET + 1 else value
 
     companion object {
@@ -39,7 +39,7 @@ internal data class Total(val sum: Int = 0, val wild: Boolean = false, val cards
     }
 }
 
-/** Quante carte di ciascun tipo non si sono ancora viste. */
+/** How many cards of each kind have not been seen yet. */
 internal class Composition(private val counts: IntArray) {
     val size: Int = counts.sum()
 
@@ -65,10 +65,7 @@ internal class Composition(private val counts: IntArray) {
     }
 }
 
-/**
- * Il banco che pesca finché la sua forza non arriva a [standAt]: distribuzione
- * delle forze finali (indice 0 = sballato).
- */
+/** The banker drawing until their strength reaches [standAt]: distribution of the final strengths (index 0 = bust). */
 internal class BankerModel(private val standAt: Int) {
     private val memo = HashMap<Pair<Total, Long>, DoubleArray>()
 

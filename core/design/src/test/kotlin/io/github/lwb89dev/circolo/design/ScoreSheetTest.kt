@@ -7,7 +7,7 @@ import org.junit.Test
 class ScoreSheetTest {
 
     @Test
-    fun `pochi punti si contano uno a uno, tanti a salti fino al totale`() {
+    fun `few points are counted one by one, many in jumps up to the total`() {
         assertEquals(listOf(1, 2, 3), countingSteps(0, 3))
         assertEquals(listOf(9, 8), countingSteps(10, 8))
         assertEquals(emptyList<Int>(), countingSteps(7, 7))
@@ -18,7 +18,7 @@ class ScoreSheetTest {
     }
 
     @Test
-    fun `si contano solo i numeri, con il loro segno`() {
+    fun `only numbers are counted, with their sign`() {
         assertEquals(12, countable("12"))
         assertEquals(3, countable("+3"))
         assertEquals(-45, countable("-45"))

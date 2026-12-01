@@ -33,7 +33,7 @@ import kotlinx.serialization.json.JsonElement
 
 const val TRESSETTE_GAME_ID = "tressette"
 
-/** Riepilogo di una partita, per le statistiche della propria squadra. */
+/** Summary of a game, for one's own team's statistics. */
 @Serializable
 data class TressetteSummary(
     val hands: Int = 0,
@@ -42,7 +42,7 @@ data class TressetteSummary(
     val lastTricks: Int = 0,
 )
 
-/** La mano ordinata come la tiene un giocatore: per seme, dalla carta più forte. */
+/** The hand sorted as a player holds it: by suit, strongest card first. */
 fun sortedHand(hand: List<Card>): List<Card> =
     hand.sortedWith(compareBy({ it.suit!!.ordinal }, { -TressetteValues.strength(it) }))
 
@@ -66,7 +66,7 @@ object TressetteGame : TableGame<TressetteState, TressetteAction, TressetteEvent
 
     override fun pauses(events: List<TressetteEvent>): Boolean = events.any { it is TressetteEvent.HandScored }
 
-    // La presa resta in vista; accuse e carte pescate vanno lette con calma.
+    // The trick stays in view; declarations and drawn cards need to be read calmly.
     override fun holdFactor(events: List<TressetteEvent>): Float = when {
         events.any { it is TressetteEvent.Declared || it is TressetteEvent.Drawn } -> 2.4f
         events.any { it is TressetteEvent.TrickTaken } -> 1.6f
@@ -120,14 +120,14 @@ class TressetteViewModel(
 
     val selected: StateFlow<CardId?> = mutableSelected.asStateFlow()
 
-    /** Il segno che accompagnerà l'uscita, se scelto. */
+    /** The signal that will go with the lead, if chosen. */
     val signal: StateFlow<Signal?> = mutableSignal.asStateFlow()
 
     init {
         start()
     }
 
-    /** Un tocco sceglie, un secondo tocco gioca. Una carta non ammessa viene spiegata. */
+    /** One tap chooses, a second tap plays. A card that is not allowed is explained. */
     fun tap(card: Card) {
         val ui = table.value
         if (!ui.myTurn) return

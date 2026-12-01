@@ -17,7 +17,7 @@ import org.junit.Test
 class SetteAgentsTest {
 
     @Test
-    fun `tutti i livelli giocano solo mosse legali`() {
+    fun `all levels play only legal moves`() {
         Difficulty.entries.forEach { difficulty ->
             val agent = SetteAgents.of(difficulty)
             val match = Match(SetteRules, SetteRules.newGame(SetteConfig(players = 6, hands = 12, firstBanker = 0)))
@@ -36,7 +36,7 @@ class SetteAgentsTest {
     }
 
     @Test
-    fun `con sette e mezzo impossibile da migliorare ci si ferma e con poco si pesca`() {
+    fun `with an unbeatable sette e mezzo one stands and with little one draws`() {
         for (difficulty in listOf(Difficulty.EXPERT, Difficulty.MASTER, Difficulty.CHAMPION)) {
             var checkedLow = false
             var checkedHigh = false
@@ -46,12 +46,12 @@ class SetteAgentsTest {
                 match.dealWith(SeededDeckAuthority(seed++))
                 val observation = SetteRules.observe(match.state, 1)
                 val action = SetteAgents.of(difficulty).decide(observation, ThinkingBudget(), SplitMix64(seed))
-                // Con sette in mano il rischio di sballare è altissimo.
+                // With a seven in hand the risk of going bust is very high.
                 if (observation.total() == 14) {
                     assertEquals("$difficulty", SetteAction.Stand(1), action)
                     checkedHigh = true
                 }
-                // Con una figura (mezzo punto) si pesca sempre.
+                // With a court card (half a point) one always draws.
                 if (observation.total() == 1) {
                     assertEquals("$difficulty", SetteAction.Hit(1), action)
                     checkedLow = true
@@ -62,7 +62,7 @@ class SetteAgentsTest {
     }
 
     @Test
-    fun `la decisione non dipende dalle carte coperte altrui`() {
+    fun `the decision does not depend on others' face-down cards`() {
         for (difficulty in Difficulty.entries) {
             val match = Match(SetteRules, SetteRules.newGame(SetteConfig(players = 3, firstBanker = 0)))
             match.dealWith(SeededDeckAuthority(11))

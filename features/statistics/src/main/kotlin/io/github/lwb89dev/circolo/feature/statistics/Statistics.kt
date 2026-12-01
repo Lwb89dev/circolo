@@ -11,7 +11,7 @@ data class Tally(
     val lost: Int = 0,
     val drawn: Int = 0,
 ) {
-    /** Percentuale di vittorie, `null` senza partite. */
+    /** Win percentage, `null` with no games. */
     val winRate: Int? get() = if (played == 0) null else Math.round(100f * won / played)
 
     companion object {

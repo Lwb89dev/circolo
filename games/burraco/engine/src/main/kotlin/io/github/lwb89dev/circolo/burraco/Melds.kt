@@ -4,20 +4,20 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Come si formano, si allungano e si valutano i giochi del Burraco. */
+/** How Burraco melds are formed, extended and valued. */
 object Melds {
 
     const val ACE_LOW = 1
     const val TWO = 2
     const val ACE_HIGH = 14
 
-    /** Naturali massime in una combinazione. */
+    /** Maximum natural cards in a set. */
     private const val SET_NATURALS = 8
 
-    /** Jolly e 2 sono matte. */
+    /** Jokers and twos are wild. */
     fun isWild(card: Card): Boolean = card.isJoker || card.rank == Rank.TWO
 
-    /** La posizione di un valore in una sequenza, con l'asso basso. */
+    /** The position of a rank in a run, with the ace low. */
     fun position(rank: Rank): Int = when (rank) {
         Rank.ACE -> ACE_LOW
         Rank.TWO -> TWO
@@ -32,7 +32,7 @@ object Melds {
         Rank.JACK -> 11
         Rank.QUEEN -> 12
         Rank.KING -> 13
-        Rank.KNIGHT -> error("Il cavallo non è nel mazzo francese")
+        Rank.KNIGHT -> error("The knight is not in the French deck")
     }
 
     fun cardPoints(card: Card): Int = when (card.rank) {
@@ -53,7 +53,7 @@ object Melds {
         return if (straight >= BurracoConfig.BURRACO_SIZE) Burraco.SEMI else Burraco.DIRTY
     }
 
-    /** Il gioco formato da **tutte** le carte [cards], o `null`. */
+    /** The meld formed by **all** the cards [cards], or `null`. */
     fun of(cards: List<Card>, id: Int = 0, side: Int = 0): Meld? =
         set(cards, id, side) ?: sequence(cards, id, side)
 
@@ -71,7 +71,7 @@ object Melds {
         val plain = cards.filterNot(::isWild)
         val suit = plain.firstOrNull()?.suit ?: return null
         if (plain.any { it.suit != suit }) return null
-        // Prima si prova la pinella del seme come 2 naturale, poi tutto come matte.
+        // First try the suit's pinella as a natural 2, then everything as wild.
         val ownTwo = cards.firstOrNull { it.rank == Rank.TWO && it.suit == suit }
         for (two in listOfNotNull(ownTwo) + listOf(null)) {
             val naturals = plain + listOfNotNull(two)
@@ -102,7 +102,7 @@ object Melds {
         return build(naturals, at to wild, suit, id, side)
     }
 
-    /** Dove va una matta libera: in basso, o in alto se in basso c'è l'asso. */
+    /** Where a free wild goes: at the bottom, or at the top if the ace is at the bottom. */
     private fun freePosition(low: Int, high: Int): Int? = when {
         low > ACE_LOW -> low - 1
         high < ACE_HIGH -> high + 1
@@ -112,7 +112,7 @@ object Melds {
     private fun build(naturals: Map<Int, Card>, wild: Pair<Int, Card>?, suit: Suit, id: Int, side: Int): Meld {
         val all = if (wild == null) naturals else naturals + wild
         val low = all.keys.min()
-        // La pinella del seme che finisce al posto del 2 torna naturale.
+        // The suit's pinella that ends up in the 2's place becomes natural again.
         val stillWild = wild != null && !(wild.first == TWO && wild.second.rank == Rank.TWO && wild.second.suit == suit)
         return Meld(
             id, side, MeldKind.SEQUENCE,
@@ -122,19 +122,19 @@ object Melds {
         )
     }
 
-    /** Il gioco con [card] legata, o `null` se non si può. */
+    /** The meld with [card] added, or `null` if impossible. */
     fun attach(meld: Meld, card: Card): Meld? = when (meld.kind) {
         MeldKind.SET -> attachToSet(meld, card)
         MeldKind.SEQUENCE -> attachToSequence(meld, card)
     }
 
     /**
-     * Il gioco con tutte le [cards] legate insieme, o `null`. Una matta calata
-     * insieme a una carta oltre un buco lo riempie (es. jolly e 7 sopra 3-4-5).
+     * The meld with all [cards] added together, or `null`. A wild laid together with a card beyond a gap fills it
+     * (e.g. joker and 7 onto 3-4-5).
      */
     fun attachAll(meld: Meld, cards: List<Card>): Meld? {
         if (cards.isEmpty()) return null
-        // Una alla volta, in qualsiasi ordine riesca: prima le naturali.
+        // One at a time, in whatever order works: naturals first.
         var grown = meld
         val pending = cards.sortedBy(::isWild).toMutableList()
         while (pending.isNotEmpty()) {
@@ -145,7 +145,7 @@ object Melds {
         return if (pending.isEmpty()) grown else bridge(meld, cards)
     }
 
-    /** La matta nuova copre l'unico buco tra il gioco e le nuove naturali. */
+    /** The new wild covers the only gap between the meld and the new naturals. */
     private fun bridge(meld: Meld, cards: List<Card>): Meld? {
         if (meld.kind != MeldKind.SEQUENCE || meld.wild != null) return null
         val suit = meld.suit!!
@@ -196,7 +196,7 @@ object Melds {
         fun asNatural(at: Int): Meld? {
             if (at in naturals) return null
             if (at == wildAt) {
-                // La carta sostituisce la matta, che va nel posto libero.
+                // The card replaces the wild, which moves to the free place.
                 val updated = naturals + (at to card)
                 val free = freePosition(updated.keys.min(), updated.keys.max()) ?: return null
                 return make(updated, free to wildCard!!)
@@ -204,7 +204,7 @@ object Melds {
             if (at == meld.low - 1 && at >= ACE_LOW || at == meld.high + 1 && at <= ACE_HIGH) {
                 return make(naturals + (at to card), wild)
             }
-            // La pinella naturale in fondo si sposta a coprire il buco.
+            // The natural pinella at the end moves to cover the gap.
             val two = naturals[TWO]
             if (wild == null && meld.low == TWO && two?.rank == Rank.TWO && at == meld.high + 2 && at <= ACE_HIGH) {
                 return make(naturals - TWO + (at to card), (meld.high + 1) to two)
@@ -228,10 +228,7 @@ object Melds {
         }
     }
 
-    /**
-     * Una nuova combinazione [fresh] è ammessa accanto a [existing] solo se queste
-     * non possono accoglierne le carte.
-     */
+    /** A new set [fresh] is allowed next to [existing] only if the latter cannot take its cards. */
     fun duplicates(fresh: Meld, existing: List<Meld>): Boolean = fresh.kind == MeldKind.SET &&
         existing.any { old ->
             old.kind == MeldKind.SET && old.side == fresh.side && old.low == fresh.low &&

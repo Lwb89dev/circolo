@@ -8,7 +8,7 @@ import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.Street
 import io.github.lwb89dev.circolo.poker.TexasRules
 
-/** La situazione vista dal posto che decide, con le mosse in forma comoda. */
+/** The situation seen by the deciding seat, with the moves in a handy form. */
 internal class Table(val observation: PokerObservation) {
     val rules = if (observation.config.variant == PokerVariant.TEXAS) TexasRules else ItalianPokerRules
     val state: PokerState = observation.asState()
@@ -20,20 +20,20 @@ internal class Table(val observation: PokerObservation) {
     val blind = observation.stake
     val range: IntRange? = rules.raiseRange(state)
 
-    /** Gli altri ancora in gioco in questa mano. */
+    /** The others still in this hand. */
     val opponents: List<Int> =
         observation.handSizes.indices.filter { it != seat && !observation.folded[it] && !observation.out[it] }
 
-    /** Quanto è in basso il costo del vedere rispetto a ciò che si vincerebbe. */
+    /** How low the cost of calling is compared with what could be won. */
     val potOdds: Double get() = if (toCall == 0) 0.0 else toCall.toDouble() / (pot + toCall)
 
-    /** La posizione: 0 = si parla per primi, 1 = per ultimi, tra chi è in gioco. */
+    /** Position: 0 = acting first, 1 = last, among those in the hand. */
     val position: Double
         get() {
             val order = (1..players).map { (observation.button + it) % players }
                 .filter { !observation.folded[it] && !observation.out[it] }
             val shift = if (observation.street == Street.FIRST && observation.config.variant == PokerVariant.TEXAS) {
-                // Prima del flop si parla dopo i bui: il grande buio è l'ultimo.
+                // Before the flop the blinds act last: the big blind is the last.
                 order.drop(minOf(2, order.size - 1)) + order.take(minOf(2, order.size - 1))
             } else {
                 order
@@ -41,7 +41,7 @@ internal class Table(val observation: PokerObservation) {
             return if (shift.size <= 1) 1.0 else shift.indexOf(seat).toDouble() / (shift.size - 1)
         }
 
-    /** Quanti rilanci si sono visti in questo giro (puntata compresa). */
+    /** How many raises have been seen this round (bet included). */
     val raisesThisStreet: Int
         get() = observation.history.count {
             it.street == observation.street &&
@@ -52,7 +52,7 @@ internal class Table(val observation: PokerObservation) {
 
     fun call(): PokerAction = if (observation.bets[seat] >= observation.currentBet) PokerAction.Check(seat) else PokerAction.Call(seat)
 
-    /** Punta o rilancia a circa [fraction] del piatto (dopo aver visto); se non si può, vede. */
+    /** Bets or raises about [fraction] of the pot (after calling); if not possible, calls. */
     fun raise(fraction: Double): PokerAction {
         val allowed = range ?: return call()
         val full = pot + (observation.currentBet - observation.bets[seat])
@@ -60,7 +60,7 @@ internal class Table(val observation: PokerObservation) {
         return PokerAction.Raise(seat, to.coerceIn(allowed.first, allowed.last))
     }
 
-    /** Rilancia fino a [bigBlinds] grandi bui in totale. */
+    /** Raises up to [bigBlinds] big blinds in total. */
     fun raiseTo(total: Int): PokerAction {
         val allowed = range ?: return call()
         return PokerAction.Raise(seat, total.coerceIn(allowed.first, allowed.last))

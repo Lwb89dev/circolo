@@ -13,20 +13,20 @@ import kotlin.math.ln
 import kotlin.random.Random
 
 /**
- * Gioca secondo la strategia addestrata, quando la situazione è quella per cui
- * è stata addestrata: uno contro uno. Altrimenti restituisce `null`.
+ * Plays according to the trained strategy when the situation is the one it was trained for: heads-up. Otherwise
+ * returns `null`.
  */
 class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Blueprint::bundled) {
 
     fun decide(observation: PokerObservation, random: Random): PokerAction? {
         val seats = observation.out.indices.filter { !observation.out[it] }
         if (seats.size != 2 || observation.seat !in seats) return null
-        // Il mazzo del poker all'italiana cambia col numero dei giocatori: la
-        // strategia a due vale solo per le partite nate a due.
+        // The Italian poker deck changes with the number of players: the two-player strategy only applies to games
+        // that started with two.
         if (observation.config.variant == PokerVariant.ITALIAN && observation.config.players != 2) return null
         val other = seats.first { it != observation.seat }
         val effective = seats.minOf { observation.stacks[it] + observation.committed[it] } / observation.stake
-        // La profondità addestrata più vicina; se manca, l'altra.
+        // The closest trained depth; if missing, the other one.
         val blueprint = Blueprint.STACKS.sortedBy { abs(ln(it.toDouble()) - ln(effective.coerceAtLeast(1).toDouble())) }
             .firstNotNullOfOrNull { choose(observation.config.variant, it) } ?: return null
         val game = blueprint.game
@@ -37,10 +37,10 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
         return act(blueprint, node, observation, random)
     }
 
-    /** Il nodo astratto corrispondente alle mosse viste finora. */
+    /** The abstract node matching the moves seen so far. */
     private fun walk(game: AbstractGame, observation: PokerObservation, abstract: Map<Int, Int>): Int? {
         var node = game.root
-        // Quanto ha messo ciascuno nel giro in corso, per misurare le puntate.
+        // How much each has put in during the current round, to measure the bets.
         val bets = HashMap<Int, Int>()
         var street = observation.history.firstOrNull()?.street
         for (move in observation.history) {
@@ -74,7 +74,7 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
         return node
     }
 
-    /** La puntata astratta più vicina (in proporzione) a quella vista. */
+    /** The abstract bet closest (in proportion) to the one seen. */
     private fun closestRaise(game: AbstractGame, node: Int, fraction: Double): Int? {
         val spot = game.nodes[node]
         val mine = if (spot.player == 0) spot.paid0 else spot.paid1
@@ -116,7 +116,7 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
             val discards = Buckets.discards(observation.hand.map(::encode).toIntArray(), move - Move.DRAW).toSet()
             return PokerAction.Draw(observation.seat, observation.hand.filter { encode(it) in discards }.map { it.id })
         }
-        // Le mosse che qui non si possono fare (per esempio aprire senza requisito) escono dal sorteggio.
+        // Moves that cannot be made here (for example opening without the requirement) drop out of the draw.
         val canRaise = table.range != null
         val move = sample(moves, probabilities, random) { move ->
             when (move) {
@@ -124,7 +124,7 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
                 Move.CALL -> true
                 else -> canRaise
             }
-            // Se la strategia voleva solo mosse vietate (il requisito salito), si vede o si passa.
+            // If the strategy only wanted forbidden moves (the requirement went up), call or pass.
         } ?: Move.CALL
         return when (move) {
             Move.FOLD -> table.fold()
@@ -141,8 +141,7 @@ class BlueprintPlayer(private val choose: (PokerVariant, Int) -> Blueprint? = Bl
         random: Random,
         allowed: (Int) -> Boolean,
     ): Int? {
-        // Le mosse rarissime sono rumore dell'addestramento: si tagliano, in
-        // proporzione a quelle che qui si possono fare.
+        // Very rare moves are training noise: they are cut, in proportion to those that can be made here.
         val mass = moves.indices.sumOf { if (allowed(moves[it])) probabilities[it].toDouble() else 0.0 }.toFloat()
         if (mass <= 0f) return null
         val weights = FloatArray(moves.size) {

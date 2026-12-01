@@ -8,19 +8,19 @@ import io.github.lwb89dev.circolo.tressette.TressetteValues
 import io.github.lwb89dev.circolo.tressette.TrickPlay
 import kotlin.random.Random
 
-/** Ciò che serve per scegliere una carta: la propria mano e le informazioni pubbliche. */
+/** What is needed to choose a card: your own hand and the public information. */
 internal class Situation(
     val seat: Int,
     val players: Int,
-    /** Le carte che si possono giocare adesso. */
+    /** The cards that can be played now. */
     val playable: List<Card>,
     val hand: List<Card>,
     val current: List<TrickPlay>,
-    /** Carte non ancora giocate da nessuno, escluse le proprie. */
+    /** Cards not yet played by anyone, excluding one's own. */
     val outstanding: List<Card>,
-    /** Semi che ciascun posto sicuramente non ha. */
+    /** Suits each seat is certain not to have. */
     val voids: List<Set<Suit>>,
-    /** Il seme che il compagno ha chiesto bussando, se non è stato ancora ripreso. */
+    /** The suit the partner asked for by knocking, if it has not been led back yet. */
     val partnerSuit: Suit?,
     val handSizes: List<Int>,
 ) {
@@ -36,7 +36,7 @@ internal class Situation(
         return card.suit == current.first().card.suit && TressetteValues.strength(card) > TressetteValues.strength(top.card)
     }
 
-    /** Nessuna carta ancora in giro dello stesso seme è più alta. */
+    /** No card of the same suit still around is higher. */
     fun isBoss(card: Card): Boolean =
         outstanding.none { it.suit == card.suit && TressetteValues.strength(it) > TressetteValues.strength(card) }
 
@@ -44,8 +44,8 @@ internal class Situation(
         get() = (1 until players - current.size).map { (seat + it) % players }.filter { it % 2 != seat % 2 }
 
     /**
-     * Probabilità che un avversario ancora da giocare abbia una carta del seme
-     * superiore a [card] e che quindi la presa se ne vada.
+     * Probability that an opponent still to play holds a card of the suit higher than [card] and so the trick gets
+     * away.
      */
     fun beatRisk(card: Card): Double {
         val suit = if (leading) card.suit!! else current.first().card.suit!!
@@ -62,13 +62,13 @@ internal class Situation(
     }
 }
 
-/** Livello 1: una carta giocabile a caso. */
+/** Level 1: a random playable card. */
 internal fun beginnerChoice(s: Situation, random: Random): Card = s.playable[random.nextInt(s.playable.size)]
 
 private fun cheapest(cards: List<Card>): Card =
     cards.minWith(compareBy<Card>({ TressetteValues.thirds(it) }, { TressetteValues.strength(it) }))
 
-/** Livello 2: guarda solo la presa in tavola. */
+/** Level 2: looks only at the trick on the table. */
 internal fun casualChoice(s: Situation): Card {
     if (s.leading) {
         val longest = s.playable.groupBy { it.suit }.values.maxBy { it.size }
@@ -80,7 +80,7 @@ internal fun casualChoice(s: Situation): Card {
     return if (s.trickThirds > 0 || s.lastToPlay) winner else cheapest(s.playable)
 }
 
-/** Quanto conviene separarsi da [card] adesso: i comandi si tengono. */
+/** How much it pays to part with [card] now: commanding cards are kept. */
 private fun keeping(s: Situation, card: Card): Double = when {
     TressetteValues.strength(card) == 10 -> 3.0
     TressetteValues.strength(card) == 9 -> 2.0
@@ -88,33 +88,32 @@ private fun keeping(s: Situation, card: Card): Double = when {
     else -> TressetteValues.strength(card) * 0.05
 }
 
-/** Tra [cards], quella che porta più punti spendendo meno comando. */
+/** Among [cards], the one bringing most points while spending least command. */
 private fun richest(s: Situation, cards: List<Card>): Card =
     cards.maxBy { TressetteValues.thirds(it) - keeping(s, it) * 0.5 }
 
-/** Uscita: conta ciò che si sa dei semi altrui; nel dubbio, carta povera dal seme lungo. */
+/** Leading: what is known of others' suits counts; when in doubt, a poor card from the long suit. */
 private fun lead(s: Situation): Card {
-    // In due, se l'avversario non ha un seme, ogni carta di quel seme è una presa certa.
+    // With two players, if the opponent lacks a suit, every card of that suit is a sure trick.
     if (s.players == 2) {
         val opponent = (s.seat + 1) % s.players
         s.playable.filter { it.suit in s.voids[opponent] }.takeIf { it.isNotEmpty() }?.let { return richest(s, it) }
     }
-    // Il compagno ha bussato: si torna nel suo seme.
+    // The partner knocked: lead their suit back.
     s.partnerSuit?.let { suit -> s.playable.filter { it.suit == suit }.takeIf { it.isNotEmpty() } }
         ?.let { cards -> return cards.firstOrNull(s::isBoss) ?: cheapest(cards) }
     return casualChoice(s)
 }
 
 /**
- * Livello 3: come l'Occasionale, ma conta le carte. Dà punti al compagno quando
- * la presa è sua, incassa gli assi sicuri, non spreca tre e due per niente,
- * risponde al «busso». Le varianti provate sono in `docs/AI_BENCHMARKS.md`.
+ * Level 3: like Casual, but counts cards. Gives points to the partner when the trick is theirs, cashes sure aces,
+ * does not waste threes and twos for nothing, answers a "busso". The variants tried are in `docs/AI_BENCHMARKS.md`.
  */
 internal fun expertChoice(s: Situation, random: Random? = null): Card {
-    // In simulazione un poco di varietà.
+    // A little variety in simulation.
     if (random != null && random.nextDouble() < 0.08) return s.playable[random.nextInt(s.playable.size)]
     if (s.leading) return lead(s)
-    // Se il compagno ha bussato in questa presa, si gioca la carta più alta del seme.
+    // If the partner knocked in this trick, play the highest card of the suit.
     val first = s.current.first()
     if (first.signal == Signal.BUSSO && first.seat == s.partner && s.players == 4) {
         s.playable.filter { it.suit == first.card.suit }.maxByOrNull(TressetteValues::strength)?.let { return it }
@@ -136,11 +135,11 @@ internal fun expertChoice(s: Situation, random: Random? = null): Card {
     }
 }
 
-/** Preferenza dell'Esperto, usata come lieve vantaggio nella ricerca. */
+/** The Expert's preference, used as a slight bonus in the search. */
 internal fun expertScore(s: Situation, card: Card): Double =
     if (card == expertChoice(s)) 1.0 else -TressetteValues.thirds(card) * 0.1
 
-/** Il segno che accompagna un'uscita, per i livelli che ne fanno uso. */
+/** The signal that goes with a lead, for the levels that use it. */
 internal fun signalFor(card: Card, seat: Int, legal: List<TressetteAction.Play>): Signal? {
     val allowed = legal.filter { it.card == card.id && it.seat == seat }.mapNotNull { it.signal }
     return when {

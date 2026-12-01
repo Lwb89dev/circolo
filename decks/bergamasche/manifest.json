@@ -4,16 +4,28 @@
   "family": "italian",
   "order": 6,
   "regions": [
-    "Provincia di Bergamo"
+    {
+      "en": "Province of Bergamo",
+      "it": "Provincia di Bergamo"
+    }
   ],
   "composition": "latin-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "fante",
-    "cavallo",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "knight",
+      "it": "cavallo"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 50,
@@ -21,22 +33,28 @@
   },
   "curiosities": [
     {
-      "it": "Sull'asso di bastoni compare la parola «VINCERAI».",
-      "en": "The ace of clubs carries the word “VINCERAI” (“you will win”)."
+      "en": "The ace of clubs carries the word “VINCERAI” (“you will win”).",
+      "it": "Sull'asso di bastoni compare la parola «VINCERAI»."
     },
     {
-      "it": "Il quattro di spade, con una figura al centro, è chiamato «margì».",
-      "en": "The four of swords, with a figure in the middle, is called “margì”."
+      "en": "The four of swords, with a figure in the middle, is called “margì”.",
+      "it": "Il quattro di spade, con una figura al centro, è chiamato «margì»."
     }
   ],
   "openQuestions": [
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    {
+      "en": "An image source with a compatible licence is still to be found: no artwork included.",
+      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",

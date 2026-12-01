@@ -8,20 +8,20 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class BriscolaConfig(
-    /** 2 giocatori, oppure 4 a coppie (posti 0+2 contro 1+3). */
+    /** 2 players, or 4 in pairs (seats 0+2 against 1+3). */
     val players: Int = 2,
-    /** Mani da vincere: 1 = partita singola, 2 = al meglio di tre, 3 = al meglio di cinque. */
+    /** Hands to win: 1 = single game, 2 = best of three, 3 = best of five. */
     val handsToWin: Int = 1,
     val firstDealer: Int = 0,
-    /** `latin-40` o `french-40`: cambia solo l'identità delle figure. */
+    /** `latin-40` or `french-40`: only the identity of the court cards changes. */
     val compositionId: String = DeckCompositions.LATIN_40.id,
 ) {
     init {
-        require(players == 2 || players == 4) { "La Briscola si gioca in 2 o in 4" }
-        require(handsToWin in 1..9) { "Numero di mani fuori scala" }
-        require(firstDealer in 0 until players) { "Mazziere inesistente" }
+        require(players == 2 || players == 4) { "Briscola is played by 2 or by 4" }
+        require(handsToWin in 1..9) { "Number of hands out of range" }
+        require(firstDealer in 0 until players) { "No such dealer" }
         require(compositionId == DeckCompositions.LATIN_40.id || compositionId == DeckCompositions.FRENCH_40.id) {
-            "La Briscola usa un mazzo da 40 carte"
+            "Briscola uses a 40-card deck"
         }
     }
 
@@ -45,7 +45,7 @@ enum class BriscolaPhase {
 @Serializable
 data class PlayedCard(val seat: Int, val card: Card)
 
-/** Una presa conclusa: informazione pubblica. */
+/** A completed trick: public information. */
 @Serializable
 data class Trick(val plays: List<PlayedCard>, val winner: Int, val points: Int) {
     val leader: Int get() = plays.first().seat
@@ -53,13 +53,13 @@ data class Trick(val plays: List<PlayedCard>, val winner: Int, val points: Int) 
 
 @Serializable
 data class HandResult(
-    /** Punti delle due squadre: sommano sempre 120. */
+    /** Points of the two teams: they always add up to 120. */
     val points: List<Int>,
-    /** `null` con 60 pari. */
+    /** `null` with 60 each. */
     val winner: Int?,
 )
 
-/** Stato completo di una partita. Contiene segreti: non va mai passato all'IA. */
+/** Complete state of a game. It contains secrets: it must never be passed to the AI. */
 @Serializable
 data class BriscolaState(
     val config: BriscolaConfig,
@@ -68,21 +68,21 @@ data class BriscolaState(
     val shuffleCount: Int = 0,
     val dealer: Int = config.firstDealer,
     val turn: Int = config.nextSeat(config.firstDealer),
-    /** Mazzo coperto; la prima carta è in cima, l'ultima è la briscola scoperta. */
+    /** Face-down deck; the first card is on top, the last one is the face-up trump. */
     val stock: List<Card> = emptyList(),
-    /** La carta girata per indicare il seme di briscola. */
+    /** The card turned to show the trump suit. */
     val trump: Card? = null,
-    /** Chi ha pescato la carta scoperta, che tutti hanno visto prendere. */
+    /** Who drew the face-up card, which everyone saw being taken. */
     val trumpDrawnBy: Int? = null,
     val hands: List<List<Card>> = List(config.players) { emptyList() },
-    /** La presa in corso. */
+    /** The current trick. */
     val current: List<PlayedCard> = emptyList(),
-    /** Le prese di questa mano. */
+    /** The tricks of this hand. */
     val tricks: List<Trick> = emptyList(),
-    /** Mani vinte, per squadra. */
+    /** Hands won, per team. */
     val handsWon: List<Int> = List(BriscolaConfig.TEAMS) { 0 },
     val lastHand: HandResult? = null,
-    /** A partita conclusa, `null` significa pareggio. */
+    /** Once the game is over, `null` means a draw. */
     val winner: Int? = null,
 )
 
@@ -104,7 +104,7 @@ sealed interface BriscolaEvent {
 
     data class TrickTaken(val trick: Trick) : BriscolaEvent
 
-    /** Dopo la presa si pesca, cominciando da chi ha vinto. */
+    /** After the trick players draw, starting with the winner. */
     data class Drawn(val seats: List<Int>, val trumpTakenBy: Int?) : BriscolaEvent
 
     data class HandScored(val result: HandResult, val handsWon: List<Int>) : BriscolaEvent

@@ -4,7 +4,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Cerca le combinazioni che si possono calare con una mano. */
+/** Looks for the melds that can be laid from a hand. */
 object MeldFinder {
 
     private val RANK_AT: Map<Int, Rank> = Rank.entries
@@ -12,8 +12,8 @@ object MeldFinder {
         .associateBy { Melds.position(it) } + (Melds.ACE_HIGH to Rank.ACE)
 
     /**
-     * Tutte le combinazioni distinte per facce: tris e poker, scale di ogni
-     * lunghezza, con al massimo un jolly. Le copie uguali di una carta contano una volta.
+     * All melds distinct by faces: sets of three and four, runs of any length, with at most one joker. Equal copies
+     * of a card count once.
      */
     fun candidates(hand: List<Card>): List<Meld> {
         val jokers = hand.filter { it.isJoker }
@@ -48,7 +48,7 @@ object MeldFinder {
                 while (position <= Melds.ACE_HIGH) {
                     val rank = RANK_AT.getValue(position)
                     var card = byFace[suit to rank]
-                    // Con un solo asso non si possono coprire entrambe le estremità.
+                    // With a single ace both ends cannot be covered.
                     if (rank == Rank.ACE && usedAce) card = null
                     if (card != null) {
                         cards.add(card)
@@ -66,10 +66,7 @@ object MeldFinder {
         }
     }
 
-    /**
-     * Le combinazioni disgiunte con il maggior valore, lasciando in mano almeno
-     * [keep] carte. Vuoto se non se ne possono calare.
-     */
+    /** The disjoint melds of highest value, leaving at least [keep] cards in hand. Empty if none can be laid. */
     fun best(hand: List<Card>, keep: Int = 1, score: (Meld) -> Int = Meld::points): List<Meld> {
         val candidates = candidates(hand).sortedByDescending(score)
         if (candidates.isEmpty()) return emptyList()
@@ -77,7 +74,7 @@ object MeldFinder {
         var bestScore = 0
         val chosen = ArrayList<Meld>()
         val used = HashSet<Int>()
-        // Il tetto di ciò che resta da aggiungere permette di potare presto.
+        // The upper bound of what is left to add allows early pruning.
         val suffix = IntArray(candidates.size + 1)
         for (i in candidates.indices.reversed()) suffix[i] = suffix[i + 1] + score(candidates[i])
         var visits = 0

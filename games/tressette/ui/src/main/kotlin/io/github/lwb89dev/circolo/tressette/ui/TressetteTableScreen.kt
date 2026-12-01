@@ -102,7 +102,7 @@ fun TressetteTableScreen(
         val ratio = deckStyle(deck).ratio
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("tressette-table")) {
             val landscape = maxWidth > maxHeight
-            // Dieci carte: due file da cinque, più piccole che nella Briscola.
+            // Ten cards: two rows of five, smaller than in Briscola.
             val handHeight = if (landscape) {
                 min(maxHeight * 0.32f, (maxWidth * 0.46f / 5.4f) / ratio)
             } else {

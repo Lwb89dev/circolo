@@ -4,9 +4,8 @@ import io.github.lwb89dev.circolo.cards.Card
 import kotlinx.serialization.Serializable
 
 /**
- * Tutto e solo ciò che un giocatore seduto al posto [seat] può sapere: la propria
- * mano e le informazioni che sono state pubbliche. Mancano le mani altrui e
- * l'ordine del mazzo.
+ * All and only what a player at seat [seat] can know: their own hand and the information that has been public. Other
+ * hands and the order of the deck are missing.
  */
 @Serializable
 data class ScopaObservation(
@@ -22,7 +21,7 @@ data class ScopaObservation(
     val stockSize: Int,
     val table: List<Card>,
     val openingTable: List<Card>,
-    /** Le giocate di questa smazzata, in ordine. */
+    /** The plays of this hand, in order. */
     val moves: List<PlayedMove>,
     val captured: List<List<Card>>,
     val sweeps: List<Int>,
@@ -36,7 +35,7 @@ data class ScopaObservation(
     fun legalPlays(): List<ScopaAction.Play> =
         if (phase == ScopaPhase.PLAYING && turn == seat) ScopaRules.legalPlays(seat, hand, table) else emptyList()
 
-    /** Le carte la cui posizione è ignota: mani altrui e mazzo coperto. */
+    /** Cards whose position is unknown: other hands and the face-down deck. */
     fun unseen(): List<Card> {
         val known = HashSet<Int>()
         hand.forEach { known.add(it.id.value) }

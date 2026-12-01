@@ -15,7 +15,7 @@ private val manifests: List<DeckManifest> = decksDir.listFiles()!!
 class DeckManifestTest {
 
     @Test
-    fun `ci sono i sedici mazzi regionali e il mazzo francese`() {
+    fun `the sixteen regional decks and the French deck are all there`() {
         assertEquals(
             listOf(
                 "piemontesi", "milanesi", "genovesi", "toscane", "salisburghesi", "bergamasche", "bresciane",
@@ -27,12 +27,12 @@ class DeckManifestTest {
     }
 
     @Test
-    fun `ogni manifest e coerente`() {
+    fun `every manifest is consistent`() {
         manifests.forEach { assertEquals(it.id, emptyList<String>(), it.validate()) }
     }
 
     @Test
-    fun `i file dichiarati esistono`() {
+    fun `the declared files exist`() {
         manifests.forEach { manifest ->
             val assets = manifest.assets ?: return@forEach
             (assets.faces + listOfNotNull(assets.back)).forEach { name ->
@@ -45,7 +45,7 @@ class DeckManifestTest {
     }
 
     @Test
-    fun `matrice di compatibilita`() {
+    fun `compatibility matrix`() {
         val byId = manifests.associateBy { it.id }
         fun level(game: GameId, deck: String) = Compatibility.of(game, byId.getValue(deck)).level
         assertEquals(CompatibilityLevel.AUTHENTIC, level(GameId.SCOPA, "napoletane"))
@@ -58,7 +58,7 @@ class DeckManifestTest {
     }
 
     @Test
-    fun `le composizioni hanno carte distinte dove previsto`() {
+    fun `compositions have distinct cards where expected`() {
         DeckCompositions.all.forEach { composition ->
             val cards = composition.instantiate()
             assertEquals(cards.size, cards.map { it.id }.toSet().size)

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_tagline">Un tavolo, un mazzo, una partita senza fretta.</string>
+    <string name="home_resume">Partita in sospeso</string>
+    <string name="home_resume_button">Continua la partita</string>
+    <string name="home_play">Gioca</string>
+    <string name="home_rules">Regole</string>
+    <string name="home_start">Gioca</string>
+    <string name="home_club">Il circolo</string>
+    <string name="home_learn">Impara</string>
+    <string name="home_collection">Collezione dei mazzi</string>
+    <string name="home_statistics">Statistiche</string>
+    <string name="home_settings">Impostazioni</string>
+</resources>

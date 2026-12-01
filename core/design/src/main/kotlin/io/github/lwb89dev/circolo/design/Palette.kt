@@ -3,9 +3,8 @@ package io.github.lwb89dev.circolo.design
 import androidx.compose.ui.graphics.Color
 
 /**
- * Colori del circolo. La base è la palette di direzione artistica; le varianti
- * `…Scuro` / `…Chiaro` servono dove il contrasto della tinta originale non basta
- * (i rapporti sono verificati in `PaletteContrastTest`).
+ * The club's colours. The base is the art direction palette; the `…Light` variants are used where the contrast of
+ * the original hue is not enough (ratios are checked in `PaletteContrastTest`).
  */
 object Palette {
     val Felt = Color(0xFF294637)
@@ -16,17 +15,17 @@ object Palette {
     val Bordeaux = Color(0xFF813B32)
     val Ink = Color(0xFF25231F)
 
-    /** Carta chiara per gli sfondi dei menu (come il sito del progetto). */
+    /** Light paper for menu backgrounds (like the project website). */
     val Paper = Color(0xFFF5EDDB)
     val PaperLight = Color(0xFFFAF4E7)
 
-    /** Testo secondario sulla carta. */
+    /** Secondary text on paper. */
     val Faded = Color(0xFF655A4A)
     val Line = Color(0xFFD1C3A9)
 
-    /** Ottone schiarito, per testo e icone sul verde. */
+    /** Lightened brass, for text and icons on green. */
     val BrassLight = Color(0xFFDFBF82)
 
-    /** Bordeaux schiarito, per accenti sugli sfondi scuri. */
+    /** Lightened burgundy, for accents on dark backgrounds. */
     val BordeauxLight = Color(0xFFE0998C)
 }

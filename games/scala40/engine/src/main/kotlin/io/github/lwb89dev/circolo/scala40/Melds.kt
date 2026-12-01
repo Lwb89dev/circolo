@@ -4,7 +4,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Validità, valore ed estensione delle combinazioni. */
+/** Validity, value and extension of melds. */
 object Melds {
 
     const val ACE_LOW = 1
@@ -12,7 +12,7 @@ object Melds {
     private const val MIN_SIZE = 3
     private const val SET_MAX = 4
 
-    /** La posizione di una carta in una scala, con l'asso basso. */
+    /** The position of a card in a run, with the ace low. */
     fun position(rank: Rank): Int = when (rank) {
         Rank.ACE -> 1
         Rank.TWO -> 2
@@ -27,10 +27,10 @@ object Melds {
         Rank.JACK -> 11
         Rank.QUEEN -> 12
         Rank.KING -> 13
-        Rank.KNIGHT -> error("il cavallo non è nel mazzo francese")
+        Rank.KNIGHT -> error("the knight is not in the French deck")
     }
 
-    /** Valore in una scala: l'asso vale 1 sotto il due e 11 sopra il re. */
+    /** Value in a run: the ace is worth 1 below the two and 11 above the king. */
     fun runPoints(position: Int): Int = when (position) {
         ACE_LOW -> 1
         ACE_HIGH -> 11
@@ -38,14 +38,14 @@ object Melds {
         else -> position
     }
 
-    /** Valore in un tris: l'asso 11, le figure 10. */
+    /** Value in a set: ace 11, court cards 10. */
     fun setPoints(rankPosition: Int): Int = when (rankPosition) {
         ACE_LOW, ACE_HIGH -> 11
         in 11..13 -> 10
         else -> rankPosition
     }
 
-    /** Penalità di una carta rimasta in mano. */
+    /** Penalty of a card left in hand. */
     fun handPoints(card: Card): Int {
         val rank = card.rank ?: return 25
         return if (rank == Rank.ACE) 11 else minOf(position(rank), 10)
@@ -57,8 +57,8 @@ object Melds {
     }
 
     /**
-     * La combinazione formata da [cards] **in quest'ordine**, o `null` se non è valida.
-     * Per un tris con jolly, [jokerSuit] è il seme annunciato (se manca, il primo libero).
+     * The meld formed by [cards] **in this order**, or `null` if invalid. For a set with a joker, [jokerSuit] is the
+     * declared suit (if missing, the first free one).
      */
     fun of(cards: List<Card>, jokerSuit: Suit? = null, id: Int = 0, owner: Int = 0): Meld? {
         if (cards.size < MIN_SIZE || cards.count { it.isJoker } > 1) return null
@@ -85,7 +85,7 @@ object Melds {
         val real = cards.withIndex().filterNot { it.value.isJoker }
         val suit = real.first().value.suit
         if (real.any { it.value.suit != suit }) return null
-        // L'asso può essere basso o alto: si provano entrambe le letture del primo vincolo.
+        // The ace can be low or high: both readings of the first constraint are tried.
         val starts = real.first().let { (index, card) ->
             positions(card.rank!!).map { it - index }
         }
@@ -98,7 +98,7 @@ object Melds {
     private fun positions(rank: Rank): List<Int> =
         if (rank == Rank.ACE) listOf(ACE_LOW, ACE_HIGH) else listOf(position(rank))
 
-    /** [meld] con [card] aggiunta, o `null` se non si può. */
+    /** [meld] with [card] added, or `null` if impossible. */
     fun attach(meld: Meld, card: Card, high: Boolean = true): Meld? {
         if (meld.cards.any { it.id == card.id }) return null
         if (card.isJoker && meld.hasJoker) return null
@@ -139,7 +139,7 @@ object Melds {
         }
     }
 
-    /** [meld] con [card] al posto del jolly, e il jolly che torna libero. */
+    /** [meld] with [card] in place of the joker, and the joker free again. */
     fun swap(meld: Meld, card: Card): Pair<Meld, Card>? {
         if (card.isJoker) return null
         val index = meld.cards.indexOfFirst { it.isJoker }
@@ -154,7 +154,7 @@ object Melds {
         return meld.copy(cards = cards, jokerSuit = null) to joker
     }
 
-    /** `true` se la carta si può aggiungere ad almeno una combinazione del tavolo. */
+    /** `true` if the card can be added to at least one meld on the table. */
     fun fits(card: Card, melds: List<Meld>): Boolean =
         melds.any { attach(it, card, true) != null || attach(it, card, false) != null }
 }

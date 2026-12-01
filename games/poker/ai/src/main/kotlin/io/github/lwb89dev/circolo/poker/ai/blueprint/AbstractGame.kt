@@ -2,56 +2,55 @@ package io.github.lwb89dev.circolo.poker.ai.blueprint
 
 import io.github.lwb89dev.circolo.poker.PokerVariant
 
-/** Le mosse del gioco astratto. */
+/** The moves of the abstract game. */
 object Move {
     const val FOLD = 0
 
-    /** Bussare o vedere. */
+    /** Check or call. */
     const val CALL = 1
 
-    /** Puntare mezzo piatto. */
+    /** Bet half the pot. */
     const val HALF = 2
 
-    /** Puntare il piatto. */
+    /** Bet the pot. */
     const val POT = 3
     const val ALL_IN = 4
 
-    /** Cambiare `DRAW + n` carte. */
+    /** Change `DRAW + n` cards. */
     const val DRAW = 10
 }
 
-/** Come finisce un ramo. */
+/** How a branch ends. */
 object End {
     const val NONE = 0
     const val FOLD = 1
     const val SHOWDOWN = 2
 
-    /** Nessuno ha aperto: il piatto resta per la mano dopo. */
+    /** Nobody opened: the pot stays for the next hand. */
     const val PASSED = 3
 }
 
 class Node(
-    /** Chi decide (0 = mazziere), -1 se finale. */
+    /** Who decides (0 = dealer), -1 if terminal. */
     val player: Int,
-    /** Texas: 0..3 dal preflop al river. Italiano: 0 primo giro, 1 cambio, 2 secondo. */
+    /** Texas: 0..3 from preflop to river. Italian: 0 first round, 1 draw, 2 second round. */
     val street: Int,
     val moves: IntArray,
     val children: IntArray,
     val end: Int,
-    /** Chi ha lasciato, se [end] è [End.FOLD]. */
+    /** Who folded, if [end] is [End.FOLD]. */
     val folder: Int,
-    /** Quanto ha messo ciascuno, in grandi bui o inviti. */
+    /** How much each has put in, in big blinds or antes. */
     val paid0: Float,
     val paid1: Float,
 )
 
 /**
- * Il gioco a due ridotto all'essenziale: poche taglie di puntata e un tetto ai
- * rilanci per giro (nel Texas due, tre prima del flop, più l'all-in;
- * all'italiana quattro). Le carte stanno nei bucket; qui c'è solo l'albero
- * delle mosse, costruito sempre uguale.
+ * The two-player game reduced to essentials: few bet sizes and a cap on raises per round (two in Texas, three
+ * preflop, plus the all-in; four in the Italian game). Cards are in the buckets; here there is only the tree of
+ * moves, always built the same way.
  *
- * @param stack le fiches iniziali in grandi bui (Texas) o inviti (italiano)
+ * @param stack starting chips in big blinds (Texas) or antes (Italian)
  */
 class AbstractGame(val variant: PokerVariant, val stack: Int) {
 
@@ -63,19 +62,19 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         val street: Int,
         val toAct: Int,
         val paid: List<Double>,
-        /** Messo in questo giro. */
+        /** Put in during this round. */
         val bets: List<Double>,
         val raises: Int,
-        /** Quanti hanno parlato dopo l'ultimo rilancio. */
+        /** How many have acted since the last raise. */
         val acted: Int,
         val lastRaise: Double,
-        /** Italiano: chi parlerà per primo nel secondo giro. */
+        /** Italian: who will act first in the second round. */
         val leader: Int,
     )
 
     init {
         root = if (variant == PokerVariant.TEXAS) {
-            // Il mazziere mette il piccolo buio e parla per primo.
+            // The dealer posts the small blind and acts first.
             betting(Spot(0, 0, listOf(0.5, 1.0), listOf(0.5, 1.0), 0, 0, 1.0, 1))
         } else {
             betting(Spot(0, 1, listOf(1.0, 1.0), listOf(0.0, 0.0), 0, 0, 1.0, -1))
@@ -99,7 +98,7 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         val left = stack - spot.paid[me]
         val moves = ArrayList<Int>()
         val children = ArrayList<Int>()
-        // Il posto del nodo va preso prima dei figli: la radice resta la prima.
+        // The node's slot must be taken before its children: the root stays first.
         val index = add(Node(-1, spot.street, IntArray(0), IntArray(0), End.NONE, -1, 0f, 0f))
         if (toCall > 1e-9) {
             moves.add(Move.FOLD)
@@ -107,10 +106,10 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         }
         moves.add(Move.CALL)
         children.add(afterCall(spot, toCall))
-        // Rilanci: solo se si ha ancora qualcosa e l'altro può rispondere.
+        // Raises: only if there is still something to put in and the other can answer.
         val otherLeft = stack - spot.paid[other]
-        // Prima del flop si arriva spesso al quarto rilancio; all'italiana, col
-        // limite del piatto, le mani lasciate fuori dall'albero costavano care.
+        // Preflop a fourth raise is common; in the Italian game, with the pot limit, hands left outside the tree were
+        // costly.
         val raises = when {
             variant == PokerVariant.ITALIAN -> MAX_RAISES + 2
             spot.street == 0 -> MAX_RAISES + 1
@@ -129,7 +128,7 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
                 offer(Move.HALF, current + pot * 0.5)
                 offer(Move.POT, current + pot)
             }
-            // Al piatto: l'all-in solo se entra nel piatto.
+            // Pot limit: the all-in only if it fits in the pot.
             if (variant == PokerVariant.TEXAS || most <= current + pot + 1e-9) offer(Move.ALL_IN, most)
             for ((to, move) in targets) {
                 moves.add(move)
@@ -163,7 +162,7 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
         val bets = spot.bets.toMutableList().also { it[me] += amount }
         val acted = spot.acted + 1
         val next = spot.copy(paid = paid, bets = bets, acted = acted, toAct = 1 - me)
-        // Il giro si chiude quando hanno parlato entrambi e sono in pari.
+        // The round closes when both have acted and are even.
         if (acted < 2) return betting(next)
         return endRound(next)
     }
@@ -178,12 +177,12 @@ class AbstractGame(val variant: PokerVariant, val stack: Int) {
             return terminal(End.SHOWDOWN, -1, spot.paid, spot.street)
         }
         if (spot.street == 3) return terminal(End.SHOWDOWN, -1, spot.paid, 3)
-        // Dopo il flop parla per primo il grande buio; con un all-in si va a vedere.
+        // After the flop the big blind acts first; with an all-in the hand goes to showdown.
         if (allIn) return terminal(End.SHOWDOWN, -1, spot.paid, spot.street)
         return betting(spot.copy(street = spot.street + 1, toAct = 1, bets = listOf(0.0, 0.0), raises = 0, acted = 0, lastRaise = 1.0))
     }
 
-    /** Il cambio: prima chi non è di mazzo, poi il mazziere. */
+    /** The draw: first the non-dealer, then the dealer. */
     private fun drawing(spot: Spot, first: Boolean): Int {
         val player = if (first) 1 else 0
         val index = add(Node(-1, 1, IntArray(0), IntArray(0), End.NONE, -1, 0f, 0f))

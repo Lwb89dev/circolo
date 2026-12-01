@@ -88,7 +88,7 @@ fun BriscolaTableScreen(
     ) { menu, zoom ->
         val view = ui.view!!
         val players = view.config.players
-        // Durante la mostra della mossa si vede la presa con la carta appena giocata.
+        // While the move is shown you see the trick with the card just played.
         val shownPlay = ui.shown?.events?.filterIsInstance<BriscolaEvent.Played>()?.singleOrNull()?.play
         val taken = ui.shown?.events?.filterIsInstance<BriscolaEvent.TrickTaken>()?.singleOrNull()?.trick
         val trick = (taken?.plays ?: (view.current + listOfNotNull(shownPlay))).map { it.seat to it.card }
@@ -111,7 +111,7 @@ fun BriscolaTableScreen(
                     stringResource(R.string.briscola_stock_count, view.stockSize),
                     if (long) stringResource(R.string.briscola_best_of, view.config.handsToWin * 2 - 1) else null,
                 )
-                // Prima della distribuzione la briscola non c'è ancora.
+                // Before the deal there is no trump yet.
                 val trump = view.trump?.suit?.let { stringResource(R.string.briscola_trump_line, suitName(it)) }
                 val line = if (long) {
                     stringResource(
@@ -167,7 +167,7 @@ fun BriscolaTableScreen(
 
             @Composable
             fun bottom() {
-                // In quattro il mazzo sta sopra la mano, per lasciare i lati ai giocatori.
+                // With four players the deck sits above the hand, to leave the sides to the players.
                 if (players == 4 && !landscape) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Stock(view, deck, handHeight * 0.4f, zoom)
@@ -290,7 +290,7 @@ fun BriscolaTableScreen(
 private fun dealerMark(view: BriscolaObservation, seat: Int): String? =
     if (view.dealer == seat) stringResource(TableR.string.table_dealer_mark) else null
 
-/** Il mazzo con la briscola scoperta che sporge di traverso. */
+/** The deck with the face-up trump sticking out sideways. */
 @Composable
 private fun Stock(view: BriscolaObservation, deck: String, height: Dp, onZoom: (Card) -> Unit) {
     val trump = view.trump ?: return
@@ -311,14 +311,14 @@ private fun Stock(view: BriscolaObservation, deck: String, height: Dp, onZoom: (
             if (view.stockSize > 0) {
                 PlayingCard(
                     deck, trump.face,
-                    // La briscola pescata per ultima vola da qui nella mano.
+                    // The trump drawn last flies from here into the hand.
                     Modifier.offset(x = width * 0.55f).cardSlot(motionKey(trump.id), deck, trump.face, tilt = 90f).height(height)
                         .tappable(onClick = {}, onLongClick = { onZoom(trump) }),
                     describe = false,
                 )
                 if (view.stockSize > 1) PlayingCard(deck, null, Modifier.height(height), describe = false)
             } else {
-                // La briscola è stata pescata: se ne ricorda il seme.
+                // The trump has been drawn: its suit is remembered.
                 PlayingCard(
                     deck, trump.face,
                     Modifier.align(Alignment.Center).height(height * 0.7f)

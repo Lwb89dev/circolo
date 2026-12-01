@@ -98,7 +98,7 @@ fun SetteTableScreen(
         val drawn = ui.shown?.events?.filterIsInstance<SetteEvent.Drew>()?.singleOrNull()
         val ratio = deckStyle(deck).ratio
 
-        /** Le carte visibili di un posto, con quella appena pescata ancora in arrivo. */
+        /** A seat's visible cards, with the one just drawn still arriving. */
         fun cardsOf(seat: Int): List<Card?> {
             val hand = view.seats[seat]
             val open = ui.openHands?.get(seat)
@@ -150,7 +150,7 @@ fun SetteTableScreen(
             @Composable
             fun bottom() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    // Il mazzo da cui il banco distribuisce.
+                    // The deck the banker deals from.
                     DeckStack(deck, 40, seatHeight * 0.8f, stringResource(R.string.sette_deck), Modifier.padding(start = 16.dp, end = 8.dp))
                     Box(Modifier.weight(1f)) {
                         StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null)
@@ -237,8 +237,8 @@ fun SetteTableScreen(
                 name,
                 listOf(total, if (delta > 0) "+$delta" else delta.toString(), scored.scores[seat].toString()),
                 bold = seat == HUMAN_SEAT,
-                // La prima colonna sono carte, non punti: appare così com'è. Il
-                // punteggio parte da quello di prima della mano.
+                // The first column holds cards, not points: it appears as it is. The score starts from the one before
+                // the hand.
                 from = listOf(total.toIntOrNull() ?: 0, 0, scored.scores[seat] - delta),
             )
         }
@@ -271,7 +271,7 @@ fun SetteTableScreen(
     }
 }
 
-/** Un altro giocatore: nome, punti, carte e come è andata. */
+/** Another player: name, points, cards and how it went. */
 @Composable
 private fun OpponentPanel(
     ui: Ui,

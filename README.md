@@ -1,71 +1,71 @@
 # Circolo 40
 
-Giochi di carte della tradizione italiana per Android: nativi, offline, senza account, senza pubblicità e senza denaro in gioco (nel poker si punta solo con fiches finte). Nome provvisorio.
+Traditional Italian card games for Android: native, offline, no accounts, no ads and no money at stake (poker is played with play chips only). Working title.
 
-*A native, offline-first Android app for traditional Italian card games: Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em (play chips only), against the computer. Nostr multiplayer is planned. Site: <https://lwb89dev.github.io/circolo/>.*
+Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Multiplayer over Nostr is planned. Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
-  <img src="docs/screenshots/home.jpg" width="200" alt="Schermata iniziale">
-  <img src="docs/screenshots/tavolo.jpg" width="200" alt="Partita di Scopa in due">
-  <img src="docs/screenshots/a-coppie.jpg" width="200" alt="Scopa a coppie">
-  <img src="docs/screenshots/tutorial.jpg" width="200" alt="Partita guidata">
+  <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
+  <img src="docs/screenshots/table.jpg" width="200" alt="Two-player game of Scopa">
+  <img src="docs/screenshots/pairs.jpg" width="200" alt="Scopa in pairs">
+  <img src="docs/screenshots/tutorial.jpg" width="200" alt="Guided game">
 </p>
 
-## Stato
+## Status
 
-In sviluppo. **Non è una versione da distribuire.** Il quadro completo, comprese le cose che mancano, è in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+In development. **Not a version to distribute.** The full picture, including what is missing, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 | | |
 |---|---|
-| Giocabili | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, poker all'italiana, Texas Hold'em |
-| Avversari | da 3 a 7 livelli secondo il gioco; non vedono le tue carte |
-| Mazzi con immagini | Napoletane, Piacentine, Romagnole, Bresciane, Francesi — in attesa di approvazione |
-| Multiplayer, tutorial dei giochi diversi dalla Scopa | non ancora |
+| Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
+| Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
+| Decks with artwork | Napoletane, Piacentine, Romagnole, Bresciane, French — awaiting approval |
+| Multiplayer, tutorials for games other than Scopa | not yet |
 
-## Cosa c'è
+## What is there
 
-- Motore deterministico e indipendente da Android, con replay e salvataggio dopo ogni mossa.
-- Regole scritte con le fonti ([`docs/rules/`](docs/rules/)) e provate con test, anche su centinaia o migliaia di partite casuali.
-- Livelli degli avversari misurati con partite simulate ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
-- Partita a carte scoperte, consigli, statistiche locali, esportazione dei dati; partita guidata per la Scopa.
-- Collezione dei 16 mazzi regionali più il francese, con schede basate su fonti.
-- Italiano e inglese.
-- Nessun permesso Internet; nessun denaro, acquisto o premio. Le fiches del poker sono finte e non si comprano.
+- A deterministic engine, independent of Android, with replay and saving after every move.
+- Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
+- Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
+- Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
+- A collection of the 16 regional decks plus the French one, with records based on sources.
+- English and Italian.
+- No Internet permission; no money, purchases or prizes. Poker chips are play chips and cannot be bought.
 
-## Compilare
+## Building
 
-Servono JDK 17 o più recente (usato: 21) e l'Android SDK con la piattaforma 37.0, indicato da `ANDROID_HOME` o da `sdk.dir` in `local.properties`.
+You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, pointed to by `ANDROID_HOME` or by `sdk.dir` in `local.properties`.
 
 ```bash
 ./gradlew :app:assembleDebug      # APK in app/build/outputs/apk/debug/
-./gradlew :app:assembleRelease    # APK non firmato, ottimizzato con R8
+./gradlew :app:assembleRelease    # unsigned APK, optimised with R8
 ```
 
-## Verificare
+## Checking
 
 ```bash
-./gradlew test testDebugUnitTest        # tutti i test (anche UI, con Robolectric)
-./gradlew engineTest                    # solo motore, regole e IA
+./gradlew test testDebugUnitTest        # all tests (UI too, with Robolectric)
+./gradlew engineTest                    # engine, rules and AI only
 ./gradlew :app:lintDebug
 ./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --pairs=2:1,3:2,4:3,5:4"
 ```
 
-## Asset delle carte
+## Card assets
 
-Si rigenerano solo in sviluppo, con Node 22+; l'app non contiene JavaScript.
+Regenerated only during development, with Node 22+; the app contains no JavaScript.
 
 ```bash
 cd tools/card-generator
 npm install
-npm run generate -- --deck=napoletane   # --card=coins_7 per una sola carta
+npm run generate -- --deck=napoletane   # --card=coins_7 for a single card
 npm run validate
-npm run sheets -- --deck=napoletane     # tavole in docs/art/
+npm run sheets -- --deck=napoletane     # contact sheets in docs/art/
 ```
 
-## Documentazione
+## Documentation
 
-[Architettura](docs/ARCHITECTURE.md) · [Stato](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Fonti delle carte](docs/CARD_SOURCES.md) · [Compatibilità](docs/CARD_COMPATIBILITY.md) · [Direzione artistica](docs/ART_DIRECTION.md) · [IA](docs/AI_DESIGN.md) · [Benchmark IA](docs/AI_BENCHMARKS.md) · [Test](docs/TEST_REPORT.md) · [Minacce](docs/THREAT_MODEL.md) · [Protocollo](docs/PROTOCOL.md)
+[Architecture](docs/ARCHITECTURE.md) · [Status](docs/PROJECT_STATUS.md) · [Roadmap](docs/ROADMAP.md) · [Card sources](docs/CARD_SOURCES.md) · [Compatibility](docs/CARD_COMPATIBILITY.md) · [Art direction](docs/ART_DIRECTION.md) · [AI](docs/AI_DESIGN.md) · [AI benchmarks](docs/AI_BENCHMARKS.md) · [Tests](docs/TEST_REPORT.md) · [Threat model](docs/THREAT_MODEL.md) · [Protocol](docs/PROTOCOL.md)
 
-## Licenze
+## Licences
 
-Codice: MIT. Font, immagini delle carte e librerie hanno le proprie condizioni: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). Sui diritti delle immagini storiche c'è un punto aperto, spiegato in [`docs/CARD_SOURCES.md`](docs/CARD_SOURCES.md).
+Code: MIT. Fonts, card images and libraries have their own terms: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). There is an open point about the rights to the historical images, explained in [`docs/CARD_SOURCES.md`](docs/CARD_SOURCES.md).

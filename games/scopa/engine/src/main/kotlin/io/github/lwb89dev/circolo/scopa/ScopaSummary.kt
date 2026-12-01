@@ -3,7 +3,7 @@ package io.github.lwb89dev.circolo.scopa
 import io.github.lwb89dev.circolo.engine.Outcome
 import kotlinx.serialization.Serializable
 
-/** Ciò che una squadra ha ottenuto in tutta la partita, per le statistiche. */
+/** What a team achieved over the whole game, for the statistics. */
 @Serializable
 data class ScopaSummary(
     val rounds: Int = 0,
@@ -26,7 +26,7 @@ data class ScopaSummary(
     }
 
     companion object {
-        /** Ricostruisce il riepilogo rigiocando il registro. */
+        /** Rebuilds the summary by replaying the log. */
         fun of(config: ScopaConfig, actions: List<ScopaAction>, team: Int): ScopaSummary {
             var state = ScopaRules.newGame(config)
             var summary = ScopaSummary()

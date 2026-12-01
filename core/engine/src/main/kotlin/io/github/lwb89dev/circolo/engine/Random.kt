@@ -3,12 +3,11 @@ package io.github.lwb89dev.circolo.engine
 import kotlin.random.Random
 
 /**
- * SplitMix64. È implementato qui, invece di usare `Random(seed)` della libreria
- * standard, perché la sequenza deve restare identica tra versioni di Kotlin:
- * da essa dipendono smazzate riproducibili, test e benchmark.
+ * SplitMix64. It is implemented here instead of using the standard library's `Random(seed)` because the sequence must
+ * stay identical across Kotlin versions: reproducible deals, tests and benchmarks depend on it.
  *
- * Non è un generatore crittografico: le partite online dovranno ricevere
- * l'ordine del mazzo da un'altra [DeckAuthority].
+ * It is not a cryptographic generator: online games will have to receive the order of the deck from another
+ * [DeckAuthority].
  */
 class SplitMix64(seed: Long) : Random() {
     private var state = seed
@@ -24,9 +23,9 @@ class SplitMix64(seed: Long) : Random() {
     override fun nextBits(bitCount: Int): Int =
         if (bitCount == 0) 0 else (nextLong() ushr (64 - bitCount)).toInt()
 
-    /** Intero in `0 until bound`, senza distorsione del modulo. */
+    /** Integer in `0 until bound`, without modulo bias. */
     fun below(bound: Int): Int {
-        require(bound > 0) { "bound deve essere positivo" }
+        require(bound > 0) { "bound must be positive" }
         while (true) {
             val bits = nextLong() ushr 1
             val value = bits % bound
@@ -34,7 +33,7 @@ class SplitMix64(seed: Long) : Random() {
         }
     }
 
-    /** Fisher–Yates su una copia: la lista originale non cambia. */
+    /** Fisher–Yates on a copy: the original list does not change. */
     fun <T> shuffled(items: List<T>): List<T> {
         val result = items.toMutableList()
         for (i in result.lastIndex downTo 1) {

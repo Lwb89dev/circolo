@@ -1,4 +1,4 @@
-// Room con KSP. Gli schemi esportati servono a scrivere e verificare le migrazioni.
+// Room with KSP. Exported schemas are used to write and check migrations.
 plugins {
     id("com.google.devtools.ksp")
 }

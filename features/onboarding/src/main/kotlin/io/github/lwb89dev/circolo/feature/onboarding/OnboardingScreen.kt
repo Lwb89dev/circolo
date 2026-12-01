@@ -55,10 +55,10 @@ private val pages = listOf(
 )
 
 /**
- * Cinque pagine, sempre saltabili. Non chiede permessi né accessi.
+ * Five pages, always skippable. It asks for no permissions and no sign-in.
  *
- * @param onDone si va alla home
- * @param onStartScopa si va direttamente al primo gioco
+ * @param onDone go to the home screen
+ * @param onStartScopa go straight to the first game
  */
 @Composable
 fun OnboardingScreen(deck: String, onDone: () -> Unit, onStartScopa: () -> Unit) {
@@ -123,7 +123,7 @@ fun OnboardingScreen(deck: String, onDone: () -> Unit, onStartScopa: () -> Unit)
                 },
                 Modifier.fillMaxWidth().widthIn(max = ReadingWidth).testTag("onboarding-next"),
             )
-            // Lo spazio resta occupato per non far saltare il pulsante principale.
+            // The space stays occupied so that the main button does not jump.
             Box(Modifier.height(48.dp)) {
                 if (last) TextButton(onDone) { Text(stringResource(R.string.onboarding_look_around)) }
             }

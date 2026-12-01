@@ -20,10 +20,9 @@ import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.SectionTitle
 
 /**
- * Impostazioni di una partita. Le scelte specifiche del gioco stanno in [options];
- * avversario, mazzo e avvio sono uguali per tutti.
+ * Settings of a game. Game-specific choices go in [options]; opponent, deck and start are the same for all.
  *
- * @param levelDetails descrizione di ciascun avversario offerto, dal più debole
+ * @param levelDetails description of each opponent offered, from the weakest
  */
 @Composable
 fun GameSetupScreen(

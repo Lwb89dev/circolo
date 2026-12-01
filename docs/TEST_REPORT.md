@@ -1,81 +1,81 @@
-# Report dei test
+# Test report
 
-Esecuzione del 2026-12-01 (`test lintDebug`, assemblaggio debug e release).
+Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 
-**204 test automatici, 0 falliti, 0 saltati** (aggiunti: regole e valutatori del poker, i sette livelli, la strategia addestrata, il tavolo del poker, il nome del livello nella partita in sospeso). Lint: 0 errori, 35 avvisi (24 plurali; poi presunti refusi su parole italiane, due costanti di vibrazione presenti solo da API 30, quattro convenzioni di Compose, Compose BOM non aggiornato).
+**204 automated tests, 0 failed, 0 skipped** (added: poker rules and evaluators, the seven levels, the trained strategy, the poker table, the level name of a game in progress). Lint: 0 errors, 35 warnings (24 plurals; then presumed typos on Italian words, two haptic constants that exist only from API 30, four Compose conventions, an outdated Compose BOM).
 
-| Gioco o modulo | Motore | IA | UI | Cosa coprono |
+| Game or module | Engine | AI | UI | What they cover |
 |---|---:|---:|---:|---|
-| Scopa | 23 | 5 | 12 | prese, scopa, distribuzione, punteggio, property test, tutorial, ViewModel, disposizione |
-| Briscola | 11 | 3 | 6 | prese, punteggio, 2 e 4 giocatori, livelli, ViewModel |
-| Tressette | 9 | 3 | 2 | obbligo di seme, accuse, punteggio, ViewModel |
-| Sette e Mezzo | 7 | 3 | 3 | matta, sballo, reale, banco, ViewModel |
-| Scala Quaranta | 14 | 2 | 4 | combinazioni, apertura, pozzo, jolly, scarti vietati, mano annullata, ViewModel |
-| Burraco | 22 | 3 | 4 | giochi e matte (esempi del codice F.I.Bur.), burraco, pozzetto, chiusura, tallone, stallo, ViewModel |
-| Poker (Texas e all'italiana) | 20 | 5 | 4 | valutatori, piatti laterali, apertura e cambio, livelli, copertura della strategia addestrata, ViewModel |
-| core (cards, engine, design, persistence) | 18 | | | manifest, mescolata, contrasti, salvataggi |
-| core/audio | | | 3 | effetti audio |
-| features/statistics | | | 3 | aggregazioni |
-| core/table | | | 3 | punto di rilascio nel trascinamento |
-| app | | | 12 | ogni gioco si apre e si gioca una mossa; percorso benvenuto → collezione → partita; trascinamento sul tavolo; livello della partita in sospeso |
+| Scopa | 23 | 5 | 12 | captures, scopa, deal, scoring, property test, tutorial, ViewModel, layout |
+| Briscola | 11 | 3 | 6 | tricks, scoring, 2 and 4 players, levels, ViewModel |
+| Tressette | 9 | 3 | 2 | following suit, declarations, scoring, ViewModel |
+| Sette e Mezzo | 7 | 3 | 3 | matta, bust, royal, banker, ViewModel |
+| Scala Quaranta | 14 | 2 | 4 | melds, opening, discard pile, joker, forbidden discards, void hand, ViewModel |
+| Burraco | 22 | 3 | 4 | melds and wilds (examples from the F.I.Bur. code), burraco, pozzetto, going out, stock, stalemate, ViewModel |
+| Poker (Texas and Italian) | 20 | 5 | 4 | evaluators, side pots, opening and draw, levels, coverage of the trained strategy, ViewModel |
+| core (cards, engine, design, persistence) | 18 | | | manifests, shuffling, contrasts, saves |
+| core/audio | | | 3 | sound effects |
+| features/statistics | | | 3 | aggregations |
+| core/table | | | 3 | drop point when dragging |
+| app | | | 12 | every game opens and a move is played; path welcome → collection → game; dragging on the table; level of a game in progress |
 
-I property test giocano partite casuali controllando a ogni mossa che nessuna carta si duplichi o sparisca, che non ci siano blocchi e che il registro serializzato si rigiochi identico. I benchmark (decine di migliaia di partite) non hanno mai prodotto mosse illegali.
+Property tests play random games checking at every move that no card is duplicated or disappears, that nothing gets stuck and that the serialised log replays identically. The benchmarks (tens of thousands of games) never produced illegal moves.
 
-Il generatore delle carte ha la sua verifica (`npm run validate`): 458 file controllati.
+The card generator has its own check (`npm run validate`): 458 files checked.
 
-APK: release non firmata 24,6 MB, debug 38,8 MB; circa 4 MB sono le strategie del poker.
+APK: unsigned release 24.6 MB, debug 38.8 MB; about 4 MB are the poker strategies.
 
-## Prove in emulatore (Scopa, fase precedente)
+## Emulator checks (Scopa, earlier phase)
 
-Android 14, 1080 × 2400, emulatore temporaneo. Verificato a mano con schermate: onboarding, home, impostazioni di partita, tavolo in due e a coppie, consiglio, presa, ripresa dopo chiusura del processo, orientamento orizzontale, tutorial, collezione e scheda del mazzo, ambientazioni, etichette sulle carte. Sulla build di **release** (R8, firmata con una chiave di prova): distribuzione, consiglio, presa, chiusura forzata e ripresa, nessun crash.
+Android 14, 1080 × 2400, temporary emulator. Checked by hand with screenshots: onboarding, home, game setup, table with two and in pairs, advice, capture, resume after the process was closed, landscape, tutorial, collection and deck record, table settings, card labels. On the **release** build (R8, signed with a test key): deal, advice, capture, forced stop and resume, no crashes.
 
-### Prestazioni misurate (release, emulatore x86_64 su Ryzen 9)
+### Measured performance (release, x86_64 emulator on a Ryzen 9)
 
-| Misura | Valore |
+| Measure | Value |
 |---|---|
-| Avvio a freddo (7 prove) | 402–438 ms |
-| Memoria al tavolo (PSS) | circa 44 MB |
-| CPU a tavolo fermo, 10 s | 0 tick |
-| APK release / debug (allora, con un solo mazzo) | 8,5 MB / 21,5 MB |
+| Cold start (7 runs) | 402–438 ms |
+| Memory at the table (PSS) | about 44 MB |
+| CPU with the table idle, 10 s | 0 ticks |
+| Release / debug APK (then, with a single deck) | 8.5 MB / 21.5 MB |
 
-**Non sono misure da telefono economico** e non c'è ancora una misura dei fotogrammi al secondo.
+**These are not cheap-phone measurements** and there is no frames-per-second measurement yet.
 
-## Prove in emulatore del poker (2026-12-01)
+## Emulator checks of poker (2026-12-01)
 
-Android 14, 1080 × 2340, emulatore temporaneo x86_64.
+Android 14, 1080 × 2340, temporary x86_64 emulator.
 
-- Build di **debug**, verificate a schermo: home, impostazioni, tavolo del Texas (puntate, flop, confronto delle carte), apertura e cambio all'italiana, orizzontale.
-- Build di **release** (R8, firmata con una chiave di prova): Texas e italiano a due, livello 7. Le strategie addestrate **si caricano** (controllo con una stampa temporanea, poi tolta: senza, il 7 ripiegherebbe sul gioco del 6 senza dirlo). Dopo chiusura forzata il Texas riprende con le stesse carte e lo stesso piatto.
+- **Debug** build, checked on screen: home, setup, Texas table (betting, flop, showdown), opening and draw in the Italian game, landscape.
+- **Release** build (R8, signed with a test key): Texas and Italian poker heads-up, level 7. The trained strategies **do load** (checked with a temporary print, then removed: without it level 7 would fall back to level 6 play without saying so). After a forced stop, Texas resumes with the same cards and the same pot.
 
-| Misura (una sola lettura ciascuna) | Valore |
+| Measure (a single reading each) | Value |
 |---|---|
-| Caricamento della strategia, Texas 100 bb | 255 ms |
-| Caricamento della strategia, italiano 100 inviti | 216 ms |
-| Heap Java al tavolo, prima e dopo la strategia italiana | circa 6 → 31 MB |
-| Memoria totale al tavolo (PSS), prima e dopo | circa 99 → 125 MB |
+| Loading the strategy, Texas 100 bb | 255 ms |
+| Loading the strategy, Italian 100 antes | 216 ms |
+| Java heap at the table, before and after the Italian strategy | about 6 → 31 MB |
+| Total memory at the table (PSS), before and after | about 99 → 125 MB |
 
-## Difetti trovati con queste prove e corretti
+## Defects found with these checks and fixed
 
-- Le carte in tavola potevano **sparire** quando il tavolo si restringeva (il contenitore a flusso scartava l'ultima riga).
-- In orizzontale il tavolo aveva altezza zero.
-- Subito dopo la conferma l'interfaccia diceva ancora «tocca a te» mentre salvava.
-- La lettura dell'elenco dei mazzi dipendeva da un dettaglio dell'`AssetManager`.
-- Una partita salvata illeggibile non si poteva eliminare.
-- Poker: il pulsante «Consiglio» finiva schiacciato in una colonnina che gonfiava le righe.
-- Poker: il gettone del mazziere passava al successivo mentre si guardavano ancora le carte.
-- Poker: a piatto diviso non si diceva quanto si era vinto.
-- Poker: la home chiamava «Campione» le partite in sospeso ai livelli 6 e 7.
+- Cards on the table could **disappear** when the table shrank (the flow container dropped the last row).
+- In landscape the table had zero height.
+- Right after confirming, the interface still said "your turn" while it was saving.
+- Reading the list of decks depended on an `AssetManager` detail.
+- An unreadable saved game could not be deleted.
+- Poker: the "Advice" button was squashed into a thin column that inflated the rows.
+- Poker: the dealer button moved to the next player while the cards were still being looked at.
+- Poker: with a split pot the amount won was not shown.
+- Poker: the home screen called games in progress at levels 6 and 7 "Champion".
 
-## Non verificato
+## Not verified
 
-- Suoni e vibrazione non ascoltati su un telefono; fluidità delle animazioni non misurata su dispositivo (l'emulatore di prova disegna via software).
-- Briscola, Tressette, Sette e Mezzo, Scala Quaranta e Burraco giocati a mano su emulatore o dispositivo: le schermate controllate vengono da test Robolectric.
-- Poker: nessuna partita intera giocata a mano; al tavolo viste poche mani, in due e in quattro (cinque e sei posti non guardati); suoni delle fiches non ascoltati.
-- Tempi e memoria della strategia addestrata su un telefono vero, soprattutto economico.
-- Quanto il 7 del poker si lascia sfruttare da un avversario che lo studia.
-- Nessun dispositivo fisico.
-- TalkBack non provato con la sintesi vocale: è controllata solo la presenza di descrizioni e azioni.
-- Caratteri di sistema molto grandi, tablet, pieghevoli.
-- Screenshot test automatici.
-- Importazione ed esportazione tramite il selettore di file sul dispositivo.
-- Fine partita completa giocata a mano (è coperta dai test del ViewModel).
+- Sounds and vibration not heard on a phone; animation smoothness not measured on a device (the test emulator draws in software).
+- Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco played by hand on an emulator or device: the screens checked come from Robolectric tests.
+- Poker: no whole game played by hand; only a few hands seen at the table, with two and four (five and six seats not looked at); chip sounds not heard.
+- Timing and memory of the trained strategy on a real phone, especially a cheap one.
+- How much the poker level 7 can be exploited by an opponent who studies it.
+- No physical device.
+- TalkBack not tried with speech synthesis: only the presence of descriptions and actions is checked.
+- Very large system fonts, tablets, foldables.
+- Automated screenshot tests.
+- Import and export through the file picker on the device.
+- A whole game finished by hand (covered by the ViewModel tests).

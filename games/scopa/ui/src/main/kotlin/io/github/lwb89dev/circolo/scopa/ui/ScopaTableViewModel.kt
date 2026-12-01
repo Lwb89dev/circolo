@@ -47,7 +47,7 @@ import kotlinx.serialization.json.Json
 
 const val SCOPA_GAME_ID = "scopa"
 
-/** Il giocatore umano siede sempre al posto 0, in basso. */
+/** The human player always sits at seat 0, at the bottom. */
 const val HUMAN = 0
 
 @Serializable
@@ -57,25 +57,25 @@ data class ScopaSetup(
     val target: Int = 11,
     val deckId: String = "napoletane",
     val compositionId: String = DeckCompositions.LATIN_40.id,
-    /** Partita guidata a carte scoperte: non entra nelle statistiche. */
+    /** Practice game with open cards: it does not count in the statistics. */
     val openCards: Boolean = false,
 )
 
 @Serializable
 internal data class SavedScopa(val config: ScopaConfig, val openCards: Boolean = false)
 
-/** La mossa mostrata sul tavolo prima che il risultato venga applicato a video. */
+/** The move shown on the table before the result is applied on screen. */
 data class StagedMove(val seat: Int, val card: Card, val take: List<Card>, val sweep: Boolean)
 
 enum class TableNotice { SWEEP, MISDEAL, NEW_HANDS, TABLE_AWARDED }
 
 data class ScopaTableUi(
     val loading: Boolean = true,
-    /** La partita salvata non si può rileggere. */
+    /** The saved game cannot be read. */
     val corrupted: Boolean = false,
     val setup: ScopaSetup = ScopaSetup(),
     val view: ScopaObservation? = null,
-    /** Solo nelle partite a carte scoperte. */
+    /** Only in open-card games. */
     val openHands: List<List<Card>>? = null,
     val selected: CardId? = null,
     val take: Set<CardId> = emptySet(),
@@ -83,16 +83,16 @@ data class ScopaTableUi(
     val thinking: Boolean = false,
     val notice: TableNotice? = null,
     val noticeSeat: Int = 0,
-    /** Distribuzioni fatte da quando il tavolo è aperto. */
+    /** Deals made since the table was opened. */
     val deals: Int = 0,
-    /** Smazzata appena finita, in attesa che il giocatore prosegua. */
+    /** Hand just ended, waiting for the player to continue. */
     val roundSummary: RoundScore? = null,
     val winner: Int? = null,
-    /** Codice di violazione da spiegare. */
+    /** Violation code to explain. */
     val violation: String? = null,
     val advice: Advice? = null,
     val advising: Boolean = false,
-    /** Una giocata è stata confermata e si sta salvando: non se ne accettano altre. */
+    /** A play has been confirmed and is being saved: no others are accepted. */
     val busy: Boolean = false,
 ) {
     val myTurn: Boolean
@@ -100,7 +100,7 @@ data class ScopaTableUi(
 
     val selectedCard: Card? get() = view?.hand?.firstOrNull { it.id == selected }
 
-    /** Le prese ammesse per la carta scelta. */
+    /** The captures allowed for the chosen card. */
     val options: List<Set<CardId>>
         get() {
             val card = selectedCard ?: return emptyList()
@@ -113,10 +113,9 @@ data class ScopaTableUi(
 }
 
 /**
- * Conduce una partita: applica le azioni alle regole, le salva una per una,
- * fa muovere il computer fuori dal thread principale.
+ * Runs a game: applies actions to the rules, saves them one by one, makes the computer move off the main thread.
  *
- * @param launch impostazioni di una partita nuova, o `null` per riprendere quella salvata
+ * @param launch settings of a new game, or `null` to resume the saved one
  */
 class ScopaTableViewModel(
     private val store: GameStore,
@@ -178,11 +177,11 @@ class ScopaTableViewModel(
         mutable.value = ScopaTableUi(
             loading = false,
             setup = setup,
-            // Partita ripresa tra una smazzata e l'altra: si ripropone il riepilogo.
+            // Game resumed between one hand and the next: show the summary again.
             roundSummary = state.lastRound.takeIf { state.phase == ScopaPhase.AWAITING_DEAL },
         )
         show()
-        // Processo terminato dopo l'ultima giocata ma prima di archiviare l'esito.
+        // Process killed after the last play but before the result was archived.
         if (match.actor == Actor.Nobody) record()
         drive()
     }
@@ -192,7 +191,7 @@ class ScopaTableViewModel(
         val entity = savedMatch.match
         matchId = entity.id
         return try {
-            check(entity.rulesId == ScopaRules.rulesId) { "regolamento diverso" }
+            check(entity.rulesId == ScopaRules.rulesId) { "different rule set" }
             val stored = Json.decodeFromString(SavedScopa.serializer(), entity.configJson)
             val actions = savedMatch.actions.map { Json.decodeFromString(ScopaAction.serializer(), it) }
             match = Match(ScopaRules, ScopaRules.newGame(stored.config), actions)
@@ -219,7 +218,7 @@ class ScopaTableViewModel(
         }
     }
 
-    /** La partita avanza in una sola coroutine alla volta, nell'ordine delle richieste. */
+    /** The game advances in one coroutine at a time, in the order of the requests. */
     private fun enqueue(block: suspend () -> Unit) {
         val previous = driver
         driver = viewModelScope.launch {
@@ -228,7 +227,7 @@ class ScopaTableViewModel(
         }
     }
 
-    /** Porta a video lo stato corrente. */
+    /** Brings the current state to the screen. */
     private fun show() {
         val state = match.state
         mutable.update {
@@ -242,7 +241,7 @@ class ScopaTableViewModel(
         }
     }
 
-    /** Fa avanzare la partita finché non tocca al giocatore o serve una conferma. */
+    /** Advances the game until it is the player's turn or a confirmation is needed. */
     private suspend fun drive() {
         while (true) {
             if (mutable.value.roundSummary != null) return
@@ -276,7 +275,7 @@ class ScopaTableViewModel(
         perform(action)
     }
 
-    /** Applica una giocata: prima si salva, poi la si mostra. */
+    /** Applies a play: first it is saved, then shown. */
     private suspend fun perform(action: ScopaAction.Play) {
         val before = match.state
         val outcome = match.submit(action)
@@ -297,7 +296,7 @@ class ScopaTableViewModel(
                 violation = null,
                 notice = if (move.sweep) TableNotice.SWEEP else null,
                 noticeSeat = move.seat,
-                // La carta giocata non è più in mano mentre la si mostra sul tavolo.
+                // The played card is no longer in hand while it is shown on the table.
                 view = ScopaRules.observe(before, HUMAN).let { view ->
                     if (move.seat == HUMAN) view.copy(hand = view.hand - move.card) else view
                 },
@@ -325,7 +324,7 @@ class ScopaTableViewModel(
     private suspend fun persist() {
         val log = match.log
         val time = now()
-        // Il tempo di gioco ignora le lunghe pause con il telefono posato sul tavolo.
+        // Playing time ignores long pauses with the phone lying on the table.
         playedMillis += (time - lastTick).coerceIn(0, 120_000)
         lastTick = time
         val fresh = log.drop(saved).map { Json.encodeToString(ScopaAction.serializer(), it) }
@@ -360,7 +359,7 @@ class ScopaTableViewModel(
         )
     }
 
-    // --- Azioni del giocatore ------------------------------------------------
+    // --- Player actions ------------------------------------------------------
 
     fun selectCard(id: CardId) {
         val state = mutable.value
@@ -371,7 +370,7 @@ class ScopaTableViewModel(
         mutable.update {
             it.copy(
                 selected = id,
-                // Con una sola presa possibile non c'è scelta strategica: si segna già.
+                // With a single possible capture there is no strategic choice: it is marked already.
                 take = options.singleOrNull()?.map(Card::id)?.toSet() ?: emptySet(),
                 violation = null,
                 notice = null,
@@ -391,7 +390,7 @@ class ScopaTableViewModel(
 
     fun clearSelection() = mutable.update { it.copy(selected = null, take = emptySet(), violation = null) }
 
-    /** Cala o prende. Una scelta non valida viene solo spiegata, senza penalità. */
+    /** Plays or captures. An invalid choice is only explained, with no penalty. */
     fun confirm() {
         val state = mutable.value
         if (!state.myTurn) return
@@ -404,7 +403,7 @@ class ScopaTableViewModel(
             return
         }
         advisor?.cancel()
-        // Subito, non dopo il salvataggio: un doppio tocco non deve passare.
+        // At once, not after saving: a double tap must not get through.
         mutable.update { it.copy(busy = true) }
         enqueue {
             perform(ScopaAction.Play.of(HUMAN, card, take))
@@ -412,7 +411,7 @@ class ScopaTableViewModel(
         }
     }
 
-    /** Dalla finestra di fine smazzata alla successiva. */
+    /** From the end-of-hand window to the next hand. */
     fun continueAfterRound() {
         if (mutable.value.roundSummary == null) return
         mutable.update { it.copy(roundSummary = null, notice = null) }
@@ -437,7 +436,7 @@ class ScopaTableViewModel(
         }
     }
 
-    /** Abbandona: la partita viene cancellata e non entra nelle statistiche. */
+    /** Abandon: the game is deleted and does not enter the statistics. */
     fun abandon(then: () -> Unit) {
         driver?.cancel()
         advisor?.cancel()

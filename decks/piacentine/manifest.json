@@ -4,38 +4,71 @@
   "family": "spanish",
   "order": 12,
   "regions": [
-    "Emilia",
-    "Lombardia sud-orientale",
-    "Marche",
-    "Umbria",
-    "Lazio"
+    {
+      "en": "Emilia",
+      "it": "Emilia"
+    },
+    {
+      "en": "South-eastern Lombardy",
+      "it": "Lombardia sud-orientale"
+    },
+    {
+      "en": "Marche",
+      "it": "Marche"
+    },
+    {
+      "en": "Umbria",
+      "it": "Umbria"
+    },
+    {
+      "en": "Lazio",
+      "it": "Lazio"
+    }
   ],
   "composition": "latin-40",
   "cardCounts": [
     40
   ],
   "courtNames": [
-    "fante",
-    "cavallo",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "knight",
+      "it": "cavallo"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 49,
     "height": 91
   },
   "history": {
-    "it": "Gli asset di questa app riproducono un mazzo di Giovanni Capelli, fabbricante di Piacenza, che il catalogo della Bibliothèque nationale de France data al 1800. Viene dalla collezione Georges Marteau. L'uso del disegno a Bologna comincia probabilmente a fine Seicento con il gioco spagnolo dell'ombre.",
-    "en": "The art in this app reproduces a pack by Giovanni Capelli, a card maker in Piacenza, dated 1800 by the Bibliothèque nationale de France catalogue. It comes from the Georges Marteau collection. In Bologna the pattern probably came into use in the late 17th century with the Spanish game of ombre."
+    "en": "The art in this app reproduces a pack by Giovanni Capelli, a card maker in Piacenza, dated 1800 by the Bibliothèque nationale de France catalogue. It comes from the Georges Marteau collection. In Bologna the pattern probably came into use in the late 17th century with the Spanish game of ombre.",
+    "it": "Gli asset di questa app riproducono un mazzo di Giovanni Capelli, fabbricante di Piacenza, che il catalogo della Bibliothèque nationale de France data al 1800. Viene dalla collezione Georges Marteau. L'uso del disegno a Bologna comincia probabilmente a fine Seicento con il gioco spagnolo dell'ombre."
   },
   "openQuestions": [
-    "Il dorso riporta «Milano»: è quello fotografato con il mazzo, ma potrebbe non essere nato insieme alle facce.",
-    "Le dimensioni sono quelle dell'esemplare riprodotto (91 × 49 mm)."
+    {
+      "en": "The back reads \"Milano\": it is the one photographed with the deck, but it may not have been made together with the faces.",
+      "it": "Il dorso riporta «Milano»: è quello fotografato con il mazzo, ma potrebbe non essere nato insieme alle facce."
+    },
+    {
+      "en": "The size is that of the reproduced copy (91 × 49 mm).",
+      "it": "Le dimensioni sono quelle dell'esemplare riprodotto (91 × 49 mm)."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -48,30 +81,36 @@
   ],
   "curiosities": [
     {
-      "it": "Il re di coppe porta il bollo di Piacenza e il nome del fabbricante, «Giovanni Capelli»; sul re di bastoni c'è l'indirizzo.",
-      "en": "The king of cups carries the Piacenza stamp and the maker's name, “Giovanni Capelli”; the king of clubs gives the address."
+      "en": "The king of cups carries the Piacenza stamp and the maker's name, “Giovanni Capelli”; the king of clubs gives the address.",
+      "it": "Il re di coppe porta il bollo di Piacenza e il nome del fabbricante, «Giovanni Capelli»; sul re di bastoni c'è l'indirizzo."
     },
     {
-      "it": "L'asso di denari è una grande aquila coronata con lo stemma al centro; l'asso di spade un amorino che regge una scimitarra.",
-      "en": "The ace of coins is a large crowned eagle with arms in the middle; the ace of swords a cupid holding a scimitar."
+      "en": "The ace of coins is a large crowned eagle with arms in the middle; the ace of swords a cupid holding a scimitar.",
+      "it": "L'asso di denari è una grande aquila coronata con lo stemma al centro; l'asso di spade un amorino che regge una scimitarra."
     },
     {
-      "it": "Il cinque di denari ha al centro una moneta con due ritratti di profilo.",
-      "en": "The five of coins has a central coin with two profile portraits."
+      "en": "The five of coins has a central coin with two profile portraits.",
+      "it": "Il cinque di denari ha al centro una moneta con due ritratti di profilo."
     }
   ],
   "assets": {
     "version": 1,
     "review": "pending-review",
     "author": {
-      "it": "Giovanni Capelli, Piacenza",
-      "en": "Giovanni Capelli, Piacenza"
+      "en": "Giovanni Capelli, Piacenza",
+      "it": "Giovanni Capelli, Piacenza"
     },
-    "date": "circa 1800",
-    "license": "Pubblico dominio (secondo Wikimedia Commons)",
+    "date": {
+      "en": "about 1800",
+      "it": "circa 1800"
+    },
+    "license": {
+      "en": "Public domain (according to Wikimedia Commons)",
+      "it": "Pubblico dominio (secondo Wikimedia Commons)"
+    },
     "licenseNote": {
-      "it": "Riproduzioni di un'opera in pubblico dominio conservata alla Bibliothèque nationale de France, il cui portale Gallica chiede un compenso per il riuso commerciale. Il timbro rosso della biblioteca è stato rimosso.",
-      "en": "Reproductions of a public-domain work held by the Bibliothèque nationale de France, whose Gallica portal asks a fee for commercial reuse. The library's red ownership stamp has been removed."
+      "en": "Reproductions of a public-domain work held by the Bibliothèque nationale de France, whose Gallica portal asks a fee for commercial reuse. The library's red ownership stamp has been removed.",
+      "it": "Riproduzioni di un'opera in pubblico dominio conservata alla Bibliothèque nationale de France, il cui portale Gallica chiede un compenso per il riuso commerciale. Il timbro rosso della biblioteca è stato rimosso."
     },
     "widthPx": 520,
     "heightPx": 990,

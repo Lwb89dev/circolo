@@ -8,10 +8,7 @@ import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 
-/**
- * Scala Quaranta secondo il regolamento FISCA, versione 1.
- * Regole e scelte in `docs/rules/scala40.md`.
- */
+/** Scala Quaranta according to the FISCA rules, version 1. Rules and choices in `docs/rules/scala40.md`. */
 object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservation> {
 
     override val rulesId: String = "scala40-fisca/1"
@@ -42,7 +39,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
         if (values.all { it.isEmpty() }) put("deck", deck(state))
     }
 
-    /** Il numero di carte che chi cala deve tenersi: al primo giro non si può chiudere. */
+    /** The number of cards the player laying down must keep: nobody can go out in the first round. */
     fun keepAtLeast(state: ScalaState): Int = if (canClose(state)) 1 else 2
 
     fun canClose(state: ScalaState): Boolean = state.turnsCompleted >= state.active.count { it }
@@ -96,7 +93,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
             seats.add(seat)
             seat = nextActive(state, seat)
         }
-        // Una carta alla volta, tredici giri.
+        // One card at a time, thirteen rounds.
         val hands = List(config.players) { ArrayList<Card>() }
         var index = 0
         repeat(ScalaConfig.HAND_SIZE) { seats.forEach { hands[it].add(cards[index++]) } }
@@ -119,7 +116,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
         return Outcome.Accepted(next, listOf(ScalaEvent.Dealt(state.dealer)))
     }
 
-    /** Gli scarti, tranne quello in cima, rimescolati formano il nuovo mazzo. */
+    /** The discards, except the top one, are reshuffled into the new stock. */
     private fun reshuffle(state: ScalaState, action: ScalaAction.Deal): Outcome<ScalaState, ScalaEvent> {
         val rest = state.discard.dropLast(1).associateBy { it.id }
         val stock = action.order.mapNotNull { rest[it] }
@@ -157,14 +154,14 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
             shown = state.shown.replaced(action.seat, state.shown[action.seat] + card.id),
             obligations = listOf(card.id),
         )
-        // La carta presa dal pozzo va usata subito: se non si può, non la si prende.
+        // The card taken from the pile must be used at once: if it cannot be, it is not taken.
         if (!canClear(next)) return reject(ScalaViolations.UNUSABLE)
         return Outcome.Accepted(next, listOf(ScalaEvent.DrewDiscard(action.seat, card)))
     }
 
     /**
-     * Esiste una serie di mosse di questo turno che mette in combinazione tutte le
-     * carte ancora da usare? È l'invariante che impedisce di restare bloccati.
+     * Is there a sequence of moves in this turn that melds all the cards still to be used? It is the invariant that
+     * prevents getting stuck.
      */
     fun canClear(state: ScalaState, depth: Int = MAX_OBLIGATION_CHAIN): Boolean {
         if (state.obligations.isEmpty()) return true
@@ -173,7 +170,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
         return placements(state, card).any { canClear(it, depth - 1) }
     }
 
-    /** Gli stati raggiungibili con una mossa che usa proprio [card]. */
+    /** The states reachable with one move that uses [card] itself. */
     private fun placements(state: ScalaState, card: Card): Sequence<ScalaState> = sequence {
         val seat = state.turn
         val hand = state.hands[seat]
@@ -210,7 +207,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
 
     private fun swapped(state: ScalaState, seat: Int, changed: Meld, card: Card, joker: Card): ScalaState {
         val removed = remove(state, seat, listOf(card.id))
-        // Il jolly ripreso va rimesso in gioco nello stesso turno (regola FISCA).
+        // The recovered joker must be put back into play in the same turn (FISCA rule).
         return removed.copy(
             hands = removed.hands.replaced(seat, removed.hands[seat] + joker),
             melds = state.melds.map { if (it.id == changed.id) changed else it },
@@ -263,13 +260,13 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
     private fun checked(state: ScalaState, events: List<ScalaEvent>): Outcome<ScalaState, ScalaEvent> =
         if (canClear(state)) Outcome.Accepted(state, events) else reject(ScalaViolations.UNUSABLE)
 
-    /** Si può scartare [card] senza violare le regole sugli scarti? */
+    /** Can [card] be discarded without breaking the discard rules? */
     fun discardViolation(state: ScalaState, card: Card): String? {
         val seat = state.turn
         val hand = state.hands[seat]
         if (hand.size == 1) return if (canClose(state)) null else ScalaViolations.NO_CLOSING_FIRST_ROUND
         val code = rawDiscardViolation(state, card) ?: return null
-        // Se nessuna carta è scartabile, il turno deve comunque finire.
+        // If no card can be discarded, the turn must still end.
         return if (hand.any { rawDiscardViolation(state, it) == null }) code else null
     }
 
@@ -277,7 +274,8 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
         val seat = state.turn
         val opened = state.opened[seat]
         if (card.isJoker && !opened) return ScalaViolations.CANNOT_DISCARD_JOKER
-        // FISCA: in tre o più non si scarta mai una carta che si attacca; in due, solo dopo aver aperto.
+        // FISCA: with three or more players a card that can be laid off is never discarded; with two, only after
+        // opening.
         val bound = state.active.count { it } > 2 || !opened
         return if (bound && Melds.fits(card, state.melds)) ScalaViolations.CARD_FITS_TABLE else null
     }
@@ -298,7 +296,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
             next = if (next.discard.size > 1 && next.reshuffles < ScalaConfig.MAX_RESHUFFLES) {
                 next.copy(phase = ScalaPhase.AWAITING_RESHUFFLE)
             } else {
-                // Niente da rimescolare, o troppi giri senza chiusure: mano annullata.
+                // Nothing to reshuffle, or too many rounds without anyone going out: hand void.
                 finishHand(next, null, events)
             }
         }
@@ -322,7 +320,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
         if (remaining.size > 1 && (out == null || active[out])) {
             return next.copy(phase = ScalaPhase.AWAITING_DEAL, dealer = nextActive(next, state.dealer))
         }
-        // Vince chi resta; se escono tutti insieme, il punteggio più basso (se è uno solo).
+        // The last one standing wins; if all go out together, the lowest score (if there is only one).
         val pool = remaining.ifEmpty { scores.indices.filter { state.active[it] } }
         val best = pool.minOf { scores[it] }
         val winner = pool.singleOrNull { scores[it] == best }
@@ -331,8 +329,8 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
     }
 
     /**
-     * Le mosse legali di chi è di turno. Per le combinazioni propone le singole
-     * (o l'apertura migliore), non ogni possibile raggruppamento.
+     * The legal moves of the player to move. For melds it offers the single ones (or the best opening), not every
+     * possible grouping.
      */
     override fun legalActions(state: ScalaState): List<ScalaAction> {
         val seat = state.turn
@@ -347,7 +345,7 @@ object ScalaRules : GameRules<ScalaState, ScalaAction, ScalaEvent, ScalaObservat
 
     private fun playActions(state: ScalaState): List<ScalaAction> {
         val seat = state.turn
-        // Le carte da usare davanti: tra due copie uguali si propone proprio quella.
+        // The cards that must be used come first: between two equal copies that very one is offered.
         val hand = state.hands[seat].sortedByDescending { it.id in state.obligations }
         val actions = ArrayList<ScalaAction>()
         if (state.opened[seat]) {

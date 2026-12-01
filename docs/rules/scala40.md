@@ -1,65 +1,65 @@
-# Scala Quaranta — regolamento implementato
+# Scala Quaranta — implemented rules
 
-**Identificativo:** `scala40-fisca/1` (salvato in ogni partita; cambiare le regole richiede una nuova versione).
+**Identifier:** `scala40-fisca/1` (saved in every game; changing the rules requires a new version).
 
-## Fonti
+## Sources
 
-- FISCA, *Regolamento Scala Quaranta*, <https://www.fisca.it/regolamento_scala.html> (fonte primaria; consultata il 2026-11-30).
-- John McLeod, *Scala 40*, <https://www.pagat.com/rummy/scala40.html> (per ciò che FISCA non specifica).
+- FISCA, *Regolamento Scala Quaranta*, <https://www.fisca.it/regolamento_scala.html> (primary source; consulted 2026-11-30).
+- John McLeod, *Scala 40*, <https://www.pagat.com/rummy/scala40.html> (for what FISCA does not specify).
 
-## Giocatori e mazzo
+## Players and deck
 
-- Da 2 a 4 giocatori.
-- Due mazzi francesi da 52 con 4 jolly: **108 carte**.
+- 2 to 4 players.
+- Two 52-card French decks with 4 jokers: **108 cards**.
 
-## Distribuzione e turno
+## Deal and turn
 
-- 13 carte a testa, una alla volta; poi una carta scoperta avvia il pozzo degli scarti.
-- A ogni turno: si **pesca** (dal mazzo, o dal pozzo se si è già aperto), si **cala** se si vuole, si **scarta** una carta.
+- 13 cards each, one at a time; then one face-up card starts the discard pile.
+- Every turn: **draw** (from the stock, or from the discard pile if already open), **lay down** if you wish, **discard** one card.
 
-## Combinazioni
+## Melds
 
-- **Tris e poker:** stesso valore, semi tutti diversi, al massimo 4 carte.
-- **Scale:** almeno 3 carte dello stesso seme in ordine; l'asso sta sotto il 2 o sopra il re, **senza giro** (K-A-2 non vale); fino a 14 carte (seme intero più jolly).
-- Al massimo **un jolly** per combinazione. In un tris con jolly si dichiara il seme che sostituisce.
+- **Sets of three or four:** same rank, all different suits, at most 4 cards.
+- **Runs:** at least 3 cards of the same suit in order; the ace goes below the 2 or above the king, **without wrapping** (K-A-2 is not valid); up to 14 cards (a whole suit plus a joker).
+- At most **one joker** per meld. In a set with a joker the suit it stands for is declared.
 
-## Apertura
+## Opening
 
-Combinazioni nuove calate insieme per **almeno 40 punti**. Valori: asso 11 nei tris e sopra il re, 1 sotto il 2; figure 10; le altre il proprio numero; il jolly il valore della carta che sostituisce.
+New melds laid together worth **at least 40 points**. Values: ace 11 in sets and above the king, 1 below the 2; court cards 10; others their number; the joker the value of the card it stands for.
 
-## Dopo aver aperto
+## After opening
 
-- Si possono **attaccare** carte a qualsiasi combinazione, anche altrui.
-- Si può **sostituire un jolly** con la carta che rappresenta; il jolly ripreso va messo in tavola **nello stesso turno**.
-- Si può prendere la carta in cima al pozzo, ma va **usata subito** (non si può rimettere negli scarti). Se si ha l'altra copia identica, quella si può scartare.
-- L'app lascia prendere una carta, o sostituire un jolly, solo se esiste davvero una sequenza di mosse che la mette in tavola.
+- Cards may be **laid off** on any meld, others' included.
+- A **joker may be swapped** for the card it represents; the recovered joker must be put on the table **in the same turn**.
+- The top card of the discard pile may be taken, but it must be **used at once** (it cannot go back to the discards). If you hold the identical other copy, that one may be discarded.
+- The app lets you take a card, or swap a joker, only if there really is a sequence of moves that puts it on the table.
 
-## Scarti vietati
+## Forbidden discards
 
-- Una carta che si può attaccare a una combinazione: **in tre o quattro** mai; **in due** solo prima di aver aperto. Eccezione: lo scarto che chiude.
-- Un jolly prima di aver aperto.
-- Se nessuna carta della mano si potrebbe scartare, se ne può scartare una qualsiasi (scelta del progetto per non bloccare il turno).
+- A card that could be laid off on a meld: **with three or four players** never; **with two** only before opening. Exception: the discard that goes out.
+- A joker before opening.
+- If no card in hand could be discarded, any one may be (project choice, so that the turn cannot get stuck).
 
-## Chiusura e fine mano
+## Going out and end of the hand
 
-- Si chiude **scartando l'ultima carta**: non si possono calare tutte le carte restando senza scarto.
-- **Al primo giro non si chiude.**
-- Finito il mazzo, dopo il turno gli scarti (tranne l'ultimo) si rimescolano. **Al quarto esaurimento la mano è annullata** senza punti (regola del progetto: senza questo limite alcune situazioni non finirebbero mai, per esempio un giocatore con una sola carta e nessun posto dove attaccarla).
+- You go out by **discarding your last card**: you may not lay down everything and be left without a discard.
+- **Nobody goes out in the first round.**
+- When the stock is finished, after the turn the discards (except the last) are reshuffled. **At the fourth exhaustion the hand is void** with no points (project rule: without this limit some situations would never end, for instance a player with a single card and nowhere to lay it off).
 
-## Punteggio
+## Scoring
 
-- Chi chiude segna 0; gli altri i punti delle carte in mano (jolly 25, asso 11, figure 10, le altre il numero), anche se non hanno aperto.
-- Chi raggiunge il limite (**101** o **201**) esce. Vince l'ultimo rimasto; se escono tutti insieme, il punteggio più basso.
-- Nell'app la partita finisce anche quando esce il giocatore umano.
+- Whoever goes out scores 0; the others the points of the cards in hand (joker 25, ace 11, court cards 10, others their number), even if they never opened.
+- Whoever reaches the limit (**101** or **201**) is out. The last one standing wins; if all go out together, the lowest score.
+- In the app the game also ends when the human player is out.
 
-## Non implementato
+## Not implemented
 
-Raddoppio per la chiusura in mano, penalità fissa di 100 punti, rientro degli eliminati, apertura con la carta del pozzo.
+Double scoring for going out from the hand, a fixed 100-point penalty, re-entry of eliminated players, opening with the discard pile card.
 
-## Codici di rifiuto
+## Rejection codes
 
 `scala.opening-below-40`, `scala.invalid-meld`, `scala.not-opened`, `scala.cannot-attach`, `scala.cannot-swap`, `scala.must-keep-card`, `scala.taken-card-unusable`, `scala.must-use-taken-card`, `scala.discard-fits-table`, `scala.discard-joker-before-opening`, `scala.no-closing-first-round`, `scala.nothing-to-draw`.
 
-## Test
+## Tests
 
-`games/scala40/engine`: validità e valori delle combinazioni, ricerca dell'apertura migliore, apertura a 40, pozzo e carta obbligata, jolly sostituito, scarti vietati, divieto di chiusura al primo giro, punteggio ed eliminazione, rimescolo, mano annullata, 250 partite casuali con conservazione delle 108 carte, combinazioni sempre valide, nessun blocco e replay, osservazione senza segreti.
+`games/scala40/engine`: validity and values of melds, search for the best opening, opening at 40, discard pile and compulsory card, swapped joker, forbidden discards, no going out in the first round, scoring and elimination, reshuffle, void hand, 250 random games with conservation of the 108 cards, melds always valid, no deadlock and replay, observation without secrets.

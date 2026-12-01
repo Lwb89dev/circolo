@@ -14,9 +14,7 @@ import io.github.lwb89dev.circolo.table.RulesSections
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.R as TableR
 
-/**
- * @param initial ultime scelte: giocatori, avversario e mani da vincere
- */
+/** @param initial last choices: players, opponent and hands to win */
 @Composable
 fun BriscolaSetupScreen(
     initial: TableSetup,
@@ -76,7 +74,7 @@ fun BriscolaSetupScreen(
     }
 }
 
-/** Le regole in breve, usate nella pagina e nel menu del tavolo. */
+/** The rules in short, used on the page and in the table menu. */
 @Composable
 fun BriscolaRulesText() {
     RulesSections(

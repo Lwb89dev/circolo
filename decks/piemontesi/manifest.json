@@ -4,8 +4,14 @@
   "family": "french",
   "order": 1,
   "regions": [
-    "Piemonte occidentale",
-    "Valle d'Aosta"
+    {
+      "en": "Western Piedmont",
+      "it": "Piemonte occidentale"
+    },
+    {
+      "en": "Aosta Valley",
+      "it": "Valle d'Aosta"
+    }
   ],
   "composition": "french-40",
   "cardCounts": [
@@ -14,24 +20,45 @@
     52
   ],
   "courtNames": [
-    "fante",
-    "donna",
-    "re"
+    {
+      "en": "jack",
+      "it": "fante"
+    },
+    {
+      "en": "queen",
+      "it": "donna"
+    },
+    {
+      "en": "king",
+      "it": "re"
+    }
   ],
   "sizeMm": {
     "width": 50,
     "height": 83
   },
   "openQuestions": [
-    "Quali carte si tolgono nel mazzo da 40 piemontese (qui si assume asso–7 e tre figure).",
-    "Zone di diffusione da confermare.",
-    "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    {
+      "en": "Which cards are removed in the 40-card Piedmontese deck (here ace to 7 and three court cards are assumed).",
+      "it": "Quali carte si tolgono nel mazzo da 40 piemontese (qui si assume asso–7 e tre figure)."
+    },
+    {
+      "en": "Areas of use to be confirmed.",
+      "it": "Zone di diffusione da confermare."
+    },
+    {
+      "en": "An image source with a compatible licence is still to be found: no artwork included.",
+      "it": "Fonte iconografica con licenza compatibile ancora da trovare: nessun asset incluso."
+    }
   ],
   "sources": [
     {
       "title": "Wikipedia, «Carte da gioco italiane»",
       "url": "https://it.wikipedia.org/wiki/Carte_da_gioco_italiane",
-      "note": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      "note": {
+        "en": "Type, size and distribution. The page warns that it cites no sources: data to be confirmed.",
+        "it": "Tipologia, dimensioni e distribuzione. La pagina avvisa di non citare fonti: dati da confermare."
+      }
     },
     {
       "title": "John McLeod (pagat.com), «Card games in Italy»",
@@ -40,7 +67,10 @@
     {
       "title": "John McLeod (pagat.com), «Scopa»",
       "url": "https://www.pagat.com/fishing/scopa.html",
-      "note": "Composizione da 40 carte e valore delle figure."
+      "note": {
+        "en": "40-card composition and value of the court cards.",
+        "it": "Composizione da 40 carte e valore delle figure."
+      }
     }
   ]
 }

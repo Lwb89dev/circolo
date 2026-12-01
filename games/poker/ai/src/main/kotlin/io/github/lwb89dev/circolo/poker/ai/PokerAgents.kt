@@ -9,23 +9,20 @@ import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.ai.blueprint.BlueprintPlayer
 import kotlin.random.Random
 
-/** I sette livelli del poker. Il settimo è addestrato (vedi `docs/AI_DESIGN.md`). */
+/** The seven poker levels. The seventh is trained (see `docs/AI_DESIGN.md`). */
 object PokerAgents {
 
     const val LEVELS = 7
 
-    /** Simulazioni per decisione, per livello (dal terzo). */
+    /** Simulations per decision, per level (from the third). */
     private val SAMPLES = intArrayOf(0, 0, 0, 300, 1_200, 2_000, 4_000, 6_000)
 
     fun of(level: Int): Agent<PokerObservation, PokerAction> {
-        require(level in 1..LEVELS) { "Livello da 1 a $LEVELS" }
+        require(level in 1..LEVELS) { "Level must be between 1 and $LEVELS" }
         return Agent { observation, budget, random -> decide(observation, level, budget, random) }
     }
 
-    /**
-     * Un livello con pesi diversi, per il benchmark: `4/respect=0.15/bluff=0.1`.
-     * Non fa parte dell'app.
-     */
+    /** A level with different weights, for the benchmark: `4/respect=0.15/bluff=0.1`. Not part of the app. */
     fun experimental(spec: String): Agent<PokerObservation, PokerAction> {
         val parts = spec.split('/')
         val level = parts[0].toInt()
@@ -60,10 +57,10 @@ object PokerAgents {
         require(
             observation.turn == observation.seat &&
                 (observation.phase == PokerPhase.BETTING || observation.phase == PokerPhase.DRAWING),
-        ) { "non è il turno di questo posto" }
+        ) { "it is not this seat's turn" }
         val samples = budget.iterations(SAMPLES[level].coerceAtLeast(1))
-        // Il settimo: la strategia addestrata uno contro uno; in più di due,
-        // il gioco del sesto con più simulazioni.
+        // The seventh: the trained strategy heads-up; with more than two, the sixth level's play with more
+        // simulations.
         if (level == LEVELS) blueprint.decide(observation, random)?.let { return it }
         return heuristic(observation, minOf(level, 6), random, samples)
     }

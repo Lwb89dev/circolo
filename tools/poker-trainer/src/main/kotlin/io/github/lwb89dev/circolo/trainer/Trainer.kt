@@ -13,10 +13,11 @@ import io.github.lwb89dev.circolo.poker.ai.blueprint.End
 import io.github.lwb89dev.circolo.poker.ai.blueprint.Move
 import io.github.lwb89dev.circolo.poker.suitOf
 import io.github.lwb89dev.circolo.poker.valueOf
+import java.util.Locale
 import java.io.File
 import kotlin.concurrent.thread
 
-/** Una smazzata dell'addestramento, con i gruppi calcolati solo quando servono. */
+/** A training deal, with the groups computed only when needed. */
 private class Deal(private val variant: PokerVariant, private val random: SplitMix64) {
     private val deck: IntArray = if (variant == PokerVariant.TEXAS) {
         IntArray(52) { 8 + it }
@@ -25,11 +26,11 @@ private class Deal(private val variant: PokerVariant, private val random: SplitM
     }
     private val evaluator = ItalianEvaluator(Buckets.HEADS_UP_LOWEST)
 
-    // Texas: posti 0 e 1 due carte, poi cinque comuni.
+    // Texas: seats 0 and 1 two cards, then five community cards.
     private val streetBuckets = IntArray(8)
     private var showdown = 2
 
-    // Italiano.
+    // Italian.
     private val hands = Array(2) { IntArray(5) }
     private val after = HashMap<Int, ItalianHand>(16)
     private val afterBuckets = IntArray(2 * 25)
@@ -73,7 +74,7 @@ private class Deal(private val variant: PokerVariant, private val random: SplitM
         return bucket
     }
 
-    /** 1 se vince il posto 0, -1 se vince il posto 1, 0 pari. */
+    /** 1 if seat 0 wins, -1 if seat 1 wins, 0 tie. */
     fun texasWinner(): Int {
         if (showdown != 2) return showdown
         val seven = IntArray(7)
@@ -88,7 +89,7 @@ private class Deal(private val variant: PokerVariant, private val random: SplitM
         return showdown
     }
 
-    // ------------------------------------------------------------- italiano
+    // ------------------------------------------------------------- Italian
 
     fun drawBucket(player: Int): Int {
         var bucket = streetBuckets[player]
@@ -110,7 +111,7 @@ private class Deal(private val variant: PokerVariant, private val random: SplitM
         }
     }
 
-    /** La mano dopo il cambio: il posto 1 cambia per primo, poi il mazziere. */
+    /** The hand after the draw: seat 1 draws first, then the dealer. */
     private fun finalHand(player: Int, first: Int, dealer: Int): ItalianHand {
         val key = player + 2 * (first * 5 + dealer)
         return after.getOrPut(key) {
@@ -144,7 +145,7 @@ private class Deal(private val variant: PokerVariant, private val random: SplitM
     }
 }
 
-/** CFR a campionamento esterno, con sconto lineare, su tutti i thread insieme. */
+/** External-sampling CFR, with linear discounting, on all threads together. */
 private class Trainer(val game: AbstractGame) {
     val buckets = IntArray(game.nodes.size) { i ->
         val node = game.nodes[i]
@@ -181,7 +182,7 @@ private class Trainer(val game: AbstractGame) {
             }
         }
 
-        /** Strategia dai rimpianti positivi, solo sulle mosse permesse. */
+        /** Strategy from the positive regrets, only over the allowed moves. */
         private fun strategy(index: Int, offset: Int, moves: IntArray, mask: Int, out: FloatArray) {
             val regret = regrets[index]
             var total = 0f
@@ -210,7 +211,7 @@ private class Trainer(val game: AbstractGame) {
             val bucket = bucketOf(index, player, first, dealer)
             val offset = bucket * moves.size
             var mask = (1 shl moves.size) - 1
-            // Nel poker all'italiana si apre solo col requisito.
+            // In Italian poker one opens only with the requirement.
             if (italian && node.street == 0 && node.paid0 == node.paid1 && !deal.canOpen(player)) {
                 for (m in moves.indices) if (moves[m] >= Move.HALF) mask = mask and (1 shl m).inv()
             }
@@ -262,10 +263,10 @@ private class Trainer(val game: AbstractGame) {
             val theirs = if (traverser == 0) node.paid1 else node.paid0
             return when (node.end) {
                 End.FOLD -> if (node.folder == traverser) -mine else theirs
-                // Il piatto resta per dopo: in media torna metà a testa.
+                // The pot stays for later: on average half comes back to each.
                 End.PASSED -> 0f
                 else -> {
-                    // Con gli all-in le somme sono uguali: vince quanto ha messo l'altro.
+                    // With all-ins the amounts are equal: one wins what the other put in.
                     val winner = if (!italian) {
                         deal.texasWinner()
                     } else {
@@ -282,7 +283,7 @@ private class Trainer(val game: AbstractGame) {
         }
     }
 
-    /** Sconto lineare: il passato pesa sempre meno. */
+    /** Linear discounting: the past weighs less and less. */
     fun discount(factor: Float) {
         for (array in regrets) for (i in array.indices) array[i] *= factor
         for (array in sums) for (i in array.indices) array[i] *= factor
@@ -320,7 +321,7 @@ fun main(args: Array<String>) {
     val minutes = (options["minutes"] ?: "1").toDouble()
     val threads = options["threads"]?.toInt() ?: Runtime.getRuntime().availableProcessors()
     val trainer = Trainer(AbstractGame(variant, stack))
-    println("$variant, $stack bb: ${trainer.game.nodes.size} nodi, ${trainer.infosets()} insiemi d'informazione")
+    println("$variant, $stack bb: ${trainer.game.nodes.size} nodes, ${trainer.infosets()} information sets")
     val output = options["out"]?.let(::File)
 
     val start = System.nanoTime()
@@ -336,21 +337,21 @@ fun main(args: Array<String>) {
         total += batch * threads
         epoch++
         trainer.discount(epoch / (epoch + 1f))
-        // Il lotto si adatta perché le epoche durino circa un centoventesimo del tempo.
+        // The batch adapts so that epochs last about one hundred and twentieth of the time.
         val seconds = (System.nanoTime() - epochStart) / 1e9
         val wanted = minutes * 60 / epochs
         batch = (batch * (wanted / seconds).coerceIn(0.5, 2.0)).toLong().coerceAtLeast(500)
         if (epoch % 10 == 0) {
             val elapsed = (System.nanoTime() - start) / 1e9
-            println("%5.0fs  epoca %d  %,d iterazioni  %,.0f/s".format(elapsed, epoch, total, total / elapsed))
-            // Salvataggio intermedio: un'interruzione non butta via ore.
+            println("%5.0fs  epoch %d  %,d iterations  %,.0f/s".format(Locale.ROOT, elapsed, epoch, total, total / elapsed))
+            // Intermediate save: an interruption does not throw away hours.
             if (output != null) save(trainer, output)
         }
     }
-    println("fine: %,d iterazioni in %.0f s".format(total, (System.nanoTime() - start) / 1e9))
+    println("done: %,d iterations in %.0f s".format(Locale.ROOT, total, (System.nanoTime() - start) / 1e9))
     if (output != null) {
         save(trainer, output)
-        println("scritto $output (${output.length() / 1024} KiB)")
+        println("written $output (${output.length() / 1024} KiB)")
     }
 }
 
@@ -358,5 +359,5 @@ private fun save(trainer: Trainer, output: File) {
     output.parentFile?.mkdirs()
     val temporary = File(output.path + ".parziale")
     temporary.outputStream().use { trainer.blueprint().write(it) }
-    check(temporary.renameTo(output)) { "non riesco a scrivere $output" }
+    check(temporary.renameTo(output)) { "cannot write $output" }
 }

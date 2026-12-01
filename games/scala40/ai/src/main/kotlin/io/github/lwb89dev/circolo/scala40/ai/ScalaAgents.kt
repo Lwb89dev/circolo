@@ -7,20 +7,19 @@ import io.github.lwb89dev.circolo.scala40.ScalaObservation
 import io.github.lwb89dev.circolo.scala40.ScalaPhase
 
 /**
- * Tre livelli distinti (Principiante, Occasionale, Esperto). Le varianti provate
- * per due livelli superiori non hanno battuto l'Esperto: finché non lo faranno,
- * l'app non li offre.
+ * Three distinct levels (Beginner, Casual, Expert). The variants tried for two higher levels did not beat Expert:
+ * until they do, the app does not offer them.
  */
 object ScalaAgents {
 
-    /** I livelli che l'app può proporre. */
+    /** The levels the app can offer. */
     val LEVELS = 3
 
     fun of(difficulty: Difficulty): Agent<ScalaObservation, ScalaAction> = Agent { observation, _, random ->
         require(
             observation.turn == observation.seat &&
                 (observation.phase == ScalaPhase.DRAW || observation.phase == ScalaPhase.PLAY),
-        ) { "non è il turno di questo posto" }
+        ) { "it is not this seat's turn" }
         Player(observation, difficulty, random).decide()
     }
 }

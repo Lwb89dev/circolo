@@ -120,11 +120,11 @@ fun BurracoTableScreen(
         val playing = ui.myTurn && view.phase == BurracoPhase.PLAY
         val drawing = ui.myTurn && view.phase == BurracoPhase.DRAW
         val advised = ui.advice
-        // Chi ha appena mosso: le sue carte arrivano dal suo posto.
+        // Whoever just moved: their cards arrive from their seat.
         val moved = ui.shown
         val arriving = moved?.seat?.let(Spots::seat)
         val recent = moved?.events ?: ui.events
-        // Raccolte dal monte, le carte volano da lì; le altre dal tallone o dal pozzetto.
+        // Cards picked up from the pile fly from there; the others from the stock or the pozzetto.
         val fromPile = recent.filterIsInstance<BurracoEvent.TookDiscard>().flatMap { event -> event.cards.map { it.id } }.toSet()
         moved?.events?.forEach { event ->
             when {
@@ -161,11 +161,11 @@ fun BurracoTableScreen(
 
             @Composable
             fun seats() {
-                // Sinistra, compagno, destra: come al tavolo.
+                // Left, partner, right: as at the table.
                 val seats = if (players == 4) listOf(3, 2, 1) else listOf(1)
                 Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                     seats.forEach { seat ->
-                        // In tre colonne servono nomi corti; per intero li legge TalkBack.
+                        // In three columns short names are needed; TalkBack reads them in full.
                         val name = seatName(seat, players)
                         val short = when {
                             players == 2 -> name
@@ -280,7 +280,7 @@ fun BurracoTableScreen(
             @Composable
             fun handArea() {
                 StatusLine(statusText(ui, view), theme, framed = ui.violation != null)
-                // Raccolto il monte la mano può diventare lunga: scorre.
+                // After picking up the pile the hand can get long: it scrolls.
                 Column(Modifier.heightIn(max = handHeight * 2.6f).verticalScroll(rememberScrollState())) {
                     PlayerHand(
                         deck, hand, handHeight,
@@ -372,7 +372,7 @@ fun BurracoTableScreen(
     }
 }
 
-/** «Noi» e «Loro» a coppie; in due, tu e l'avversario. */
+/** "Us" and "Them" in pairs; with two players, you and the opponent. */
 @Composable
 private fun sideName(side: Int, players: Int): String = stringResource(
     when {
@@ -382,13 +382,13 @@ private fun sideName(side: Int, players: Int): String = stringResource(
     },
 )
 
-/** Un burraco nuovo e la chiusura meritano la festa. */
+/** A new burraco and going out deserve a celebration. */
 @Composable
 private fun Cheer(moved: ShownMove<BurracoAction, BurracoEvent, BurracoObservation>?) {
     val fresh = moved?.events?.firstNotNullOfOrNull { event ->
         when (event) {
             is BurracoEvent.Laid -> event.meld.burraco
-            // Solo quando il gioco arriva a sette, non a ogni carta in più.
+            // Only when the meld reaches seven, not at every extra card.
             is BurracoEvent.Attached ->
                 event.meld.burraco.takeIf { event.meld.cards.size - event.cards.size < BurracoConfig.BURRACO_SIZE }
             else -> null
@@ -465,7 +465,7 @@ private fun PileDialog(deck: String, pile: List<Card>, onZoom: (Card) -> Unit, o
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                // Dall'ultima scartata alla prima.
+                // From the last discard to the first.
                 pile.asReversed().forEach { card ->
                     key(card.id) {
                         PlayingCard(deck, card.face, Modifier.height(72.dp).tappable({ onZoom(card) }, { onZoom(card) }))
@@ -484,7 +484,7 @@ private fun suggested(advice: BurracoAction?): Set<CardId> = when (advice) {
     else -> emptySet()
 }
 
-/** Carte in fila, sovrapposte di [overlap] larghezze. */
+/** Cards in a row, overlapping by [overlap] widths. */
 @Composable
 private fun Strip(deck: String, cards: List<Card>, height: Dp, overlap: Float, onZoom: (Card) -> Unit) {
     val width = height * deckStyle(deck).ratio
@@ -525,7 +525,7 @@ private fun TableMeld(
     val burraco = meld.burraco?.let { burracoName(it) }
     val description = stringResource(R.string.burraco_meld_description, names) + burraco?.let { ". $it" }.orEmpty()
     val width = height * deckStyle(deck).ratio
-    // Le sequenze si leggono dall'angolo; i giochi lunghi si stringono.
+    // Runs are read from the corner; long melds tighten.
     val step = width * if (meld.cards.size >= 7) 0.3f else 0.42f
     Column(
         Modifier
@@ -549,7 +549,7 @@ private fun TableMeld(
         Box(Modifier.width(width + step * (meld.cards.size - 1)).height(height)) {
             meld.cards.forEachIndexed { index, card ->
                 key(card.id) {
-                    // Legando una carta le altre si scansano.
+                    // When a card is added the others move aside.
                     val x by animateDpAsState(step * index, label = "meld")
                     PlayingCard(
                         deck, card.face,
@@ -568,7 +568,7 @@ private fun TableMeld(
 @Composable
 private fun statusText(ui: Ui, view: BurracoObservation): String {
     val players = view.config.players
-    // Il pozzetto è la notizia: ha la precedenza sulla mossa che l'ha causato.
+    // The pozzetto is the news: it takes precedence over the move that caused it.
     val event = ui.shown?.events?.let { events ->
         events.firstOrNull { it is BurracoEvent.TookPozzetto } ?: events.firstOrNull()
     }
@@ -611,7 +611,7 @@ private fun movedByYou(event: BurracoEvent): Boolean = when (event) {
     else -> -1
 } == HUMAN_SEAT
 
-/** La propria mossa, detta in seconda persona. */
+/** One's own move, told in the second person. */
 @Composable
 private fun yourMove(event: BurracoEvent): String = when (event) {
     is BurracoEvent.TookPozzetto -> stringResource(R.string.burraco_you_pozzetto)

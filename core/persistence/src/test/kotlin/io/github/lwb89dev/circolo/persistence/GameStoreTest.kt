@@ -33,7 +33,7 @@ class GameStoreTest {
     )
 
     @Test
-    fun `le azioni si ripristinano nell ordine in cui sono state salvate`() = runTest {
+    fun `actions are restored in the order they were saved`() = runTest {
         val id = store.start(match())
         store.append(id, 0, listOf("a"), updatedAt = 2, playedMillis = 10)
         store.append(id, 1, listOf("b", "c"), updatedAt = 3, playedMillis = 20)
@@ -43,7 +43,7 @@ class GameStoreTest {
     }
 
     @Test
-    fun `una nuova partita sostituisce quella in sospeso con le sue azioni`() = runTest {
+    fun `a new game replaces the pending one together with its actions`() = runTest {
         val first = store.start(match())
         store.append(first, 0, listOf("a"), 2, 0)
         store.start(match(at = 5))
@@ -52,7 +52,7 @@ class GameStoreTest {
     }
 
     @Test
-    fun `una partita finita lascia solo il risultato`() = runTest {
+    fun `a finished game leaves only the result`() = runTest {
         val id = store.start(match())
         store.finish(id, result(100))
         assertNull(store.load("scopa"))
@@ -61,7 +61,7 @@ class GameStoreTest {
     }
 
     @Test
-    fun `esportazione e importazione non duplicano`() = runTest {
+    fun `export and import do not duplicate`() = runTest {
         val id = store.start(match())
         store.append(id, 0, listOf("a", "b"), 2, 0)
         database.results().insert(result(100))
@@ -78,9 +78,9 @@ class GameStoreTest {
     }
 
     @Test
-    fun `un file estraneo e rifiutato senza toccare i dati`() = runTest {
+    fun `a foreign file is rejected without touching the data`() = runTest {
         database.results().insert(result(100))
-        assertThrows(ImportException::class.java) { kotlinx.coroutines.runBlocking { store.import("non è json") } }
+        assertThrows(ImportException::class.java) { kotlinx.coroutines.runBlocking { store.import("not json") } }
         assertThrows(ImportException::class.java) {
             kotlinx.coroutines.runBlocking {
                 store.import("""{"format":"altro","version":1,"exportedAt":0,"results":[],"matches":[]}""")

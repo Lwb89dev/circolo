@@ -20,17 +20,17 @@ import org.junit.Test
 
 private val deck = ScalaRules.deck(ScalaConfig())
 
-/** La [copy]-esima copia di una carta (0 o 1). */
+/** The [copy]-th copy of a card (0 or 1). */
 private fun c(rank: Rank, suit: Suit, copy: Int = 0): Card = deck.filter { it.face == CardFace.Suited(suit, rank) }[copy]
 
 private fun joker(index: Int = 0): Card = deck.filter { it.isJoker }[index]
 
-private val S = Suit.SWORDS // picche
-private val H = Suit.CUPS // cuori
-private val D = Suit.COINS // quadri
-private val C = Suit.CLUBS // fiori
+private val S = Suit.SWORDS // spades
+private val H = Suit.CUPS // hearts
+private val D = Suit.COINS // diamonds
+private val C = Suit.CLUBS // clubs
 
-/** Uno stato costruito a mano, in fase di gioco per il posto [turn]. */
+/** A hand-built state, in the playing phase for seat [turn]. */
 private fun playing(
     vararg hands: List<Card>,
     melds: List<Meld> = emptyList(),
@@ -72,7 +72,7 @@ private fun lay(seat: Int, vararg melds: List<Card>) = ScalaAction.Lay(seat, mel
 class ScalaMeldTest {
 
     @Test
-    fun `tris di semi diversi, poker al massimo, un solo jolly`() {
+    fun `sets of different suits, at most four, one joker only`() {
         assertNotNull(Melds.of(listOf(c(Rank.NINE, S), c(Rank.NINE, H), c(Rank.NINE, D))))
         assertNull(Melds.of(listOf(c(Rank.NINE, S), c(Rank.NINE, S, 1), c(Rank.NINE, D))))
         assertNotNull(Melds.of(listOf(c(Rank.NINE, S), joker(), c(Rank.NINE, D))))
@@ -82,20 +82,20 @@ class ScalaMeldTest {
     }
 
     @Test
-    fun `le scale hanno l'asso in basso o in alto, senza girare`() {
+    fun `runs have the ace low or high, without wrapping`() {
         val low = Melds.of(listOf(c(Rank.ACE, S), c(Rank.TWO, S), c(Rank.THREE, S)))!!
         assertEquals(1, low.low)
         assertEquals(6, low.points)
         val high = Melds.of(listOf(c(Rank.QUEEN, S), c(Rank.KING, S), c(Rank.ACE, S)))!!
         assertEquals(31, high.points)
         assertNull(Melds.of(listOf(c(Rank.KING, S), c(Rank.ACE, S), c(Rank.TWO, S))))
-        // Il jolly vale la carta che sostituisce.
+        // The joker is worth the card it stands for.
         assertEquals(30, Melds.of(listOf(c(Rank.JACK, S), joker(), c(Rank.KING, S)))!!.points)
         assertNull(Melds.of(listOf(c(Rank.JACK, S), c(Rank.QUEEN, H), c(Rank.KING, S))))
     }
 
     @Test
-    fun `attacchi e sostituzione del jolly`() {
+    fun `lay-offs and joker swap`() {
         val run = meld(1, c(Rank.SEVEN, H), joker(), c(Rank.NINE, H))
         assertNotNull(Melds.attach(run, c(Rank.TEN, H)))
         assertNotNull(Melds.attach(run, c(Rank.SIX, H)))
@@ -104,7 +104,7 @@ class ScalaMeldTest {
         val (changed, freed) = Melds.swap(run, c(Rank.EIGHT, H, 1))!!
         assertTrue(freed.isJoker)
         assertEquals(24, changed.points)
-        // Il tris con jolly annuncia un seme: solo quello lo sostituisce.
+        // The set with a joker declares a suit: only that one replaces it.
         val set = meld(2, c(Rank.KING, S), c(Rank.KING, H), joker(), jokerSuit = D)
         assertNull(Melds.swap(set, c(Rank.KING, C)))
         assertNotNull(Melds.swap(set, c(Rank.KING, D)))
@@ -113,7 +113,7 @@ class ScalaMeldTest {
     }
 
     @Test
-    fun `la ricerca trova l'apertura migliore`() {
+    fun `the search finds the best opening`() {
         val hand = listOf(
             c(Rank.NINE, S), c(Rank.NINE, H), c(Rank.NINE, D),
             c(Rank.TEN, C), c(Rank.JACK, C), c(Rank.QUEEN, C),
@@ -127,7 +127,7 @@ class ScalaMeldTest {
 class ScalaRulesTest {
 
     @Test
-    fun `si apre solo con almeno 40 punti`() {
+    fun `opening needs at least 40 points`() {
         val fours = listOf(c(Rank.FOUR, S), c(Rank.FOUR, H), c(Rank.FOUR, D))
         val run = listOf(c(Rank.THREE, C), c(Rank.FOUR, C), c(Rank.FIVE, C), c(Rank.SIX, C), c(Rank.SEVEN, C))
         val low = playing(fours + run + c(Rank.KING, S) + c(Rank.TWO, H), listOf(c(Rank.ACE, D)))
@@ -142,7 +142,7 @@ class ScalaRulesTest {
     }
 
     @Test
-    fun `prima di aprire non si prende dal pozzo e dopo la carta presa va usata`() {
+    fun `before opening nothing is taken from the pile and afterwards the taken card must be used`() {
         val table = listOf(meld(1, c(Rank.FIVE, S), c(Rank.FIVE, H), c(Rank.FIVE, D)))
         val hand = listOf(c(Rank.TWO, S), c(Rank.KING, H), c(Rank.QUEEN, D))
         val closed = playing(hand, listOf(c(Rank.ACE, D)), melds = table, phase = ScalaPhase.DRAW, discard = listOf(c(Rank.FIVE, C)))
@@ -155,13 +155,13 @@ class ScalaRulesTest {
         assertTrue(used.obligations.isEmpty())
         used.act(ScalaAction.Discard(0, c(Rank.TWO, S).id))
 
-        // Una carta che non si può usare non si può prendere.
+        // A card that cannot be used cannot be taken.
         val useless = opened.copy(discard = listOf(c(Rank.EIGHT, C)))
         assertEquals(ScalaViolations.UNUSABLE, useless.rejected(ScalaAction.DrawDiscard(0)))
     }
 
     @Test
-    fun `il jolly sostituito torna in gioco nello stesso turno`() {
+    fun `the swapped joker goes back into play in the same turn`() {
         val table = listOf(meld(1, c(Rank.SEVEN, H), joker(), c(Rank.NINE, H)))
         val state = playing(
             listOf(c(Rank.EIGHT, H), c(Rank.TWO, S), c(Rank.KING, D)),
@@ -177,21 +177,21 @@ class ScalaRulesTest {
     }
 
     @Test
-    fun `non si scartano carte che si attaccano, con le eccezioni FISCA`() {
+    fun `cards that can be laid off are not discarded, with the FISCA exceptions`() {
         val table = listOf(meld(1, c(Rank.FIVE, S), c(Rank.FIVE, H), c(Rank.FIVE, D)))
         val hand = listOf(c(Rank.FIVE, C), c(Rank.TWO, S), joker())
         val closed = playing(hand, listOf(c(Rank.ACE, D)), melds = table)
         assertEquals(ScalaViolations.CARD_FITS_TABLE, closed.rejected(ScalaAction.Discard(0, c(Rank.FIVE, C).id)))
         assertEquals(ScalaViolations.CANNOT_DISCARD_JOKER, closed.rejected(ScalaAction.Discard(0, joker().id)))
-        // In due, dopo aver aperto, si può.
+        // With two players, after opening, it is allowed.
         closed.copy(opened = listOf(true, true)).act(ScalaAction.Discard(0, c(Rank.FIVE, C).id))
-        // In tre no, nemmeno dopo aver aperto.
+        // With three it is not, not even after opening.
         val three = playing(hand, listOf(c(Rank.ACE, D)), listOf(c(Rank.ACE, H)), melds = table, opened = true)
         assertEquals(ScalaViolations.CARD_FITS_TABLE, three.rejected(ScalaAction.Discard(0, c(Rank.FIVE, C).id)))
     }
 
     @Test
-    fun `al primo giro non si chiude e non si resta senza scarto`() {
+    fun `nobody goes out in the first round or is left without a discard`() {
         val state = playing(listOf(c(Rank.TWO, S)), listOf(c(Rank.ACE, D)), turnsCompleted = 1, opened = true)
         assertEquals(ScalaViolations.NO_CLOSING_FIRST_ROUND, state.rejected(ScalaAction.Discard(0, c(Rank.TWO, S).id)))
         val nines = listOf(c(Rank.NINE, S), c(Rank.NINE, H), c(Rank.NINE, D))
@@ -200,7 +200,7 @@ class ScalaRulesTest {
     }
 
     @Test
-    fun `chi chiude segna zero, gli altri le carte in mano e si può uscire`() {
+    fun `whoever goes out scores zero, the others the cards in hand and can be eliminated`() {
         val other = listOf(joker(), c(Rank.ACE, S), c(Rank.KING, H), c(Rank.SEVEN, D))
         val state = playing(listOf(c(Rank.TWO, S)), other, opened = true).copy(
             config = ScalaConfig(players = 2, targetScore = 50),
@@ -214,7 +214,7 @@ class ScalaRulesTest {
     }
 
     @Test
-    fun `finito il mazzo si rimescolano gli scarti tranne l'ultimo`() {
+    fun `when the stock is finished the discards are reshuffled except the last`() {
         val last = c(Rank.THREE, C)
         val state = playing(
             listOf(c(Rank.TWO, S), c(Rank.TWO, H)),
@@ -231,7 +231,7 @@ class ScalaRulesTest {
     }
 
     @Test
-    fun `al quarto esaurimento del mazzo la mano si annulla senza punti`() {
+    fun `at the fourth exhaustion of the stock the hand is void with no points`() {
         val last = c(Rank.THREE, C)
         val state = playing(
             listOf(c(Rank.TWO, S), c(Rank.TWO, H)),
@@ -250,7 +250,7 @@ class ScalaRulesTest {
 class ScalaPropertyTest {
 
     @Test
-    fun `partite casuali conservano le 108 carte, non si bloccano e si rigiocano`() {
+    fun `random games keep all 108 cards, never get stuck and can be replayed`() {
         var closed = 0
         var swaps = 0
         var reshuffles = 0
@@ -267,8 +267,8 @@ class ScalaPropertyTest {
                     if (ScalaEvent.Reshuffled in outcome.events) reshuffles++
                 } else {
                     val actions = ScalaRules.legalActions(match.state)
-                    assertTrue("bloccato: ${match.state.phase} partita $game", actions.isNotEmpty())
-                    // Calare e attaccare quando si può fa avanzare la mano.
+                    assertTrue("stuck: ${match.state.phase} game $game", actions.isNotEmpty())
+                    // Laying down and off whenever possible moves the hand forward.
                     val progress = actions.filter { it is ScalaAction.Lay || it is ScalaAction.Attach || it is ScalaAction.Swap }
                     val action = if (progress.isNotEmpty() && random.below(10) < 8) {
                         progress[random.below(progress.size)]
@@ -282,25 +282,25 @@ class ScalaPropertyTest {
                         .forEach { if (it.result.closer != null) closed++ }
                 }
                 assertEquals(
-                    "partita $game",
+                    "game $game",
                     emptyList<String>(),
                     Invariants.cardConservation(deck, ScalaRules.zones(match.state)),
                 )
                 match.state.melds.forEach { meld ->
-                    assertNotNull("combinazione non valida", Melds.of(meld.cards, meld.jokerSuit))
+                    assertNotNull("invalid meld", Melds.of(meld.cards, meld.jokerSuit))
                 }
             }
             val serializer = ListSerializer(ScalaAction.serializer())
             val log = Json.decodeFromString(serializer, Json.encodeToString(serializer, match.log))
             assertEquals(match.state, Match(ScalaRules, ScalaRules.newGame(config), log).state)
         }
-        assertTrue("poche chiusure: $closed", closed > 100)
-        assertTrue("mai sostituito un jolly", swaps > 0)
-        assertTrue("mai rimescolato", reshuffles > 0)
+        assertTrue("too few goings out: $closed", closed > 100)
+        assertTrue("a joker was never swapped", swaps > 0)
+        assertTrue("never reshuffled", reshuffles > 0)
     }
 
     @Test
-    fun `l'osservazione non svela mani né mazzo e basta a controllare le mosse`() {
+    fun `the observation reveals neither hands nor stock and is enough to check the moves`() {
         val match = Match(ScalaRules, ScalaRules.newGame(ScalaConfig(players = 3)))
         match.dealWith(SeededDeckAuthority(4))
         repeat(6) {
@@ -311,7 +311,7 @@ class ScalaPropertyTest {
         val observation = ScalaRules.observe(state, seat)
         val hidden = state.hands.filterIndexed { index, _ -> index != seat }.flatten() + state.stock
         assertEquals(hidden.size, observation.unseen().size + observation.known.sumOf { it.size })
-        // Le mosse calcolate dall'osservazione sono legali nello stato vero.
+        // Moves computed from the observation are legal in the true state.
         ScalaRules.legalActions(observation.asState()).forEach { action ->
             if (action !is ScalaAction.DrawStock) assertTrue(ScalaRules.apply(state, action) is Outcome.Accepted)
         }

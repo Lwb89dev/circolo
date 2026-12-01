@@ -6,8 +6,8 @@ import io.github.lwb89dev.circolo.cards.CardId
 import kotlinx.serialization.Serializable
 
 /**
- * Tutto e solo ciò che il posto [seat] può sapere: la propria mano, il tavolo,
- * il monte degli scarti e le carte che gli altri hanno raccolto dal monte.
+ * All and only what seat [seat] can know: its own hand, the table, the discard pile and the cards others picked up
+ * from it.
  */
 @Serializable
 data class BurracoObservation(
@@ -23,7 +23,7 @@ data class BurracoObservation(
     val discard: List<Card>,
     val melds: List<Meld>,
     val taken: List<Boolean>,
-    /** Per ogni posto, le carte che si sa avere in mano. */
+    /** For each seat, the cards known to be in hand. */
     val known: List<List<Card>>,
     val lockedDiscard: CardId?,
     val meldedThisTurn: Boolean,
@@ -36,8 +36,8 @@ data class BurracoObservation(
     val side: Int get() = config.side(seat)
 
     /**
-     * La stessa situazione come stato delle regole, con carte segnaposto dove
-     * non si vede: basta a controllare le mosse del proprio turno.
+     * The same situation as a rules state, with placeholder cards where nothing can be seen: enough to check the
+     * moves of one's own turn.
      */
     fun asState(): BurracoState = BurracoState(
         config = config,
@@ -61,7 +61,7 @@ data class BurracoObservation(
 
     fun topDiscard(): Card? = discard.lastOrNull()
 
-    /** Le carte di cui non si conosce la posizione. */
+    /** Cards whose position is unknown. */
     fun unseen(): List<Card> {
         val visible = HashSet<Int>()
         hand.forEach { visible.add(it.id.value) }
@@ -72,7 +72,7 @@ data class BurracoObservation(
     }
 
     companion object {
-        /** Carte finte, con id negativi, per ciò che non si vede. */
+        /** Fake cards, with negative ids, for what cannot be seen. */
         private fun placeholders(count: Int, from: Int): List<Card> =
             List(count) { Card(CardId(-1 - from - it), CardFace.Joker(0)) }
 

@@ -112,7 +112,7 @@ fun ScalaTableScreen(
         val playing = ui.myTurn && view.phase == ScalaPhase.PLAY
         val drawing = ui.myTurn && view.phase == ScalaPhase.DRAW
         val advised = ui.advice
-        // Chi ha appena mosso: le sue carte arrivano dal suo posto.
+        // Whoever just moved: their cards arrive from their seat.
         val moved = ui.shown
         val arriving = moved?.seat?.let(Spots::seat)
         val drew = moved?.events?.filterIsInstance<ScalaEvent.DrewStock>()?.singleOrNull()
@@ -220,7 +220,7 @@ fun ScalaTableScreen(
                     PileColumn(stringResource(R.string.scala_discard_pile), Modifier.motionAnchor(Spots.DISCARD)) {
                         if (top != null) {
                             val label = stringResource(R.string.scala_discard_description, cardName(top.face))
-                            // Se un avversario la prende, vola da lui.
+                            // If an opponent takes it, it flies to them.
                             val discarded = moved?.action is ScalaAction.Discard
                             key(top.id) {
                             PlayingCard(
@@ -412,7 +412,7 @@ private fun PileColumn(label: String, modifier: Modifier = Modifier, content: @C
     }
 }
 
-/** Carte in fila, sovrapposte. */
+/** Cards in a row, overlapping. */
 @Composable
 private fun MeldStrip(deck: String, cards: List<Card>, height: Dp, onZoom: (Card) -> Unit) {
     val width = height * deckStyle(deck).ratio
@@ -462,7 +462,7 @@ private fun TableMeld(
         Box(Modifier.width(width + step * (meld.cards.size - 1)).height(height)) {
             meld.cards.forEachIndexed { index, card ->
                 key(card.id) {
-                    // Legando una carta le altre si scansano.
+                    // When a card is added the others move aside.
                     val x by animateDpAsState(step * index, label = "meld")
                     PlayingCard(
                         deck, card.face,
@@ -519,7 +519,7 @@ private fun movedByYou(event: ScalaEvent): Boolean = when (event) {
     else -> -1
 } == HUMAN_SEAT
 
-/** La propria mossa, detta in seconda persona. */
+/** One's own move, told in the second person. */
 @Composable
 private fun yourMove(event: ScalaEvent): String = when (event) {
     is ScalaEvent.DrewStock -> stringResource(R.string.scala_you_draw)

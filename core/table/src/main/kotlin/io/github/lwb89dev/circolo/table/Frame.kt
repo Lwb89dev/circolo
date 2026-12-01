@@ -49,10 +49,9 @@ import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.R as DesignR
 
 /**
- * La cornice di ogni tavolo: superficie, tasto indietro, menu di pausa, regole,
- * ingrandimento delle carte e partita illeggibile.
+ * The frame of every table: surface, back button, pause menu, rules, card zoom and unreadable saved game.
  *
- * @param onExit esce lasciando la partita salvata
+ * @param onExit leaves, keeping the game saved
  */
 @Composable
 fun TableFrame(
@@ -100,7 +99,7 @@ fun TableFrame(
     }
 }
 
-/** I suoni che non vengono da una carta in volo: il mazzo e la mossa rifiutata. */
+/** Sounds that do not come from a flying card: the deck and the rejected move. */
 @Composable
 private fun TableSounds(deals: Int, violation: String?) {
     val feedback = LocalTableFeedback.current
@@ -165,20 +164,20 @@ private fun CorruptedNotice(onExit: () -> Unit, onDelete: () -> Unit) {
         Text(stringResource(R.string.table_corrupted_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(stringResource(R.string.table_corrupted_body), Modifier.padding(vertical = 12.dp), textAlign = TextAlign.Center)
         CircoloButton(stringResource(R.string.table_match_leave), onExit)
-        // Lasciandola salvata si può riprovare con un'altra versione; altrimenti si elimina.
+        // By keeping it saved one can retry with another version; otherwise it is deleted.
         TextButton(onDelete) { Text(stringResource(R.string.table_corrupted_delete)) }
     }
 }
 
-/** Una riga del riepilogo: etichetta e un valore per colonna. */
+/** A summary row: label and one value per column. */
 typealias SummaryRow = ScoreLine
 
 /**
- * Riepilogo di fine mano o di partita: i punti si contano davanti agli occhi.
- * Si chiude solo con un pulsante, per non perderlo con un tocco distratto.
+ * End-of-hand or end-of-game summary: points are counted before your eyes. It closes only with a button, so as not to
+ * lose it to a careless tap.
  *
- * @param finished la partita è conclusa: si offrono rivincita e uscita
- * @param won partita vinta: a conto finito suona la fanfara
+ * @param finished the game is over: rematch and exit are offered
+ * @param won game won: once the count is done the fanfare plays
  */
 @Composable
 fun SummaryDialog(
@@ -227,7 +226,7 @@ fun SummaryDialog(
     )
 }
 
-/** Il titolo di fine partita dal punto di vista del giocatore. */
+/** The end-of-game title from the player's point of view. */
 @Composable
 fun matchTitle(result: String): String = stringResource(
     when (result) {
@@ -237,7 +236,7 @@ fun matchTitle(result: String): String = stringResource(
     },
 )
 
-/** Regole in breve: titoli e paragrafi. */
+/** Rules in short: titles and paragraphs. */
 @Composable
 fun RulesSections(sections: List<Pair<Int, Int>>, modifier: Modifier = Modifier) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {

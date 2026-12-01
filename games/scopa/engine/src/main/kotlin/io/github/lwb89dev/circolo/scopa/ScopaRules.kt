@@ -10,8 +10,8 @@ import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 
 /**
- * Scopa classica, versione 1. Regolamento in `docs/rules/scopa.md`.
- * Cambiare il comportamento richiede una nuova versione in [rulesId].
+ * Classic Scopa, version 1. Rules in `docs/rules/scopa.md`. Changing the behaviour requires a new version in
+ * [rulesId].
  */
 object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservation> {
 
@@ -40,7 +40,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
             legalPlays(state.turn, state.hands[state.turn], state.table)
         }
 
-    /** Tutte le giocate legali con [hand] davanti a [table]. */
+    /** All legal plays with [hand] facing [table]. */
     fun legalPlays(seat: Int, hand: List<Card>, table: List<Card>): List<ScopaAction.Play> = hand.flatMap { card ->
         val options = Captures.options(table, ScopaValues.capture(card))
         if (options.isEmpty()) {
@@ -62,7 +62,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
         put("table", state.table)
         state.hands.forEachIndexed { seat, hand -> put("hand$seat", hand) }
         state.captured.forEachIndexed { team, pile -> put("captured$team", pile) }
-        // Prima della prima smazzata il mazzo è ancora intero nelle mani del mazziere.
+        // Before the first deal the whole deck is still in the dealer's hands.
         if (values.all { it.isEmpty() }) put("deck", deck(state))
     }
 
@@ -79,7 +79,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
         val (hands, afterHands) = dealHands(cards, config, state.dealer)
         val table = afterHands.take(ScopaConfig.TABLE_SIZE)
 
-        // Con tre o quattro re in tavola non si potrebbe fare scopa: si rifà.
+        // With three or four kings on the table no scopa could be made: deal again.
         if (table.count { it.rank == Rank.KING } >= 3) {
             return Outcome.Accepted(
                 state.copy(shuffleCount = state.shuffleCount + 1),
@@ -104,7 +104,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
         return Outcome.Accepted(next, listOf(ScopaEvent.Dealt(state.dealer, table)))
     }
 
-    /** Una carta alla volta, tre giri, cominciando da chi segue il mazziere. */
+    /** One card at a time, three rounds, starting with the player after the dealer. */
     private fun dealHands(cards: List<Card>, config: ScopaConfig, dealer: Int): Pair<List<List<Card>>, List<Card>> {
         val hands = List(config.players) { ArrayList<Card>(ScopaConfig.HAND_SIZE) }
         var index = 0
@@ -141,7 +141,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
         }
         val handsEmpty = hands.all { it.isEmpty() }
         val lastPlayOfRound = handsEmpty && state.stock.isEmpty()
-        // Svuotare il tavolo con l'ultimissima giocata della smazzata non è scopa.
+        // Clearing the table with the very last play of the hand is not a scopa.
         val sweep = capturing && table.isEmpty() && !lastPlayOfRound
         val move = PlayedMove(action.seat, card, take, sweep, state.deal)
 
@@ -179,7 +179,7 @@ object ScopaRules : GameRules<ScopaState, ScopaAction, ScopaEvent, ScopaObservat
         val totals = next.totals.mapIndexed { team, total -> total + score.teams[team].points }
         events.add(ScopaEvent.RoundScored(score, totals))
 
-        // Si vince raggiungendo l'obiettivo con il punteggio più alto; a parità si prosegue.
+        // The game is won by reaching the target with the highest score; on a tie play goes on.
         val best = totals.max()
         val winner = totals.indices.singleOrNull { totals[it] == best && best >= next.config.targetScore }
         next = next.copy(totals = totals, lastRound = score, roundIndex = next.roundIndex + 1)

@@ -8,13 +8,13 @@ import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import kotlin.random.Random
 
 /**
- * Monte Carlo su mondi compatibili: ogni mossa candidata è provata negli stessi
- * mondi (numeri casuali comuni) e si sceglie quella con l'esito medio migliore.
+ * Monte Carlo over compatible worlds: every candidate move is tried in the same worlds (common random numbers) and
+ * the one with the best average result is chosen.
  *
- * @param worlds mondi simulati
- * @param careful politica di simulazione più attenta
- * @param solveEndgame nell'ultima distribuzione calcola il finale esatto per ogni mondo
- * @param prior peso dell'euristica del livello Esperto, utile a distinguere mosse equivalenti
+ * @param worlds simulated worlds
+ * @param careful more attentive playout policy
+ * @param solveEndgame in the last deal computes the exact endgame for each world
+ * @param prior weight of the Expert heuristic, useful to tell equivalent moves apart
  */
 internal class MonteCarloAgent(
     private val worlds: Int,
@@ -33,9 +33,9 @@ internal class MonteCarloAgent(
         val knowledge = Knowledge(observation)
         val totals = DoubleArray(candidates.size) { prior * expert.score(knowledge, candidates[it]) }
         val team = observation.team
-        // Finale esatto: a mazzo finito restano al massimo tre carte a testa.
+        // Exact endgame: with the deck gone there are at most three cards each.
         val exact = solveEndgame && observation.stockSize == 0
-        // In due, a mazzo finito, le carte ignote sono tutte dell'avversario: un solo mondo.
+        // With two players and the deck gone, all unknown cards are the opponent's: a single world.
         val count = when {
             exact && observation.config.players == 2 -> 1
             exact -> budget.iterations(worlds / 2)
@@ -60,7 +60,7 @@ internal class MonteCarloAgent(
     }
 }
 
-/** Information Set MCTS: alternativa confrontata nel benchmark. */
+/** Information Set MCTS: alternative compared in the benchmark. */
 internal class IsmctsAgent(private val iterations: Int) : Agent<ScopaObservation, ScopaAction.Play> {
     private val search = InformationSetMcts(ScopaSearchModel())
 

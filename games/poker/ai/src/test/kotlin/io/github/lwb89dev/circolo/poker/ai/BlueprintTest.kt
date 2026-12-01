@@ -15,7 +15,7 @@ import org.junit.Test
 
 class BlueprintTest {
 
-    /** Quante decisioni uno contro uno vengono dalla strategia addestrata. */
+    /** How many heads-up decisions come from the trained strategy. */
     private fun coverage(rules: PokerRules): Pair<Int, Int> {
         val player = BlueprintPlayer()
         val opponents = listOf(2, 4, 6).map(PokerAgents::of)
@@ -40,18 +40,18 @@ class BlueprintTest {
                 } else {
                     null
                 } ?: opponents[game % 3].decide(observation, io.github.lwb89dev.circolo.ai.ThinkingBudget(effort = 0.1), random)
-                assertTrue("mossa illegale: $action", match.submit(action) is Outcome.Accepted)
+                assertTrue("illegal move: $action", match.submit(action) is Outcome.Accepted)
             }
         }
         return covered to total
     }
 
     @Test
-    fun `la strategia addestrata copre quasi tutte le decisioni uno contro uno`() {
+    fun `the trained strategy covers almost all heads-up decisions`() {
         for (rules in listOf(TexasRules, ItalianPokerRules)) {
             val (covered, total) = coverage(rules)
-            println("${rules.variant}: $covered su $total")
-            assertTrue("${rules.variant}: solo $covered su $total", covered > total * 0.9)
+            println("${rules.variant}: $covered of $total")
+            assertTrue("${rules.variant}: only $covered of $total", covered > total * 0.9)
         }
     }
 }

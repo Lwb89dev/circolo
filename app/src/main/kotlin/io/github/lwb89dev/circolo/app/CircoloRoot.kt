@@ -105,7 +105,7 @@ import kotlinx.serialization.json.jsonObject
 private const val DEFAULT_DECK = "napoletane"
 private const val DEFAULT_FRENCH_DECK = "francesi"
 
-/** Le tre carte che illustrano la Scopa in home. */
+/** The three cards that illustrate Scopa on the home screen. */
 private val SCOPA_FAN = listOf(
     CardFace.Suited(Suit.CUPS, Rank.KNIGHT),
     CardFace.Suited(Suit.SWORDS, Rank.ACE),
@@ -117,7 +117,7 @@ private const val MAX_IMPORT_BYTES = 8 * 1024 * 1024
 @Composable
 fun CircoloRoot(container: AppContainer) {
     val settings by container.settings.settings.collectAsStateWithLifecycle<UserSettings?>(initialValue = null)
-    // Finché le preferenze non sono lette non si sa se mostrare l'onboarding.
+    // Until the preferences are read we cannot know whether to show the onboarding.
     val current = settings
     val presentation = current?.let {
         Presentation(
@@ -144,13 +144,13 @@ fun CircoloRoot(container: AppContainer) {
 private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
     val navigation = rememberNavController()
     val scope = rememberCoroutineScope()
-    // La destinazione iniziale si decide una volta sola.
+    // The start destination is decided only once.
     val start: Any = remember { if (settings.onboardingDone) HomeRoute else OnboardingRoute }
     val update: ((UserSettings) -> UserSettings) -> Unit = { change -> scope.launch { container.settings.update(change) } }
 
     val library = container.decks
-    // Solo un mazzo con immagini e compatibile può stare sul tavolo: il preferito
-    // se va bene per quel gioco, altrimenti quello predefinito.
+    // Only a compatible deck with images can be on the table: the favourite one if it suits the game, otherwise the
+    // default.
     fun deckFor(game: GameId): DeckChoice {
         val usable = listOf(settings.favoriteDeck, DEFAULT_DECK, DEFAULT_FRENCH_DECK)
             .mapNotNull(library::manifest)
@@ -170,7 +170,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 
     SystemBarIcons(navigation, theme)
 
-    // Le schermate scorrono; al tavolo ci si avvicina.
+    // Screens slide; the table is approached by zooming in.
     val move = LocalPresentation.current.millis(340)
     fun NavBackStackEntry.isTable() = destination.hasRoute<GameTableRoute>() || destination.hasRoute<TableRoute>()
     NavHost(
@@ -274,10 +274,10 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         composable<GameSetupRoute> { stack ->
             val entry = gameEntry(stack.toRoute<GameSetupRoute>().gameId) ?: return@composable
             val choice = deckFor(entry.game)
-            // Il mazzo si carica mentre si scelgono le impostazioni.
+            // The deck loads while the settings are being chosen.
             Preload(library, choice.id)
             val canResume by produceState(false, entry) { value = container.store.load(entry.id) != null }
-            // Le ultime scelte, con il mazzo e la composizione di adesso.
+            // The last choices made, with the current deck and composition.
             val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
                 ?: entry.defaultSetup(choice)
             entry.SetupScreen(
@@ -318,8 +318,8 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             val table: ScopaTableViewModel = viewModel(
                 factory = viewModelFactory {
                     initializer {
-                        // Dopo che il sistema ha chiuso il processo, una partita
-                        // "nuova" già creata va ripresa, non ricominciata.
+                        // After the system has killed the process, a "new" game that was already created must be
+                        // resumed, not restarted.
                         val handle = createSavedStateHandle()
                         val resume = route.resume || handle.get<Boolean>(STARTED) == true
                         handle[STARTED] = true
@@ -425,7 +425,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     message = try {
                         val text = withContext(Dispatchers.IO) {
                             val bytes = context.contentResolver.openInputStream(uri)!!.use { it.readNBytesCompat(MAX_IMPORT_BYTES + 1) }
-                            if (bytes.size > MAX_IMPORT_BYTES) throw ImportException("File troppo grande")
+                            if (bytes.size > MAX_IMPORT_BYTES) throw ImportException("File too large")
                             bytes.decodeToString()
                         }
                         val report = container.store.import(text)
@@ -458,9 +458,8 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 }
 
 /**
- * Un solo responsabile per le icone di sistema: chiare sulla testata scura della
- * home e sui tavoli scuri, scure sulle pagine chiare. Se ogni schermata le
- * impostasse da sé, quella in uscita potrebbe sovrascrivere quella in entrata.
+ * A single owner for the system bar icons: light on the dark home header and on the dark tables, dark on the light
+ * pages. If each screen set them on its own, the outgoing one could overwrite the incoming one.
  */
 @Composable
 private fun SystemBarIcons(navigation: NavController, theme: TableTheme) {
@@ -515,7 +514,7 @@ private fun NavController.backToHome() {
     popBackStack(HomeRoute, inclusive = false)
 }
 
-/** `InputStream.readNBytes` esiste solo da API 33. */
+/** `InputStream.readNBytes` only exists from API 33. */
 private fun java.io.InputStream.readNBytesCompat(limit: Int): ByteArray {
     val buffer = java.io.ByteArrayOutputStream()
     val chunk = ByteArray(8_192)
@@ -545,7 +544,7 @@ private fun resumeInfo(match: MatchEntity): ResumeInfo? {
         return ResumeInfo(stringResource(entry.title), detail)
     }
     if (match.gameId != SCOPA_GAME_ID) return null
-    // Dettagli dalla configurazione salvata, senza rigiocare la partita.
+    // Details from the saved configuration, without replaying the game.
     val saved = try {
         val root = Json.parseToJsonElement(match.configJson).jsonObject
         val config = Json.decodeFromJsonElement(ScopaConfig.serializer(), root.getValue("config"))
@@ -566,7 +565,7 @@ private fun resumeInfo(match: MatchEntity): ResumeInfo? {
     return ResumeInfo(stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name), detail)
 }
 
-/** Carica le immagini di un mazzo prima che servano, perché le carte in volo le abbiano già. */
+/** Loads a deck's images before they are needed, so that flying cards already have them. */
 @Composable
 private fun Preload(library: DeckLibrary, deck: String) {
     LaunchedEffect(library, deck) { library.preload(deck) }

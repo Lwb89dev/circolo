@@ -162,7 +162,7 @@ fun PokerTableScreen(
             @Composable
             fun center(modifier: Modifier) {
                 Column(modifier, verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                    // Il piatto: qui volano le fiches.
+                    // The pot: chips fly here.
                     Row(
                         Modifier.motionAnchor(Spots.POT).testTag("pot"),
                         verticalAlignment = Alignment.CenterVertically,
@@ -246,7 +246,7 @@ fun PokerTableScreen(
             }
         }
 
-        // Un colore, un full o meglio che vince merita la festa.
+        // A winning flush, full house or better deserves a celebration.
         val showdown = result?.takeIf { it.shown.isNotEmpty() }
         val best = showdown?.let { r -> r.pots.flatMap { it.winners }.mapNotNull { r.categories[it] }.maxOrNull() }
         val big = best != null && best >= if (italian) HandCategory.FULL_HOUSE else HandCategory.FLUSH
@@ -271,7 +271,7 @@ fun PokerTableScreen(
     }
 }
 
-/** Le fiches che volano: verso il piatto a ogni puntata, dal piatto a chi vince. */
+/** Flying chips: towards the pot at every bet, from the pot to the winner. */
 @Composable
 private fun Chips(ui: Ui, view: PokerObservation) {
     view.history.forEachIndexed { index, move ->
@@ -321,7 +321,7 @@ private fun OpponentSeat(
         Text(view.stacks[seat].toString(), style = MaterialTheme.typography.titleSmall)
         val count = open?.size ?: view.handSizes[seat]
         val width = cardHeight * deckStyle(deck).ratio
-        // Cinque carte si sovrappongono; due stanno quasi affiancate.
+        // Five cards overlap; two sit almost side by side.
         val step = width * if (count > 2) 0.42f else 0.85f
         Box(Modifier.height(cardHeight).width(if (count == 0) 0.dp else width + step * (count - 1))) {
             repeat(count) { index ->
@@ -332,7 +332,7 @@ private fun OpponentSeat(
                         deck, card?.face,
                         Modifier
                             .offset(x = step * index)
-                            // Chi lascia butta le carte nel mazzo; allo showdown si girano.
+                            // Whoever folds throws the cards into the deck; at showdown they are turned over.
                             .cardSlot(slot, deck, card?.face, from = if (card != null) Spots.seat(seat) else Spots.STOCK, exit = Spots.STOCK)
                             .height(cardHeight)
                             .then(if (card != null) Modifier.tappable({ onZoom(card) }, { onZoom(card) }) else Modifier),
@@ -345,7 +345,7 @@ private fun OpponentSeat(
     }
 }
 
-/** Cosa sta facendo un posto: la puntata, il lasciare, il punto mostrato. */
+/** What a seat is doing: the bet, the fold, the hand shown. */
 @Composable
 private fun seatState(view: PokerObservation, seat: Int): String {
     val result = view.lastHand
@@ -368,7 +368,7 @@ private fun seatState(view: PokerObservation, seat: Int): String {
     }
 }
 
-/** Finché si guardano le carte, il mazziere è quello della mano appena finita. */
+/** While the cards are being looked at, the dealer is the one of the hand just ended. */
 private fun dealer(view: PokerObservation): Int = view.lastHand?.button ?: view.button
 
 @Composable
@@ -380,7 +380,7 @@ private fun DealerButton() {
     ) { Text("D", style = MaterialTheme.typography.labelSmall, color = Color(0xFF25231F)) }
 }
 
-/** Le proprie fiches, la puntata in corso e il punto che si ha in mano. */
+/** One's own chips, the current bet and the hand one holds. */
 @Composable
 private fun OwnLine(view: PokerObservation, italian: Boolean, theme: TableTheme) {
     val hand = view.hand
@@ -424,7 +424,7 @@ private fun Actions(
     val sliding = range != null && to != null && range.first < range.last
 
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        // Altezze fisse: la mano non si sposta quando i comandi compaiono.
+        // Fixed heights: the hand does not move when the controls appear.
         Row(
             Modifier.fillMaxWidth().height(40.dp),
             horizontalArrangement = Arrangement.Center,
@@ -550,7 +550,7 @@ private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String
         passed != null -> stringResource(R.string.poker_passed_out, passed.carried)
         ended != null && view.lastHand != null -> {
             val result = view.lastHand!!
-            // Le fiches non coperte che tornano indietro non fanno un secondo vincitore.
+            // Uncovered chips coming back do not make a second winner.
             val contested = result.pots.filter { it.eligible.size > 1 }.ifEmpty { result.pots }
             val winners = contested.flatMap { it.winners }.distinct()
             val mine = result.delta[HUMAN_SEAT]

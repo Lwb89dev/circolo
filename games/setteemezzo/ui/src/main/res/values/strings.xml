@@ -1,66 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <string name="sette_name">Sette e Mezzo</string>
-    <string name="sette_tagline">Avvicinati a sette e mezzo senza sballare. Senza puntate: solo punti.</string>
+    <string name="sette_tagline">Get close to seven and a half without going over. No stakes: points only.</string>
 
-    <string name="sette_setup_players">Giocatori al tavolo, banco compreso</string>
-    <string name="sette_players_count" tools:ignore="PluralsCandidate">%1$d giocatori</string>
-    <string name="sette_setup_hands">Mani</string>
-    <string name="sette_setup_bank">Il banco</string>
-    <string name="sette_bank_traditional">Tradizionale</string>
-    <string name="sette_bank_traditional_detail">Passa a chi fa sette e mezzo reale</string>
-    <string name="sette_bank_rotating">A rotazione</string>
-    <string name="sette_bank_rotating_detail">Passa a ogni mano: lo fanno tutti</string>
-    <string name="sette_setup_start_banker">Comincia tu al banco</string>
-    <string name="sette_setup_matta">Matta</string>
-    <string name="sette_setup_matta_detail">Il re di denari vale quello che serve: da 1 a 7, o mezzo</string>
+    <string name="sette_setup_players">Players at the table, banker included</string>
+    <string name="sette_players_count" tools:ignore="PluralsCandidate">%1$d players</string>
+    <string name="sette_setup_hands">Hands</string>
+    <string name="sette_setup_bank">The bank</string>
+    <string name="sette_bank_traditional">Traditional</string>
+    <string name="sette_bank_traditional_detail">Passes to whoever makes a royal seven and a half</string>
+    <string name="sette_bank_rotating">Rotating</string>
+    <string name="sette_bank_rotating_detail">Passes every hand: everyone gets it</string>
+    <string name="sette_setup_start_banker">You hold the bank first</string>
+    <string name="sette_setup_matta">Wild card</string>
+    <string name="sette_setup_matta_detail">The king of coins is worth what you need: 1 to 7, or a half</string>
 
-    <string name="sette_level_1">Si ferma quando gli gira</string>
-    <string name="sette_level_2">Pesca sempre sotto il cinque</string>
-    <string name="sette_level_3">Conta le carte viste per decidere</string>
-    <string name="sette_level_4">Calcola il valore di pescare, anche da banco</string>
-    <string name="sette_level_5">Tiene conto di come ragiona il banco. Non vede le carte coperte.</string>
+    <string name="sette_level_1">Stops on a whim</string>
+    <string name="sette_level_2">Always draws below five</string>
+    <string name="sette_level_3">Counts the cards seen before deciding</string>
+    <string name="sette_level_4">Works out the value of drawing, also as banker</string>
+    <string name="sette_level_5">Considers how the banker thinks. Never sees hidden cards.</string>
 
-    <string name="sette_hand_line">Mano %1$d di %2$d</string>
-    <string name="sette_points">Punti %1$d</string>
-    <string name="sette_banker_is">Banco: %1$s</string>
-    <string name="sette_banker_mark">banco</string>
-    <string name="sette_you_have">hai %1$s</string>
-    <string name="sette_plus_hidden">%1$s + coperta</string>
-    <string name="sette_seat_description" tools:ignore="PluralsCandidate">%1$s: %2$s, punti %3$d</string>
-    <string name="sette_busted">sballato</string>
-    <string name="sette_stood">sta</string>
-    <string name="sette_seven_and_half">sette e mezzo!</string>
-    <string name="sette_someone_busted">%1$s: sballato</string>
-    <string name="sette_someone_seven">%1$s: sette e mezzo!</string>
-    <string name="sette_someone_reale">%1$s: sette e mezzo reale!</string>
-    <string name="sette_someone_stands">%1$s sta</string>
-    <string name="sette_drew">%1$s riceve %2$s</string>
-    <string name="sette_hit">Carta!</string>
-    <string name="sette_stand">Sto</string>
-    <string name="sette_advice_hit">chiedi carta (sballi %1$d volte su 100)</string>
-    <string name="sette_advice_stand">fermati (pescando sballeresti %1$d volte su 100)</string>
+    <string name="sette_hand_line">Hand %1$d of %2$d</string>
+    <string name="sette_points">Points %1$d</string>
+    <string name="sette_banker_is">Bank: %1$s</string>
+    <string name="sette_banker_mark">bank</string>
+    <string name="sette_you_have">you have %1$s</string>
+    <string name="sette_plus_hidden">%1$s + hidden</string>
+    <string name="sette_seat_description" tools:ignore="PluralsCandidate">%1$s: %2$s, points %3$d</string>
+    <string name="sette_busted">bust</string>
+    <string name="sette_stood">stands</string>
+    <string name="sette_seven_and_half">seven and a half!</string>
+    <string name="sette_someone_busted">%1$s: bust</string>
+    <string name="sette_someone_seven">%1$s: seven and a half!</string>
+    <string name="sette_someone_reale">%1$s: royal seven and a half!</string>
+    <string name="sette_someone_stands">%1$s stands</string>
+    <string name="sette_drew">%1$s is dealt %2$s</string>
+    <string name="sette_hit">Card!</string>
+    <string name="sette_stand">Stand</string>
+    <string name="sette_advice_hit">ask for a card (you bust %1$d times in 100)</string>
+    <string name="sette_advice_stand">stand (drawing would bust %1$d times in 100)</string>
 
-    <string name="sette_hand_over">Fine della mano</string>
-    <string name="sette_column_total">Totale</string>
-    <string name="sette_column_hand">Mano</string>
-    <string name="sette_column_score">Punti</string>
-    <string name="sette_bank_passes">Il banco passa a: %1$s.</string>
+    <string name="sette_hand_over">Hand over</string>
+    <string name="sette_column_total">Total</string>
+    <string name="sette_column_hand">Hand</string>
+    <string name="sette_column_score">Points</string>
+    <string name="sette_bank_passes">The bank passes to: %1$s.</string>
 
-    <string name="sette_rules_title">Regole del Sette e Mezzo</string>
-    <string name="sette_rules_goal_title">Obiettivo</string>
-    <string name="sette_rules_goal">Battere il banco arrivando il più vicino possibile a sette e mezzo senza superarlo.</string>
-    <string name="sette_rules_values_title">Valori</string>
-    <string name="sette_rules_values">Dall\'asso al sette il proprio numero; fante, cavallo (o donna) e re mezzo punto. La matta, se attiva, è il re di denari: vale mezzo o da 1 a 7.</string>
-    <string name="sette_rules_turn_title">Il turno</string>
-    <string name="sette_rules_turn">Si riceve una carta coperta. Poi si chiede «carta» quante volte si vuole, oppure si dice «sto». Chi supera sette e mezzo sballa e perde. Il banco gioca per ultimo.</string>
-    <string name="sette_rules_score_title">Punti</string>
-    <string name="sette_rules_score">I pari vanno al banco. Si vince o si perde un punto; il sette e mezzo reale (con due carte) che vince ne vale due. Non ci sono puntate.</string>
-    <string name="sette_rules_bank_title">Il banco</string>
-    <string name="sette_rules_bank">Secondo la scelta, passa a chi fa il reale oppure a ogni mano. Alla fine delle mani vince chi ha più punti.</string>
-    <string name="sette_deck">Mazzo</string>
-    <string name="sette_drew_you">Ricevi %1$s</string>
-    <string name="sette_you_stand">Stai</string>
-    <string name="sette_cheer">Sette e mezzo!</string>
-    <string name="sette_cheer_reale">Sette e mezzo reale!</string>
+    <string name="sette_rules_title">Sette e Mezzo rules</string>
+    <string name="sette_rules_goal_title">Goal</string>
+    <string name="sette_rules_goal">Beat the banker by getting as close as possible to seven and a half without going over.</string>
+    <string name="sette_rules_values_title">Values</string>
+    <string name="sette_rules_values">Ace to seven count their number; jack, knight (or queen) and king count a half. The wild card, if on, is the king of coins: a half or 1 to 7.</string>
+    <string name="sette_rules_turn_title">The turn</string>
+    <string name="sette_rules_turn">You get one hidden card. Then ask for a card as often as you like, or stand. Going over seven and a half loses. The banker plays last.</string>
+    <string name="sette_rules_score_title">Points</string>
+    <string name="sette_rules_score">Ties go to the banker. You win or lose a point; a winning royal seven and a half (two cards) is worth two. There are no stakes.</string>
+    <string name="sette_rules_bank_title">The bank</string>
+    <string name="sette_rules_bank">As chosen, it passes to a royal seven and a half or changes every hand. After the last hand the highest score wins.</string>
+    <string name="sette_deck">Deck</string>
+    <string name="sette_drew_you">You get the %1$s</string>
+    <string name="sette_you_stand">You stand</string>
+    <string name="sette_cheer">Seven and a half!</string>
+    <string name="sette_cheer_reale">Royal seven and a half!</string>
 </resources>

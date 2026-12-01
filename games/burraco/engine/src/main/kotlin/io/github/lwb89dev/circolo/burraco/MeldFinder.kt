@@ -4,16 +4,16 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 
-/** Cerca i giochi che si possono aprire con le carte in mano. */
+/** Looks for the melds that can be opened with the cards in hand. */
 object MeldFinder {
 
     /**
-     * Combinazioni e sequenze apribili, senza doppioni di facce: con due copie
-     * uguali si propone sempre la prima nell'ordine di [hand].
+     * Openable sets and runs, without duplicate faces: with two equal copies the first one in the order of [hand] is
+     * always offered.
      */
     fun candidates(hand: List<Card>): List<Meld> {
         val found = LinkedHashMap<String, Meld>()
-        // Un solo tipo di matta per faccia: scegliere tra copie uguali non cambia nulla.
+        // Only one kind of wild per face: choosing between equal copies changes nothing.
         val wilds = hand.filter(Melds::isWild).distinctBy { it.face.key }
 
         fun offer(cards: List<Card>) {
@@ -50,7 +50,7 @@ object MeldFinder {
                     offer(cards)
                 } else {
                     wilds.forEach { wild ->
-                        // La matta dev'essere una carta non già usata nella finestra.
+                        // The wild must be a card not already used in the window.
                         val free = hand.firstOrNull { it.face == wild.face && cards.none { used -> used.id == it.id } }
                         if (free != null) offer(cards + free)
                     }

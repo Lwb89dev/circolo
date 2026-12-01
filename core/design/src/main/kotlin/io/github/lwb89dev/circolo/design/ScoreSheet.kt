@@ -35,24 +35,24 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
-/** Una riga del conteggio: etichetta e un valore per colonna. */
+/** A scoring row: a label and one value per column. */
 data class ScoreLine(
     val label: String,
     val values: List<String>,
     val bold: Boolean = false,
-    /** Da dove parte il conto di ogni colonna (il totale di prima), se non da zero. */
+    /** Where each column's count starts from (the previous total), if not from zero. */
     val from: List<Int>? = null,
-    /** Con una linea sopra. */
+    /** With a line above. */
     val separated: Boolean = false,
 )
 
-/** Il numero da contare in un valore come «12», «+3» o «-45», se c'è. */
+/** The number to count in a value such as "12", "+3" or "-45", if there is one. */
 internal fun countable(value: String): Int? = value.removePrefix("+").toIntOrNull()
 
-/** Il numero scritto come il valore d'arrivo (con il «+» se lo aveva). */
+/** The number written like the final value (with the "+" if it had one). */
 internal fun written(number: Int, like: String): String = if (like.startsWith("+") && number > 0) "+$number" else "$number"
 
-/** I passi da [from] a [to]: uno a uno finché sono pochi, poi a salti. */
+/** The steps from [from] to [to]: one by one while they are few, then in jumps. */
 internal fun countingSteps(from: Int, to: Int, most: Int = 14): List<Int> {
     val distance = to - from
     val steps = minOf(abs(distance), most)
@@ -63,9 +63,8 @@ private const val ROW_PAUSE = 130
 private const val STEP = 55
 
 /**
- * Il conteggio di fine mano: le righe entrano una alla volta e i punti salgono
- * uno a uno. Un tocco mostra subito tutto; con le animazioni ridotte è già
- * tutto lì.
+ * The end-of-hand count: rows come in one at a time and points go up one by one. A tap shows everything at once; with
+ * reduced animations it is all there already.
  */
 @Composable
 fun ScoreSheet(
@@ -78,7 +77,7 @@ fun ScoreSheet(
     val presentation = LocalPresentation.current
     val instant = presentation.millis(STEP) == 0
     var shown by remember(lines) { mutableIntStateOf(if (instant) lines.size else 0) }
-    // I numeri ancora in corso: riga, colonna.
+    // Numbers still counting: row, column.
     val running = remember(lines) { mutableStateMapOf<Pair<Int, Int>, Int>() }
     var skipped by remember(lines) { mutableStateOf(false) }
     val feedback by rememberUpdatedState(LocalTableFeedback.current)
@@ -116,7 +115,7 @@ fun ScoreSheet(
     Column(
         modifier
             .testTag("score-sheet")
-            // Senza semantica propria: TalkBack legge le righe, il tocco serve solo agli occhi.
+            // No semantics of its own: TalkBack reads the rows, the tap is only for the eyes.
             .pointerInput(lines) { detectTapGestures { skipped = true } },
     ) {
         ScoreRow("", columns, bold = true)
@@ -128,7 +127,7 @@ fun ScoreSheet(
             LaunchedEffect(visible) {
                 if (visible && enter.value < 1f) enter.animateTo(1f, tween(presentation.millis(220)))
             }
-            // I totali, a conto finito, fanno un saltino.
+            // Once the count is done, the totals give a little hop.
             val done = visible && line.values.indices.none { (row to it) in running } && row < shown
             LaunchedEffect(done) {
                 if (done && line.bold && !instant) {
