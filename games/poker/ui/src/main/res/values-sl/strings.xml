@@ -48,6 +48,8 @@
     <string name="poker_max">Maks.</string>
     <string name="poker_amount">Višina stave: %1$d</string>
     <string name="poker_fold">Odvrzi</string>
+    <string name="poker_hurry">Pospeši roko</string>
+    <string name="poker_hurrying">Pospeševanje …</string>
     <string name="poker_call">Izenači %1$d</string>
     <string name="poker_pass">Passaj</string>
     <string name="poker_check">Check</string>

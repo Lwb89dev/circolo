@@ -48,6 +48,8 @@
     <string name="poker_max">Maks</string>
     <string name="poker_amount">Indsatsens størrelse: %1$d</string>
     <string name="poker_fold">Fold</string>
+    <string name="poker_hurry">Spol hånden frem</string>
+    <string name="poker_hurrying">Spoler frem…</string>
     <string name="poker_call">Syn %1$d</string>
     <string name="poker_pass">Meld pas</string>
     <string name="poker_check">Check</string>

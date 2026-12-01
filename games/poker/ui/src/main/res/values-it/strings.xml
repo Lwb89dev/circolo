@@ -44,6 +44,8 @@
     <string name="poker_max">Massimo</string>
     <string name="poker_amount">Puntata: %1$d</string>
     <string name="poker_fold">Lascio</string>
+    <string name="poker_hurry">Velocizza la mano</string>
+    <string name="poker_hurrying">Mano in accelerazione…</string>
     <string name="poker_call">Vedo %1$d</string>
     <string name="poker_pass">Passo</string>
     <string name="poker_check">Busso</string>

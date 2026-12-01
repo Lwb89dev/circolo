@@ -48,6 +48,8 @@
     <string name="poker_max">Maks.</string>
     <string name="poker_amount">Wysokość stawki: %1$d</string>
     <string name="poker_fold">Spasuj</string>
+    <string name="poker_hurry">Przyspiesz rozdanie</string>
+    <string name="poker_hurrying">Przyspieszanie…</string>
     <string name="poker_call">Wyrównaj %1$d</string>
     <string name="poker_pass">Przepuść</string>
     <string name="poker_check">Czekaj</string>

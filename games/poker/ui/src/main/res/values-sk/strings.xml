@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Výška stávky: %1$d</string>
     <string name="poker_fold">Zahodiť</string>
+    <string name="poker_hurry">Urýchliť rozdanie</string>
+    <string name="poker_hurrying">Zrýchľovanie…</string>
     <string name="poker_call">Vyrovnať %1$d</string>
     <string name="poker_pass">Pasovať</string>
     <string name="poker_check">Čakať</string>

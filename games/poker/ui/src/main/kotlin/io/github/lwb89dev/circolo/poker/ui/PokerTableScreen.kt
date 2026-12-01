@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.CardBackStyle
 import io.github.lwb89dev.circolo.design.Celebration
 import io.github.lwb89dev.circolo.design.Chip
 import io.github.lwb89dev.circolo.design.ChipToss
@@ -114,6 +115,7 @@ fun PokerTableScreen(
         rules = { if (italian) ItalianPokerRulesText() else TexasRulesText() },
         onExit = onExit,
         onAbandon = { viewModel.abandon(onExit) },
+        cardBack = CardBackStyle.POKER,
     ) { menu, zoom ->
         val view = ui.view!!
         // Places round the table counted from one's own: 1 is the first to the left.
@@ -609,6 +611,11 @@ private fun Actions(
             when {
                 ui.pause != null -> TableButton(
                     stringResource(TableR.string.table_round_continue), theme, viewModel::proceed, Modifier.testTag("next-hand"),
+                )
+                // Out of the hand: nothing is left to decide, and the others may take a while.
+                view.folded[view.seat] && viewModel.canHurry -> TableButton(
+                    stringResource(if (ui.hurrying) R.string.poker_hurrying else R.string.poker_hurry),
+                    theme, viewModel::hurryUp, Modifier.testTag("hurry"), enabled = !ui.hurrying,
                 )
                 view.phase == PokerPhase.DRAWING -> TableButton(
                     if (discarding == 0) {

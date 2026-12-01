@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Montant : %1$d</string>
     <string name="poker_fold">Se coucher</string>
+    <string name="poker_hurry">Accélérer la main</string>
+    <string name="poker_hurrying">Accélération…</string>
     <string name="poker_call">Suivre %1$d</string>
     <string name="poker_pass">Passer</string>
     <string name="poker_check">Checker</string>

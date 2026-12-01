@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">A tét nagysága: %1$d</string>
     <string name="poker_fold">Eldob</string>
+    <string name="poker_hurry">Leosztás gyorsítása</string>
+    <string name="poker_hurrying">Gyorsítás…</string>
     <string name="poker_call">Kiegyenlít %1$d</string>
     <string name="poker_pass">Passz</string>
     <string name="poker_check">Check</string>

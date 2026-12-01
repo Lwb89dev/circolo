@@ -119,7 +119,7 @@ fun ScopaTableScreen(
     LaunchedEffect(ui.violation) { if (ui.violation != null) feedback.play(Cue.REJECT) }
 
     ProvideDeckStyle(ui.setup.deckId) {
-    TableSurface(options.theme, Modifier.fillMaxSize()) {
+    TableSurface(options.theme, Modifier.fillMaxSize(), followDisplay = true) {
         val view = ui.view
         when {
             ui.corrupted -> CorruptedNotice(onExit) { viewModel.abandon(onExit) }
@@ -451,8 +451,11 @@ private fun TableCards(
     onZoom: (Card) -> Unit,
 ) {
     val staged = ui.staged
-    // While the move is shown, the played card appears next to those on the table.
-    val cards = if (staged != null) view.table + staged.card else view.table
+    val capturing = staged != null && staged.take.isNotEmpty()
+    // A card that only lays down appears next to those on the table; one that takes lands on top of what it takes.
+    val cards = if (staged != null && !capturing) view.table + staged.card else view.table
+    // It lands on the middle one of the cards it takes, as they lie on the table.
+    val host = if (staged != null && capturing) cards.filter { it in staged.take }.let { it.getOrNull(it.size / 2) } else null
     val candidates = if (options.showLegalCaptures && ui.selected != null) ui.options.flatten().toSet() else emptySet()
     val ratio = deckStyle(deck).ratio
     BoxWithConstraints(modifier.fillMaxSize().padding(8.dp), contentAlignment = Alignment.Center) {
@@ -489,26 +492,50 @@ private fun TableCards(
                             val from = if (staged != null && card == staged.card) Spots.seat(staged.seat) else Spots.STOCK
                             // Capture: the played card and the captured ones fly to whoever takes them.
                             val winner = staged?.takeIf { it.take.isNotEmpty() && (card == it.card || card in it.take) }?.seat
-                            PlayingCard(
-                                deck,
-                                card.face,
-                                Modifier
-                                    .cardSlot(
-                                        motionKey(card.id), deck, card.face,
-                                        from = from,
-                                        exit = winner?.let(Spots::pile),
-                                        tilt = thrownTilt(card.id) * 0.6f,
+                            Box {
+                                PlayingCard(
+                                    deck,
+                                    card.face,
+                                    Modifier
+                                        .cardSlot(
+                                            motionKey(card.id), deck, card.face,
+                                            from = from,
+                                            exit = winner?.let(Spots::pile),
+                                            tilt = thrownTilt(card.id) * 0.6f,
+                                        )
+                                        .width(width)
+                                        .semantics {
+                                            contentDescription = name
+                                            stateDescription = state
+                                        }
+                                        .tappable(onClick = { onToggle(card.id) }, onLongClick = { onZoom(card) })
+                                        .testTag("table-${card.face.key}"),
+                                    emphasis = emphasis,
+                                    describe = false,
+                                )
+                                if (staged != null && card == host) {
+                                    val played = stringResource(R.string.on_table, cardName(staged.card.face))
+                                    // Slapped down a little off the middle of what it takes, with a bit of swagger.
+                                    PlayingCard(
+                                        deck,
+                                        staged.card.face,
+                                        Modifier
+                                            .offset(width * 0.08f, width * 0.12f)
+                                            .cardSlot(
+                                                motionKey(staged.card.id), deck, staged.card.face,
+                                                from = Spots.seat(staged.seat),
+                                                exit = Spots.pile(staged.seat),
+                                                tilt = thrownTilt(staged.card.id) * 0.8f,
+                                                slap = true,
+                                            )
+                                            .width(width)
+                                            .semantics { contentDescription = played }
+                                            .testTag("table-${staged.card.face.key}"),
+                                        emphasis = CardEmphasis.SELECTED,
+                                        describe = false,
                                     )
-                                    .width(width)
-                                    .semantics {
-                                        contentDescription = name
-                                        stateDescription = state
-                                    }
-                                    .tappable(onClick = { onToggle(card.id) }, onLongClick = { onZoom(card) })
-                                    .testTag("table-${card.face.key}"),
-                                emphasis = emphasis,
-                                describe = false,
-                            )
+                                }
+                            }
                         }
                     }
                 }

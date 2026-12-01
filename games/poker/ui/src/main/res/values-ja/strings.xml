@@ -48,6 +48,8 @@
     <string name="poker_max">最大</string>
     <string name="poker_amount">ベット額：%1$d</string>
     <string name="poker_fold">フォールド</string>
+    <string name="poker_hurry">ハンドを早送り</string>
+    <string name="poker_hurrying">早送り中…</string>
     <string name="poker_call">コール%1$d</string>
     <string name="poker_pass">パス</string>
     <string name="poker_check">チェック</string>

@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -42,6 +43,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -197,6 +199,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
     }
 
     SystemBarIcons(navigation, theme)
+    KeepScreenOnAtTheTable(navigation)
 
     // Screens slide; the table is approached by zooming in.
     val move = LocalPresentation.current.millis(340)
@@ -596,8 +599,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 @Composable
 private fun SystemBarIcons(navigation: NavController, theme: TableTheme) {
     val destination = navigation.currentBackStackEntryAsState().value?.destination ?: return
-    val table = destination.hasRoute<TableRoute>() || destination.hasRoute<GameTableRoute>() ||
-        destination.hasRoute<TutorialRoute>() || destination.hasRoute<OnlineTableRoute>()
+    val table = destination.isTable()
     val darkStatus = when {
         table -> theme == TableTheme.TERRAZZA
         destination.hasRoute<HomeRoute>() -> false
@@ -611,6 +613,24 @@ private fun SystemBarIcons(navigation: NavController, theme: TableTheme) {
             isAppearanceLightStatusBars = darkStatus
             isAppearanceLightNavigationBars = darkNavigation
         }
+    }
+}
+
+/** A table of any game, the tutorial and a table with others. */
+private fun NavDestination.isTable(): Boolean =
+    hasRoute<TableRoute>() || hasRoute<GameTableRoute>() || hasRoute<TutorialRoute>() || hasRoute<OnlineTableRoute>()
+
+/**
+ * The screen stays lit while a game is on: a hand does not wait for a tap, and a dark screen in the middle of
+ * somebody's turn would be maddening. It goes back to the phone's own timeout the moment one leaves the table.
+ */
+@Composable
+private fun KeepScreenOnAtTheTable(navigation: NavController) {
+    val table = navigation.currentBackStackEntryAsState().value?.destination?.isTable() == true
+    val view = LocalView.current
+    DisposableEffect(table, view) {
+        if (table) view.keepScreenOn = true
+        onDispose { if (table) view.keepScreenOn = false }
     }
 }
 

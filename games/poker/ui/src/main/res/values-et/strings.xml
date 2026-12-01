@@ -48,6 +48,8 @@
     <string name="poker_max">Maks</string>
     <string name="poker_amount">Panuse suurus: %1$d</string>
     <string name="poker_fold">Loobu</string>
+    <string name="poker_hurry">Kiirenda kätt</string>
+    <string name="poker_hurrying">Kiirendamine…</string>
     <string name="poker_call">Maksa %1$d</string>
     <string name="poker_pass">Passi</string>
     <string name="poker_check">Check</string>

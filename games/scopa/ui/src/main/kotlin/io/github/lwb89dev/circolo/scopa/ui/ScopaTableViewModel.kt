@@ -193,7 +193,7 @@ class ScopaTableViewModel(
         val move = step.events.filterIsInstance<ScopaEvent.Played>().singleOrNull()?.move
         if (move != null) {
             stage(move, previous)
-            delay(pace())
+            delay(holdFor(move))
         } else if (step.events.isNotEmpty()) {
             delay(pace() / 2)
             mutable.update { it.copy(deals = it.deals + 1) }
@@ -367,11 +367,14 @@ class ScopaTableViewModel(
         persist()
         val move = (outcome as Outcome.Accepted).events.filterIsInstance<ScopaEvent.Played>().single().move
         stage(move, ScopaRules.observe(before, HUMAN))
-        delay(pace())
+        delay(holdFor(move))
         announce(outcome)
         show()
         if (match.actor == Actor.Nobody) record()
     }
+
+    /** How long a play stays on the table: a card that takes keeps its beat on top of what it took. */
+    private fun holdFor(move: PlayedMove): Long = if (move.taken.isNotEmpty()) pace() * 5 / 4 else pace()
 
     /** Puts a play on the table, over what [before] showed. */
     private fun stage(move: PlayedMove, before: ScopaObservation) {

@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     id("circolo.android.application")
     id("circolo.serialization")
+}
+
+val releaseSigningFile = rootProject.file("keystore.properties")
+val releaseSigning = Properties().apply {
+    if (releaseSigningFile.isFile) releaseSigningFile.inputStream().use(::load)
 }
 
 android {
@@ -17,8 +24,20 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        if (releaseSigningFile.isFile) {
+            create("release") {
+                storeFile = rootProject.file(releaseSigning.getProperty("storeFile") ?: error("Missing storeFile in keystore.properties"))
+                storePassword = releaseSigning.getProperty("storePassword") ?: error("Missing storePassword in keystore.properties")
+                keyAlias = releaseSigning.getProperty("keyAlias") ?: error("Missing keyAlias in keystore.properties")
+                keyPassword = releaseSigning.getProperty("keyPassword") ?: error("Missing keyPassword in keystore.properties")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseSigningFile.isFile) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

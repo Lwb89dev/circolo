@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Výše sázky: %1$d</string>
     <string name="poker_fold">Složit</string>
+    <string name="poker_hurry">Urychlit rozdání</string>
+    <string name="poker_hurrying">Zrychlování…</string>
     <string name="poker_call">Dorovnat %1$d</string>
     <string name="poker_pass">Pasovat</string>
     <string name="poker_check">Čekat</string>

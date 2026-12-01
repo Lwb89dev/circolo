@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Mărimea mizei: %1$d</string>
     <string name="poker_fold">Renunță</string>
+    <string name="poker_hurry">Accelerează mâna</string>
+    <string name="poker_hurrying">Se accelerează…</string>
     <string name="poker_call">Egalează %1$d</string>
     <string name="poker_pass">Treci</string>
     <string name="poker_check">Check</string>

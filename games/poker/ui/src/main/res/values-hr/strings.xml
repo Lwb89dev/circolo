@@ -48,6 +48,8 @@
     <string name="poker_max">Maks.</string>
     <string name="poker_amount">Visina uloga: %1$d</string>
     <string name="poker_fold">Odustani</string>
+    <string name="poker_hurry">Ubrzaj ruku</string>
+    <string name="poker_hurrying">Ubrzavanje…</string>
     <string name="poker_call">Prati %1$d</string>
     <string name="poker_pass">Dalje</string>
     <string name="poker_check">Check</string>

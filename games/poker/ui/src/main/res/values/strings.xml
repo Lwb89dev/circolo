@@ -45,6 +45,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Bet size: %1$d</string>
     <string name="poker_fold">Fold</string>
+    <string name="poker_hurry">Speed up the hand</string>
+    <string name="poker_hurrying">Speeding up…</string>
     <string name="poker_call">Call %1$d</string>
     <string name="poker_pass">Pass</string>
     <string name="poker_check">Check</string>

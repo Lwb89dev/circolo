@@ -48,6 +48,8 @@
     <string name="poker_max">Maks.</string>
     <string name="poker_amount">Statymo dydis: %1$d</string>
     <string name="poker_fold">Mesti</string>
+    <string name="poker_hurry">Pagreitinti ranką</string>
+    <string name="poker_hurrying">Greitinama…</string>
     <string name="poker_call">Lyginti %1$d</string>
     <string name="poker_pass">Praleisti</string>
     <string name="poker_check">Čekis</string>

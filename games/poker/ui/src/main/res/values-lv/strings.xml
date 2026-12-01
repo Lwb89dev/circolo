@@ -48,6 +48,8 @@
     <string name="poker_max">Maks.</string>
     <string name="poker_amount">Likmes apmērs: %1$d</string>
     <string name="poker_fold">Nomest</string>
+    <string name="poker_hurry">Paātrināt roku</string>
+    <string name="poker_hurrying">Paātrina…</string>
     <string name="poker_call">Izlīdzināt %1$d</string>
     <string name="poker_pass">Izlaist</string>
     <string name="poker_check">Čeks</string>

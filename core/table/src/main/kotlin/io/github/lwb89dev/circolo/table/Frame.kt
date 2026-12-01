@@ -17,6 +17,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,10 +35,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.CardBackStyle
 import io.github.lwb89dev.circolo.design.CardMotionLayer
 import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
 import io.github.lwb89dev.circolo.design.Cue
+import io.github.lwb89dev.circolo.design.LocalCardBackStyle
 import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
@@ -62,6 +65,7 @@ fun TableFrame(
     rules: @Composable () -> Unit,
     onExit: () -> Unit,
     onAbandon: () -> Unit,
+    cardBack: CardBackStyle = CardBackStyle.DECK,
     content: @Composable (menu: () -> Unit, zoom: (Card) -> Unit) -> Unit,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -72,7 +76,8 @@ fun TableFrame(
     TableSounds(deals = ui.deals, violation = ui.violation)
 
     ProvideDeckStyle(deckId) {
-    TableSurface(theme, Modifier.fillMaxSize()) {
+    CompositionLocalProvider(LocalCardBackStyle provides cardBack) {
+    TableSurface(theme, Modifier.fillMaxSize(), followDisplay = true) {
         when {
             ui.corrupted -> CorruptedNotice(onExit, onAbandon)
             ui.view != null -> CardMotionLayer(Modifier.fillMaxSize()) { content({ menu = true }, { zoomed = it }) }
@@ -96,6 +101,7 @@ fun TableFrame(
             onExit = onExit,
             onAbandon = onAbandon,
         )
+    }
     }
     }
 }

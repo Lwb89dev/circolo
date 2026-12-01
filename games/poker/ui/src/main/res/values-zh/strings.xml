@@ -48,6 +48,8 @@
     <string name="poker_max">最大</string>
     <string name="poker_amount">下注额：%1$d</string>
     <string name="poker_fold">弃牌</string>
+    <string name="poker_hurry">加快本手</string>
+    <string name="poker_hurrying">加快中…</string>
     <string name="poker_call">跟注 %1$d</string>
     <string name="poker_pass">放弃</string>
     <string name="poker_check">过牌</string>

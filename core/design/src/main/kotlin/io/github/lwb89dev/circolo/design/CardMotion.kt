@@ -110,6 +110,8 @@ internal class Flight(
     val chip: Color? = null,
     /** Sound at departure, if different from the swish. */
     val sound: Cue? = null,
+    /** A card thrown down on others to take them: it rises higher, comes down hard and bounces. */
+    val slap: Boolean = false,
 ) {
     val progress = Animatable(0f)
 }
@@ -126,6 +128,7 @@ class CardMotion internal constructor(
         var face: CardFace? = null
         var deck: String = ""
         var exit: String? = null
+        var slap = false
     }
 
     private val anchors = HashMap<String, Spot>()
@@ -156,11 +159,12 @@ class CardMotion internal constructor(
         scope.launch { flushDepartures() }
     }
 
-    internal fun describe(key: String, deck: String, face: CardFace?, exit: String?) {
+    internal fun describe(key: String, deck: String, face: CardFace?, exit: String?, slap: Boolean) {
         val record = records.getOrPut(key, ::Record)
         record.deck = deck
         record.face = face
         record.exit = exit
+        record.slap = slap
     }
 
     /** @param arriving the first placement of this instance */
@@ -180,7 +184,12 @@ class CardMotion internal constructor(
         // Leaving your own hand for the table, not merely settling back.
         val hand = anchors[Spots.seat(0)]
         val own = previous != null && hand != null && hand.contains(previous.center) && !hand.contains(spot.center)
-        launch(Flight(++number, key, record.deck, record.face, flips, source, { record.spot ?: spot }, leaving = false, own = own))
+        launch(
+            Flight(
+                ++number, key, record.deck, record.face, flips, source, { record.spot ?: spot },
+                leaving = false, own = own, slap = record.slap,
+            ),
+        )
     }
 
     /** Throws card backs from one point to another, for cards that cannot be seen. */
@@ -251,8 +260,8 @@ class CardMotion internal constructor(
             try {
                 delay(wait)
                 feedback().play(flight.sound ?: if (flight.leaving) Cue.GATHER else Cue.SLIDE)
-                flight.progress.animateTo(1f, tween(millis, easing = THROW))
-                if (!flight.leaving) feedback().play(if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
+                flight.progress.animateTo(1f, tween(millis, easing = if (flight.slap) SLAP else THROW))
+                if (!flight.leaving) feedback().play(if (flight.own || flight.slap) Cue.OWN_PLACE else Cue.PLACE)
             } finally {
                 flights.remove(flight)
                 if (hidden[flight.key] == flight.number) hidden.remove(flight.key)
@@ -272,6 +281,9 @@ class CardMotion internal constructor(
 
         /** Leaves decisively and lands with a slight bounce. */
         val THROW = CubicBezierEasing(0.2f, 0.75f, 0.25f, 1.04f)
+
+        /** Slow to rise, then down hard, and a clear bounce: the card is slapped on the table. */
+        val SLAP = CubicBezierEasing(0.3f, 0.05f, 0.35f, 1.14f)
     }
 }
 
@@ -302,7 +314,7 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
     val target = flight.to()
     val faceUp by remember(flight) { derivedStateOf { !flight.flips || flight.progress.value >= 0.5f } }
     // Each card has its own spin, always the same for the same card.
-    val spin = if (flight.key.hashCode() % 2 == 0) 9f else -9f
+    val spin = (if (flight.key.hashCode() % 2 == 0) 9f else -9f) * (if (flight.slap) 1.8f else 1f)
     Box(
         Modifier
             .offset {
@@ -315,11 +327,15 @@ private fun FlyingCard(motion: CardMotion, flight: Flight) {
                 val arc = sin(PI.toFloat() * t.coerceIn(0f, 1f))
                 val travel = (flight.from.center - target.center)
                 // An arc proportional to the distance: thrown cards rise.
-                val height = minOf(travel.getDistance() * 0.18f, 90.dp.toPx())
+                val height = if (flight.slap) {
+                    minOf(travel.getDistance() * 0.3f, 130.dp.toPx())
+                } else {
+                    minOf(travel.getDistance() * 0.18f, 90.dp.toPx())
+                }
                 translationX = travel.x * (1 - t)
                 translationY = travel.y * (1 - t) - height * arc
                 val start = flight.from.size.width / target.size.width
-                val grow = lerp(start, 1f, t) * (1f + 0.16f * arc)
+                val grow = lerp(start, 1f, t) * (1f + (if (flight.slap) 0.42f else 0.16f) * arc)
                 scaleX = grow
                 scaleY = grow
                 rotationZ = lerp(flight.from.tilt, target.tilt, t) + spin * arc
@@ -394,6 +410,7 @@ fun Modifier.motionAnchor(name: String): Modifier = composed {
  * it then disappears, it flies towards [exit].
  *
  * @param face `null` for a card back
+ * @param slap the card is thrown down on others to take them: a higher, harder throw
  */
 fun Modifier.cardSlot(
     key: String,
@@ -402,6 +419,7 @@ fun Modifier.cardSlot(
     from: String? = null,
     exit: String? = null,
     tilt: Float = 0f,
+    slap: Boolean = false,
 ): Modifier = composed {
     val motion = LocalCardMotion.current ?: return@composed if (tilt == 0f) this else rotate(tilt)
     val instance = remember(motion, key) { Instance() }
@@ -409,7 +427,7 @@ fun Modifier.cardSlot(
         motion.attach(key)
         onDispose { motion.detach(key) }
     }
-    SideEffect { motion.describe(key, deck, face, exit) }
+    SideEffect { motion.describe(key, deck, face, exit, slap) }
     this
         .onGloballyPositioned { coordinates ->
             motion.place(key, coordinates.spot(tilt), arriving = !instance.placed, from = from)

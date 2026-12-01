@@ -48,6 +48,8 @@
     <string name="poker_max">Μέγ.</string>
     <string name="poker_amount">Μέγεθος στοιχήματος: %1$d</string>
     <string name="poker_fold">Ρίξε</string>
+    <string name="poker_hurry">Επιτάχυνση του χεριού</string>
+    <string name="poker_hurrying">Επιτάχυνση…</string>
     <string name="poker_call">Κάλυψε %1$d</string>
     <string name="poker_pass">Πάσο</string>
     <string name="poker_check">Τσεκ</string>

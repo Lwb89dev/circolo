@@ -48,6 +48,8 @@
     <string name="poker_max">Max</string>
     <string name="poker_amount">Panoksen koko: %1$d</string>
     <string name="poker_fold">Luovuta</string>
+    <string name="poker_hurry">Nopeuta kättä</string>
+    <string name="poker_hurrying">Nopeutetaan…</string>
     <string name="poker_call">Maksa %1$d</string>
     <string name="poker_pass">Passaa</string>
     <string name="poker_check">Sökötä</string>

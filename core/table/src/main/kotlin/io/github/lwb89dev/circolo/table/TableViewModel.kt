@@ -3,6 +3,7 @@ package io.github.lwb89dev.circolo.table
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import io.github.lwb89dev.circolo.ai.Agent
+import io.github.lwb89dev.circolo.ai.SearchCancelled
 import io.github.lwb89dev.circolo.ai.ThinkingBudget
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.engine.Actor
@@ -21,10 +22,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -70,6 +73,8 @@ data class TableUi<A, E, O>(
     val names: List<String?> = emptyList(),
     /** The seat of whoever is looking. */
     val me: Int = HUMAN_SEAT,
+    /** The player has asked for the computer to play on quickly, until this hand is over. */
+    val hurrying: Boolean = false,
 ) {
     val myTurn: Boolean
         get() = view != null && turn == me && shown == null && pause == null && !busy
@@ -115,6 +120,9 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
 
     /** Who made the last move: its next one comes quicker. */
     private var lastMover = -1
+
+    /** The player wants the rest of this hand over with: the computer's waits shrink and its thinking is cut short. */
+    private val hurry = MutableStateFlow(false)
 
     /** At a shared table, between hands: nothing more is shown until the player has read the summary. */
     private val read = Channel<Unit>(Channel.CONFLATED)
@@ -290,7 +298,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
             if (mutable.value.pause != null) return
             when (val actor = match.actor) {
                 Actor.Dealer -> {
-                    delay(pace() / 2)
+                    hold(pace() / 2)
                     val outcome = match.dealWith(SeededDeckAuthority(seed)) as? Outcome.Accepted ?: return
                     lastMover = -1
                     persist()
@@ -311,13 +319,30 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         val observation = game.rules.observe(match.state, seat)
         val random = SplitMix64(seed xor (saved * 1_000_003L + seat))
         val started = now()
-        val action = think { cancelled ->
-            agent.decide(observation, ThinkingBudget(maxTimeMillis = 3_000, cancelled = cancelled), random)
+        var action: A? = null
+        while (action == null) {
+            val alreadyHurrying = hurry.value
+            try {
+                action = think { cancelled ->
+                    val budget = if (alreadyHurrying) HURRIED_THINKING_MILLIS else 3_000L
+                    agent.decide(
+                        observation,
+                        ThinkingBudget(maxTimeMillis = budget, cancelled = {
+                            cancelled() || (!alreadyHurrying && hurry.value)
+                        }),
+                        random,
+                    )
+                }
+            } catch (cancelled: SearchCancelled) {
+                // If the player asked for speed mid-search, stop the long search and decide again on the short budget.
+                if (!hurry.value || alreadyHurrying) throw cancelled
+            }
         }
+        val decided = requireNotNull(action)
         // As long as somebody would take, less what the computing already took.
         val wait = (pace() * computerPonder(sameTurn = seat == lastMover)).toLong() - (now() - started)
-        delay(wait.coerceAtLeast(pace() / 4))
-        perform(seat, action)
+        hold(wait.coerceAtLeast(pace() / 4))
+        perform(seat, decided)
     }
 
     /** Computation off the main thread, interruptible. */
@@ -350,7 +375,9 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
                 turn = -1,
             )
         }
-        delay((pace() * game.holdFactor(events)).toLong())
+        hold((pace() * game.holdFactor(events)).toLong())
+        // A hand that ends puts an end to the hurry: the next one is played at the usual pace.
+        if (game.pauses(events) || match.actor == Actor.Nobody) setHurry(false)
         if (game.pauses(events)) mutable.update { it.copy(pause = events) }
         show(events)
         if (match.actor == Actor.Nobody) record()
@@ -413,6 +440,33 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 
+    /**
+     * Plays the rest of the hand quickly: for a player who is out of it and has nothing left to decide. Only against
+     * the computer; at a table with others the game runs elsewhere and the pace is not ours to change.
+     */
+    fun hurryUp() {
+        if (shared != null || mutable.value.pause != null) return
+        setHurry(true)
+    }
+
+    /** Whether this table can play on quickly: only against the computer. */
+    val canHurry: Boolean get() = shared == null
+
+    private fun setHurry(on: Boolean) {
+        hurry.value = on
+        mutable.update { it.copy(hurrying = on) }
+    }
+
+    /** Waits [millis]; much less when the player is in a hurry, and a wait that is on goes short as soon as they are. */
+    private suspend fun hold(millis: Long) {
+        if (millis <= 0) return
+        if (hurry.value) {
+            delay(millis / HURRY_FACTOR)
+        } else {
+            withTimeoutOrNull(millis) { hurry.first { it } }
+        }
+    }
+
     /** Removes the illegal-move notice. */
     fun dismissViolation() = mutable.update { it.copy(violation = null) }
 
@@ -421,7 +475,8 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     /** From the end-of-hand window to the next hand. */
     fun proceed() {
         if (mutable.value.pause == null) return
-        mutable.update { it.copy(pause = null, events = emptyList()) }
+        hurry.value = false
+        mutable.update { it.copy(pause = null, events = emptyList(), hurrying = false) }
         if (shared != null) {
             read.trySend(Unit)
         } else {
@@ -463,3 +518,9 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         }
     }
 }
+
+/** How many times shorter the computer's waits are when the player is in a hurry. */
+private const val HURRY_FACTOR = 8L
+
+/** The longest a computer thinks over a move when the player is in a hurry. */
+private const val HURRIED_THINKING_MILLIS = 300L

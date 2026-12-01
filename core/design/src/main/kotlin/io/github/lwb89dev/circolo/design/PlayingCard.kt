@@ -97,12 +97,18 @@ fun PlayingCard(
     val presentation = LocalPresentation.current
     val library = LocalDeckLibrary.current
     val key = face?.key ?: "back"
+    // Poker has its own back, whatever the deck. At the table an Italian deck wears the regional one, drawn; on the
+    // record of a deck, and for a French deck, the scanned back is shown, and failing that the regional one.
+    val backStyle = LocalCardBackStyle.current
+    val poker = face == null && backStyle == CardBackStyle.POKER
+    val regional = face == null && backStyle == CardBackStyle.TABLE && deckStyle(deck).family != SuitFamily.FRENCH
+    val drawn = poker || regional
     // The fallback text appears only if the image is really missing, not while it is loading.
-    val cached = library?.cached(deck, key, thumbnail)
+    val cached = if (drawn) null else library?.cached(deck, key, thumbnail)
     // When the card changes we start afresh: never the image of the previous card.
-    val loaded by key(deck, key, thumbnail) {
-        produceState(cached to (cached != null || library == null), library) {
-            if (library != null) value = library.load(deck, key, thumbnail) to true
+    val loaded by key(deck, key, thumbnail, drawn) {
+        produceState(cached to (cached != null || library == null || drawn), library) {
+            if (library != null && !drawn) value = library.load(deck, key, thumbnail) to true
         }
     }
     val description = if (face == null) stringResource(R.string.card_back) else cardName(face)
@@ -130,7 +136,10 @@ fun PlayingCard(
         val (bitmap, settled) = loaded
         if (bitmap != null) {
             Image(bitmap, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
-        } else if (settled && face != null) {
+        } else if (face == null) {
+            // No scanned back: a drawn one, from the start, so that nothing flashes while the image loads.
+            PatternedBack(poker, Modifier.fillMaxSize())
+        } else if (settled) {
             // Missing image: write which card it is, without faking a drawing.
             CardText(shortName(face), Modifier.align(Alignment.Center), Palette.Ink)
         }

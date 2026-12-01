@@ -48,6 +48,8 @@
     <string name="poker_max">Макс.</string>
     <string name="poker_amount">Размер ставки: %1$d</string>
     <string name="poker_fold">Фолд</string>
+    <string name="poker_hurry">Ускорить раздачу</string>
+    <string name="poker_hurrying">Ускоряем…</string>
     <string name="poker_call">Уравнять %1$d</string>
     <string name="poker_pass">Пас</string>
     <string name="poker_check">Чек</string>

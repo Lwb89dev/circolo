@@ -85,7 +85,7 @@ fun ScopaTutorialScreen(
     val shownHand = if (judged != null) step.hand.filter { it.id != selected } else step.hand
 
     ProvideDeckStyle(deck) {
-    TableSurface(theme, Modifier.fillMaxSize()) {
+    TableSurface(theme, Modifier.fillMaxSize(), followDisplay = true) {
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("tutorial")) {
             val cardHeight = if (maxWidth > maxHeight) maxHeight * 0.22f else maxHeight * 0.16f
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
