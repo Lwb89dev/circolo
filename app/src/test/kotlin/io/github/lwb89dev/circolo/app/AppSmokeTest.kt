@@ -1,6 +1,9 @@
 package io.github.lwb89dev.circolo.app
 
+import android.content.Intent
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
+import org.robolectric.Shadows.shadowOf
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.geometry.Offset
@@ -197,6 +200,19 @@ class AppSmokeTest {
         compose.onNodeWithTag("account-key").performScrollTo().performTextInput("npub1nonsense")
         compose.onNodeWithTag("account-key-button").performScrollTo().performClick()
         compose.waitUntilAtLeastOneExists(hasText("This is not an nsec private key."), timeoutMillis = 20_000)
+    }
+
+    @Test
+    fun `the donate button hands the Lightning address to a wallet`() {
+        enterHome()
+        compose.onNodeWithTag("home-settings").performScrollTo().performClick()
+        waitFor("settings-donate")
+        compose.onNodeWithTag("settings-donate").performScrollTo().performClick()
+        compose.waitForIdle()
+
+        val started = shadowOf(compose.activity).nextStartedActivity
+        assertEquals(Intent.ACTION_VIEW, started.action)
+        assertEquals("lightning:lwb89@blink.sv", started.dataString)
     }
 
     private fun openAndPlayPoker(game: String) {

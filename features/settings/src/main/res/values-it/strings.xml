@@ -72,4 +72,9 @@
     <string name="account_error_refused">Il firmatario ha rifiutato la richiesta.</string>
     <string name="account_error_no_answer">Nessuna risposta dal firmatario.</string>
     <string name="account_error_not_saved">Il telefono non è riuscito a proteggere la chiave: non è stato salvato nulla.</string>
+    <string name="settings_support">Sostieni</string>
+    <string name="settings_support_detail">Circolo 40 è gratis, senza pubblicità e senza niente da comprare. Se ti piace, puoi mandare un contributo all\'autore via Lightning. Non sblocca nulla.</string>
+    <string name="settings_support_button">Dona con Lightning</string>
+    <string name="settings_support_no_wallet">Su questo telefono non c\'è un portafoglio Lightning. L\'indirizzo è %1$s</string>
+    <string name="settings_support_copy">Copia l\'indirizzo</string>
 </resources>

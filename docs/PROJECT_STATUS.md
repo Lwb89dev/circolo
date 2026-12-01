@@ -31,7 +31,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Tutorial | ◐ | scenarios and open cards for Scopa; for the other games only the open-card game and the rules |
 | Advice | ✅ | |
 | Deck collection | ◐ | 17 records, artwork for 6; no tuck boxes |
-| Settings | ✅ | preferred deck included |
+| Settings | ✅ | preferred deck and donation over Lightning included |
 | Table settings | ✅ 4 | the Caffè one should be improved |
 | English and Italian | ✅ | a few plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |

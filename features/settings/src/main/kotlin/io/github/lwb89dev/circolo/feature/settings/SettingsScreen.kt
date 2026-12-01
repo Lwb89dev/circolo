@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -64,7 +65,13 @@ data class SettingsActions(
     val clearStatistics: () -> Unit,
     val dismissMessage: () -> Unit,
     val openAccount: () -> Unit,
+    /** Opens a Lightning wallet on [SUPPORT_ADDRESS]; `false` when there is none. */
+    val donate: () -> Boolean,
+    val copySupportAddress: () -> Unit,
 )
+
+/** Where tips go: the author's Lightning address. */
+const val SUPPORT_ADDRESS = "lwb89@blink.sv"
 
 /** Enough of an `npub` to recognise it. */
 private fun shortKey(npub: String): String = if (npub.length > 20) "${npub.take(12)}…${npub.takeLast(6)}" else npub
@@ -117,6 +124,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
 ) {
     var confirmClear by remember { mutableStateOf(false) }
+    var noWallet by remember { mutableStateOf(false) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         uri?.let(actions.export)
     }
@@ -245,6 +253,14 @@ fun SettingsScreen(
             Text(stringResource(R.string.settings_clear), color = MaterialTheme.colorScheme.error)
         }
 
+        SectionTitle(stringResource(R.string.settings_support))
+        Text(stringResource(R.string.settings_support_detail), style = MaterialTheme.typography.bodyMedium)
+        CircoloOutlinedButton(
+            stringResource(R.string.settings_support_button),
+            { noWallet = !actions.donate() },
+            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("settings-donate"),
+        )
+
         SectionTitle(stringResource(R.string.settings_about))
         Text(stringResource(R.string.settings_version, version), style = MaterialTheme.typography.bodyMedium)
         Text(stringResource(R.string.settings_privacy), Modifier.padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium)
@@ -252,6 +268,21 @@ fun SettingsScreen(
         Spacer(Modifier.height(32.dp))
     }
 
+    if (noWallet) {
+        AlertDialog(
+            onDismissRequest = { noWallet = false },
+            text = { SelectionContainer { Text(stringResource(R.string.settings_support_no_wallet, SUPPORT_ADDRESS)) } },
+            confirmButton = {
+                TextButton({
+                    actions.copySupportAddress()
+                    noWallet = false
+                }) { Text(stringResource(R.string.settings_support_copy)) }
+            },
+            dismissButton = {
+                TextButton({ noWallet = false }) { Text(stringResource(io.github.lwb89dev.circolo.design.R.string.action_close)) }
+            },
+        )
+    }
     if (confirmClear) {
         AlertDialog(
             onDismissRequest = { confirmClear = false },

@@ -32,6 +32,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 - English and Italian.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
 - One permission, Internet access: today it is used only for a Nostr account signed in through a remote signer. No telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
+- A donation button in the settings opens a Lightning wallet on the author's address. It unlocks nothing.
 
 ## Building
 

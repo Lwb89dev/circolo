@@ -74,6 +74,7 @@ import io.github.lwb89dev.circolo.feature.home.ResumeInfo
 import io.github.lwb89dev.circolo.feature.onboarding.OnboardingScreen
 import io.github.lwb89dev.circolo.feature.settings.DataMessage
 import io.github.lwb89dev.circolo.feature.settings.DeckOption
+import io.github.lwb89dev.circolo.feature.settings.SUPPORT_ADDRESS
 import io.github.lwb89dev.circolo.feature.settings.SettingsActions
 import io.github.lwb89dev.circolo.feature.settings.SettingsScreen
 import io.github.lwb89dev.circolo.feature.statistics.GameStatistics
@@ -461,6 +462,8 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     clearStatistics = { scope.launch { container.store.clearStatistics() } },
                     dismissMessage = { message = null },
                     openAccount = { navigation.navigate(AccountRoute) },
+                    donate = { context.openAddress("lightning:$SUPPORT_ADDRESS") },
+                    copySupportAddress = { context.copyText(SUPPORT_ADDRESS) },
                 ),
                 onBack = { navigation.popBackStack() },
             )
