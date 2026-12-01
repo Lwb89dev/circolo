@@ -16,7 +16,6 @@
     <string name="table_opponent_left">Opponent on the left</string>
     <string name="table_partner">Partner</string>
     <string name="table_opponent_numbered">Opponent %1$d</string>
-    <string name="table_dealer_mark">dealer</string>
     <string name="table_turn_yours">Your turn</string>
     <string name="table_turn_other">%1$s to play</string>
     <string name="table_thinking">%1$s is thinking…</string>
@@ -74,4 +73,13 @@
     <string name="table_match_wait_host">The host decides whether to play again.</string>
     <string name="table_setup_difficulty_shared">Computer level, for the empty seats</string>
     <string name="table_setup_open_table">Open the table</string>
+    <string name="table_role_dealer">Dealer</string>
+    <string name="table_role_dealer_short">D</string>
+    <string name="table_role_small_blind">Small blind</string>
+    <string name="table_role_small_blind_short">SB</string>
+    <string name="table_role_big_blind">Big blind</string>
+    <string name="table_role_big_blind_short">BB</string>
+    <string name="table_role_bank">Bank</string>
+    <string name="table_role_opener">Opener</string>
+    <string name="table_role_partner">Partner</string>
 </resources>

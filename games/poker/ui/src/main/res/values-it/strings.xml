@@ -29,7 +29,6 @@
     <string name="poker_blinds_line">Bui %1$d/%2$d</string>
     <string name="poker_pot">Piatto: %1$d</string>
     <string name="poker_deck">Mazzo</string>
-    <string name="poker_dealer">Mazziere</string>
     <string name="poker_seat_description">%1$s: %2$d fiches. %3$s</string>
     <string name="poker_seat_won">%1$s: +%2$d</string>
     <string name="poker_seat_takes">prende %1$d</string>
@@ -37,7 +36,7 @@
     <string name="poker_seat_folded">ha lasciato</string>
     <string name="poker_seat_all_in">all-in</string>
     <string name="poker_seat_bet">in gioco %1$d</string>
-    <string name="poker_seat_pat">servito</string>
+    <string name="poker_seat_pat">carte servite</string>
     <string name="poker_own_chips">Fiches: %1$d</string>
     <string name="poker_column_chips">Fiches</string>
     <string name="poker_half_pot">½ piatto</string>
@@ -95,7 +94,7 @@
     <string name="poker_you_raised">Rilanci a %1$d</string>
     <string name="poker_raises">%1$s rilancia a %2$d</string>
     <string name="poker_you_stand">Resti servito</string>
-    <string name="poker_stands">%1$s è servito</string>
+    <string name="poker_stands">%1$s: carte servite</string>
     <string name="poker_choose_discards">Tocca le carte da cambiare (al massimo 4)</string>
     <string name="poker_texas_rules_title">Regole del Texas Hold\'em</string>
     <string name="poker_italian_rules_title">Regole del poker all\'italiana</string>

@@ -41,7 +41,6 @@
     <string name="stock_count">Mazzo: %1$d</string>
     <string name="pile">Prese %1$d · Scope %2$d</string>
     <string name="hand_count">%1$s, carte in mano: %2$d</string>
-    <string name="dealer_mark">mazziere</string>
     <string name="turn_yours">Tocca a te</string>
     <string name="turn_other">Tocca a %1$s</string>
     <string name="thinking">%1$s sta pensando…</string>

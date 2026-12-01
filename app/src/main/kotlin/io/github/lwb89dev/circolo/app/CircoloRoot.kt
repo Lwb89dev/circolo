@@ -92,6 +92,7 @@ import io.github.lwb89dev.circolo.scopa.ui.ScopaTableScreen
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTableViewModel
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTutorialScreen
 import io.github.lwb89dev.circolo.scopa.ui.TableOptions
+import io.github.lwb89dev.circolo.table.NamedSeats
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.NAMED_LEVELS
@@ -361,14 +362,16 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             )
             val ui by table.ui.collectAsStateWithLifecycle()
             Preload(library, ui.setup.deckId)
-            ScopaTableScreen(
-                viewModel = table,
-                options = TableOptions(theme, settings.showLegalCaptures, settings.assistant || ui.setup.openCards),
-                onExit = { navigation.backToHome() },
-                onRematch = { setup ->
-                    navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
-                },
-            )
+            NamedSeats(ui.names) {
+                ScopaTableScreen(
+                    viewModel = table,
+                    options = TableOptions(theme, settings.showLegalCaptures, settings.assistant || ui.setup.openCards),
+                    onExit = { navigation.backToHome() },
+                    onRematch = { setup ->
+                        navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
+                    },
+                )
+            }
         }
         composable<TutorialRoute> {
             ScopaTutorialScreen(

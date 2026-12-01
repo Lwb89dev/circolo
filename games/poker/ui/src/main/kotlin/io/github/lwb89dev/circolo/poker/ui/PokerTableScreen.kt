@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -40,7 +39,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -72,8 +70,12 @@ import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.Street
 import io.github.lwb89dev.circolo.poker.TexasEvaluator
 import io.github.lwb89dev.circolo.poker.encode
+import io.github.lwb89dev.circolo.table.LocalTableSeats
+import io.github.lwb89dev.circolo.table.NameTag
 import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.RoleBadges
 import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
 import io.github.lwb89dev.circolo.table.SummaryRow
@@ -85,6 +87,7 @@ import io.github.lwb89dev.circolo.table.TableUi
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<PokerAction, PokerEvent, PokerObservation>
@@ -263,7 +266,7 @@ fun PokerTableScreen(
             @Composable
             fun bottom() {
                 val canOpen = !ui.myTurn || !italianOpening(view) || viewModel.pokerGame.rules.raiseRange(view.asState()) != null
-                StatusLine(statusText(ui, view, canOpen), theme, framed = ui.violation != null)
+                StatusLine(statusText(ui, view, canOpen), theme, framed = ui.violation != null, mine = ui.myTurn)
                 OwnLine(view, italian, theme)
                 PlayerHand(
                     deck, view.hand, handHeight,
@@ -287,6 +290,8 @@ fun PokerTableScreen(
                         Modifier.width(this@BoxWithConstraints.maxWidth * if (compact) 0.52f else 0.44f)
                             .fillMaxHeight().verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        // Where there is height to spare, as on a tablet, the controls sit in the middle of it.
+                        verticalArrangement = Arrangement.Center,
                     ) { bottom() }
                 }
 
@@ -414,8 +419,8 @@ private fun OpponentSeat(
             Modifier
                 .fillMaxWidth()
                 .motionAnchor(Spots.seat(seat))
-                .then(if (active) Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
                 .background(Color.Black.copy(alpha = 0.14f), RoundedCornerShape(8.dp))
+                .turnHighlight(active, theme, corner = 8.dp)
                 .padding(4.dp)
                 .alpha(if (folded) 0.55f else 1f)
                 .semantics { contentDescription = description }
@@ -423,24 +428,18 @@ private fun OpponentSeat(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             @Composable
-            fun nameText(text: String) = Text(
-                text,
-                style = MaterialTheme.typography.labelMedium,
-                color = if (active) theme.accent else theme.onTable,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            fun nameText(text: String) = NameTag(text, active, theme, style = MaterialTheme.typography.labelMedium)
 
-            // The dealer button sits by the chips: next to the name it would cut it short on narrow seats.
+            // The tags sit by the chips: next to the name they would cut it short on narrow seats.
             @Composable
             fun chips() = Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                // On a compact seat there is no room even there: it lies on the corner instead.
-                if (dealer(view) == seat && !compact) DealerButton()
+                // On a compact seat there is no room even there: they lie on the corner instead.
+                if (!compact) RoleBadges(roles(view, seat), short = true)
                 Text(view.stacks[seat].toString(), style = MaterialTheme.typography.titleSmall, maxLines = 1, softWrap = false)
             }
             if (compact) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    nameText(stringResource(R.string.poker_seat_short, seat))
+                    nameText(LocalTableSeats.current.names.getOrNull(seat) ?: stringResource(R.string.poker_seat_short, seat))
                     chips()
                 }
             } else {
@@ -475,8 +474,8 @@ private fun OpponentSeat(
             }
             Text(state, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center, maxLines = 2)
         }
-        if (compact && dealer(view) == seat) {
-            Box(Modifier.align(Alignment.TopEnd).offset(x = 3.dp, y = (-5).dp)) { DealerButton() }
+        if (compact) {
+            RoleBadges(roles(view, seat), Modifier.align(Alignment.TopEnd).offset(x = 3.dp, y = (-7).dp), short = true)
         }
     }
 }
@@ -507,13 +506,17 @@ private fun seatState(view: PokerObservation, seat: Int): String {
 /** While the cards are being looked at, the dealer is the one of the hand just ended. */
 private fun dealer(view: PokerObservation): Int = view.lastHand?.button ?: view.button
 
-@Composable
-private fun DealerButton() {
-    val description = stringResource(R.string.poker_dealer)
-    Box(
-        Modifier.size(18.dp).background(Color(0xFFF4F1E8), CircleShape).semantics { contentDescription = description },
-        contentAlignment = Alignment.Center,
-    ) { Text("D", style = MaterialTheme.typography.labelSmall, color = Color(0xFF25231F)) }
+/** What a seat is for this hand: the button and, in Texas, the blinds; in the Italian game, who opened. */
+private fun roles(view: PokerObservation, seat: Int): List<SeatRole> = buildList {
+    if (dealer(view) == seat) add(SeatRole.DEALER)
+    if (view.config.variant == PokerVariant.TEXAS) {
+        // The two blinds are the first things that happen in a hand: small, then big.
+        val blinds = view.history.filter { it.kind == MoveKind.BLIND }
+        if (blinds.getOrNull(0)?.seat == seat) add(SeatRole.SMALL_BLIND)
+        if (blinds.getOrNull(1)?.seat == seat) add(SeatRole.BIG_BLIND)
+    } else if (view.opener == seat) {
+        add(SeatRole.OPENER)
+    }
 }
 
 /** One's own chips, the current bet and the hand one holds. */
@@ -532,7 +535,7 @@ private fun OwnLine(view: PokerObservation, italian: Boolean, theme: TableTheme)
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (dealer(view) == view.seat) DealerButton()
+        RoleBadges(roles(view, view.seat), short = true)
         Text(stringResource(R.string.poker_own_chips, view.stacks[view.seat]), style = MaterialTheme.typography.titleSmall)
         if (view.bets[view.seat] > 0) {
             Text(stringResource(R.string.poker_seat_bet, view.bets[view.seat]), style = MaterialTheme.typography.labelMedium)

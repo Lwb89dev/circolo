@@ -11,6 +11,7 @@ import io.github.lwb89dev.circolo.nostr.NostrSigner
 import io.github.lwb89dev.circolo.nostr.RelayConnector
 import io.github.lwb89dev.circolo.nostr.RelayPool
 import kotlin.coroutines.cancellation.CancellationException
+import kotlin.random.Random
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -496,8 +497,11 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
         val observation = game.rules.observe(match.state, seat)
         val at = match.log.size
         val of = number
+        // Never the same pause twice, shorter for the next move of the same turn. It depends on nothing the computer
+        // holds, which the pause would otherwise give away.
+        val share = if (seat == lastBy) 0.4f + Random.nextFloat() * 0.4f else 0.8f + Random.nextFloat() * 0.9f
         scope.launch {
-            delay(botPaceMillis)
+            delay((botPaceMillis * share).toLong())
             val action = try {
                 bot.decide(observation)
             } catch (cancelled: CancellationException) {

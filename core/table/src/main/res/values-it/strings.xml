@@ -16,7 +16,6 @@
     <string name="table_opponent_left">Avversario a sinistra</string>
     <string name="table_partner">Compagno</string>
     <string name="table_opponent_numbered">Avversario %1$d</string>
-    <string name="table_dealer_mark">mazziere</string>
     <string name="table_turn_yours">Tocca a te</string>
     <string name="table_turn_other">Tocca a %1$s</string>
     <string name="table_thinking">%1$s sta pensando…</string>
@@ -74,4 +73,13 @@
     <string name="table_match_wait_host">Decide l’host se giocare ancora.</string>
     <string name="table_setup_difficulty_shared">Livello del computer, per i posti vuoti</string>
     <string name="table_setup_open_table">Apri il tavolo</string>
+    <string name="table_role_dealer">Mazziere</string>
+    <string name="table_role_dealer_short">D</string>
+    <string name="table_role_small_blind">Piccolo buio</string>
+    <string name="table_role_small_blind_short">SB</string>
+    <string name="table_role_big_blind">Grande buio</string>
+    <string name="table_role_big_blind_short">BB</string>
+    <string name="table_role_bank">Banco</string>
+    <string name="table_role_opener">Apre</string>
+    <string name="table_role_partner">Compagno</string>
 </resources>

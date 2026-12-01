@@ -213,7 +213,7 @@ class TableSessions(
 
     private companion object {
         /** Slow enough for the animations of the table to keep up with several computers in a row. */
-        const val COMPUTER_PACE_MILLIS = 1_200L
+        const val COMPUTER_PACE_MILLIS = 1_600L
     }
 
     /** Lets go of the current session without telling anybody; a host's table stays saved. */

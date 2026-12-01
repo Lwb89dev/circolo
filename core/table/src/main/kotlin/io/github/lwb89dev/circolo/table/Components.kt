@@ -127,13 +127,19 @@ fun ScoreHeader(
     }
 }
 
-/** Name of a seat, with a dot when it is its turn. */
+/** Name of a seat, on a filled tag when it is its turn, with what it is for this hand. */
 @Composable
-fun SeatLabel(name: String, active: Boolean, theme: TableTheme, detail: String? = null, modifier: Modifier = Modifier) {
+fun SeatLabel(
+    name: String,
+    active: Boolean,
+    theme: TableTheme,
+    detail: String? = null,
+    modifier: Modifier = Modifier,
+    roles: List<SeatRole> = emptyList(),
+) {
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        // The turn is marked by a dot, not by colour alone.
-        if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
-        Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
+        NameTag(name, active, theme)
+        RoleBadges(roles)
         detail?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
     }
 }
@@ -205,6 +211,7 @@ fun SideSeat(
     detail: String? = null,
     onZoom: (Card) -> Unit = {},
     seat: Int? = null,
+    roles: List<SeatRole> = emptyList(),
 ) {
     val description = stringResource(R.string.table_hand_count, name, count)
     val shown = open?.size ?: count
@@ -212,18 +219,14 @@ fun SideSeat(
     val step = if (shown <= 4) cardHeight * 0.62f else (cardHeight * 2.4f) / (shown - 1)
     Column(
         Modifier.width(cardHeight * deckStyle(deck).ratio + 28.dp)
+            .turnHighlight(active, theme)
             .then(if (seat != null) Modifier.motionAnchor(Spots.seat(seat)).motionAnchor(Spots.pile(seat)) else Modifier)
             .semantics { if (open == null) contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text(
-            name,
-            style = MaterialTheme.typography.labelSmall,
-            color = if (active) theme.accent else theme.onTable,
-            textAlign = TextAlign.Center,
-        )
+        NameTag(name, active, theme, Modifier.padding(top = 2.dp), style = MaterialTheme.typography.labelSmall, lines = 3)
+        RoleBadges(roles, Modifier.padding(top = 2.dp))
         detail?.let { Text(it, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center) }
-        if (active) Box(Modifier.padding(top = 2.dp).size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         val total = if (shown == 0) 0.dp else cardHeight + step * (shown - 1)
         Box(Modifier.padding(top = 6.dp).width(cardHeight * deckStyle(deck).ratio).height(total)) {
             repeat(shown) { index ->
@@ -461,23 +464,32 @@ fun TrickArea(
     }
 }
 
-/** A message on the table, also read by TalkBack. Two lines reserved. */
+/** A message on the table, also read by TalkBack. Two lines reserved. [mine]: the player is being waited for. */
 @Composable
-fun StatusLine(message: String, theme: TableTheme, framed: Boolean = false, large: Boolean = false) {
+fun StatusLine(message: String, theme: TableTheme, framed: Boolean = false, large: Boolean = false, mine: Boolean = false) {
     Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
         Text(
             message,
             Modifier
                 .then(
-                    if (framed) {
-                        Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 2.dp)
-                    } else {
-                        Modifier
+                    when {
+                        framed ->
+                            Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 2.dp)
+                        // One's own turn is a filled tag, lit up as it arrives: hard to miss.
+                        mine ->
+                            Modifier.turnHighlight(true, theme, corner = 24.dp).padding(5.dp)
+                                .background(theme.accent, RoundedCornerShape(50)).padding(horizontal = 18.dp, vertical = 6.dp)
+                        else -> Modifier
                     },
                 )
                 .semantics { liveRegion = LiveRegionMode.Polite }
                 .testTag("status"),
-            style = if (large) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyMedium,
+            style = when {
+                large -> MaterialTheme.typography.titleLarge
+                mine && !framed -> MaterialTheme.typography.titleSmall
+                else -> MaterialTheme.typography.bodyMedium
+            },
+            color = if (mine && !framed) theme.onAccent else Color.Unspecified,
             textAlign = TextAlign.Center,
             maxLines = 3,
         )

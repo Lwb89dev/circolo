@@ -66,6 +66,8 @@ data class TableUi<A, E, O>(
     /** Move suggested to the player. */
     val advice: A? = null,
     val advising: Boolean = false,
+    /** By seat, what a game against the computer calls the others; empty at a shared table. */
+    val names: List<String?> = emptyList(),
     /** The seat of whoever is looking. */
     val me: Int = HUMAN_SEAT,
 ) {
@@ -110,6 +112,9 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     private var lastTick = 0L
     private var driver: Job? = null
     private var advisor: Job? = null
+
+    /** Who made the last move: its next one comes quicker. */
+    private var lastMover = -1
 
     /** At a shared table, between hands: nothing more is shown until the player has read the summary. */
     private val read = Channel<Unit>(Channel.CONFLATED)
@@ -214,7 +219,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         agent = game.opponent(setup.difficulty)
         // Game resumed between one hand and the next: show the summary again.
         val pending = if (match.actor !is Actor.Player) lastEvents()?.takeIf(game::pauses) else null
-        mutable.value = TableUi(loading = false, setup = setup, pause = pending)
+        mutable.value = TableUi(loading = false, setup = setup, pause = pending, names = People.seats(setup.players, seed))
         show(pending.orEmpty())
         // Process killed after the last move but before the result was archived.
         if (match.actor == Actor.Nobody) record()
@@ -287,6 +292,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
                 Actor.Dealer -> {
                     delay(pace() / 2)
                     val outcome = match.dealWith(SeededDeckAuthority(seed)) as? Outcome.Accepted ?: return
+                    lastMover = -1
                     persist()
                     mutable.update { it.copy(deals = it.deals + 1) }
                     show(outcome.events)
@@ -304,10 +310,13 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         mutable.update { it.copy(thinking = seat) }
         val observation = game.rules.observe(match.state, seat)
         val random = SplitMix64(seed xor (saved * 1_000_003L + seat))
+        val started = now()
         val action = think { cancelled ->
             agent.decide(observation, ThinkingBudget(maxTimeMillis = 3_000, cancelled = cancelled), random)
         }
-        delay(pace() / 2)
+        // As long as somebody would take, less what the computing already took.
+        val wait = (pace() * computerPonder(sameTurn = seat == lastMover)).toLong() - (now() - started)
+        delay(wait.coerceAtLeast(pace() / 4))
         perform(seat, action)
     }
 
@@ -326,6 +335,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
             return
         }
         persist()
+        lastMover = seat
         val events = (outcome as Outcome.Accepted).events
         val after = if (game.instant) game.rules.observe(match.state, HUMAN_SEAT) else null
         mutable.update {

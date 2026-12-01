@@ -30,7 +30,6 @@
     <string name="poker_blinds_line">Blinds %1$d/%2$d</string>
     <string name="poker_pot">Pot: %1$d</string>
     <string name="poker_deck">Deck</string>
-    <string name="poker_dealer">Dealer</string>
     <string name="poker_seat_description">%1$s: %2$d chips. %3$s</string>
     <string name="poker_seat_won">%1$s: +%2$d</string>
     <string name="poker_seat_takes">takes %1$d</string>

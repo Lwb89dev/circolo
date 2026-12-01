@@ -56,6 +56,7 @@ import io.github.lwb89dev.circolo.table.ActionRow
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.SeatLabel
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
 import io.github.lwb89dev.circolo.table.SummaryRow
@@ -68,6 +69,7 @@ import io.github.lwb89dev.circolo.table.handStep
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<SetteAction, SetteEvent, SetteObservation>
@@ -153,7 +155,7 @@ fun SetteTableScreen(
                     // The deck the banker deals from.
                     DeckStack(deck, 40, seatHeight * 0.8f, stringResource(R.string.sette_deck), Modifier.padding(start = 16.dp, end = 8.dp))
                     Box(Modifier.weight(1f)) {
-                        StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null)
+                        StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null, mine = ui.myTurn)
                     }
                 }
                 val cards = cardsOf(me).filterNotNull()
@@ -164,10 +166,10 @@ fun SetteTableScreen(
                     theme,
                     listOfNotNull(
                         stringResource(R.string.sette_you_have, formatHalves(total)),
-                        if (view.isBanker) stringResource(R.string.sette_banker_mark) else null,
                         ownStatus(view),
                     ).joinToString(" · "),
                     Modifier.motionAnchor(Spots.pile(me)),
+                    roles = if (view.isBanker) listOf(SeatRole.BANK) else emptyList(),
                 )
                 PlayerHand(
                     deck, cards, handHeight,
@@ -303,21 +305,15 @@ private fun OpponentPanel(
     val description = stringResource(R.string.sette_seat_description, name, shownTotal, view.scores[seat])
     Column(
         modifier
-            .then(if (view.banker == seat) Modifier.border(1.dp, theme.accent, RoundedCornerShape(8.dp)) else Modifier)
+            .turnHighlight(active, theme)
             .motionAnchor(Spots.seat(seat))
             .padding(4.dp)
             .semantics { contentDescription = description }
             .testTag("seat-$seat"),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        SeatLabel(name, active, theme)
-        Text(
-            listOfNotNull(
-                stringResource(R.string.sette_points, view.scores[seat]),
-                if (view.banker == seat) stringResource(R.string.sette_banker_mark) else null,
-            ).joinToString(" · "),
-            style = MaterialTheme.typography.labelSmall,
-        )
+        SeatLabel(name, active, theme, roles = if (view.banker == seat) listOf(SeatRole.BANK) else emptyList())
+        Text(stringResource(R.string.sette_points, view.scores[seat]), style = MaterialTheme.typography.labelSmall)
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 4.dp).height(cardHeight)) {
             val width = cardHeight * deckStyle(deck).ratio
             val step = handStep(cards.size, width, maxWidth, 2.dp)

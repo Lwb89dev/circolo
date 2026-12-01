@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.tressette.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Text
@@ -33,11 +35,11 @@ import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.rankName
 import io.github.lwb89dev.circolo.design.suitName
 import io.github.lwb89dev.circolo.table.ActionRow
-import io.github.lwb89dev.circolo.table.mySeat
 import io.github.lwb89dev.circolo.table.OpponentHand
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.SeatLabel
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.SideSeat
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
@@ -49,8 +51,10 @@ import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.TableUi
 import io.github.lwb89dev.circolo.table.TrickArea
 import io.github.lwb89dev.circolo.table.matchTitle
+import io.github.lwb89dev.circolo.table.mySeat
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.teamName
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.tressette.Declaration
 import io.github.lwb89dev.circolo.tressette.DeclarationKind
 import io.github.lwb89dev.circolo.tressette.Signal
@@ -62,6 +66,9 @@ import io.github.lwb89dev.circolo.tressette.TressetteViolations
 import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<TressetteAction, TressetteEvent, TressetteObservation>
+
+/** The widest an opponent's seat is lit: a phone's width, also on a tablet. */
+private val SEAT_LIGHT = 420.dp
 
 @Composable
 fun TressetteTableScreen(
@@ -138,18 +145,24 @@ fun TressetteTableScreen(
             fun top() {
                 val seat = after(if (players == 2) 1 else 2)
                 val name = seatName(seat, players)
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    SeatLabel(
-                        name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat),
-                        Modifier.motionAnchor(Spots.pile(seat)),
-                    )
-                    OpponentHand(
-                        deck, name, view.handSizes[seat], ui.openHands?.get(seat),
-                        if (ui.openHands != null) seatHeight * 1.25f else seatHeight,
-                        Modifier.fillMaxWidth().padding(top = 4.dp),
-                        zoom,
-                        seat = seat,
-                    )
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Column(
+                        Modifier.widthIn(max = SEAT_LIGHT).fillMaxWidth()
+                            .turnHighlight(ui.turn == seat || ui.thinking == seat, theme).padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        SeatLabel(
+                            name, ui.turn == seat || ui.thinking == seat, theme,
+                            modifier = Modifier.motionAnchor(Spots.pile(seat)), roles = roles(view, seat),
+                        )
+                        OpponentHand(
+                            deck, name, view.handSizes[seat], ui.openHands?.get(seat),
+                            if (ui.openHands != null) seatHeight * 1.25f else seatHeight,
+                            Modifier.fillMaxWidth().padding(top = 4.dp),
+                            zoom,
+                            seat = seat,
+                        )
+                    }
                 }
             }
 
@@ -157,8 +170,8 @@ fun TressetteTableScreen(
             fun side(seat: Int) {
                 SideSeat(
                     deck, seatName(seat, players), ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
-                    ui.openHands?.get(seat), seatHeight * 0.75f, theme, dealerMark(view, seat), zoom,
-                    seat = seat,
+                    ui.openHands?.get(seat), seatHeight * 0.75f, theme, null, zoom,
+                    seat = seat, roles = roles(view, seat),
                 )
             }
 
@@ -186,17 +199,15 @@ fun TressetteTableScreen(
 
             @Composable
             fun bottom() {
-                StatusLine(statusText(ui, view), theme, framed = ui.violation != null)
+                StatusLine(statusText(ui, view), theme, framed = ui.violation != null, mine = ui.myTurn)
                 val mine = view.tricks.count { view.config.teamOf(it.winner) == view.team }
                 SeatLabel(
                     seatName(me, players),
                     ui.myTurn,
                     theme,
-                    listOfNotNull(
-                        dealerMark(view, me),
-                        stringResource(R.string.tressette_tricks_line, mine, view.tricks.size - mine),
-                    ).joinToString(" · "),
+                    stringResource(R.string.tressette_tricks_line, mine, view.tricks.size - mine),
                     Modifier.motionAnchor(Spots.pile(me)),
+                    roles = roles(view, me),
                 )
                 PlayerHand(
                     deck, hand, handHeight,
@@ -310,8 +321,11 @@ fun TressetteTableScreen(
 }
 
 @Composable
-private fun dealerMark(view: TressetteObservation, seat: Int): String? =
-    if (view.dealer == seat) stringResource(TableR.string.table_dealer_mark) else null
+private fun roles(view: TressetteObservation, seat: Int): List<SeatRole> = buildList {
+    // With names on the seats, who plays with you has to be said.
+    if (view.config.players == 4 && seat != view.seat && view.config.teamOf(seat) == view.team) add(SeatRole.PARTNER)
+    if (view.dealer == seat) add(SeatRole.DEALER)
+}
 
 @Composable
 private fun signalName(signal: Signal): String = stringResource(

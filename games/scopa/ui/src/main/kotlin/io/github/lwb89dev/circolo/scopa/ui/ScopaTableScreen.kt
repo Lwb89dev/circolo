@@ -81,8 +81,13 @@ import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
+import io.github.lwb89dev.circolo.table.NameTag
+import io.github.lwb89dev.circolo.table.RoleBadge
+import io.github.lwb89dev.circolo.table.SeatRole
+import io.github.lwb89dev.circolo.table.onAccent
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.teamName
+import io.github.lwb89dev.circolo.table.turnHighlight
 
 data class TableOptions(
     val theme: TableTheme = TableTheme.CIRCOLO,
@@ -283,12 +288,16 @@ private fun ScoreBar(view: ScopaObservation, openCards: Boolean, theme: TableThe
     }
 }
 
+/** In pairs, the one across: with names on the seats it has to be said. */
+private fun isPartner(view: ScopaObservation, seat: Int): Boolean =
+    view.config.players == 4 && seat != view.seat && view.config.teamOf(seat) == view.team
+
 @Composable
 private fun PlayerInfo(view: ScopaObservation, seat: Int, theme: TableTheme, modifier: Modifier = Modifier) {
     val players = view.config.players
     val team = view.config.teamOf(seat)
     val active = view.turn == seat
-    val name = seatName(seat, players) + if (view.dealer == seat) " (${stringResource(R.string.dealer_mark)})" else ""
+    val name = seatName(seat, players)
     val pile = stringResource(R.string.pile, view.captured[team].size, view.sweeps[team])
     // Captured cards fly next to the name of whoever took them.
     Row(
@@ -296,9 +305,9 @@ private fun PlayerInfo(view: ScopaObservation, seat: Int, theme: TableTheme, mod
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The turn is marked by a dot and an underline, not by colour alone.
-        if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
-        Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
+        NameTag(name, active, theme)
+        if (isPartner(view, seat)) RoleBadge(SeatRole.PARTNER)
+        if (view.dealer == seat) RoleBadge(SeatRole.DEALER)
         // The pile is per team: it is shown next to you and, with two players, next to the opponent.
         if (seat == view.seat || players == 2) Text(pile, style = MaterialTheme.typography.labelMedium)
     }
@@ -353,15 +362,19 @@ private fun Seat(
             }
         }
     }
-    if (inline) {
-        Row(modifier, Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), Alignment.CenterVertically) {
-            info()
-            cards()
-        }
-    } else {
-        Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            info()
-            cards()
+    // Lit round the seat itself, not across the whole width of the table.
+    val lit = Modifier.turnHighlight(view.turn == seat, theme).padding(horizontal = 14.dp, vertical = 4.dp)
+    Box(modifier, contentAlignment = Alignment.Center) {
+        if (inline) {
+            Row(lit, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
+                info()
+                cards()
+            }
+        } else {
+            Column(lit, verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                info()
+                cards()
+            }
         }
     }
 }
@@ -373,19 +386,21 @@ private fun SideSeat(ui: ScopaTableUi, view: ScopaObservation, seat: Int, deck: 
     val active = view.turn == seat
     Column(
         Modifier.width(cardHeight * deckStyle(deck).ratio + 24.dp)
+            .turnHighlight(active, theme)
             .motionAnchor(Spots.seat(seat))
             .motionAnchor(Spots.pile(seat))
             .semantics { contentDescription = description },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy((-cardHeight.value / 3).dp),
     ) {
-        Text(
-            name,
-            style = MaterialTheme.typography.labelSmall,
-            color = if (active) theme.accent else theme.onTable,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(bottom = cardHeight / 3 + 4.dp),
-        )
+        Column(
+            Modifier.padding(bottom = cardHeight / 3 + 4.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            NameTag(name, active, theme, style = MaterialTheme.typography.labelSmall, lines = 3)
+            if (isPartner(view, seat)) RoleBadge(SeatRole.PARTNER)
+            if (view.dealer == seat) RoleBadge(SeatRole.DEALER)
+        }
         val open = ui.openHands?.get(seat)
         repeat(view.handSizes[seat]) { index ->
             val card = open?.getOrNull(index)
@@ -540,21 +555,32 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
         ui.myTurn || view.turn == view.seat -> stringResource(R.string.turn_yours)
         else -> stringResource(R.string.turn_other, seatName(view.turn, players))
     }
+    val framed = ui.violation != null || staged?.sweep == true
+    val mine = ui.myTurn && !framed && staged == null
     // Two lines reserved: the table does not change size at every message.
     Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
         Text(
             message,
             Modifier
                 .then(
-                    if (ui.violation != null || staged?.sweep == true) {
-                        Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 2.dp)
-                    } else {
-                        Modifier
+                    when {
+                        framed ->
+                            Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 2.dp)
+                        // As at the other tables: one's own turn is a filled tag.
+                        mine ->
+                            Modifier.turnHighlight(true, theme, corner = 24.dp).padding(5.dp)
+                                .background(theme.accent, RoundedCornerShape(50)).padding(horizontal = 18.dp, vertical = 6.dp)
+                        else -> Modifier
                     },
                 )
                 .semantics { liveRegion = LiveRegionMode.Polite }
                 .testTag("status"),
-            style = if (staged?.sweep == true) MaterialTheme.typography.titleLarge else MaterialTheme.typography.bodyMedium,
+            style = when {
+                staged?.sweep == true -> MaterialTheme.typography.titleLarge
+                mine -> MaterialTheme.typography.titleSmall
+                else -> MaterialTheme.typography.bodyMedium
+            },
+            color = if (mine) theme.onAccent else Color.Unspecified,
             textAlign = TextAlign.Center,
             maxLines = 3,
         )

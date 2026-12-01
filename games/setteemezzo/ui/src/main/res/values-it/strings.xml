@@ -28,10 +28,10 @@
     <string name="sette_you_have">hai %1$s</string>
     <string name="sette_plus_hidden">%1$s + coperta</string>
     <string name="sette_seat_description" tools:ignore="PluralsCandidate">%1$s: %2$s, punti %3$d</string>
-    <string name="sette_busted">sballato</string>
+    <string name="sette_busted">oltre il 7½</string>
     <string name="sette_stood">sta</string>
     <string name="sette_seven_and_half">sette e mezzo!</string>
-    <string name="sette_someone_busted">%1$s: sballato</string>
+    <string name="sette_someone_busted">%1$s ha sballato</string>
     <string name="sette_someone_seven">%1$s: sette e mezzo!</string>
     <string name="sette_someone_reale">%1$s: sette e mezzo reale!</string>
     <string name="sette_someone_stands">%1$s sta</string>

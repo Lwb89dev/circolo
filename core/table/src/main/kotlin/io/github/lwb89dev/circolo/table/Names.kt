@@ -1,6 +1,7 @@
 package io.github.lwb89dev.circolo.table
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.res.stringResource
 
 /** How many levels have a name; each game uses the first ones. */
@@ -14,9 +15,15 @@ fun difficultyName(level: Int): String = stringResource(
     )[level - 1],
 )
 
+/** Draws a game against the computer with the other seats called by [names]. */
+@Composable
+fun NamedSeats(names: List<String?>, content: @Composable () -> Unit) {
+    CompositionLocalProvider(LocalTableSeats provides TableSeats(names = names), content = content)
+}
+
 /**
- * The name of a seat: one's own is "you", a person at a shared table has the name they gave, the others are called by
- * where they sit. Four players play in pairs unless stated otherwise ([partnership] = `false`: everyone for
+ * The name of a seat: one's own is "you", the others have the name given to them (their own at a shared table, a
+ * drawn one against the computer) or else are called by where they sit. Four players play in pairs unless stated otherwise ([partnership] = `false`: everyone for
  * themselves).
  */
 @Composable

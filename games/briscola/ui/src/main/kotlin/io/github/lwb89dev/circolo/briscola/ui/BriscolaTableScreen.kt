@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,6 +47,7 @@ import io.github.lwb89dev.circolo.table.OpponentHand
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.SeatLabel
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.SideSeat
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
@@ -60,9 +62,13 @@ import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
 import io.github.lwb89dev.circolo.table.teamName
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<BriscolaAction, BriscolaEvent, BriscolaObservation>
+
+/** The widest an opponent's seat is lit: a phone's width, also on a tablet. */
+private val SEAT_LIGHT = 420.dp
 
 @Composable
 fun BriscolaTableScreen(
@@ -129,18 +135,24 @@ fun BriscolaTableScreen(
             @Composable
             fun opponent(seat: Int, modifier: Modifier = Modifier) {
                 val name = seatName(seat, players)
-                Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-                    SeatLabel(
-                        name, ui.turn == seat || ui.thinking == seat, theme, dealerMark(view, seat),
-                        Modifier.motionAnchor(Spots.pile(seat)),
-                    )
-                    OpponentHand(
-                        deck, name, view.handSizes[seat], ui.openHands?.get(seat),
-                        if (ui.openHands != null) seatHeight * 1.2f else seatHeight,
-                        Modifier.fillMaxWidth().padding(top = 4.dp),
-                        zoom,
-                        seat = seat,
-                    )
+                Box(modifier, contentAlignment = Alignment.Center) {
+                    Column(
+                        Modifier.widthIn(max = SEAT_LIGHT).fillMaxWidth()
+                            .turnHighlight(ui.turn == seat || ui.thinking == seat, theme).padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        SeatLabel(
+                            name, ui.turn == seat || ui.thinking == seat, theme,
+                            modifier = Modifier.motionAnchor(Spots.pile(seat)), roles = roles(view, seat),
+                        )
+                        OpponentHand(
+                            deck, name, view.handSizes[seat], ui.openHands?.get(seat),
+                            if (ui.openHands != null) seatHeight * 1.2f else seatHeight,
+                            Modifier.fillMaxWidth().padding(top = 4.dp),
+                            zoom,
+                            seat = seat,
+                        )
+                    }
                 }
             }
 
@@ -148,8 +160,8 @@ fun BriscolaTableScreen(
             fun side(seat: Int) {
                 SideSeat(
                     deck, seatName(seat, players), ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
-                    ui.openHands?.get(seat), seatHeight * 0.8f, theme, dealerMark(view, seat), zoom,
-                    seat = seat,
+                    ui.openHands?.get(seat), seatHeight * 0.8f, theme, null, zoom,
+                    seat = seat, roles = roles(view, seat),
                 )
             }
 
@@ -173,10 +185,10 @@ fun BriscolaTableScreen(
                 if (players == 4 && !landscape) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Stock(view, deck, handHeight * 0.4f, zoom)
-                        Box(Modifier.weight(1f)) { StatusLine(statusText(ui, view), theme, large = taken != null) }
+                        Box(Modifier.weight(1f)) { StatusLine(statusText(ui, view), theme, large = taken != null, mine = ui.myTurn) }
                     }
                 } else {
-                    StatusLine(statusText(ui, view), theme, large = taken != null)
+                    StatusLine(statusText(ui, view), theme, large = taken != null, mine = ui.myTurn)
                 }
                 val mine = view.tricks.filter { view.config.teamOf(it.winner) == view.team }.sumOf { it.plays.size }
                 val others = view.tricks.sumOf { it.plays.size } - mine
@@ -184,8 +196,9 @@ fun BriscolaTableScreen(
                     seatName(me, players),
                     ui.myTurn,
                     theme,
-                    listOfNotNull(dealerMark(view, me), stringResource(R.string.briscola_taken_line, mine, others)).joinToString(" · "),
+                    stringResource(R.string.briscola_taken_line, mine, others),
                     Modifier.motionAnchor(Spots.pile(me)),
+                    roles = roles(view, me),
                 )
                 PlayerHand(
                     deck, hand, handHeight,
@@ -289,8 +302,11 @@ fun BriscolaTableScreen(
 }
 
 @Composable
-private fun dealerMark(view: BriscolaObservation, seat: Int): String? =
-    if (view.dealer == seat) stringResource(TableR.string.table_dealer_mark) else null
+private fun roles(view: BriscolaObservation, seat: Int): List<SeatRole> = buildList {
+    // With names on the seats, who plays with you has to be said.
+    if (view.config.players == 4 && seat != view.seat && view.config.teamOf(seat) == view.team) add(SeatRole.PARTNER)
+    if (view.dealer == seat) add(SeatRole.DEALER)
+}
 
 /** The deck with the face-up trump sticking out sideways. */
 @Composable

@@ -17,8 +17,8 @@ import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.MatchEntity
 import io.github.lwb89dev.circolo.persistence.ResultEntity
-import io.github.lwb89dev.circolo.scopa.PlayedMove
 import io.github.lwb89dev.circolo.scopa.Captures
+import io.github.lwb89dev.circolo.scopa.PlayedMove
 import io.github.lwb89dev.circolo.scopa.RoundScore
 import io.github.lwb89dev.circolo.scopa.ScopaAction
 import io.github.lwb89dev.circolo.scopa.ScopaConfig
@@ -29,8 +29,10 @@ import io.github.lwb89dev.circolo.scopa.ScopaRules
 import io.github.lwb89dev.circolo.scopa.ScopaState
 import io.github.lwb89dev.circolo.scopa.ScopaSummary
 import io.github.lwb89dev.circolo.scopa.ai.ScopaAgents
+import io.github.lwb89dev.circolo.table.People
 import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.SharedUpdate
+import io.github.lwb89dev.circolo.table.computerPonder
 import java.security.SecureRandom
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CoroutineDispatcher
@@ -99,6 +101,8 @@ data class ScopaTableUi(
     val advising: Boolean = false,
     /** A play has been confirmed and is being saved: no others are accepted. */
     val busy: Boolean = false,
+    /** By seat, what a game against the computer calls the others; empty at a shared table. */
+    val names: List<String?> = emptyList(),
 ) {
     val myTurn: Boolean
         get() = view?.let { it.phase == ScopaPhase.PLAYING && it.turn == it.seat } == true && staged == null && !busy
@@ -252,6 +256,7 @@ class ScopaTableViewModel(
             setup = setup,
             // Game resumed between one hand and the next: show the summary again.
             roundSummary = state.lastRound.takeIf { state.phase == ScopaPhase.AWAITING_DEAL },
+            names = People.seats(setup.players, seed),
         )
         show()
         // Process killed after the last play but before the result was archived.
@@ -340,11 +345,14 @@ class ScopaTableViewModel(
         mutable.update { it.copy(thinking = true) }
         val observation = ScopaRules.observe(match.state, seat)
         val random = SplitMix64(seed xor (saved * 1_000_003L + seat))
+        val started = now()
         val action = withContext(thinkingDispatcher) {
             val job = coroutineContext.job
             agent.decide(observation, ThinkingBudget(maxTimeMillis = 3_000, cancelled = { !job.isActive }), random)
         }
-        delay(pace() / 2)
+        // As long as somebody would take, less what the computing already took.
+        val wait = (pace() * computerPonder(sameTurn = false)).toLong() - (now() - started)
+        delay(wait.coerceAtLeast(pace() / 4))
         perform(action)
     }
 

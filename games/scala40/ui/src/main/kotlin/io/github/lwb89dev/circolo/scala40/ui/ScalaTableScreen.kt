@@ -62,8 +62,11 @@ import io.github.lwb89dev.circolo.scala40.ScalaEvent
 import io.github.lwb89dev.circolo.scala40.ScalaObservation
 import io.github.lwb89dev.circolo.scala40.ScalaPhase
 import io.github.lwb89dev.circolo.scala40.ScalaViolations
+import io.github.lwb89dev.circolo.table.NameTag
 import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.RoleBadge
 import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
 import io.github.lwb89dev.circolo.table.SummaryRow
@@ -75,6 +78,7 @@ import io.github.lwb89dev.circolo.table.TableUi
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<ScalaAction, ScalaEvent, ScalaObservation>
@@ -155,12 +159,13 @@ fun ScalaTableScreen(
                         Column(
                             Modifier.weight(1f)
                                 .motionAnchor(Spots.seat(seat))
-                                .then(if (active) Modifier.border(1.dp, theme.accent, RoundedCornerShape(6.dp)) else Modifier)
+                                .turnHighlight(active, theme)
                                 .padding(4.dp)
                                 .semantics { contentDescription = "$name, $detail" },
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
+                            NameTag(name, active, theme)
+                            if (view.dealer == seat) RoleBadge(SeatRole.DEALER)
                             Text(detail, style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
                             ui.openHands?.get(seat)?.let { open ->
                                 MeldStrip(deck, open, meldHeight * 0.75f, zoom)
@@ -274,7 +279,8 @@ fun ScalaTableScreen(
 
             @Composable
             fun handArea() {
-                StatusLine(statusText(ui, view), theme, framed = ui.violation != null)
+                StatusLine(statusText(ui, view), theme, framed = ui.violation != null, mine = ui.myTurn)
+                if (view.dealer == view.seat) RoleBadge(SeatRole.DEALER, Modifier.padding(bottom = 2.dp))
                 stagedRow()
                 PlayerHand(
                     deck, hand, handHeight,

@@ -39,7 +39,6 @@
     <string name="stock_count">Deck: %1$d</string>
     <string name="pile">Taken %1$d · Scope %2$d</string>
     <string name="hand_count">%1$s, cards in hand: %2$d</string>
-    <string name="dealer_mark">dealer</string>
     <string name="turn_yours">Your turn</string>
     <string name="turn_other">%1$s to play</string>
     <string name="thinking">%1$s is thinking…</string>

@@ -2,7 +2,9 @@ package io.github.lwb89dev.circolo.app
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -61,6 +63,7 @@ import io.github.lwb89dev.circolo.setteemezzo.ui.SetteSummary
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableConfig
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableScreen
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteViewModel
+import io.github.lwb89dev.circolo.table.NamedSeats
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.difficultyName
@@ -190,7 +193,8 @@ object BriscolaEntry : GameEntry {
                 }
             },
         )
-        BriscolaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { BriscolaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable
@@ -265,7 +269,8 @@ object TressetteEntry : GameEntry {
                 }
             },
         )
-        TressetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { TressetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable
@@ -340,7 +345,8 @@ object SetteEntry : GameEntry {
                 }
             },
         )
-        SetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { SetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable
@@ -415,7 +421,8 @@ object ScalaEntry : GameEntry {
                 }
             },
         )
-        ScalaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { ScalaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable
@@ -489,7 +496,8 @@ object BurracoEntry : GameEntry {
                 }
             },
         )
-        BurracoTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { BurracoTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable
@@ -558,7 +566,8 @@ sealed class PokerEntry(
                 }
             },
         )
-        PokerTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { PokerTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
     }
 
     @Composable

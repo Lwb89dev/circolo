@@ -157,6 +157,30 @@ class AppSmokeTest {
     fun `Texas opens and the bet can be called`() = openAndPlayPoker("texas")
 
     @Test
+    fun `against the computer the others go by a name`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-briscola").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("briscola-table")
+        waitFor("hand")
+        compose.onAllNodes(hasText("Opponent", substring = true), useUnmergedTree = true).assertCountEquals(0)
+    }
+
+    @Test
+    fun `at the Texas table the dealer and the two blinds are tagged`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-texas").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("poker-table")
+        compose.waitUntil(60_000) { compose.onAllNodes(hasTestTag("call") and isEnabled()).fetchSemanticsNodes().isNotEmpty() }
+        for (role in listOf("Dealer", "Small blind", "Big blind")) {
+            compose.onAllNodes(hasContentDescription(role), useUnmergedTree = true).assertCountEquals(1)
+        }
+    }
+
+    @Test
     fun `Italian poker opens and the player can speak`() = openAndPlayPoker("poker-italiano")
 
     @Test

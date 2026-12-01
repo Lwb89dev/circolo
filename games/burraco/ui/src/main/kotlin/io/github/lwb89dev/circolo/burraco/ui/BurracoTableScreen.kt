@@ -70,8 +70,11 @@ import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.table.LocalTableSeats
+import io.github.lwb89dev.circolo.table.NameTag
 import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.RoleBadge
 import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.ShownMove
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.SummaryDialog
@@ -84,6 +87,7 @@ import io.github.lwb89dev.circolo.table.TableUi
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.turnHighlight
 import io.github.lwb89dev.circolo.design.R as DesignR
 import io.github.lwb89dev.circolo.table.R as TableR
 
@@ -185,12 +189,14 @@ fun BurracoTableScreen(
                         Column(
                             Modifier.weight(1f)
                                 .motionAnchor(Spots.seat(seat))
-                                .then(if (active) Modifier.border(1.dp, theme.accent, RoundedCornerShape(6.dp)) else Modifier)
+                                .turnHighlight(active, theme)
                                 .padding(2.dp)
                                 .semantics { contentDescription = "$name, $detail" },
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Text(short, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
+                            NameTag(short, active, theme)
+                            if (players == 4 && seat == after(2)) RoleBadge(SeatRole.PARTNER)
+                            if (view.dealer == seat) RoleBadge(SeatRole.DEALER)
                             Text(detail, style = MaterialTheme.typography.labelSmall)
                             ui.openHands?.get(seat)?.let { Strip(deck, it, meldHeight * 0.7f, 0.22f, zoom) }
                         }
@@ -286,7 +292,8 @@ fun BurracoTableScreen(
 
             @Composable
             fun handArea() {
-                StatusLine(statusText(ui, view), theme, framed = ui.violation != null)
+                StatusLine(statusText(ui, view), theme, framed = ui.violation != null, mine = ui.myTurn)
+                if (view.dealer == view.seat) RoleBadge(SeatRole.DEALER, Modifier.padding(bottom = 2.dp))
                 // After picking up the pile the hand can get long: it scrolls.
                 Column(Modifier.heightIn(max = handHeight * 2.6f).verticalScroll(rememberScrollState())) {
                     PlayerHand(
