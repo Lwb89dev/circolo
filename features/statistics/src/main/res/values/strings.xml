@@ -13,7 +13,7 @@
     <string name="stats_total_time">Time at the table</string>
     <string name="stats_by_difficulty">By opponent</string>
     <string name="stats_by_deck">By deck</string>
-    <string name="stats_online_missing">Online play is not available yet.</string>
+    <string name="stats_online_missing">Games with other people are not counted here.</string>
     <string name="stats_tally">%1$d played, %2$d won (%3$d%%)</string>
     <string name="stats_minutes">%1$d min</string>
     <string name="stats_hours">%1$d h %2$d min</string>

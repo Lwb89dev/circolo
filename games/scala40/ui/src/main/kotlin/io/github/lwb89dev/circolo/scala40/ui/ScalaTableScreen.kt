@@ -62,7 +62,6 @@ import io.github.lwb89dev.circolo.scala40.ScalaEvent
 import io.github.lwb89dev.circolo.scala40.ScalaObservation
 import io.github.lwb89dev.circolo.scala40.ScalaPhase
 import io.github.lwb89dev.circolo.scala40.ScalaViolations
-import io.github.lwb89dev.circolo.table.HUMAN_SEAT
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.StatusLine
@@ -104,6 +103,7 @@ fun ScalaTableScreen(
         onAbandon = { viewModel.abandon(onExit) },
     ) { menu, zoom ->
         val view = ui.view!!
+        val me = view.seat
         val ratio = deckStyle(deck).ratio
         val ids = view.hand.mapTo(HashSet()) { it.id }
         val staged = prepared.filter { meld -> meld.cards.all { it.id in ids } }
@@ -116,7 +116,7 @@ fun ScalaTableScreen(
         val moved = ui.shown
         val arriving = moved?.seat?.let(Spots::seat)
         val drew = moved?.events?.filterIsInstance<ScalaEvent.DrewStock>()?.singleOrNull()
-        if (drew != null && drew.seat != HUMAN_SEAT) CardToss(drew, deck, Spots.STOCK, Spots.seat(drew.seat))
+        if (drew != null && drew.seat != me) CardToss(drew, deck, Spots.STOCK, Spots.seat(drew.seat))
 
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("scala-table")) {
             val landscape = maxWidth > maxHeight
@@ -126,7 +126,7 @@ fun ScalaTableScreen(
             @Composable
             fun header() {
                 ScoreHeader(
-                    stringResource(R.string.scala_score_line, view.scores[HUMAN_SEAT], view.config.targetScore),
+                    stringResource(R.string.scala_score_line, view.scores[me], view.config.targetScore),
                     listOf(
                         stringResource(R.string.scala_hand_number, view.handIndex + 1),
                         stringResource(R.string.scala_stock, view.stockSize),
@@ -140,7 +140,7 @@ fun ScalaTableScreen(
             @Composable
             fun opponents() {
                 Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    (1 until view.config.players).forEach { seat ->
+                    (1 until view.config.players).map { (me + it) % view.config.players }.forEach { seat ->
                         val name = seatName(seat, view.config.players, partnership = false)
                         val active = ui.turn == seat || ui.thinking == seat
                         val detail = if (view.active[seat]) {
@@ -229,12 +229,12 @@ fun ScalaTableScreen(
                                     .cardSlot(
                                         motionKey(top.id), deck, top.face,
                                         from = arriving.takeIf { discarded },
-                                        exit = view.turn.takeIf { it != HUMAN_SEAT }?.let(Spots::seat),
+                                        exit = view.turn.takeIf { it != me }?.let(Spots::seat),
                                         tilt = thrownTilt(top.id),
                                     )
                                     .height(pileHeight)
                                     .semantics { contentDescription = label }
-                                    .clickable(enabled = drawing && view.opened[HUMAN_SEAT]) { viewModel.drawDiscard() }
+                                    .clickable(enabled = drawing && view.opened[view.seat]) { viewModel.drawDiscard() }
                                     .testTag("draw-discard"),
                                 emphasis = if (advised is ScalaAction.DrawDiscard) CardEmphasis.HIGHLIGHTED else CardEmphasis.NONE,
                                 describe = false,
@@ -262,7 +262,7 @@ fun ScalaTableScreen(
                             }
                         }
                     }
-                    if (!view.opened[HUMAN_SEAT]) {
+                    if (!view.opened[view.seat]) {
                         Text(
                             stringResource(R.string.scala_opening_total, points, ScalaConfig.OPENING),
                             style = MaterialTheme.typography.labelMedium,
@@ -312,7 +312,7 @@ fun ScalaTableScreen(
                         TableOutlinedButton(stringResource(R.string.scala_prepare), theme, viewModel::prepare, Modifier.testTag("prepare"))
                     }
                     TableButton(
-                        stringResource(if (view.opened[HUMAN_SEAT]) R.string.scala_lay else R.string.scala_open),
+                        stringResource(if (view.opened[view.seat]) R.string.scala_lay else R.string.scala_open),
                         theme,
                         viewModel::lay,
                         Modifier.testTag("lay"),
@@ -372,10 +372,10 @@ fun ScalaTableScreen(
         SummaryDialog(
             title = when {
                 ui.finished -> matchTitle(
-                    if (view.winner == HUMAN_SEAT) "win" else if (view.winner == null && view.active[HUMAN_SEAT]) "draw" else "loss",
+                    if (view.winner == view.seat) "win" else if (view.winner == null && view.active[view.seat]) "draw" else "loss",
                 )
                 closer == null -> stringResource(R.string.scala_hand_void)
-                closer == HUMAN_SEAT -> stringResource(R.string.scala_you_closed)
+                closer == view.seat -> stringResource(R.string.scala_you_closed)
                 else -> stringResource(R.string.scala_closed_by, seatName(closer, players, partnership = false))
             },
             columns = listOf(stringResource(R.string.scala_column_hand), stringResource(R.string.scala_column_total)),
@@ -383,12 +383,12 @@ fun ScalaTableScreen(
                 val name = seatName(seat, players, partnership = false) +
                     if (seat in result.eliminated) " (${stringResource(R.string.scala_out)})" else ""
                 SummaryRow(
-                    name, listOf(result.points[seat].toString(), ended.scores[seat].toString()), bold = seat == HUMAN_SEAT,
+                    name, listOf(result.points[seat].toString(), ended.scores[seat].toString()), bold = seat == view.seat,
                     from = listOf(0, ended.scores[seat] - result.points[seat]),
                 )
             },
             finished = ui.finished,
-            won = view.winner == HUMAN_SEAT,
+            won = view.winner == view.seat,
             onContinue = viewModel::proceed,
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
@@ -485,7 +485,7 @@ private fun statusText(ui: Ui, view: ScalaObservation): String {
     val advice = ui.advice
     return when {
         ui.violation != null -> violationText(ui.violation!!)
-        event != null && movedByYou(event) -> yourMove(event)
+        event != null && movedByYou(event, view.seat) -> yourMove(event)
         event is ScalaEvent.DrewStock -> stringResource(R.string.scala_drew_stock, seatName(event.seat, players, false))
         event is ScalaEvent.DrewDiscard ->
             stringResource(R.string.scala_drew_discard, seatName(event.seat, players, false), cardName(event.card.face))
@@ -501,16 +501,16 @@ private fun statusText(ui: Ui, view: ScalaObservation): String {
         advice != null -> stringResource(TableR.string.table_advice_prefix, adviceText(advice, view))
         ui.thinking != null -> stringResource(TableR.string.table_thinking, seatName(ui.thinking!!, players, false))
         ui.myTurn && view.phase == ScalaPhase.DRAW ->
-            stringResource(if (view.opened[HUMAN_SEAT]) R.string.scala_draw_either else R.string.scala_draw_first)
+            stringResource(if (view.opened[view.seat]) R.string.scala_draw_either else R.string.scala_draw_first)
         ui.myTurn && view.obligations.isNotEmpty() -> stringResource(R.string.scala_must_use)
         ui.myTurn -> stringResource(R.string.scala_play_then_discard)
-        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == view.seat -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players, false))
         else -> ""
     }
 }
 
-private fun movedByYou(event: ScalaEvent): Boolean = when (event) {
+private fun movedByYou(event: ScalaEvent, me: Int): Boolean = when (event) {
     is ScalaEvent.DrewStock -> event.seat
     is ScalaEvent.DrewDiscard -> event.seat
     is ScalaEvent.Laid -> event.seat
@@ -518,7 +518,7 @@ private fun movedByYou(event: ScalaEvent): Boolean = when (event) {
     is ScalaEvent.Swapped -> event.seat
     is ScalaEvent.Discarded -> event.seat
     else -> -1
-} == HUMAN_SEAT
+} == me
 
 /** One's own move, told in the second person. */
 @Composable

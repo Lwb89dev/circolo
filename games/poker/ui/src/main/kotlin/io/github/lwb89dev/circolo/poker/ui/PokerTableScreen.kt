@@ -72,7 +72,6 @@ import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.Street
 import io.github.lwb89dev.circolo.poker.TexasEvaluator
 import io.github.lwb89dev.circolo.poker.encode
-import io.github.lwb89dev.circolo.table.HUMAN_SEAT
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.StatusLine
@@ -114,6 +113,8 @@ fun PokerTableScreen(
         onAbandon = { viewModel.abandon(onExit) },
     ) { menu, zoom ->
         val view = ui.view!!
+        // Places round the table counted from one's own: 1 is the first to the left.
+        fun after(places: Int) = (view.seat + places) % view.config.players
         val players = view.config.players
         val result = view.lastHand
         val revealed = result?.shown.orEmpty()
@@ -236,16 +237,16 @@ fun PokerTableScreen(
                 val horseshoe = players > 4
                 Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                        (if (horseshoe) 2..players - 2 else 1..players - 1).forEach { seat ->
-                            opponent(seat, Modifier.weight(1f).widthIn(max = RING_SEAT))
+                        (if (horseshoe) 2..players - 2 else 1..players - 1).forEach { place ->
+                            opponent(after(place), Modifier.weight(1f).widthIn(max = RING_SEAT))
                         }
                     }
                     if (horseshoe) {
                         val gap = if (compact) 3.dp else 6.dp
                         Row(Modifier.fillMaxWidth().padding(top = gap), verticalAlignment = Alignment.CenterVertically) {
-                            opponent(1, Modifier.weight(1f))
+                            opponent(after(1), Modifier.weight(1f))
                             Box(Modifier.weight(1.6f), contentAlignment = Alignment.Center) { pot() }
-                            opponent(players - 1, Modifier.weight(1f))
+                            opponent(after(players - 1), Modifier.weight(1f))
                         }
                     }
                     Column(
@@ -292,7 +293,7 @@ fun PokerTableScreen(
                 else -> Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     header()
                     if (around) {
-                        TableRing(players, Modifier.weight(1f).fillMaxWidth(), seat = { opponent(it, Modifier.fillMaxWidth()) }) {
+                        TableRing(players, Modifier.weight(1f).fillMaxWidth(), seat = { opponent(after(it), Modifier.fillMaxWidth()) }) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                 pot()
                                 board()
@@ -320,16 +321,16 @@ fun PokerTableScreen(
     if (view != null && ui.finished && ui.pause == null && ui.shown == null) {
         val players = view.config.players
         SummaryDialog(
-            title = matchTitle(if (view.winner == HUMAN_SEAT) "win" else if (view.winner == null) "draw" else "loss"),
+            title = matchTitle(if (view.winner == view.seat) "win" else if (view.winner == null) "draw" else "loss"),
             columns = listOf(stringResource(R.string.poker_column_chips)),
             rows = (0 until players).sortedByDescending { view.stacks[it] }.map { seat ->
-                SummaryRow(seatName(seat, players, partnership = false), listOf(view.stacks[seat].toString()), bold = seat == HUMAN_SEAT)
+                SummaryRow(seatName(seat, players, partnership = false), listOf(view.stacks[seat].toString()), bold = seat == view.seat)
             },
             finished = true,
             onContinue = {},
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
-            won = view.winner == HUMAN_SEAT,
+            won = view.winner == view.seat,
         )
     }
 }
@@ -531,10 +532,10 @@ private fun OwnLine(view: PokerObservation, italian: Boolean, theme: TableTheme)
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (dealer(view) == HUMAN_SEAT) DealerButton()
-        Text(stringResource(R.string.poker_own_chips, view.stacks[HUMAN_SEAT]), style = MaterialTheme.typography.titleSmall)
-        if (view.bets[HUMAN_SEAT] > 0) {
-            Text(stringResource(R.string.poker_seat_bet, view.bets[HUMAN_SEAT]), style = MaterialTheme.typography.labelMedium)
+        if (dealer(view) == view.seat) DealerButton()
+        Text(stringResource(R.string.poker_own_chips, view.stacks[view.seat]), style = MaterialTheme.typography.titleSmall)
+        if (view.bets[view.seat] > 0) {
+            Text(stringResource(R.string.poker_seat_bet, view.bets[view.seat]), style = MaterialTheme.typography.labelMedium)
         }
         category?.let { Text(categoryName(it, italian), style = MaterialTheme.typography.labelMedium, color = theme.accent) }
     }
@@ -629,7 +630,7 @@ private fun Actions(
                     if (to != null) {
                         TableButton(
                             when {
-                                to == range.last && to - view.bets[HUMAN_SEAT] == view.stacks[HUMAN_SEAT] ->
+                                to == range.last && to - view.bets[view.seat] == view.stacks[view.seat] ->
                                     stringResource(R.string.poker_all_in)
                                 italianOpening(view) -> stringResource(R.string.poker_open, to)
                                 view.currentBet == 0 -> stringResource(R.string.poker_bet, to)
@@ -681,7 +682,7 @@ private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String
 
     @Composable
     fun said(seat: Int, mine: Int, theirs: Int, vararg values: Any): String =
-        if (seat == HUMAN_SEAT) stringResource(mine, *values) else stringResource(theirs, who(seat), *values)
+        if (seat == view.seat) stringResource(mine, *values) else stringResource(theirs, who(seat), *values)
 
     return when {
         ui.violation != null -> stringResource(R.string.poker_not_allowed)
@@ -691,11 +692,11 @@ private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String
             // Uncovered chips coming back do not make a second winner.
             val contested = result.pots.filter { it.eligible.size > 1 }.ifEmpty { result.pots }
             val winners = contested.flatMap { it.winners }.distinct()
-            val mine = result.delta[HUMAN_SEAT]
+            val mine = result.delta[view.seat]
             when {
                 winners.size == 1 ->
                     said(winners.single(), R.string.poker_you_win, R.string.poker_wins, contested.sumOf { it.amount })
-                HUMAN_SEAT in winners && mine > 0 -> stringResource(R.string.poker_split_you, mine)
+                view.seat in winners && mine > 0 -> stringResource(R.string.poker_split_you, mine)
                 else -> stringResource(R.string.poker_split)
             }
         }
@@ -707,7 +708,7 @@ private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String
         move is PokerEvent.Raised && move.bet -> said(move.seat, R.string.poker_you_bet, R.string.poker_bets, move.to)
         move is PokerEvent.Raised -> said(move.seat, R.string.poker_you_raised, R.string.poker_raises, move.to)
         move is PokerEvent.Drew && move.count == 0 -> said(move.seat, R.string.poker_you_stand, R.string.poker_stands)
-        move is PokerEvent.Drew && move.seat == HUMAN_SEAT ->
+        move is PokerEvent.Drew && move.seat == view.seat ->
             pluralStringResource(R.plurals.poker_you_drew, move.count, move.count)
         move is PokerEvent.Drew -> pluralStringResource(R.plurals.poker_draws, move.count, who(move.seat), move.count)
         advice != null -> stringResource(TableR.string.table_advice_prefix, adviceText(advice, view))
@@ -718,7 +719,7 @@ private fun statusText(ui: Ui, view: PokerObservation, canOpen: Boolean): String
             R.string.poker_requirement,
             stringResource(if (view.passedOut % 3 == 1) R.string.poker_queens else R.string.poker_kings),
         )
-        ui.myTurn || ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
+        ui.myTurn || ui.turn == view.seat -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, who(ui.turn))
         else -> ""
     }

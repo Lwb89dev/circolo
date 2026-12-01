@@ -3,28 +3,34 @@
 package io.github.lwb89dev.circolo.multiplayer
 
 import io.github.lwb89dev.circolo.burraco.BurracoAction
+import io.github.lwb89dev.circolo.burraco.BurracoEvent
 import io.github.lwb89dev.circolo.burraco.BurracoConfig
 import io.github.lwb89dev.circolo.burraco.BurracoObservation
 import io.github.lwb89dev.circolo.burraco.BurracoRules
 import io.github.lwb89dev.circolo.poker.ItalianPokerRules
 import io.github.lwb89dev.circolo.poker.PokerAction
+import io.github.lwb89dev.circolo.poker.PokerEvent
 import io.github.lwb89dev.circolo.poker.PokerConfig
 import io.github.lwb89dev.circolo.poker.PokerObservation
 import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.TexasRules
 import io.github.lwb89dev.circolo.scala40.ScalaAction
+import io.github.lwb89dev.circolo.scala40.ScalaEvent
 import io.github.lwb89dev.circolo.scala40.ScalaConfig
 import io.github.lwb89dev.circolo.scala40.ScalaObservation
 import io.github.lwb89dev.circolo.scala40.ScalaRules
 import io.github.lwb89dev.circolo.scopa.ScopaAction
+import io.github.lwb89dev.circolo.scopa.ScopaEvent
 import io.github.lwb89dev.circolo.scopa.ScopaConfig
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.scopa.ScopaRules
 import io.github.lwb89dev.circolo.setteemezzo.SetteAction
+import io.github.lwb89dev.circolo.setteemezzo.SetteEvent
 import io.github.lwb89dev.circolo.setteemezzo.SetteConfig
 import io.github.lwb89dev.circolo.setteemezzo.SetteObservation
 import io.github.lwb89dev.circolo.setteemezzo.SetteRules
 import io.github.lwb89dev.circolo.tressette.TressetteAction
+import io.github.lwb89dev.circolo.tressette.TressetteEvent
 import io.github.lwb89dev.circolo.tressette.TressetteConfig
 import io.github.lwb89dev.circolo.tressette.TressetteObservation
 import io.github.lwb89dev.circolo.tressette.TressetteRules
@@ -59,7 +65,7 @@ class EveryGameTest {
     @Test
     fun scopaInPairs() = runTest {
         sitDown(
-            OnlineGame(ScopaRules, ScopaAction.serializer(), ScopaObservation.serializer()),
+            OnlineGame(ScopaRules, ScopaAction.serializer(), ScopaEvent.serializer(), ScopaObservation.serializer()),
             ScopaRules.newGame(ScopaConfig(players = 4)),
             seats = 4,
             moves = 60,
@@ -69,7 +75,7 @@ class EveryGameTest {
     @Test
     fun tressetteInPairs() = runTest {
         sitDown(
-            OnlineGame(TressetteRules, TressetteAction.serializer(), TressetteObservation.serializer()),
+            OnlineGame(TressetteRules, TressetteAction.serializer(), TressetteEvent.serializer(), TressetteObservation.serializer()),
             TressetteRules.newGame(TressetteConfig(players = 4)),
             seats = 4,
             moves = 48,
@@ -79,7 +85,7 @@ class EveryGameTest {
     @Test
     fun setteEMezzo() = runTest {
         sitDown(
-            OnlineGame(SetteRules, SetteAction.serializer(), SetteObservation.serializer()),
+            OnlineGame(SetteRules, SetteAction.serializer(), SetteEvent.serializer(), SetteObservation.serializer()),
             SetteRules.newGame(SetteConfig(players = 6, hands = 3)),
             seats = 6,
             moves = 50,
@@ -89,7 +95,7 @@ class EveryGameTest {
     @Test
     fun scalaQuaranta() = runTest {
         sitDown(
-            OnlineGame(ScalaRules, ScalaAction.serializer(), ScalaObservation.serializer()),
+            OnlineGame(ScalaRules, ScalaAction.serializer(), ScalaEvent.serializer(), ScalaObservation.serializer()),
             ScalaRules.newGame(ScalaConfig(players = 4)),
             seats = 4,
             moves = 90,
@@ -99,7 +105,7 @@ class EveryGameTest {
     @Test
     fun burracoInPairs() = runTest {
         sitDown(
-            OnlineGame(BurracoRules, BurracoAction.serializer(), BurracoObservation.serializer()),
+            OnlineGame(BurracoRules, BurracoAction.serializer(), BurracoEvent.serializer(), BurracoObservation.serializer()),
             BurracoRules.newGame(BurracoConfig(players = 4)),
             seats = 4,
             moves = 120,
@@ -109,7 +115,7 @@ class EveryGameTest {
     @Test
     fun texasForSeven() = runTest {
         sitDown(
-            OnlineGame(TexasRules, PokerAction.serializer(), PokerObservation.serializer()),
+            OnlineGame(TexasRules, PokerAction.serializer(), PokerEvent.serializer(), PokerObservation.serializer()),
             TexasRules.newGame(PokerConfig(PokerVariant.TEXAS, players = 7)),
             seats = 7,
             moves = 60,
@@ -119,7 +125,7 @@ class EveryGameTest {
     @Test
     fun italianPokerForSeven() = runTest {
         sitDown(
-            OnlineGame(ItalianPokerRules, PokerAction.serializer(), PokerObservation.serializer()),
+            OnlineGame(ItalianPokerRules, PokerAction.serializer(), PokerEvent.serializer(), PokerObservation.serializer()),
             ItalianPokerRules.newGame(PokerConfig(PokerVariant.ITALIAN, players = 7)),
             seats = 7,
             moves = 60,

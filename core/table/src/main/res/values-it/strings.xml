@@ -65,4 +65,13 @@
     <string name="table_setup_resume">Riprendi la partita in corso</string>
     <string name="table_setup_replaces">Iniziandone una nuova, quella in corso viene cancellata.</string>
     <string name="table_setup_rules">Leggi le regole</string>
+
+    <string name="table_menu_exit_shared">Torna al circolo (il tavolo resta aperto)</string>
+    <string name="table_menu_close">Chiudi il tavolo</string>
+    <string name="table_menu_leave">Lascia il tavolo</string>
+    <string name="table_close_confirm">Chiudere il tavolo? La partita finisce per tutti.</string>
+    <string name="table_leave_confirm">Lasciare il tavolo? Puoi rientrare con lo stesso invito finché la partita dura.</string>
+    <string name="table_match_wait_host">Decide l’host se giocare ancora.</string>
+    <string name="table_setup_difficulty_shared">Livello del computer, per i posti vuoti</string>
+    <string name="table_setup_open_table">Apri il tavolo</string>
 </resources>

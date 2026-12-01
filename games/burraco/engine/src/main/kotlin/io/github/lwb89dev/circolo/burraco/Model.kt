@@ -185,23 +185,42 @@ sealed interface BurracoAction {
     data class Discard(val seat: Int, val card: CardId) : BurracoAction
 }
 
+@Serializable
 sealed interface BurracoEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val dealer: Int) : BurracoEvent
 
+    @Serializable
+    @SerialName("drew-stock")
     data class DrewStock(val seat: Int, val lastTurn: Boolean) : BurracoEvent
 
+    @Serializable
+    @SerialName("took-discard")
     data class TookDiscard(val seat: Int, val cards: List<Card>) : BurracoEvent
 
+    @Serializable
+    @SerialName("laid")
     data class Laid(val seat: Int, val meld: Meld) : BurracoEvent
 
+    @Serializable
+    @SerialName("attached")
     data class Attached(val seat: Int, val meld: Meld, val cards: List<Card>) : BurracoEvent
 
+    @Serializable
+    @SerialName("took-pozzetto")
     data class TookPozzetto(val seat: Int, val direct: Boolean) : BurracoEvent
 
+    @Serializable
+    @SerialName("discarded")
     data class Discarded(val seat: Int, val card: Card) : BurracoEvent
 
+    @Serializable
+    @SerialName("hand-ended")
     data class HandEnded(val result: BurracoHandResult, val scores: List<Int>) : BurracoEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int, val scores: List<Int>) : BurracoEvent
 }
 

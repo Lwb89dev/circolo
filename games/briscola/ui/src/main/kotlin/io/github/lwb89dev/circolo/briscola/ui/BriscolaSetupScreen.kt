@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import io.github.lwb89dev.circolo.briscola.BriscolaConfig
 import io.github.lwb89dev.circolo.design.ChoiceGroup
 import io.github.lwb89dev.circolo.design.SectionTitle
+import io.github.lwb89dev.circolo.table.LocalTableSeats
 import io.github.lwb89dev.circolo.table.GameSetupScreen
 import io.github.lwb89dev.circolo.table.RulesSections
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -29,6 +30,8 @@ fun BriscolaSetupScreen(
     var players by rememberSaveable { mutableIntStateOf(initial.players) }
     var difficulty by rememberSaveable { mutableIntStateOf(initial.difficulty) }
     var hands by rememberSaveable { mutableIntStateOf(BriscolaGame.decode(initial.config).handsToWin) }
+
+    val shared = LocalTableSeats.current.role != null
 
     GameSetupScreen(
         title = stringResource(R.string.briscola_name),
@@ -62,7 +65,7 @@ fun BriscolaSetupScreen(
             players,
             { stringResource(if (it == 2) TableR.string.table_setup_players_2 else TableR.string.table_setup_players_4) },
             { players = it },
-            detail = { if (it == 4) stringResource(TableR.string.table_setup_players_4_detail) else null },
+            detail = { if (it == 4 && !shared) stringResource(TableR.string.table_setup_players_4_detail) else null },
         )
         SectionTitle(stringResource(R.string.briscola_setup_length))
         ChoiceGroup(

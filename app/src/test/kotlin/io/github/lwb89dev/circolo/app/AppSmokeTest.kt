@@ -203,6 +203,29 @@ class AppSmokeTest {
     }
 
     @Test
+    fun `playing online asks to sign in first, and leads there`() {
+        enterHome()
+        compose.onNodeWithTag("home-online").performScrollTo().performClick()
+        waitFor("online-sign-in")
+        compose.onNodeWithTag("online-sign-in").performScrollTo().performClick()
+        waitFor("account-key")
+    }
+
+    @Test
+    fun `an invite opened from outside shows the online page and waits for a tap`() {
+        enterHome()
+        val link = "circolo40://join?host=${"1".repeat(64)}&table=${"2".repeat(32)}&secret=${"3".repeat(32)}" +
+            "&rules=briscola/1&relay=wss://one.test"
+        compose.runOnUiThread {
+            (compose.activity.application as CircoloApp).container.invite.value = link
+        }
+        // Nobody is signed in: the page says so, and nothing was joined.
+        waitFor("online-sign-in")
+        val tables = (compose.activity.application as CircoloApp).container.tables
+        assertEquals(null, tables.current.value)
+    }
+
+    @Test
     fun `the donate button hands the Lightning address to a wallet`() {
         enterHome()
         compose.onNodeWithTag("home-settings").performScrollTo().performClick()

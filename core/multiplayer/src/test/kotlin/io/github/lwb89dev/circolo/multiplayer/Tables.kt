@@ -3,6 +3,7 @@
 package io.github.lwb89dev.circolo.multiplayer
 
 import io.github.lwb89dev.circolo.briscola.BriscolaAction
+import io.github.lwb89dev.circolo.briscola.BriscolaEvent
 import io.github.lwb89dev.circolo.briscola.BriscolaObservation
 import io.github.lwb89dev.circolo.briscola.BriscolaRules
 import io.github.lwb89dev.circolo.engine.Actor
@@ -17,7 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 
-val BRISCOLA = OnlineGame(BriscolaRules, BriscolaAction.serializer(), BriscolaObservation.serializer())
+val BRISCOLA = OnlineGame(BriscolaRules, BriscolaAction.serializer(), BriscolaEvent.serializer(), BriscolaObservation.serializer())
 
 /** Account `n` of the tests; 5 is the host's. */
 fun account(n: Int) = LocalKeySigner("%064x".format(n))
@@ -33,14 +34,14 @@ class Sitting<S : Any, A : Any, E : Any, O : Any>(
 ) {
     val host = HostTable(game, initial, seats, relays, account(5), relay, test.backgroundScope)
     lateinit var invite: TableInvite
-    val guests = ArrayList<GuestTable<A, O>>()
+    val guests = ArrayList<GuestTable<A, E, O>>()
 
     suspend fun open() {
         invite = requireNotNull(host.open())
         test.runCurrent()
     }
 
-    fun guest(account: Int, session: SessionKey = SessionKey(), invitation: TableInvite = invite): GuestTable<A, O> =
+    fun guest(account: Int, session: SessionKey = SessionKey(), invitation: TableInvite = invite): GuestTable<A, E, O> =
         GuestTable(game, invitation, account(account), relay, test.backgroundScope, session)
 
     suspend fun seat() {
@@ -69,7 +70,7 @@ class Sitting<S : Any, A : Any, E : Any, O : Any>(
         error("gave up waiting until $what")
     }
 
-    private fun inStep(guest: GuestTable<A, O>) =
+    private fun inStep(guest: GuestTable<A, E, O>) =
         guest.status.value.let { it.seq == host.status.value.seq && !it.pending && it.observation != null }
 
     /** Every guest sees exactly what its seat may see. */

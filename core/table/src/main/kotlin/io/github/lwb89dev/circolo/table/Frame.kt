@@ -90,6 +90,7 @@ fun TableFrame(
     }
     if (menu) {
         PauseDialog(
+            role = LocalTableSeats.current.role,
             onResume = { menu = false },
             onRules = { showRules = true },
             onExit = onExit,
@@ -128,24 +129,36 @@ fun ZoomDialog(deck: String, card: Card, onClose: () -> Unit) {
     }
 }
 
+/** At a shared table leaving the screen keeps the table going; abandoning leaves it, and for the host closes it. */
 @Composable
-private fun PauseDialog(onResume: () -> Unit, onRules: () -> Unit, onExit: () -> Unit, onAbandon: () -> Unit) {
+private fun PauseDialog(role: SharedRole?, onResume: () -> Unit, onRules: () -> Unit, onExit: () -> Unit, onAbandon: () -> Unit) {
     var confirming by remember { mutableStateOf(false) }
+    val exit = if (role == null) R.string.table_menu_exit else R.string.table_menu_exit_shared
+    val abandon = when (role) {
+        null -> R.string.table_menu_abandon
+        SharedRole.HOST -> R.string.table_menu_close
+        SharedRole.GUEST -> R.string.table_menu_leave
+    }
+    val warning = when (role) {
+        null -> R.string.table_abandon_confirm
+        SharedRole.HOST -> R.string.table_close_confirm
+        SharedRole.GUEST -> R.string.table_leave_confirm
+    }
     AlertDialog(
         onDismissRequest = onResume,
         title = { Text(stringResource(R.string.table_menu_title)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (confirming) {
-                    Text(stringResource(R.string.table_abandon_confirm))
-                    CircoloButton(stringResource(R.string.table_menu_abandon), onAbandon, Modifier.fillMaxWidth())
+                    Text(stringResource(warning))
+                    CircoloButton(stringResource(abandon), onAbandon, Modifier.fillMaxWidth())
                     CircoloOutlinedButton(stringResource(R.string.table_menu_resume), onResume, Modifier.fillMaxWidth())
                 } else {
                     CircoloButton(stringResource(R.string.table_menu_resume), onResume, Modifier.fillMaxWidth())
                     CircoloOutlinedButton(stringResource(R.string.table_menu_rules), onRules, Modifier.fillMaxWidth())
-                    CircoloOutlinedButton(stringResource(R.string.table_menu_exit), onExit, Modifier.fillMaxWidth())
+                    CircoloOutlinedButton(stringResource(exit), onExit, Modifier.fillMaxWidth())
                     TextButton({ confirming = true }, Modifier.align(Alignment.CenterHorizontally)) {
-                        Text(stringResource(R.string.table_menu_abandon), color = MaterialTheme.colorScheme.error)
+                        Text(stringResource(abandon), color = MaterialTheme.colorScheme.error)
                     }
                 }
             }
@@ -192,6 +205,7 @@ fun SummaryDialog(
     won: Boolean = false,
 ) {
     val feedback = LocalTableFeedback.current
+    val role = LocalTableSeats.current.role
     AlertDialog(
         onDismissRequest = {},
         modifier = Modifier.testTag("round-dialog"),
@@ -216,6 +230,9 @@ fun SummaryDialog(
         confirmButton = {
             if (!finished) {
                 CircoloButton(stringResource(R.string.table_round_continue), onContinue)
+            } else if (role == SharedRole.GUEST) {
+                // Only the host can deal another game.
+                Text(stringResource(R.string.table_match_wait_host), style = MaterialTheme.typography.bodyMedium)
             } else {
                 CircoloButton(stringResource(R.string.table_match_rematch), onRematch)
             }

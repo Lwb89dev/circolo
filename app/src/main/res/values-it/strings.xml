@@ -7,7 +7,6 @@
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d giocatori</string>
     <string name="players_two_or_pairs">2 giocatori o 4 a coppie</string>
     <string name="scopa_description">Prendi le carte dal tavolo, punta al settebello e spazza quando puoi.</string>
-    <string name="coming_soon">Il gioco in rete con Nostr arriverà in seguito.</string>
     <string name="stats_sweeps">Scope fatte</string>
     <string name="stats_settebelli">Settebelli presi</string>
     <string name="stats_primiere">Primiere vinte</string>
@@ -38,4 +37,6 @@
     <string name="players_two_to_seven_poker">Da 2 a 7 giocatori, fiches finte</string>
     <string name="texas_description">Due carte tue e cinque in comune: punta, rilancia, o lascia al momento giusto.</string>
     <string name="poker_description">Il poker di casa: apertura, cambio e mazzo ridotto, dove il colore batte il full.</string>
+    <string name="share_invite">Manda l’invito</string>
+    <string name="share_invite_text">Giochiamo a carte su Circolo 40. Apri l’app, scegli «Gioca online» e incolla tutto questo messaggio.\n\n%1$s</string>
 </resources>

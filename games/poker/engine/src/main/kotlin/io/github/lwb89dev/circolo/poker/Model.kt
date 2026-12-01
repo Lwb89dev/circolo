@@ -211,22 +211,49 @@ sealed interface PokerAction {
     data class Draw(val seat: Int, val discards: List<CardId>) : PokerAction
 }
 
+@Serializable
 sealed interface PokerEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val button: Int, val stake: Int) : PokerEvent
+    @Serializable
+    @SerialName("posted")
     data class Posted(val seat: Int, val amount: Int, val big: Boolean?) : PokerEvent
+    @Serializable
+    @SerialName("folded")
     data class Folded(val seat: Int) : PokerEvent
+    @Serializable
+    @SerialName("checked")
     data class Checked(val seat: Int) : PokerEvent
+    @Serializable
+    @SerialName("called")
     data class Called(val seat: Int, val amount: Int, val allIn: Boolean) : PokerEvent
+    @Serializable
+    @SerialName("raised")
     data class Raised(val seat: Int, val to: Int, val bet: Boolean, val allIn: Boolean) : PokerEvent
+    @Serializable
+    @SerialName("board")
     data class Board(val street: Street, val cards: List<Card>) : PokerEvent
+    @Serializable
+    @SerialName("drew")
     data class Drew(val seat: Int, val count: Int) : PokerEvent
+    @Serializable
+    @SerialName("reshuffled")
     data object Reshuffled : PokerEvent
 
     /** Nobody opened: the pot stays for the next hand. */
+    @Serializable
+    @SerialName("passed-out")
     data class PassedOut(val carried: Int, val requirement: Int) : PokerEvent
 
+    @Serializable
+    @SerialName("hand-ended")
     data class HandEnded(val result: PokerHandResult, val stacks: List<Int>) : PokerEvent
+    @Serializable
+    @SerialName("player-out")
     data class PlayerOut(val seat: Int) : PokerEvent
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int?, val stacks: List<Int>) : PokerEvent
 }
 

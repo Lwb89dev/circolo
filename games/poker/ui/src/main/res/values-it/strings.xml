@@ -16,14 +16,14 @@
     <string name="poker_stakes_fixed">Fissa</string>
     <string name="poker_stakes_rising">Crescente, come in un torneo</string>
     <string name="poker_play_money">Solo fiches finte: non valgono nulla e non si comprano.</string>
-    <string name="poker_seven_note">Il livello Estremo ha una strategia addestrata per l\'uno contro uno; con più giocatori gioca quasi come il Gran Maestro.</string>
+    <string name="poker_seven_note">Nell\'uno contro uno il livello Estremo segue una strategia calcolata in anticipo; ai tavoli più grandi, una rete addestrata.</string>
     <string name="poker_level_1">Gioca quasi tutto e rilancia a caso</string>
     <string name="poker_level_2">Guarda solo le proprie carte</string>
     <string name="poker_level_3">Conta posizione e quote</string>
     <string name="poker_level_4">Simula le mani prima di decidere</string>
     <string name="poker_level_5">Dalle puntate indovina che carte puoi avere, e bluffa</string>
     <string name="poker_level_6">Studia le tue abitudini e le sfrutta</string>
-    <string name="poker_level_7">Strategia addestrata con milioni di mani, difficile da sfruttare</string>
+    <string name="poker_level_7">Addestrato su milioni di mani, contro se stesso e gli altri livelli</string>
     <string name="poker_hand_number">Mano %1$d</string>
     <string name="poker_ante_line">Invito %1$d</string>
     <string name="poker_blinds_line">Bui %1$d/%2$d</string>

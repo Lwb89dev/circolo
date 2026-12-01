@@ -9,7 +9,6 @@
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d players</string>
     <string name="players_two_or_pairs">2 players, or 4 in pairs</string>
     <string name="scopa_description">Capture cards from the table, chase the settebello and sweep when you can.</string>
-    <string name="coming_soon">Online play over Nostr will follow.</string>
     <string name="stats_sweeps">Sweeps made</string>
     <string name="stats_settebelli">Settebelli won</string>
     <string name="stats_primiere">Primiere won</string>
@@ -40,4 +39,6 @@
     <string name="players_two_to_seven_poker">2 to 7 players, play chips</string>
     <string name="texas_description">Two cards of your own and five shared: bet, raise, or fold in time.</string>
     <string name="poker_description">The Italian home game: openers, a draw and a short deck where a flush beats a full house.</string>
+    <string name="share_invite">Send the invite</string>
+    <string name="share_invite_text">Play cards with me on Circolo 40. Open the app, choose “Play online” and paste this whole message.\n\n%1$s</string>
 </resources>

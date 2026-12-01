@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.app
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -170,7 +171,10 @@ fun AccountRouteScreen(repository: AccountRepository, onBack: () -> Unit) {
 
 /** `false` when no installed app can open [address]. */
 fun Context.openAddress(address: String): Boolean = try {
-    startActivity(Intent(Intent.ACTION_VIEW, address.toUri()))
+    val view = Intent(Intent.ACTION_VIEW, address.toUri())
+    // Outside an activity, as when a signer asks for approval while a table is being opened, a new task is needed.
+    if (this !is Activity) view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    startActivity(view)
     true
 } catch (_: ActivityNotFoundException) {
     false

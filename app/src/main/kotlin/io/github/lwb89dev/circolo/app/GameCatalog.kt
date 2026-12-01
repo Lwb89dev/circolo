@@ -28,6 +28,7 @@ import io.github.lwb89dev.circolo.cards.GameId
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.feature.online.TableSession
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.ResultEntity
 import io.github.lwb89dev.circolo.poker.PokerConfig
@@ -90,6 +91,7 @@ class TableDependencies(
     val pace: Long,
     val theme: TableTheme,
     val assistant: Boolean,
+    val showLegalCaptures: Boolean = true,
 )
 
 /** A game on the shared table, described for home, navigation and statistics. */
@@ -122,6 +124,10 @@ interface GameEntry {
     /** @param launch `null` to resume the saved game */
     @Composable
     fun TableScreen(launch: TableSetup?, dependencies: TableDependencies, onExit: () -> Unit, onRematch: (TableSetup) -> Unit)
+
+    /** The same table, fed by one that is shared with other people. */
+    @Composable
+    fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit)
 
     @Composable
     fun RulesText()
@@ -185,6 +191,14 @@ object BriscolaEntry : GameEntry {
             },
         )
         BriscolaTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: BriscolaViewModel = sharedModel(session) {
+            BriscolaViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        BriscolaTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
 
     @Composable
@@ -255,6 +269,14 @@ object TressetteEntry : GameEntry {
     }
 
     @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: TressetteViewModel = sharedModel(session) {
+            TressetteViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        TressetteTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+    }
+
+    @Composable
     override fun RulesText() = TressetteRulesText()
 
     @Composable
@@ -319,6 +341,14 @@ object SetteEntry : GameEntry {
             },
         )
         SetteTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch)
+    }
+
+    @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: SetteViewModel = sharedModel(session) {
+            SetteViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        SetteTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
 
     @Composable
@@ -389,6 +419,14 @@ object ScalaEntry : GameEntry {
     }
 
     @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: ScalaViewModel = sharedModel(session) {
+            ScalaViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        ScalaTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+    }
+
+    @Composable
     override fun RulesText() = ScalaRulesText()
 
     @Composable
@@ -455,6 +493,14 @@ object BurracoEntry : GameEntry {
     }
 
     @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: BurracoViewModel = sharedModel(session) {
+            BurracoViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        BurracoTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+    }
+
+    @Composable
     override fun RulesText() = BurracoRulesText()
 
     @Composable
@@ -516,6 +562,14 @@ sealed class PokerEntry(
     }
 
     @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: PokerViewModel = sharedModel(session) {
+            PokerViewModel(table, dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        PokerTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+    }
+
+    @Composable
     override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
         stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
 
@@ -562,6 +616,11 @@ object ItalianPokerEntry : PokerEntry(ItalianGame, PokerVariant.ITALIAN) {
     @Composable
     override fun RulesText() = ItalianPokerRulesText()
 }
+
+/** One view model for each shared table the app sits at. */
+@Composable
+private inline fun <reified M : androidx.lifecycle.ViewModel> sharedModel(session: TableSession<*, *, *, *>, crossinline create: () -> M): M =
+    viewModel(key = "online-${session.id}", factory = viewModelFactory { initializer { create() } })
 
 /** After the system has killed the process, a "new" game that was already created must be resumed, not restarted. */
 private fun androidx.lifecycle.viewmodel.CreationExtras.resumeOr(launch: TableSetup?): TableSetup? {

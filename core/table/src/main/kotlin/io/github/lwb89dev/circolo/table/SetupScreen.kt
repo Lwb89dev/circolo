@@ -39,6 +39,8 @@ fun GameSetupScreen(
     onStart: (openCards: Boolean) -> Unit,
     options: @Composable ColumnScope.() -> Unit,
 ) {
+    // Setting up a table for other people: the same choices, the computer only fills what they leave.
+    val shared = LocalTableSeats.current.role != null
     PageScaffold(title, onBack) {
         Text(tagline, style = MaterialTheme.typography.bodyLarge)
         if (canResume) {
@@ -57,7 +59,7 @@ fun GameSetupScreen(
 
         options()
 
-        SectionTitle(stringResource(R.string.table_setup_difficulty))
+        SectionTitle(stringResource(if (shared) R.string.table_setup_difficulty_shared else R.string.table_setup_difficulty))
         ChoiceGroup(
             (1..levelDetails.size).toList(),
             difficulty.coerceAtMost(levelDetails.size),
@@ -69,15 +71,17 @@ fun GameSetupScreen(
         Text(stringResource(R.string.table_setup_deck_note, deckName), style = MaterialTheme.typography.bodyMedium)
 
         CircoloButton(
-            stringResource(R.string.table_setup_start),
+            stringResource(if (shared) R.string.table_setup_open_table else R.string.table_setup_start),
             { onStart(false) },
             Modifier.fillMaxWidth().padding(top = 24.dp).testTag("start"),
         )
-        CircoloOutlinedButton(
-            stringResource(R.string.table_setup_open_cards),
-            { onStart(true) },
-            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("start-open"),
-        )
+        if (!shared) {
+            CircoloOutlinedButton(
+                stringResource(R.string.table_setup_open_cards),
+                { onStart(true) },
+                Modifier.fillMaxWidth().padding(top = 8.dp).testTag("start-open"),
+            )
+        }
         Spacer(Modifier.height(32.dp))
     }
 }

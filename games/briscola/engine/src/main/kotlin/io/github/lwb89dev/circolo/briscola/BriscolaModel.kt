@@ -97,18 +97,31 @@ sealed interface BriscolaAction {
     data class Play(val seat: Int, val card: CardId) : BriscolaAction
 }
 
+@Serializable
 sealed interface BriscolaEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val dealer: Int, val trump: Card) : BriscolaEvent
 
+    @Serializable
+    @SerialName("played")
     data class Played(val play: PlayedCard) : BriscolaEvent
 
+    @Serializable
+    @SerialName("trick-taken")
     data class TrickTaken(val trick: Trick) : BriscolaEvent
 
     /** After the trick players draw, starting with the winner. */
+    @Serializable
+    @SerialName("drawn")
     data class Drawn(val seats: List<Int>, val trumpTakenBy: Int?) : BriscolaEvent
 
+    @Serializable
+    @SerialName("hand-scored")
     data class HandScored(val result: HandResult, val handsWon: List<Int>) : BriscolaEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int?, val handsWon: List<Int>) : BriscolaEvent
 }
 

@@ -40,13 +40,13 @@
     <string name="data_failed">It did not work: the file cannot be read or does not belong to this app.</string>
     <string name="settings_about">About</string>
     <string name="settings_version">Version %1$s, in development</string>
-    <string name="settings_privacy">Games are played on this device. The app uses the network only for a Nostr account signed in through a remote signer. No telemetry, no ads, no purchases, no money at stake.</string>
+    <string name="settings_privacy">Games against the computer need no network. The app uses it only for a Nostr account signed in through a remote signer, and to play with other people through relays, where the messages are encrypted. No telemetry, no ads, no purchases, no money at stake.</string>
     <string name="settings_licenses">Code: MIT licence. EB Garamond and Source Sans 3 fonts: SIL Open Font License 1.1. Neapolitan cards: reproductions of a public-domain work (see the deck page). Icon and table illustration: made for the project.</string>
     <string name="settings_online">Online</string>
     <string name="settings_account">Nostr account</string>
     <string name="settings_account_none">Not signed in</string>
     <string name="account_title">Nostr account</string>
-    <string name="account_intro">A Nostr account will be your identity for playing online, which is not available yet. Signing in publishes nothing, and everything else in the app works without it.</string>
+    <string name="account_intro">A Nostr account is your identity for playing with other people. Signing in publishes nothing: at a table it signs only your seat, which the host receives encrypted. Everything else in the app works without it.</string>
     <string name="account_signed_in">Signed in as</string>
     <string name="account_with_app">With a signer app: your private key stays in it.</string>
     <string name="account_with_bunker">With a remote signer (bunker): your private key never reaches this phone.</string>

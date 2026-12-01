@@ -81,6 +81,8 @@ import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.scopa.ScopaObservation
+import io.github.lwb89dev.circolo.table.seatName
+import io.github.lwb89dev.circolo.table.teamName
 
 data class TableOptions(
     val theme: TableTheme = TableTheme.CIRCOLO,
@@ -152,6 +154,7 @@ fun ScopaTableScreen(
             totals = ui.view!!.totals,
             pairs = ui.setup.players == 4,
             winner = ui.winner,
+            myTeam = ui.view!!.team,
             onContinue = viewModel::continueAfterRound,
             onRematch = { onRematch(ui.setup) },
             onLeave = onExit,
@@ -159,26 +162,6 @@ fun ScopaTableScreen(
     }
     }
 }
-
-@Composable
-internal fun seatName(seat: Int, players: Int): String = stringResource(
-    when {
-        seat == HUMAN -> R.string.you
-        players == 2 -> R.string.opponent
-        seat == 1 -> R.string.opponent_right
-        seat == 2 -> R.string.partner
-        else -> R.string.opponent_left
-    },
-)
-
-@Composable
-internal fun teamName(team: Int, players: Int): String = stringResource(
-    when {
-        team == 0 -> if (players == 4) R.string.us else R.string.you
-        players == 4 -> R.string.them
-        else -> R.string.opponent
-    },
-)
 
 @Composable
 private fun TableLayout(
@@ -195,14 +178,17 @@ private fun TableLayout(
 ) {
     val players = view.config.players
     val deck = ui.setup.deckId
-    val top = if (players == 2) 1 else 2
+    val me = view.seat
+    // The seat a number of places round the table: 1 on the right, 2 across, 3 on the left.
+    fun after(places: Int) = (me + places) % players
+    val top = after(if (players == 2) 1 else 2)
 
     @Composable
     fun middle(maxCardHeight: Dp, seatHeight: Dp, modifier: Modifier) {
         Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            if (players == 4) SideSeat(ui, view, 3, deck, seatHeight, options.theme)
+            if (players == 4) SideSeat(ui, view, after(3), deck, seatHeight, options.theme)
             TableCards(ui, view, deck, options, maxCardHeight, Modifier.weight(1f), onToggle, onZoom)
-            if (players == 4) SideSeat(ui, view, 1, deck, seatHeight, options.theme)
+            if (players == 4) SideSeat(ui, view, after(1), deck, seatHeight, options.theme)
         }
     }
 
@@ -225,7 +211,7 @@ private fun TableLayout(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     DeckAndStatus(ui, view, deck, seatHeight, options.theme)
-                    PlayerInfo(view, HUMAN, options.theme)
+                    PlayerInfo(view, me, options.theme)
                     Hand(ui, view, deck, handHeight, onSelect, onZoom)
                     Actions(ui, options, onConfirm, onCancel, onAdvice)
                 }
@@ -239,7 +225,7 @@ private fun TableLayout(
                 Seat(ui, view, top, deck, seatHeight, options.theme, Modifier.fillMaxWidth(), onZoom)
                 middle(handHeight * 0.9f, seatHeight, Modifier.weight(1f))
                 DeckAndStatus(ui, view, deck, seatHeight, options.theme)
-                PlayerInfo(view, HUMAN, options.theme, Modifier.align(Alignment.CenterHorizontally))
+                PlayerInfo(view, me, options.theme, Modifier.align(Alignment.CenterHorizontally))
                 Hand(ui, view, deck, handHeight, onSelect, onZoom)
                 Actions(ui, options, onConfirm, onCancel, onAdvice)
             }
@@ -279,8 +265,9 @@ private fun ScoreBar(view: ScopaObservation, openCards: Boolean, theme: TableThe
         }
         // In pairs the opponents sit at the sides: their pile is read there.
         if (players == 4) {
+            val others = 1 - view.team
             Text(
-                teamName(1, players) + ": " + stringResource(R.string.pile, view.captured[1].size, view.sweeps[1]),
+                teamName(others, players) + ": " + stringResource(R.string.pile, view.captured[others].size, view.sweeps[others]),
                 Modifier.align(Alignment.CenterHorizontally),
                 style = MaterialTheme.typography.labelMedium,
             )
@@ -313,7 +300,7 @@ private fun PlayerInfo(view: ScopaObservation, seat: Int, theme: TableTheme, mod
         if (active) Box(Modifier.size(8.dp).background(theme.accent, RoundedCornerShape(50)))
         Text(name, style = MaterialTheme.typography.titleSmall, color = if (active) theme.accent else theme.onTable)
         // The pile is per team: it is shown next to you and, with two players, next to the opponent.
-        if (seat == HUMAN || (seat == 1 && players == 2)) Text(pile, style = MaterialTheme.typography.labelMedium)
+        if (seat == view.seat || players == 2) Text(pile, style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -529,7 +516,7 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
     val staged = ui.staged
     val message = when {
         ui.violation != null -> violationText(ui.violation)
-        staged != null && staged.seat == HUMAN -> stringResource(
+        staged != null && staged.seat == view.seat -> stringResource(
             when {
                 staged.sweep -> R.string.move_sweep_you
                 staged.take.isNotEmpty() -> R.string.move_takes_you
@@ -544,13 +531,13 @@ private fun Status(ui: ScopaTableUi, view: ScopaObservation, theme: TableTheme) 
         staged != null -> stringResource(R.string.move_places, seatName(staged.seat, players), cardName(staged.card.face))
         ui.advice != null -> adviceText(ui.advice)
         ui.notice == TableNotice.MISDEAL -> stringResource(R.string.notice_misdeal)
-        ui.notice == TableNotice.TABLE_AWARDED && ui.noticeSeat == 0 ->
+        ui.notice == TableNotice.TABLE_AWARDED && ui.noticeSeat == view.team ->
             stringResource(if (players == 4) R.string.notice_table_awarded_us else R.string.notice_table_awarded_you)
         ui.notice == TableNotice.TABLE_AWARDED ->
             stringResource(R.string.notice_table_awarded, teamName(ui.noticeSeat, players))
         ui.thinking -> stringResource(R.string.thinking, seatName(view.turn, players))
         ui.notice == TableNotice.NEW_HANDS -> stringResource(R.string.notice_new_hands)
-        ui.myTurn || view.turn == HUMAN -> stringResource(R.string.turn_yours)
+        ui.myTurn || view.turn == view.seat -> stringResource(R.string.turn_yours)
         else -> stringResource(R.string.turn_other, seatName(view.turn, players))
     }
     // Two lines reserved: the table does not change size at every message.
@@ -616,7 +603,7 @@ private fun Hand(
 ) {
     val feedback = LocalTableFeedback.current
     Row(
-        Modifier.fillMaxWidth().height(height + 16.dp).motionAnchor(Spots.seat(HUMAN)).padding(top = 12.dp).testTag("hand"),
+        Modifier.fillMaxWidth().height(height + 16.dp).motionAnchor(Spots.seat(view.seat)).padding(top = 12.dp).testTag("hand"),
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.Bottom,
     ) {

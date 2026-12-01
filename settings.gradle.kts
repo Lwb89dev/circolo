@@ -57,6 +57,7 @@ include(":features:onboarding")
 include(":features:collection")
 include(":features:statistics")
 include(":features:settings")
+include(":features:online")
 
 include(":tools:ai-benchmark")
 include(":tools:poker-trainer")

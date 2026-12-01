@@ -162,25 +162,46 @@ sealed interface ScalaAction {
     data class Discard(val seat: Int, val card: CardId) : ScalaAction
 }
 
+@Serializable
 sealed interface ScalaEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val dealer: Int) : ScalaEvent
 
+    @Serializable
+    @SerialName("reshuffled")
     data object Reshuffled : ScalaEvent
 
+    @Serializable
+    @SerialName("drew-stock")
     data class DrewStock(val seat: Int) : ScalaEvent
 
+    @Serializable
+    @SerialName("drew-discard")
     data class DrewDiscard(val seat: Int, val card: Card) : ScalaEvent
 
+    @Serializable
+    @SerialName("laid")
     data class Laid(val seat: Int, val melds: List<Meld>, val opening: Boolean) : ScalaEvent
 
+    @Serializable
+    @SerialName("attached")
     data class Attached(val seat: Int, val meld: Int, val card: Card) : ScalaEvent
 
+    @Serializable
+    @SerialName("swapped")
     data class Swapped(val seat: Int, val meld: Int, val card: Card, val joker: Card) : ScalaEvent
 
+    @Serializable
+    @SerialName("discarded")
     data class Discarded(val seat: Int, val card: Card) : ScalaEvent
 
+    @Serializable
+    @SerialName("hand-ended")
     data class HandEnded(val result: ScalaHandResult, val scores: List<Int>) : ScalaEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int?, val scores: List<Int>) : ScalaEvent
 }
 

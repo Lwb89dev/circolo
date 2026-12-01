@@ -49,6 +49,7 @@ dependencies {
     implementation(project(":features:collection"))
     implementation(project(":features:statistics"))
     implementation(project(":features:settings"))
+    implementation(project(":features:online"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
@@ -61,4 +62,6 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+    // A whole game over relays that live in memory.
+    testImplementation(testFixtures(project(":core:nostr")))
 }

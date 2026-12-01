@@ -9,7 +9,7 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 | 2 — Briscola, Tressette, Sette e Mezzo | | done, no guided tutorial |
 | 3 — Scala Quaranta, Burraco | French deck, hand management | done, no guided tutorial |
 | 4 — Regional collection | 16 decks with artwork | 5 regional out of 16, plus the French one |
-| 5 — Nostr multiplayer | sign-in, protocol, host and guest | foundations done, relays tried and chosen; screens to do |
+| 5 — Nostr multiplayer | sign-in, protocol, host and guest | playable; to be tried between real phones; deck commitment to do |
 | 6 — Polish | audio, animations, accessibility, tablets | partly |
 | 7 — Distribution | signing, reproducible builds, SBOM, publication on Zapstore | to do |
 
@@ -21,4 +21,5 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 4. Deal and trick animations, audio.
 5. Move Scopa to the shared table (`core/table`).
 6. Artwork for the other 11 regional decks: sources that allow reuse are needed (or own scans).
-7. Nostr multiplayer: the screens (and a way to show a table received from elsewhere); then signing and publication on Zapstore.
+7. Play online between two real phones, on mobile networks, with Amber and a bunker; keep a host's connections alive in the background; deck commitment.
+8. Signing and publication on Zapstore.

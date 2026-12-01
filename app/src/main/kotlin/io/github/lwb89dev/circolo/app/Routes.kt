@@ -23,6 +23,16 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object AccountRoute
 
+/** @param link an invite to show, from outside the app */
+@Serializable data class OnlineRoute(val link: String = "")
+
+/** The settings of a game, to open a table with. */
+@Serializable data class OnlineSetupRoute(val gameId: String)
+
+@Serializable data object LobbyRoute
+
+@Serializable data object OnlineTableRoute
+
 /** The table: resumes the saved game or starts one with these settings. */
 @Serializable
 data class TableRoute(

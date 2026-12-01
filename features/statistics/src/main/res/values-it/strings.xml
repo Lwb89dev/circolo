@@ -13,7 +13,7 @@
     <string name="stats_total_time">Tempo al tavolo</string>
     <string name="stats_by_difficulty">Per avversario</string>
     <string name="stats_by_deck">Per mazzo</string>
-    <string name="stats_online_missing">Il gioco in rete non è ancora disponibile.</string>
+    <string name="stats_online_missing">Le partite con altre persone non sono contate qui.</string>
     <string name="stats_tally">%1$d giocate, %2$d vinte (%3$d%%)</string>
     <string name="stats_minutes">%1$d min</string>
     <string name="stats_hours">%1$d h %2$d min</string>

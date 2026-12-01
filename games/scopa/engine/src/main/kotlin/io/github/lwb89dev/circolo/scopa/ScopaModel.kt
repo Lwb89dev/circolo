@@ -120,21 +120,36 @@ sealed interface ScopaAction {
     }
 }
 
+@Serializable
 sealed interface ScopaEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val dealer: Int, val table: List<Card>) : ScopaEvent
 
     /** Too many kings on the table: the same dealer reshuffles and deals again. */
+    @Serializable
+    @SerialName("misdeal")
     data class Misdeal(val table: List<Card>) : ScopaEvent
 
+    @Serializable
+    @SerialName("played")
     data class Played(val move: PlayedMove) : ScopaEvent
 
+    @Serializable
+    @SerialName("hands-refilled")
     data class HandsRefilled(val deal: Int) : ScopaEvent
 
     /** At the end of a hand the remaining cards go to whoever captured last. */
+    @Serializable
+    @SerialName("table-awarded")
     data class TableAwarded(val team: Int, val cards: List<Card>) : ScopaEvent
 
+    @Serializable
+    @SerialName("round-scored")
     data class RoundScored(val score: RoundScore, val totals: List<Int>) : ScopaEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int, val totals: List<Int>) : ScopaEvent
 }
 

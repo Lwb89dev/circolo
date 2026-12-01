@@ -65,7 +65,7 @@ Modules planned by the project that do not exist yet (`core/testing`, `multiplay
 ## Interface
 
 - Compose; navigation with typed routes; dependencies wired by hand in `AppContainer`.
-- `core/table` runs the games of every title except Scopa (which still has its own ViewModel: to be migrated). A game provides a `TableGame` (rules, saving, opponents, result) and its own screen; `app/GameCatalog.kt` lists them with one `GameEntry` each.
+- `core/table` runs the games of every title except Scopa (which still has its own ViewModel: to be migrated; both can follow a shared table). A game provides a `TableGame` (rules, saving, opponents, result) and its own screen; `app/GameCatalog.kt` lists them with one `GameEntry` each.
 - `TableViewModel` (and `ScopaTableViewModel`) performs moves in a single coroutine at a time; the AI runs on `Dispatchers.Default`, is cancelled with the coroutine and has a time cap.
 - Separate portrait and landscape layouts; cards are never cut or distorted.
 - On screens with a smallest width over 600 dp everything, text included, is enlarged in proportion (up to a third), so tables fill the screen (`core/design/ScreenScale.kt`). Wide screens lay the home and the collection in two columns.
@@ -99,13 +99,20 @@ It all lives in one preference file, `nostr_account`, which the backup rules exc
 
 ## Tables over Nostr
 
-`core/multiplayer` implements [`protocol/card-game-protocol.md`](protocol/card-game-protocol.md). `HostTable` owns the `Match` and applies every action through the same `GameRules` as a local game; `GuestTable` sends actions and receives the observation of its seat. An `OnlineGame` (rules and two serialisers) is all a game has to provide, and all eight already can. `core/nostr`'s `RelayPool` keeps the subscription on several relays. Nothing in the app creates a table yet.
+`core/multiplayer` implements [`protocol/card-game-protocol.md`](protocol/card-game-protocol.md). `HostTable` owns the `Match` and applies every action through the same `GameRules` as a local game; `GuestTable` sends actions and receives the observation of its seat, with the events that led there. An `OnlineGame` (rules and three serialisers) is all a game has to provide. `core/nostr`'s `RelayPool` keeps the subscription on several relays.
 
-Missing before it can be played: the screens, and a way for the tables of `core/table` to show an observation received from elsewhere instead of running the match themselves.
+`features/online` holds the app's side:
+
+- `TableSessions` keeps the one table the app is at. It lives as long as the process, not as long as a screen, so the host can leave the waiting room to send the invite.
+- A `TableSession` is a `SharedTable`: the game screens are the same as on one device, fed by it instead of running the match. `TableViewModel` and `ScopaTableViewModel` take it in place of their own `Match`; with it nothing is saved as a local game, no computer plays on the screen and there is no adviser.
+- The screens of `core/table` and of the games draw from `view.seat`, not from seat 0; `LocalTableSeats` gives them the other players' names.
+- `KeptTables` saves one table, sealed with a Keystore key, to take it up again after the app was closed.
+
+`app/OnlineCatalog.kt` lists how each game is played with others; `app/Online.kt` and the navigation tie the pieces together. A `circolo40://join` link opens the app on the join field.
 
 ## Privacy and network
 
-The manifest declares one permission, `INTERNET`, with clear-text traffic disabled and relays accepted only as `wss://`. Games are played entirely on the device. Nothing opens a connection until a Nostr account is used through a remote signer.
+The manifest declares one permission, `INTERNET`, with clear-text traffic disabled and relays accepted only as `wss://`. Games against the computer are played entirely on the device. Nothing opens a connection until a Nostr account is used through a remote signer or a table is opened or joined.
 
 ## Adding a game
 

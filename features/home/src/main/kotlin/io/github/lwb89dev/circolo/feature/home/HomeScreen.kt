@@ -96,14 +96,13 @@ data class HomeActions(
     val onCollection: () -> Unit,
     val onStatistics: () -> Unit,
     val onSettings: () -> Unit,
+    val onOnline: () -> Unit,
 )
 
 @Composable
 fun HomeScreen(
     appName: String,
     games: List<HomeGame>,
-    /** Games not ready yet, or `null` if there are none. */
-    coming: String?,
     resume: ResumeInfo?,
     actions: HomeActions,
 ) {
@@ -133,6 +132,12 @@ fun HomeScreen(
                             }
                         }
                     }
+                    SectionTitle(stringResource(R.string.home_with_friends))
+                    CircoloButton(
+                        stringResource(R.string.home_online),
+                        actions.onOnline,
+                        Modifier.fillMaxWidth().testTag("home-online"),
+                    )
                     SectionTitle(stringResource(R.string.home_play))
                     // On entry the games arrive one after the other and open their fan.
                     games.chunked(columns).forEachIndexed { row, cards ->
@@ -144,15 +149,6 @@ fun HomeScreen(
                             if (cards.size < columns) Spacer(Modifier.weight(1f))
                         }
                     }
-                    coming?.let {
-                        Text(
-                            it,
-                            Modifier.padding(top = 12.dp),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-
                     SectionTitle(stringResource(R.string.home_club))
                     val places = listOf(
                         Triple(R.string.home_learn, actions.onLearn, "home-learn"),

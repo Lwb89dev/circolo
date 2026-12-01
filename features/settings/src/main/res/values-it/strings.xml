@@ -40,13 +40,13 @@
     <string name="data_failed">Operazione non riuscita: il file non è leggibile o non è di questa app.</string>
     <string name="settings_about">Informazioni</string>
     <string name="settings_version">Versione %1$s, in sviluppo</string>
-    <string name="settings_privacy">Le partite si giocano su questo dispositivo. L\'app usa la rete solo per un account Nostr collegato tramite un firmatario remoto. Nessuna telemetria, nessuna pubblicità, nessun acquisto, nessun denaro in gioco.</string>
+    <string name="settings_privacy">Le partite contro il computer non usano la rete. L\'app la usa solo per un account Nostr collegato tramite un firmatario remoto e per giocare con altre persone tramite relay, dove i messaggi sono cifrati. Nessuna telemetria, nessuna pubblicità, nessun acquisto, nessun denaro in gioco.</string>
     <string name="settings_licenses">Codice: licenza MIT. Caratteri EB Garamond e Source Sans 3: SIL Open Font License 1.1. Carte napoletane: riproduzioni di un\'opera in pubblico dominio (vedi la scheda del mazzo). Icona e illustrazione del tavolo: originali del progetto.</string>
     <string name="settings_online">Online</string>
     <string name="settings_account">Account Nostr</string>
     <string name="settings_account_none">Non connesso</string>
     <string name="account_title">Account Nostr</string>
-    <string name="account_intro">L\'account Nostr sarà la tua identità per giocare online, che non è ancora disponibile. Accedere non pubblica nulla, e tutto il resto dell\'app funziona senza.</string>
+    <string name="account_intro">L\'account Nostr è la tua identità per giocare con altre persone. Accedere non pubblica nulla: al tavolo firma solo il tuo posto, che l\'host riceve cifrato. Tutto il resto dell\'app funziona senza.</string>
     <string name="account_signed_in">Connesso come</string>
     <string name="account_with_app">Con un\'app firmataria: la chiave privata resta lì.</string>
     <string name="account_with_bunker">Con un firmatario remoto (bunker): la chiave privata non arriva mai su questo telefono.</string>

@@ -7,6 +7,7 @@ import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -112,8 +113,9 @@ class TressetteViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<TressetteAction, TressetteEvent, TressetteObservation>? = null,
 ) : TableViewModel<TressetteState, TressetteAction, TressetteEvent, TressetteObservation>(
-    TressetteGame, store, launch, pace, thinkingDispatcher, seeds,
+    TressetteGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     private val mutableSelected = MutableStateFlow<CardId?>(null)
     private val mutableSignal = MutableStateFlow<Signal?>(null)
@@ -159,7 +161,7 @@ class TressetteViewModel(
         if (!table.value.myTurn) return
         val chosen = mutableSignal.value
         cancel()
-        play(TressetteAction.Play(HUMAN_SEAT, id, chosen))
+        play(TressetteAction.Play(me, id, chosen))
     }
 
     fun advise() {

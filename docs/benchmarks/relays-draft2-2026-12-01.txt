@@ -1,0 +1,12 @@
+Games played by tools/relay-probe through the app's own host and guest (protocol draft 2), on the four default relays,
+from one computer, with throwaway keys. One run each.
+
+# together, 2026-12-01T14:57:02.442313219Z
+== briscola, 2 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 384 ms, 40 moves, until everybody saw one: p50 129 ms, p95 167 ms, max 173 ms; moves that had to be repeated: 0
+== briscola, 4 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 428 ms, 40 moves, until everybody saw one: p50 157 ms, p95 177 ms, max 178 ms; moves that had to be repeated: 0
+
+# seven, 2026-12-01T14:58:40.620139781Z
+== texas, 7 seats, relay.snort.social purplerelay.com relay.ditto.pub nostr.sathoarder.com
+seated in 632 ms, 60 moves, until everybody saw one: p50 158 ms, p95 177 ms, max 239 ms; moves that had to be repeated: 0

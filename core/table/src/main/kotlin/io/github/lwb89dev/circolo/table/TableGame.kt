@@ -23,6 +23,9 @@ interface TableGame<S : Any, A : Any, E : Any, O : Any> {
     /** Completes the configuration of a new game (for example by drawing the dealer). */
     fun prepareConfig(config: JsonElement, random: Long): JsonElement = config
 
+    /** The same for a game among people: nothing in it favours the first seat. */
+    fun prepareSharedConfig(config: JsonElement, random: Long): JsonElement = prepareConfig(config, random)
+
     /** From the saved configuration to the initial state. */
     fun initialState(config: JsonElement): S
 

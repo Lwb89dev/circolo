@@ -11,4 +11,6 @@
     <string name="home_collection">Deck collection</string>
     <string name="home_statistics">Statistics</string>
     <string name="home_settings">Settings</string>
+    <string name="home_with_friends">With other people</string>
+    <string name="home_online">Play online</string>
 </resources>

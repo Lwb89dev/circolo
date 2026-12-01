@@ -1,6 +1,8 @@
-# Card tables over Nostr — protocol, draft 1
+# Card tables over Nostr — protocol, draft 2
 
-**Status: a proposal of this project, not a NIP.** It is implemented in `core/multiplayer`, tested against relays that live in memory and, since 2026-12-01, tried on public relays with a program (see "Relays" below). No screen of the app uses it yet, and nothing about it has been published to any external registry.
+**Status: a proposal of this project, not a NIP.** It is implemented in `core/multiplayer` and used by the app's online tables (`features/online`). It is tested against relays that live in memory and, with a program, was tried on public relays (see "Relays" below). **It has not yet been played between two phones over mobile networks.** Nothing about it has been published to any external registry.
+
+Draft 2 adds to draft 1: names, events, computers in empty seats, absence, rematches and the carrying on of a table by a restarted host. The envelope version is still 1: draft 1 was never released.
 
 ## What it is for
 
@@ -82,8 +84,8 @@ A receiver drops a message unless the kind, the `p` tag, the signature, the enve
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `join` | `claim` (the event as a JSON string), `secret` | take a seat, or take back one's own |
-| `action` | `id` (random), `seq`, `action` | do this; decided looking at state `seq` |
+| `join` | `claim` (the event as a JSON string), `secret`, `name` (optional) | take a seat, or take back one's own |
+| `action` | `id` (random), `match`, `seq`, `action` | do this; decided looking at state `seq` of game `match` |
 | `sync` | — | send me the current state again |
 | `leave` | — | I am leaving |
 
@@ -91,13 +93,25 @@ A receiver drops a message unless the kind, the `p` tag, the signature, the enve
 
 | `type` | Fields | Meaning |
 |---|---|---|
-| `lobby` | `seat`, `rules`, `seats`, `host` (claim), `players` | you are seated; the game has not started |
-| `state` | `seat`, `seq`, `observation`, `host`, `players`, `answers` | what you may see after `seq` actions |
+| `lobby` | `seat`, `rules`, `seats`, `host` (claim), `players`, `names`, `bots` | you are seated; the game has not started |
+| `state` | `seat`, `match`, `seq`, `observation`, `turn`, `over`, `by`, `events`, `host`, `players`, `names`, `bots`, `away`, `answers` | what you may see after `seq` actions of game `match` |
 | `rejected` | `id`, `code` | action `id` was not done |
-| `refused` | `reason`: `secret`, `claim`, `full`, `started` | no seat for you |
+| `refused` | `reason`: `secret`, `claim`, `full`, `started`, `removed` | no seat for you; `removed` may also take a seat away before the start |
 | `closed` | — | the table is over |
 
-`players` lists the account public key of each seat, or `null`. `action` and `observation` are the game's own serialisation (the same the app saves), opaque to this layer.
+`players` lists the account public key of each seat, or `null`; `names` what each asked to be called (at most 24 characters, control and direction-changing characters removed); `bots` the seats the computer plays; `away` the seats not heard from for 45 seconds.
+
+`action`, `observation` and `events` are the game's own serialisation (the same the app saves), opaque to this layer. `events` says what the last action did, so that the guest can show it, and `by` who made it (`null` for a deal). **Events go to every seat, so a game's events must only say what everybody at the table may know**; the eight games of the app were checked for this. The action itself is never sent to others: a card change names the cards thrown away.
+
+A guest ignores a state that does not hold together: a seat, turn or `by` that does not exist, an observation of another seat, more than seven players.
+
+## Playing
+
+- **Computers.** The host may give a free seat to the computer before the start; a person who arrives takes such a seat back if no other is free. Computers run on the host and see only their seat.
+- **Absence.** Guests speak at least every twenty seconds. A seat silent for 45 seconds is marked `away`; the host may let the computer stand in, and the seat returns to its player at their next message.
+- **Removal.** Before the start the host may take a seat away; that account is not seated again at this table.
+- **Rematch.** Only the host deals another game: `match` grows by one and `seq` starts again.
+- **A restarted host** keeps its session key, table id, secret, seats and action log (encrypted on the device) and carries the table on; the guests need to do nothing.
 
 ## Order and rules
 
@@ -118,7 +132,8 @@ Relays may drop, delay, reorder and repeat messages; a client publishes to all t
 - An `action` whose `id` was already applied is not applied again: the host just answers with the state.
 - A guest ignores a state older than the one it has.
 - A guest that lost its session key (app restarted) joins again with a new claim by the same account: the host moves the seat to the new key.
-- If the host goes away, the table is lost in this draft.
+- A guest that has heard nothing for a while also repeats `join`; the host accepts an old claim only from the key that already sits, and never lets an older `join` replace the key given by a newer one.
+- If the host goes away, guests wait. A host whose app was closed can carry the table on; one whose phone is lost cannot.
 
 ## Test vectors
 
@@ -154,9 +169,10 @@ id        33de2acf0a15410030b047286a4a5fd62943ae5501dadae6b4a71ac8f61d9393
 
 - **Deck commitment.** The host should commit to each shuffled deck (for instance a Merkle tree over the positions) and reveal what each player saw, so that a deck changed afterwards is caught. It would still not show that the shuffle was fair.
 - A shuffle that needs no trusted dealer.
-- Surviving the loss of the host.
-- Finding opponents: there are no lobbies and no announcements, only invites.
+- Surviving the loss of the host's phone.
+- Finding opponents: there are no public lobbies and no announcements, only invites.
 - NIP-42 authentication: relays that require it will not work.
 - Telling the user that the phone's clock is wrong, when relays refuse its messages for it.
 - Protection against flooding of a host whose session key is known.
-- Computer players in empty seats, spectators, chat.
+- Spectators, chat.
+- Keeping a host's connections alive while its app is in the background: the host has to stay on screen or come back.

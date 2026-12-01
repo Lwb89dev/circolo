@@ -14,8 +14,8 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 | Sette e Mezzo (2–6, no stakes) | ✅ | ◐ 5 levels; Champion is not distinguishable from Master | ✅ | ✗ (rules written) |
 | Scala Quaranta (2–4) | ✅ | ◐ 3 levels | ✅ | ✗ (rules written) |
 | Burraco (2, or 4 in pairs) | ✅ | ◐ 4 levels | ✅ | ✗ (rules written) |
-| Italian poker (2–7, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
-| Texas Hold'em no-limit (2–7, play chips) | ✅ | ◐ 7 levels; level 7 is trained heads-up only | ✅ | ✗ (rules written) |
+| Italian poker (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✗ (rules written) |
+| Texas Hold'em no-limit (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✗ (rules written) |
 
 Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are small (around 52–55%): it says so there.
 
@@ -25,7 +25,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 |---|---|---|
 | Universal engine, replay, invariants | ✅ | proven with eight games |
 | Save and restore | ✅ | one game in progress per title |
-| Statistics | ✅ | per game, against the computer only |
+| Statistics | ✅ | per game, against the computer only: games with others are not counted |
 | JSON export/import | ✅ | tried in tests, not by hand on a device |
 | Onboarding | ✅ | |
 | Tutorial | ◐ | scenarios and open cards for Scopa; for the other games only the open-card game and the rules |
@@ -42,7 +42,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Hand: sorting, reordering, drag and drop | ✅ in Scala Quaranta and Burraco | by suit or rank, drag or arrows |
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
-| Nostr multiplayer | ◐ **not playable** | protocol draft, host and guest in `core/multiplayer`, tested with relays in memory and tried on public ones with `tools/relay-probe`; four default relays chosen; no screens (see PROTOCOL.md) |
+| Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again. Tested with relays in memory; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
 | Distribution (signing, reproducibility, SBOM, Zapstore) | ✗ | |
 
 ## Cards
@@ -63,7 +63,7 @@ Resolutions are those of the sources (360 to 520 px wide), below the 1024 px set
 - Performance is measured in an emulator on a PC and only for Scopa.
 - No automated screenshot tests.
 - Rotation keeps the game; an open card zoom closes.
-- A full poker table starts with seven players, where level 7 plays like level 6.
+- Poker level 7 is measured against the other levels and predictable styles, not against people; how far a player who studies it could exploit it is not known.
 
 ## Decisions for the owner
 

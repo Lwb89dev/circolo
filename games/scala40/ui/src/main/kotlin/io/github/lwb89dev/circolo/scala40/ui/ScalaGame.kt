@@ -19,6 +19,7 @@ import io.github.lwb89dev.circolo.scala40.ScalaState
 import io.github.lwb89dev.circolo.scala40.ScalaViolations
 import io.github.lwb89dev.circolo.scala40.ai.ScalaAgents
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -60,6 +61,10 @@ object ScalaGame : TableGame<ScalaState, ScalaAction, ScalaEvent, ScalaObservati
             decoded.copy(firstDealer = (random.ushr(1) % decoded.players).toInt(), stopWhenOut = HUMAN_SEAT),
         )
     }
+
+    // Among people the game goes on until one is left, whoever that is.
+    override fun prepareSharedConfig(config: JsonElement, random: Long): JsonElement =
+        encode(decode(prepareConfig(config, random)).copy(stopWhenOut = null))
 
     override fun initialState(config: JsonElement): ScalaState = ScalaRules.newGame(decode(config))
 
@@ -110,8 +115,9 @@ class ScalaViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<ScalaAction, ScalaEvent, ScalaObservation>? = null,
 ) : TableViewModel<ScalaState, ScalaAction, ScalaEvent, ScalaObservation>(
-    ScalaGame, store, launch, pace, thinkingDispatcher, seeds,
+    ScalaGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     private val mutableSelected = MutableStateFlow<List<CardId>>(emptyList())
     private val mutablePrepared = MutableStateFlow<List<Meld>>(emptyList())
@@ -205,24 +211,24 @@ class ScalaViewModel(
             explainViolation(ScalaViolations.INVALID_MELD)
             return
         }
-        play(ScalaAction.Lay(HUMAN_SEAT, melds.map(MeldFinder::spec)))
+        play(ScalaAction.Lay(me, melds.map(MeldFinder::spec)))
         mutablePrepared.value = emptyList()
         mutableSelected.value = emptyList()
     }
 
-    fun drawStock() = play(ScalaAction.DrawStock(HUMAN_SEAT))
+    fun drawStock() = play(ScalaAction.DrawStock(me))
 
-    fun drawDiscard() = play(ScalaAction.DrawDiscard(HUMAN_SEAT))
+    fun drawDiscard() = play(ScalaAction.DrawDiscard(me))
 
     /** With one card chosen, tapping a meld lays it off or takes back the joker. */
     fun tapMeld(meld: Meld) {
         if (!table.value.myTurn || table.value.view?.phase != ScalaPhase.PLAY) return
         val card = selectedCards().singleOrNull() ?: return
         val action = if (Melds.swap(meld, card) != null) {
-            ScalaAction.Swap(HUMAN_SEAT, meld.id, card.id)
+            ScalaAction.Swap(me, meld.id, card.id)
         } else {
             val high = Melds.attach(meld, card, high = true) != null
-            ScalaAction.Attach(HUMAN_SEAT, meld.id, card.id, high)
+            ScalaAction.Attach(me, meld.id, card.id, high)
         }
         play(action)
         mutableSelected.value = emptyList()
@@ -233,7 +239,7 @@ class ScalaViewModel(
         if (!table.value.myTurn) return
         mutableSelected.value = emptyList()
         mutablePrepared.value = emptyList()
-        play(ScalaAction.Discard(HUMAN_SEAT, id))
+        play(ScalaAction.Discard(me, id))
     }
 
     fun advise() = requestAdvice()

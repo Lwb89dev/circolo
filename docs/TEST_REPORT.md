@@ -2,7 +2,7 @@
 
 Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 
-**265 automated tests, 0 failed, 0 skipped** (added: Nostr cryptography and sign-in, the table protocol, hostile actions against every game, the account screen and the donation button). Lint: 0 errors, 30 warnings (23 on plurals; two haptic constants that exist only from API 30, four Compose conventions, an outdated Compose BOM).
+**311 automated tests, 0 failed, 0 skipped** (added: poker level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play). Lint: 0 errors, 32 warnings (23 on plurals; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
 
 | Game or module | Engine | AI | UI | What they cover |
 |---|---:|---:|---:|---|
@@ -12,21 +12,21 @@ Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 | Sette e Mezzo | 7 | 3 | 3 | matta, bust, royal, banker, ViewModel |
 | Scala Quaranta | 14 | 2 | 4 | melds, opening, discard pile, joker, forbidden discards, void hand, ViewModel |
 | Burraco | 22 | 3 | 4 | melds and wilds (examples from the F.I.Bur. code), burraco, pozzetto, going out, stock, stalemate, ViewModel |
-| Poker (Texas and Italian) | 20 | 5 | 4 | evaluators, side pots, opening and draw, levels, coverage of the trained strategy, ViewModel |
+| Poker (Texas and Italian) | 20 | 9 | 4 | evaluators, side pots, opening and draw, levels, coverage of the trained strategy, the networks that ship playing every size of table, ViewModel |
 | core (cards, engine, design, persistence) | 18 | | | manifests, shuffling, contrasts, saves |
 | core/audio | | | 3 | sound effects |
 | features/statistics | | | 3 | aggregations |
 | core/table | | | 3 | drop point when dragging |
 | core/nostr | 23 | | | BIP-340, NIP-19 and NIP-44 vectors, events, bunker login and signing, relay transport over TLS |
 | core/account | | | 5 | the three sign-ins, what ends up on disk, sign-out (stand-ins for Amber, the bunker and the Keystore) |
-| core/multiplayer | 30 | | | protocol vectors, seats and refusals, hostile messages and actions, lossy relays, every game through a table |
-| app | | | 15 | every game opens and a move is played; path welcome → collection → game; dragging on the table; level of a game in progress; settings: deck, account screen, donation |
+| core/multiplayer | 49 | | | protocol vectors, seats and refusals, hostile messages and actions, every game through a table, every game on lossy relays with both sides restarting, taking over a table |
+| app | | | 38 | every game opens and a move is played; path welcome → collection → game; dragging on the table; level of a game in progress; settings: deck, account screen, donation; every game played by a host, a guest and computers over relays in memory; every table seen from a guest's seat; invites |
 
 Property tests play random games checking at every move that no card is duplicated or disappears, that nothing gets stuck and that the serialised log replays identically. The benchmarks (tens of thousands of games) never produced illegal moves.
 
 The card generator has its own check (`npm run validate`): 538 files checked.
 
-APK: unsigned release 26.3 MB, debug 43.1 MB; about 4 MB are the poker strategies.
+APK: unsigned release 26.6 MB, debug 43.2 MB; about 4 MB are the poker strategies and networks.
 
 ## Emulator checks (Scopa, earlier phase)
 
@@ -63,6 +63,14 @@ Android 14, 1080 × 2340, temporary x86_64 emulator.
 - The donation button on a phone with no Lightning wallet shows the address and offers to copy it.
 - The account screen with no signer app installed.
 
+## Playing online on public relays (2026-12-01)
+
+`tools/relay-probe` played through the app's own host and guest (protocol draft 2) on the four default relays, from one computer: briscola with 2 and 4 seats and Texas with 7, 140 moves in all. Nothing refused, no move repeated; everybody had seen a move within 129–158 ms at the median, 239 ms at worst ([output](benchmarks/relays-draft2-2026-12-01.txt)). This is the protocol and the network code, **not** the app's screens on a phone.
+
+## Not run
+
+A game between two emulators with the release build was being prepared and was **not run**: the system stopped the emulators for lack of memory. So the optimised (R8) build of online play has been built, never started.
+
 ## Defects found with these checks and fixed
 
 - Cards on the table could **disappear** when the table shrank (the flow container dropped the last row).
@@ -77,6 +85,7 @@ Android 14, 1080 × 2340, temporary x86_64 emulator.
 - The keyboard covered the field being typed in: pages now make room for it.
 - Over a real socket, messages sent just before closing (table closed, sign-out) were thrown away.
 - A guest would have refused the host of a table opened more than 15 minutes earlier, and waited for ever.
+- Found reviewing online play: the error of a table that failed to open showed on a page already closed; an invite opened from a link filled itself in again on return; a hostile host could crash a guest; the table's settings sent to guests left out the defaults, so a French deck could be picked for an Italian one; a seated guest joining again was refused after 15 minutes; the waiting room was sent to every seat at every request; two taps on back could leave a blank screen; creating or joining while at a table abandoned it without a word; a guest who vanished in the waiting room blocked the start for ever; an invite pasted together with its message was not understood; a finished table opened again showed no count and no rematch; computers moved faster than the animations; an invite that led nowhere erased the table kept before it.
 
 ## Not verified
 
@@ -84,10 +93,10 @@ Android 14, 1080 × 2340, temporary x86_64 emulator.
 - Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco played by hand on an emulator or device: the screens checked come from Robolectric tests.
 - Poker: no whole game played by hand; only a few hands seen at the table, with two and four (five and six seats not looked at); chip sounds not heard.
 - Timing and memory of the trained strategy on a real phone, especially a cheap one.
-- How much the poker level 7 can be exploited by an opponent who studies it.
+- How much the poker level 7 can be exploited by an opponent who studies it, heads-up or at larger tables; it has not played against people.
 - No physical device.
 - **Amber and a real bunker**: both sign-ins have only met stand-ins in tests.
-- **Playing online**: no screen creates a table. Tables have been played on public relays only by `tools/relay-probe`, from one computer on one day, never between phones on mobile networks ([measurements](benchmarks/relays-2026-12-01.txt)).
+- **Playing online on devices**: never run on two phones or emulators, never on mobile networks. Opening an invite link from another app, the share sheet and the screen staying on are untried outside tests.
 - Opening a real Lightning wallet from the donation button.
 - TalkBack not tried with speech synthesis: only the presence of descriptions and actions is checked.
 - Very large system fonts, tablets, foldables.

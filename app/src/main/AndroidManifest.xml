@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        The only permission. Games are played on the device: the network is used only to reach the relays of a
-        Nostr account that was signed in with a remote signer, and later to play online.
+        The only permission. Games on the device need no network: it is used only for a Nostr account signed in
+        through a remote signer, and to play with other people through relays.
     -->
     <uses-permission android:name="android.permission.INTERNET" />
 
@@ -23,11 +23,21 @@
         <activity
             android:name=".app.MainActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:theme="@style/Theme.Circolo40.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Table invites: circolo40://join?… -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="join"
+                    android:scheme="circolo40" />
             </intent-filter>
         </activity>
     </application>

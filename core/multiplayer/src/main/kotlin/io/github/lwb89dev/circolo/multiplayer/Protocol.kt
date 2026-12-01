@@ -13,7 +13,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 
-/** Constants of `docs/protocol/card-game-protocol.md`, draft 1. The kind numbers are provisional. */
+/** Constants of `docs/protocol/card-game-protocol.md`, draft 2. The kind numbers are provisional. */
 object TableProtocol {
     const val VERSION = 1
 
@@ -24,6 +24,8 @@ object TableProtocol {
     const val MESSAGE_KIND = 24_041
 
     const val CLAIM_MAX_AGE_SECONDS = 15 * 60L
+
+    const val MAX_NAME = 24
 }
 
 /** Why a host gives no seat. */
@@ -32,6 +34,9 @@ object Refusal {
     const val CLAIM = "claim"
     const val FULL = "full"
     const val STARTED = "started"
+
+    /** The host took this player's seat away before the start. */
+    const val REMOVED = "removed"
 }
 
 /** Why a host does not do an action, besides the codes of the rules. */
@@ -41,18 +46,20 @@ object ActionRejection {
     const val NOT_YOUR_TURN = "not-your-turn"
 }
 
-/** What participants tell each other. `action` and `observation` are the game's own serialisation. */
+/** What participants tell each other. `action`, `observation` and `events` are the game's own serialisation. */
 @Serializable
 sealed interface TableMessage {
+    /** @param name how the sender wants to be called at the table */
     @Serializable
     @SerialName("join")
-    data class Join(val claim: String, val secret: String) : TableMessage {
+    data class Join(val claim: String, val secret: String, val name: String? = null) : TableMessage {
         override fun toString(): String = "Join(<redacted>)"
     }
 
+    /** @param match which game of the table, counted from zero: a rematch starts the count of actions again */
     @Serializable
     @SerialName("action")
-    data class Action(val id: String, val seq: Int, val action: JsonElement) : TableMessage
+    data class Action(val id: String, val seq: Int, val action: JsonElement, val match: Int = 0) : TableMessage
 
     @Serializable
     @SerialName("sync")
@@ -64,7 +71,15 @@ sealed interface TableMessage {
 
     @Serializable
     @SerialName("lobby")
-    data class Lobby(val seat: Int, val rules: String, val seats: Int, val host: String, val players: List<String?>) : TableMessage
+    data class Lobby(
+        val seat: Int,
+        val rules: String,
+        val seats: Int,
+        val host: String,
+        val players: List<String?>,
+        val names: List<String?> = emptyList(),
+        val bots: List<Boolean> = emptyList(),
+    ) : TableMessage
 
     @Serializable
     @SerialName("state")
@@ -76,6 +91,18 @@ sealed interface TableMessage {
         val players: List<String?>,
         /** The id of the recipient's action this state answers. */
         val answers: String? = null,
+        val match: Int = 0,
+        /** The seat that has to move, or `null`. */
+        val turn: Int? = null,
+        val over: Boolean = false,
+        /** Who made the last action; `null` for a deal. */
+        val by: Int? = null,
+        /** What the last action did, as everybody at the table may know it. */
+        val events: JsonElement? = null,
+        val names: List<String?> = emptyList(),
+        val bots: List<Boolean> = emptyList(),
+        /** Seats whose player has not been heard from for a while. */
+        val away: List<Boolean> = emptyList(),
     ) : TableMessage
 
     @Serializable
@@ -97,6 +124,9 @@ private data class Envelope(val v: Int, val table: String, val body: TableMessag
 /** A key made for one table: it signs the messages and encrypts them. */
 class SessionKey(private val secret: String = newSecretKey()) {
     val publicKey: String = Schnorr.publicKey(secret)
+
+    /** Only for [HostMemory], so that a host can carry its table on after a restart. */
+    internal val secretForMemory: String get() = secret
 
     fun seal(table: String, message: TableMessage, to: String, now: Long): NostrEvent {
         val content = Nip44.encrypt(secret, to, envelope(table, message))
@@ -162,3 +192,14 @@ internal fun randomHex(bytes: Int): String =
     ByteArray(bytes).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
 
 internal fun unixNow(): Long = System.currentTimeMillis() / 1000
+
+/** A name as it may be shown: no control or direction-changing characters, not too long. */
+fun cleanName(raw: String?): String? = raw
+    ?.filter { !it.isISOControl() && it.category != CharCategory.FORMAT }
+    ?.trim()
+    ?.take(TableProtocol.MAX_NAME)
+    ?.ifBlank { null }
+
+/** Whether a relay refused because the time on the message is wrong. */
+internal fun refusedForItsTime(reason: String): Boolean =
+    listOf("expired", "too early", "too old", "too late", "in the future", "too far").any { it in reason.lowercase() }

@@ -281,10 +281,11 @@ fun PlayerHand(
     val pitch = rowHeight + ROW_GAP
     val glide = LocalPresentation.current.millis(240)
     val feedback = LocalTableFeedback.current
+    val own = mySeat()
     // A single container for all the rows: moving from one row to another the card slides instead of disappearing and
     // reappearing.
     BoxWithConstraints(
-        modifier.fillMaxWidth().motionAnchor(Spots.seat(HUMAN_SEAT)).padding(top = 12.dp)
+        modifier.fillMaxWidth().motionAnchor(Spots.seat(own)).padding(top = 12.dp)
             .height(pitch * rows.size - ROW_GAP).testTag("hand"),
     ) {
         val width = rowHeight * deckStyle(deck).ratio
@@ -405,7 +406,7 @@ private data class HandPlace(
 )
 
 /**
- * The trick cards in the middle, each in front of whoever played it: seat 0 at the bottom, then right, top and left
+ * The trick cards in the middle, each in front of whoever played it: one's own at the bottom, then right, top and left
  * (with two players: bottom and top).
  */
 @Composable
@@ -419,13 +420,15 @@ fun TrickArea(
     onZoom: (Card) -> Unit = {},
 ) {
     val ratio = deckStyle(deck).ratio
+    val seats = LocalTableSeats.current
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
         // Three cards in height and three in width must fit without covering each other too much.
         val height = minOf(maxCardHeight, maxHeight / 2.1f, maxWidth / (3f * ratio))
         val width = height * ratio
         plays.forEach { (seat, card) ->
             key(card.id) {
-                val side = if (players == 2) seat * 2 else seat
+                val place = seats.placeOf(seat, players)
+                val side = if (players == 2) place * 2 else place
                 val (dx, dy) = when (side) {
                     0 -> 0.dp to height * 0.52f
                     1 -> width * 1.05f to 0.dp

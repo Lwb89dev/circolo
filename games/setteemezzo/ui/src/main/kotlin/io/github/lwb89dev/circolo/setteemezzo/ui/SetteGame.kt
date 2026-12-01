@@ -14,6 +14,7 @@ import io.github.lwb89dev.circolo.setteemezzo.SetteState
 import io.github.lwb89dev.circolo.setteemezzo.SetteValues
 import io.github.lwb89dev.circolo.setteemezzo.ai.SetteAgents
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -119,16 +120,17 @@ class SetteViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<SetteAction, SetteEvent, SetteObservation>? = null,
 ) : TableViewModel<SetteState, SetteAction, SetteEvent, SetteObservation>(
-    SetteGame, store, launch, pace, thinkingDispatcher, seeds,
+    SetteGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     init {
         start()
     }
 
-    fun hit() = play(SetteAction.Hit(HUMAN_SEAT))
+    fun hit() = play(SetteAction.Hit(me))
 
-    fun stand() = play(SetteAction.Stand(HUMAN_SEAT))
+    fun stand() = play(SetteAction.Stand(me))
 
     fun advise() = requestAdvice()
 }

@@ -7,14 +7,17 @@ import kotlinx.coroutines.launch
 
 /**
  * One subscription kept open on several relays: publishes to all of them, delivers each event once, and
- * reconnects those that drop. Relays are not trusted: what arrives is only parsed and de-duplicated here, and
- * [onEvent] must verify it. [onEvent] is called from the connections' threads.
+ * reconnects those that drop. Relays are not trusted: what arrives is verified before [onEvent] sees it.
+ * [onEvent] and [onRefused] are called from the connections' threads.
+ *
+ * @param onRefused a relay said no to something published, with its reason
  */
 class RelayPool(
     private val connector: RelayConnector,
     urls: List<String>,
     private val filter: Filter,
     private val scope: CoroutineScope,
+    private val onRefused: (url: String, reason: String) -> Unit = { _, _ -> },
     private val onEvent: (NostrEvent) -> Unit,
 ) {
     private inner class Link(val url: String) {
@@ -22,6 +25,9 @@ class RelayPool(
         var open = false
         var attempt = 0
         var retry: Job? = null
+
+        /** Which connection is the current one: what older ones say is ignored. */
+        var generation = 0
 
         /** Published while not connected: sent as soon as the relay answers. */
         val waiting = ArrayDeque<String>()
@@ -55,6 +61,22 @@ class RelayPool(
         }
     }
 
+    /** Drops every connection and opens it again: for an app that was asleep and cannot know what it missed. */
+    fun reconnect() {
+        val old = synchronized(lock) {
+            if (closed) return
+            links.map { link ->
+                link.retry?.cancel()
+                link.generation++
+                link.attempt = 0
+                link.open = false
+                link.socket.also { link.socket = null }
+            }
+        }
+        old.forEach { it?.close() }
+        links.forEach(::connect)
+    }
+
     fun close() {
         val sockets = synchronized(lock) {
             closed = true
@@ -73,22 +95,24 @@ class RelayPool(
         var ready = false
         var begun = false
         var ended = false
+        val generation = synchronized(lock) { ++link.generation }
+        fun current() = synchronized(lock) { generation == link.generation }
 
         // Subscribes once both the socket is known and the relay has answered, whichever comes second.
         fun begin() {
-            val current: RelaySocket
+            val opened: RelaySocket
             val queued: List<String>
             synchronized(lock) {
-                current = socket ?: return
-                if (!ready || begun || ended || closed) return
+                opened = socket ?: return
+                if (!ready || begun || ended || closed || generation != link.generation) return
                 begun = true
                 link.open = true
                 link.attempt = 0
                 queued = link.waiting.toList()
                 link.waiting.clear()
             }
-            current.send(Frames.subscribe(subscription, filter))
-            queued.forEach { current.send(it) }
+            opened.send(Frames.subscribe(subscription, filter))
+            queued.forEach { opened.send(it) }
         }
 
         val listener = object : RelayListener {
@@ -98,7 +122,14 @@ class RelayPool(
             }
 
             override fun onText(text: String) {
-                val message = RelayMessage.parse(text) as? RelayMessage.Event ?: return
+                val message = when (val parsed = RelayMessage.parse(text)) {
+                    is RelayMessage.Event -> parsed
+                    is RelayMessage.Ok -> {
+                        if (!parsed.accepted && current()) onRefused(link.url, parsed.message.take(200))
+                        return
+                    }
+                    else -> return
+                }
                 if (message.subscription != subscription) return
                 val id = message.event.id
                 val fresh = synchronized(lock) { !closed && seen.put(id, Unit) == null }
@@ -109,7 +140,7 @@ class RelayPool(
 
             override fun onEnded() {
                 synchronized(lock) { ended = true }
-                reconnect(link)
+                if (current()) retry(link)
             }
         }
         synchronized(lock) { if (closed) return }
@@ -119,7 +150,7 @@ class RelayPool(
             return
         }
         synchronized(lock) {
-            if (closed) {
+            if (closed || generation != link.generation) {
                 connected.close()
                 return
             }
@@ -130,7 +161,7 @@ class RelayPool(
         begin()
     }
 
-    private fun reconnect(link: Link) {
+    private fun retry(link: Link) {
         synchronized(lock) {
             if (closed) return
             link.open = false

@@ -12,11 +12,30 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.intOrNull
 
-/** A game as a table needs it: its rules, and how its actions and observations travel. */
+/**
+ * A game as a table needs it: its rules, and how its actions, events and observations travel. Events go to every
+ * seat: a game's events must only say what everybody at the table may know.
+ */
 class OnlineGame<S : Any, A : Any, E : Any, O : Any>(
     val rules: GameRules<S, A, E, O>,
     val actionSerializer: KSerializer<A>,
+    val eventSerializer: KSerializer<E>,
     val observationSerializer: KSerializer<O>,
+)
+
+/** A state as a table shows it, with what led there. */
+class TableStep<E, O>(
+    /** Which game of the table, from zero. */
+    val match: Int,
+    /** Actions applied since the start of that game. */
+    val seq: Int,
+    /** Who made the last action; `null` for a deal, or for the first state. */
+    val by: Int?,
+    val events: List<E>,
+    val observation: O,
+    /** The seat that has to move, or `null`. */
+    val turn: Int?,
+    val over: Boolean,
 )
 
 /** Shuffles with a cryptographically secure generator: a seed that could be guessed would give away every hand. */

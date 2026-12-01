@@ -17,14 +17,14 @@
     <string name="poker_stakes_fixed">Fixed</string>
     <string name="poker_stakes_rising">Rising, tournament style</string>
     <string name="poker_play_money">Play chips only: they are worth nothing and cannot be bought.</string>
-    <string name="poker_seven_note">The Extreme level has a strategy trained for heads-up play; with more players it plays much like the Grandmaster.</string>
+    <string name="poker_seven_note">One against one the Extreme level plays a strategy computed in advance; at larger tables, a trained network.</string>
     <string name="poker_level_1">Plays almost anything and raises at random</string>
     <string name="poker_level_2">Looks only at its own cards</string>
     <string name="poker_level_3">Counts position and pot odds</string>
     <string name="poker_level_4">Simulates hands before deciding</string>
     <string name="poker_level_5">Reads your likely cards from your bets, and bluffs</string>
     <string name="poker_level_6">Studies your habits and exploits them</string>
-    <string name="poker_level_7">A strategy trained over millions of hands, hard to exploit</string>
+    <string name="poker_level_7">Trained over millions of hands, against itself and the other levels</string>
     <string name="poker_hand_number">Hand %1$d</string>
     <string name="poker_ante_line">Ante %1$d</string>
     <string name="poker_blinds_line">Blinds %1$d/%2$d</string>

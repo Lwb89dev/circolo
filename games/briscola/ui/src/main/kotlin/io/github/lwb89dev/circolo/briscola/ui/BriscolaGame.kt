@@ -13,6 +13,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -100,8 +101,9 @@ class BriscolaViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<BriscolaAction, BriscolaEvent, BriscolaObservation>? = null,
 ) : TableViewModel<BriscolaState, BriscolaAction, BriscolaEvent, BriscolaObservation>(
-    BriscolaGame, store, launch, pace, thinkingDispatcher, seeds,
+    BriscolaGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     private val mutableSelected = MutableStateFlow<io.github.lwb89dev.circolo.cards.CardId?>(null)
 
@@ -126,7 +128,7 @@ class BriscolaViewModel(
         val id = mutableSelected.value ?: return
         if (!table.value.myTurn) return
         mutableSelected.value = null
-        play(BriscolaAction.Play(HUMAN_SEAT, id))
+        play(BriscolaAction.Play(me, id))
     }
 
     fun advise() {

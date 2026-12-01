@@ -17,6 +17,7 @@ import io.github.lwb89dev.circolo.poker.PokerState
 import io.github.lwb89dev.circolo.poker.TexasRules
 import io.github.lwb89dev.circolo.poker.ai.PokerAgents
 import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -65,6 +66,10 @@ sealed class PokerTableGame(
             decoded.copy(firstButton = (random.ushr(1) % decoded.players).toInt(), stopWhenOut = HUMAN_SEAT),
         )
     }
+
+    // Among people the game goes on until one is left, whoever that is.
+    override fun prepareSharedConfig(config: JsonElement, random: Long): JsonElement =
+        encode(decode(prepareConfig(config, random)).copy(stopWhenOut = null))
 
     override fun initialState(config: JsonElement): PokerState = rules.newGame(decode(config))
 
@@ -122,8 +127,9 @@ class PokerViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<PokerAction, PokerEvent, PokerObservation>? = null,
 ) : TableViewModel<PokerState, PokerAction, PokerEvent, PokerObservation>(
-    pokerGame, store, launch, pace, thinkingDispatcher, seeds,
+    pokerGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     private val mutableDiscards = MutableStateFlow<Set<CardId>>(emptySet())
     private val mutableAmount = MutableStateFlow<Int?>(null)
@@ -149,15 +155,15 @@ class PokerViewModel(
         play(action)
     }
 
-    fun fold() = act(PokerAction.Fold(HUMAN_SEAT))
+    fun fold() = act(PokerAction.Fold(me))
 
     /** Checks or calls, as the case may be. */
     fun checkOrCall() {
         val view = table.value.view ?: return
-        act(if (view.toCall == 0) PokerAction.Check(HUMAN_SEAT) else PokerAction.Call(HUMAN_SEAT))
+        act(if (view.toCall == 0) PokerAction.Check(me) else PokerAction.Call(me))
     }
 
-    fun raise(to: Int) = act(PokerAction.Raise(HUMAN_SEAT, to))
+    fun raise(to: Int) = act(PokerAction.Raise(me, to))
 
     fun toggleDiscard(card: Card) {
         val view = table.value.view ?: return
@@ -169,7 +175,7 @@ class PokerViewModel(
 
     fun draw() {
         val view = table.value.view ?: return
-        act(PokerAction.Draw(HUMAN_SEAT, view.hand.map { it.id }.filter { it in mutableDiscards.value }))
+        act(PokerAction.Draw(me, view.hand.map { it.id }.filter { it in mutableDiscards.value }))
     }
 
     fun advise() = requestAdvice()

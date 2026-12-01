@@ -15,7 +15,7 @@ import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.persistence.GameStore
-import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -112,8 +112,9 @@ class BurracoViewModel(
     pace: () -> Long = { 800L },
     thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     seeds: () -> Long = { java.security.SecureRandom().nextLong() },
+    shared: SharedTable<BurracoAction, BurracoEvent, BurracoObservation>? = null,
 ) : TableViewModel<BurracoState, BurracoAction, BurracoEvent, BurracoObservation>(
-    BurracoGame, store, launch, pace, thinkingDispatcher, seeds,
+    BurracoGame, store, launch, pace, thinkingDispatcher, seeds, shared = shared,
 ) {
     private val mutableSelected = MutableStateFlow<List<CardId>>(emptyList())
     private val mutableSort = MutableStateFlow(SortMode.BY_SUIT)
@@ -179,23 +180,23 @@ class BurracoViewModel(
         play(action)
     }
 
-    fun drawStock() = submit(BurracoAction.DrawStock(HUMAN_SEAT))
+    fun drawStock() = submit(BurracoAction.DrawStock(me))
 
-    fun takeDiscard() = submit(BurracoAction.TakeDiscard(HUMAN_SEAT))
+    fun takeDiscard() = submit(BurracoAction.TakeDiscard(me))
 
     /** Opens a new meld with the chosen cards. */
-    fun lay() = submit(BurracoAction.Lay(HUMAN_SEAT, chosen()))
+    fun lay() = submit(BurracoAction.Lay(me, chosen()))
 
     /** Adds the chosen cards to meld [meld]. */
     fun attach(meld: Int) {
         val cards = chosen()
         if (cards.isEmpty() || table.value.view?.phase != BurracoPhase.PLAY) return
-        submit(BurracoAction.Attach(HUMAN_SEAT, meld, cards))
+        submit(BurracoAction.Attach(me, meld, cards))
     }
 
     fun discard() {
         val card = chosen().singleOrNull() ?: return
-        submit(BurracoAction.Discard(HUMAN_SEAT, card))
+        submit(BurracoAction.Discard(me, card))
     }
 
     fun advise() = requestAdvice()

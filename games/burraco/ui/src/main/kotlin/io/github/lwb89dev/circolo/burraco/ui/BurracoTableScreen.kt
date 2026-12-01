@@ -69,7 +69,7 @@ import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
-import io.github.lwb89dev.circolo.table.HUMAN_SEAT
+import io.github.lwb89dev.circolo.table.LocalTableSeats
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.ShownMove
@@ -114,6 +114,10 @@ fun BurracoTableScreen(
         onAbandon = { viewModel.abandon(onExit) },
     ) { menu, zoom ->
         val view = ui.view!!
+        val me = view.seat
+        // The seat a number of places round the table: 1 on the right, 2 across, 3 on the left.
+        fun after(places: Int) = (me + places) % view.config.players
+        val ourSide = view.side
         val players = view.config.players
         val ratio = deckStyle(deck).ratio
         val hand = ordered(view.hand, sortMode, order)
@@ -129,11 +133,11 @@ fun BurracoTableScreen(
         val fromPile = recent.filterIsInstance<BurracoEvent.TookDiscard>().flatMap { event -> event.cards.map { it.id } }.toSet()
         moved?.events?.forEach { event ->
             when {
-                event is BurracoEvent.DrewStock && event.seat != HUMAN_SEAT ->
+                event is BurracoEvent.DrewStock && event.seat != me ->
                     CardToss(event, deck, Spots.STOCK, Spots.seat(event.seat))
-                event is BurracoEvent.TookDiscard && event.seat != HUMAN_SEAT ->
+                event is BurracoEvent.TookDiscard && event.seat != me ->
                     CardToss(event, deck, Spots.DISCARD, Spots.seat(event.seat), count = minOf(event.cards.size - 1, 5))
-                event is BurracoEvent.TookPozzetto && event.seat != HUMAN_SEAT ->
+                event is BurracoEvent.TookPozzetto && event.seat != me ->
                     CardToss(event, deck, Spots.STOCK, Spots.seat(event.seat), count = 6)
             }
         }
@@ -149,7 +153,7 @@ fun BurracoTableScreen(
                 ScoreHeader(
                     stringResource(
                         if (players == 4) R.string.burraco_score_pairs else R.string.burraco_score_two,
-                        view.scores[OUR_SIDE], view.scores[1 - OUR_SIDE],
+                        view.scores[ourSide], view.scores[1 - ourSide],
                     ),
                     listOf(
                         stringResource(R.string.burraco_hand_number, view.handIndex + 1),
@@ -164,15 +168,16 @@ fun BurracoTableScreen(
             @Composable
             fun seats() {
                 // Left, partner, right: as at the table.
-                val seats = if (players == 4) listOf(3, 2, 1) else listOf(1)
+                val seats = if (players == 4) listOf(after(3), after(2), after(1)) else listOf(after(1))
                 Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
                     seats.forEach { seat ->
                         // In three columns short names are needed; TalkBack reads them in full.
                         val name = seatName(seat, players)
                         val short = when {
                             players == 2 -> name
-                            seat == 1 -> stringResource(R.string.burraco_seat_right)
-                            seat == 3 -> stringResource(R.string.burraco_seat_left)
+                            LocalTableSeats.current.names.getOrNull(seat) != null -> name
+                            seat == after(1) -> stringResource(R.string.burraco_seat_right)
+                            seat == after(3) -> stringResource(R.string.burraco_seat_left)
                             else -> name
                         }
                         val active = ui.turn == seat || ui.thinking == seat
@@ -198,7 +203,7 @@ fun BurracoTableScreen(
             fun melds(side: Int, modifier: Modifier) {
                 val name = sideName(side, players)
                 val pozzetto = stringResource(if (view.taken[side]) R.string.burraco_pozzetto_taken else R.string.burraco_pozzetto_waiting)
-                val target = side == OUR_SIDE && playing && chosen.isNotEmpty()
+                val target = side == ourSide && playing && chosen.isNotEmpty()
                 Column(modifier.fillMaxWidth()) {
                     Text("$name · $pozzetto", style = MaterialTheme.typography.labelMedium, color = theme.accent)
                     val mine = view.melds.filter { it.side == side }
@@ -256,7 +261,7 @@ fun BurracoTableScreen(
                                 .cardSlot(
                                     motionKey(top.id), deck, top.face,
                                     from = arriving.takeIf { discarded },
-                                    exit = view.turn.takeIf { it != HUMAN_SEAT }?.let(Spots::seat),
+                                    exit = view.turn.takeIf { it != me }?.let(Spots::seat),
                                     tilt = thrownTilt(top.id),
                                 )
                                 .height(height)
@@ -341,9 +346,9 @@ fun BurracoTableScreen(
                     Column(Modifier.weight(1f)) {
                         header()
                         seats()
-                        melds(1 - OUR_SIDE, Modifier.weight(1f))
+                        melds(1 - ourSide, Modifier.weight(1f))
                         piles()
-                        melds(OUR_SIDE, Modifier.weight(1.2f))
+                        melds(ourSide, Modifier.weight(1.2f))
                     }
                     Column(
                         Modifier.width(this@BoxWithConstraints.maxWidth * 0.46f).fillMaxHeight().verticalScroll(rememberScrollState()),
@@ -355,9 +360,9 @@ fun BurracoTableScreen(
                 Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     header()
                     seats()
-                    melds(1 - OUR_SIDE, Modifier.weight(1f))
+                    melds(1 - ourSide, Modifier.weight(1f))
                     piles()
-                    melds(OUR_SIDE, Modifier.weight(1.2f))
+                    melds(ourSide, Modifier.weight(1.2f))
                     handArea()
                 }
             }
@@ -378,13 +383,15 @@ fun BurracoTableScreen(
 
 /** "Us" and "Them" in pairs; with two players, you and the opponent. */
 @Composable
-private fun sideName(side: Int, players: Int): String = stringResource(
-    when {
-        side == OUR_SIDE -> if (players == 4) R.string.burraco_us else R.string.burraco_you
-        players == 4 -> R.string.burraco_them
-        else -> R.string.burraco_opponent
-    },
-)
+private fun sideName(side: Int, players: Int): String {
+    // The sides are the odd and the even seats, also with two players.
+    val seats = LocalTableSeats.current
+    return when {
+        side == seats.me % 2 -> stringResource(if (players == 4) R.string.burraco_us else R.string.burraco_you)
+        players == 4 -> stringResource(R.string.burraco_them)
+        else -> seats.names.getOrNull(side) ?: stringResource(R.string.burraco_opponent)
+    }
+}
 
 /** A new burraco and going out deserve a celebration. */
 @Composable
@@ -418,6 +425,8 @@ private fun HandSummary(
     onRematch: () -> Unit,
     onLeave: () -> Unit,
 ) {
+    val me = view.seat
+    val ourSide = view.side
     val players = view.config.players
     val result = ended.result
     val closer = result.closer
@@ -429,13 +438,13 @@ private fun HandSummary(
 
     SummaryDialog(
         title = when {
-            ui.finished -> matchTitle(if (view.winner == OUR_SIDE) "win" else "loss")
-            closer == HUMAN_SEAT -> stringResource(R.string.burraco_you_closed)
+            ui.finished -> matchTitle(if (view.winner == ourSide) "win" else "loss")
+            closer == me -> stringResource(R.string.burraco_you_closed)
             closer != null -> stringResource(R.string.burraco_closed_by, seatName(closer, players))
             result.end == HandEnd.STALEMATE -> stringResource(R.string.burraco_stalemate)
             else -> stringResource(R.string.burraco_stock_out)
         },
-        columns = listOf(sideName(OUR_SIDE, players), sideName(1 - OUR_SIDE, players)),
+        columns = listOf(sideName(ourSide, players), sideName(1 - ourSide, players)),
         rows = listOf(
             row(R.string.burraco_row_table, sides.map { it.table }),
             row(R.string.burraco_row_burraco, sides.map { it.burraco }),
@@ -449,7 +458,7 @@ private fun HandSummary(
             ),
         ),
         finished = ui.finished,
-        won = view.winner == OUR_SIDE,
+        won = view.winner == ourSide,
         onContinue = onContinue,
         onRematch = onRematch,
         onLeave = onLeave,
@@ -583,7 +592,7 @@ private fun statusText(ui: Ui, view: BurracoObservation): String {
 
     return when {
         ui.violation != null -> violationText(ui.violation!!)
-        event != null && movedByYou(event) -> yourMove(event)
+        event != null && movedByYou(event, view.seat) -> yourMove(event)
         event is BurracoEvent.TookPozzetto -> stringResource(R.string.burraco_took_pozzetto, who(event.seat))
         event is BurracoEvent.DrewStock ->
             stringResource(if (event.lastTurn) R.string.burraco_drew_last else R.string.burraco_drew, who(event.seat))
@@ -599,13 +608,13 @@ private fun statusText(ui: Ui, view: BurracoObservation): String {
         ui.myTurn && view.lastTurn -> stringResource(R.string.burraco_last_turn)
         ui.myTurn && view.phase == BurracoPhase.DRAW -> stringResource(R.string.burraco_draw_or_take)
         ui.myTurn -> stringResource(R.string.burraco_play_then_discard)
-        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == view.seat -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, who(ui.turn))
         else -> ""
     }
 }
 
-private fun movedByYou(event: BurracoEvent): Boolean = when (event) {
+private fun movedByYou(event: BurracoEvent, me: Int): Boolean = when (event) {
     is BurracoEvent.TookPozzetto -> event.seat
     is BurracoEvent.DrewStock -> event.seat
     is BurracoEvent.TookDiscard -> event.seat
@@ -613,7 +622,7 @@ private fun movedByYou(event: BurracoEvent): Boolean = when (event) {
     is BurracoEvent.Attached -> event.seat
     is BurracoEvent.Discarded -> event.seat
     else -> -1
-} == HUMAN_SEAT
+} == me
 
 /** One's own move, told in the second person. */
 @Composable

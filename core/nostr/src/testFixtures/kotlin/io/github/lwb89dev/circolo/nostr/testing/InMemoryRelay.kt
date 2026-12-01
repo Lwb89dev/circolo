@@ -38,6 +38,12 @@ class InMemoryRelay : RelayConnector {
     /** Whether the relays keep quiet about what they receive, as if they had dropped it. */
     var swallow: (NostrEvent) -> Boolean = { false }
 
+    /** A reason to say no to an event, as relays do for a wrong clock. */
+    var refuse: (NostrEvent) -> String? = { null }
+
+    /** Whether ephemeral events are kept and handed to later subscribers, as several public relays do. */
+    var keepsEphemeral = false
+
     /** Every event received, in order, once per relay that got it. */
     val received = ArrayList<NostrEvent>()
 
@@ -92,7 +98,8 @@ class InMemoryRelay : RelayConnector {
                 val id = frame[1].jsonPrimitive.content
                 val filter = frame[2].jsonObject
                 connection.subscriptions[id] = filter
-                stored[connection.url].orEmpty().filter { matches(filter, it) }.forEach { send(connection, id, it) }
+                // Newest first, as public relays answer.
+                stored[connection.url].orEmpty().asReversed().filter { matches(filter, it) }.forEach { send(connection, id, it) }
                 reply(connection, """["EOSE","$id"]""")
             }
             "CLOSE" -> connection.subscriptions.remove(frame[1].jsonPrimitive.content)
@@ -105,10 +112,14 @@ class InMemoryRelay : RelayConnector {
             reply(from, """["OK","${event.id}",false,"invalid: bad signature"]""")
             return
         }
+        refuse(event)?.let { reason ->
+            reply(from, """["OK","${event.id}",false,"$reason"]""")
+            return
+        }
         received += event
         if (swallow(event)) return
         // NIP-01: kinds 20000–29999 are ephemeral, passed on and forgotten.
-        if (event.kind !in 20_000..29_999) {
+        if (keepsEphemeral || event.kind !in 20_000..29_999) {
             val relay = stored.getOrPut(from.url) { ArrayList() }
             if (relay.none { it.id == event.id }) relay += event
         }

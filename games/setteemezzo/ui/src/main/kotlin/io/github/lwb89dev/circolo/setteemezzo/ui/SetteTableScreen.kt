@@ -53,7 +53,6 @@ import io.github.lwb89dev.circolo.setteemezzo.SetteEvent
 import io.github.lwb89dev.circolo.setteemezzo.SetteObservation
 import io.github.lwb89dev.circolo.setteemezzo.SetteValues
 import io.github.lwb89dev.circolo.table.ActionRow
-import io.github.lwb89dev.circolo.table.HUMAN_SEAT
 import io.github.lwb89dev.circolo.table.PlayerHand
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.SeatLabel
@@ -94,6 +93,7 @@ fun SetteTableScreen(
         onAbandon = { viewModel.abandon(onExit) },
     ) { menu, zoom ->
         val view = ui.view!!
+        val me = view.seat
         val players = view.config.players
         val drawn = ui.shown?.events?.filterIsInstance<SetteEvent.Drew>()?.singleOrNull()
         val ratio = deckStyle(deck).ratio
@@ -117,7 +117,7 @@ fun SetteTableScreen(
                 ScoreHeader(
                     stringResource(R.string.sette_hand_line, minOf(view.handIndex + 1, view.config.hands), view.config.hands),
                     listOf(
-                        stringResource(R.string.sette_points, view.scores[HUMAN_SEAT]),
+                        stringResource(R.string.sette_points, view.scores[view.seat]),
                         stringResource(R.string.sette_banker_is, seatName(view.banker, players, partnership = false)),
                     ),
                     theme,
@@ -128,7 +128,7 @@ fun SetteTableScreen(
 
             @Composable
             fun opponents(modifier: Modifier) {
-                val seats = (1 until players).toList()
+                val seats = (1 until players).map { (me + it) % players }
                 val perRow = if (seats.size <= 3) seats.size else (seats.size + 1) / 2
                 Column(
                     modifier.verticalScroll(rememberScrollState()),
@@ -156,10 +156,10 @@ fun SetteTableScreen(
                         StatusLine(statusText(ui, view), theme, framed = ownStatus(view) != null)
                     }
                 }
-                val cards = cardsOf(HUMAN_SEAT).filterNotNull()
+                val cards = cardsOf(me).filterNotNull()
                 val total = SetteValues.total(cards, view.config.matta)
                 SeatLabel(
-                    seatName(HUMAN_SEAT, players),
+                    seatName(me, players),
                     ui.myTurn,
                     theme,
                     listOfNotNull(
@@ -167,7 +167,7 @@ fun SetteTableScreen(
                         if (view.isBanker) stringResource(R.string.sette_banker_mark) else null,
                         ownStatus(view),
                     ).joinToString(" · "),
-                    Modifier.motionAnchor(Spots.pile(HUMAN_SEAT)),
+                    Modifier.motionAnchor(Spots.pile(me)),
                 )
                 PlayerHand(
                     deck, cards, handHeight,
@@ -236,13 +236,13 @@ fun SetteTableScreen(
             SummaryRow(
                 name,
                 listOf(total, if (delta > 0) "+$delta" else delta.toString(), scored.scores[seat].toString()),
-                bold = seat == HUMAN_SEAT,
+                bold = seat == view.seat,
                 // The first column holds cards, not points: it appears as it is. The score starts from the one before
                 // the hand.
                 from = listOf(total.toIntOrNull() ?: 0, 0, scored.scores[seat] - delta),
             )
         }
-        val best = view.scores.filterIndexed { seat, _ -> seat != HUMAN_SEAT }.max()
+        val best = view.scores.filterIndexed { seat, _ -> seat != view.seat }.max()
         val note = if (result.nextBanker != result.banker) {
             stringResource(R.string.sette_bank_passes, seatName(result.nextBanker, players, partnership = false))
         } else {
@@ -250,7 +250,7 @@ fun SetteTableScreen(
         }
         SummaryDialog(
             title = if (ui.finished) {
-                val mine = view.scores[HUMAN_SEAT]
+                val mine = view.scores[view.seat]
                 matchTitle(if (mine > best) "win" else if (mine == best) "draw" else "loss")
             } else {
                 stringResource(R.string.sette_hand_over)
@@ -262,7 +262,7 @@ fun SetteTableScreen(
             ),
             rows = rows,
             finished = ui.finished,
-            won = view.scores[HUMAN_SEAT] > best,
+            won = view.scores[view.seat] > best,
             onContinue = viewModel::proceed,
             onRematch = { ui.setup?.let(onRematch) },
             onLeave = onExit,
@@ -353,7 +353,7 @@ private fun OpponentPanel(
 
 @Composable
 private fun ownStatus(view: SetteObservation): String? = when {
-    view.seats[HUMAN_SEAT].status == SeatStatus.BUSTED -> stringResource(R.string.sette_busted)
+    view.seats[view.seat].status == SeatStatus.BUSTED -> stringResource(R.string.sette_busted)
     view.total() == SetteValues.TARGET -> stringResource(R.string.sette_seven_and_half)
     else -> null
 }
@@ -373,9 +373,9 @@ private fun statusText(ui: Ui, view: SetteObservation): String {
             if (seven.reale) R.string.sette_someone_reale else R.string.sette_someone_seven,
             seatName(seven.seat, players, false),
         )
-        drew?.seat == HUMAN_SEAT -> stringResource(R.string.sette_drew_you, cardName(drew.card.face))
+        drew?.seat == view.seat -> stringResource(R.string.sette_drew_you, cardName(drew.card.face))
         drew != null -> stringResource(R.string.sette_drew, seatName(drew.seat, players, false), cardName(drew.card.face))
-        stood?.seat == HUMAN_SEAT -> stringResource(R.string.sette_you_stand)
+        stood?.seat == view.seat -> stringResource(R.string.sette_you_stand)
         stood != null -> stringResource(R.string.sette_someone_stands, seatName(stood.seat, players, false))
         advice != null -> stringResource(
             TableR.string.table_advice_prefix,
@@ -386,7 +386,7 @@ private fun statusText(ui: Ui, view: SetteObservation): String {
         )
         ui.thinking != null -> stringResource(TableR.string.table_thinking, seatName(ui.thinking!!, players, false))
         ui.myTurn -> stringResource(TableR.string.table_turn_yours)
-        ui.turn == HUMAN_SEAT -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == view.seat -> stringResource(TableR.string.table_turn_yours)
         ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, seatName(ui.turn, players, false))
         else -> ""
     }

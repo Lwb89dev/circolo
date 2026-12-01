@@ -33,6 +33,11 @@ data class TableInvite(
         private val ID = Regex("[0-9a-f]{32}")
         private val KEY = Regex("[0-9a-f]{64}")
 
+        private val IN_TEXT = Regex("""circolo40://join\?\S+""")
+
+        /** The invite inside a pasted message, or [text] itself: chats rarely turn these links into taps. */
+        fun find(text: String): String = IN_TEXT.find(text)?.value ?: text.trim()
+
         /** `null` for anything that is not a complete invite with at least one `wss://` relay. */
         fun parse(link: String): TableInvite? {
             val text = link.trim()

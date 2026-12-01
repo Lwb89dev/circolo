@@ -19,10 +19,12 @@ import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -31,8 +33,11 @@ import kotlinx.coroutines.yield
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-/** The move shown on the table before the view moves to the next state. */
-data class ShownMove<A, E, O>(val seat: Int, val action: A, val events: List<E>, val before: O)
+/**
+ * The move shown on the table before the view moves to the next state. The action is not known at a shared table:
+ * only its events are.
+ */
+data class ShownMove<A, E, O>(val seat: Int, val action: A?, val events: List<E>, val before: O)
 
 data class TableUi<A, E, O>(
     val loading: Boolean = true,
@@ -61,9 +66,11 @@ data class TableUi<A, E, O>(
     /** Move suggested to the player. */
     val advice: A? = null,
     val advising: Boolean = false,
+    /** The seat of whoever is looking. */
+    val me: Int = HUMAN_SEAT,
 ) {
     val myTurn: Boolean
-        get() = view != null && turn == HUMAN_SEAT && shown == null && pause == null && !busy
+        get() = view != null && turn == me && shown == null && pause == null && !busy
 }
 
 /**
@@ -71,6 +78,8 @@ data class TableUi<A, E, O>(
  * Shared by all games; each game extends it for its own actions (card selection and so on).
  *
  * The subclass calls [start] at the end of its own constructor.
+ *
+ * With a [shared] table the game runs elsewhere: nothing is saved, no computer plays and nothing is advised.
  *
  * @param launch settings of a new game, or `null` to resume the saved one
  */
@@ -82,9 +91,13 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     protected val thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val seeds: () -> Long = { SecureRandom().nextLong() },
     private val now: () -> Long = System::currentTimeMillis,
+    private val shared: SharedTable<A, E, O>? = null,
 ) : ViewModel() {
 
-    private val mutable = MutableStateFlow(TableUi<A, E, O>())
+    /** The seat the player moves for. */
+    protected val me: Int get() = shared?.me ?: HUMAN_SEAT
+
+    private val mutable = MutableStateFlow(TableUi<A, E, O>(me = shared?.me ?: HUMAN_SEAT))
     val table: StateFlow<TableUi<A, E, O>> = mutable.asStateFlow()
 
     private lateinit var match: Match<S, A, E, O>
@@ -98,11 +111,79 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     private var driver: Job? = null
     private var advisor: Job? = null
 
+    /** At a shared table, between hands: nothing more is shown until the player has read the summary. */
+    private val read = Channel<Unit>(Channel.CONFLATED)
+    private var sharedMatch = 0
+
     fun start() {
         check(driver == null) { "game already started" }
         driver = viewModelScope.launch {
             yield() // let the subclass finish constructing
-            open()
+            if (shared == null) open() else follow(shared)
+        }
+    }
+
+    private suspend fun follow(table: SharedTable<A, E, O>) {
+        setup = table.setup
+        // The queue keeps what arrives while a move is on screen or a summary is being read.
+        table.updates.buffer(Channel.UNLIMITED).collect { update ->
+            when (update) {
+                is SharedUpdate.Step -> step(update)
+                is SharedUpdate.Rejected -> mutable.update { it.copy(busy = false, violation = update.code) }
+            }
+        }
+    }
+
+    private suspend fun step(step: SharedUpdate.Step<E, O>) {
+        val previous = mutable.value.view
+        val another = step.match != sharedMatch
+        sharedMatch = step.match
+        if (previous == null || another) {
+            // Nothing to animate from: the table is simply laid as it is.
+            mutable.value = TableUi(loading = false, setup = setup, me = me, deals = mutable.value.deals + 1)
+            // A table taken up after the game ended shows its count again, and with it the way to play once more.
+            val ending = step.events.takeIf { step.over && game.pauses(it) }
+            if (ending != null) mutable.update { it.copy(pause = ending) }
+            showStep(step, ending.orEmpty())
+            return
+        }
+        val by = step.by
+        if (by != null) {
+            val after = if (game.instant) step.observation else null
+            mutable.update {
+                it.copy(
+                    view = after ?: it.view,
+                    shown = ShownMove(by, null, step.events, previous),
+                    busy = false,
+                    violation = null,
+                    turn = -1,
+                )
+            }
+            delay((pace() * game.holdFactor(step.events)).toLong())
+        } else if (step.events.isNotEmpty()) {
+            delay(pace() / 2)
+            mutable.update { it.copy(deals = it.deals + 1) }
+        }
+        val pauses = game.pauses(step.events)
+        if (pauses) {
+            read.tryReceive()
+            mutable.update { it.copy(pause = step.events) }
+        }
+        showStep(step, step.events)
+        // After the last hand there is nothing to hold back: only a rematch can follow.
+        if (pauses && !step.over) read.receive()
+    }
+
+    private fun showStep(step: SharedUpdate.Step<E, O>, events: List<E>) {
+        mutable.update {
+            it.copy(
+                view = step.observation,
+                shown = null,
+                events = events,
+                turn = step.turn ?: -1,
+                finished = step.over,
+                busy = false,
+            )
         }
     }
 
@@ -309,6 +390,13 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         advisor?.cancel()
         // At once, not after saving: a double tap must not get through.
         mutable.update { it.copy(busy = true, violation = null) }
+        if (shared != null) {
+            viewModelScope.launch {
+                val refused = shared.submit(action)
+                if (refused != null) mutable.update { it.copy(busy = false, violation = refused) }
+            }
+            return
+        }
         enqueue {
             perform(HUMAN_SEAT, action)
             drive()
@@ -324,7 +412,11 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
     fun proceed() {
         if (mutable.value.pause == null) return
         mutable.update { it.copy(pause = null, events = emptyList()) }
-        enqueue { drive() }
+        if (shared != null) {
+            read.trySend(Unit)
+        } else {
+            enqueue { drive() }
+        }
     }
 
     /**
@@ -333,7 +425,8 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
      */
     fun requestAdvice() {
         val ui = mutable.value
-        if (!ui.myTurn || ui.advising) return
+        // Against other people there is no adviser.
+        if (shared != null || !ui.myTurn || ui.advising) return
         val view = ui.view ?: return
         advisor = viewModelScope.launch {
             mutable.update { it.copy(advising = true) }
@@ -355,7 +448,7 @@ open class TableViewModel<S : Any, A : Any, E : Any, O : Any>(
         driver?.cancel()
         advisor?.cancel()
         viewModelScope.launch {
-            store.discard(matchId)
+            if (shared != null) shared.leave() else store.discard(matchId)
             then()
         }
     }

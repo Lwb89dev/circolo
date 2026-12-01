@@ -133,19 +133,34 @@ sealed interface TressetteAction {
     data class Play(val seat: Int, val card: CardId, val signal: Signal? = null) : TressetteAction
 }
 
+@Serializable
 sealed interface TressetteEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val dealer: Int) : TressetteEvent
 
+    @Serializable
+    @SerialName("played")
     data class Played(val play: TrickPlay) : TressetteEvent
 
+    @Serializable
+    @SerialName("trick-taken")
     data class TrickTaken(val trick: Trick) : TressetteEvent
 
+    @Serializable
+    @SerialName("declared")
     data class Declared(val declarations: List<Declaration>) : TressetteEvent
 
+    @Serializable
+    @SerialName("drawn")
     data class Drawn(val cards: List<DrawnCard>) : TressetteEvent
 
+    @Serializable
+    @SerialName("hand-scored")
     data class HandScored(val result: HandResult, val totals: List<Int>) : TressetteEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int, val totals: List<Int>) : TressetteEvent
 }
 

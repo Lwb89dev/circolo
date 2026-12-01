@@ -17,6 +17,7 @@ import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.persistence.MatchEntity
 import io.github.lwb89dev.circolo.persistence.ResultEntity
+import io.github.lwb89dev.circolo.scopa.PlayedMove
 import io.github.lwb89dev.circolo.scopa.Captures
 import io.github.lwb89dev.circolo.scopa.RoundScore
 import io.github.lwb89dev.circolo.scopa.ScopaAction
@@ -28,15 +29,19 @@ import io.github.lwb89dev.circolo.scopa.ScopaRules
 import io.github.lwb89dev.circolo.scopa.ScopaState
 import io.github.lwb89dev.circolo.scopa.ScopaSummary
 import io.github.lwb89dev.circolo.scopa.ai.ScopaAgents
+import io.github.lwb89dev.circolo.table.SharedTable
+import io.github.lwb89dev.circolo.table.SharedUpdate
 import java.security.SecureRandom
 import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -96,7 +101,7 @@ data class ScopaTableUi(
     val busy: Boolean = false,
 ) {
     val myTurn: Boolean
-        get() = view?.let { it.phase == ScopaPhase.PLAYING && it.turn == HUMAN } == true && staged == null && !busy
+        get() = view?.let { it.phase == ScopaPhase.PLAYING && it.turn == it.seat } == true && staged == null && !busy
 
     val selectedCard: Card? get() = view?.hand?.firstOrNull { it.id == selected }
 
@@ -115,6 +120,8 @@ data class ScopaTableUi(
 /**
  * Runs a game: applies actions to the rules, saves them one by one, makes the computer move off the main thread.
  *
+ * With a [shared] table the game runs elsewhere: nothing is saved, no computer plays and nothing is advised.
+ *
  * @param launch settings of a new game, or `null` to resume the saved one
  */
 class ScopaTableViewModel(
@@ -124,7 +131,14 @@ class ScopaTableViewModel(
     private val thinkingDispatcher: CoroutineDispatcher = Dispatchers.Default,
     private val seeds: () -> Long = { SecureRandom().nextLong() },
     private val now: () -> Long = System::currentTimeMillis,
+    private val shared: SharedTable<ScopaAction, ScopaEvent, ScopaObservation>? = null,
 ) : ViewModel() {
+
+    private val me: Int get() = shared?.me ?: HUMAN
+
+    /** At a shared table: nothing more is shown until the player has read the count. */
+    private val read = Channel<Unit>(Channel.CONFLATED)
+    private var sharedMatch = 0
 
     private val mutable = MutableStateFlow(ScopaTableUi())
     val ui: StateFlow<ScopaTableUi> = mutable.asStateFlow()
@@ -141,7 +155,66 @@ class ScopaTableViewModel(
     private var advisor: Job? = null
 
     init {
-        driver = viewModelScope.launch { open() }
+        driver = viewModelScope.launch { if (shared == null) open() else follow(shared) }
+    }
+
+    private suspend fun follow(table: SharedTable<ScopaAction, ScopaEvent, ScopaObservation>) {
+        val config = Json.decodeFromJsonElement(ScopaConfig.serializer(), table.setup.config)
+        setup = ScopaSetup(
+            players = config.players,
+            difficulty = table.setup.difficulty,
+            target = config.targetScore,
+            deckId = table.setup.deckId,
+            compositionId = config.compositionId,
+        )
+        table.updates.buffer(Channel.UNLIMITED).collect { update ->
+            when (update) {
+                is SharedUpdate.Step -> step(update)
+                is SharedUpdate.Rejected -> mutable.update { it.copy(busy = false, violation = update.code) }
+            }
+        }
+    }
+
+    private suspend fun step(step: SharedUpdate.Step<ScopaEvent, ScopaObservation>) {
+        val previous = mutable.value.view
+        val another = step.match != sharedMatch
+        sharedMatch = step.match
+        if (previous == null || another) {
+            mutable.value = ScopaTableUi(loading = false, setup = setup, deals = mutable.value.deals + 1)
+            // A table taken up after the game ended shows its count again, and with it the way to play once more.
+            if (step.over) announce(step.events)
+            showShared(step.observation)
+            return
+        }
+        val move = step.events.filterIsInstance<ScopaEvent.Played>().singleOrNull()?.move
+        if (move != null) {
+            stage(move, previous)
+            delay(pace())
+        } else if (step.events.isNotEmpty()) {
+            delay(pace() / 2)
+            mutable.update { it.copy(deals = it.deals + 1) }
+        }
+        val counted = step.events.any { it is ScopaEvent.RoundScored }
+        if (counted) read.tryReceive()
+        announce(step.events)
+        showShared(step.observation)
+        if (counted && !step.over) read.receive()
+    }
+
+    private fun showShared(view: ScopaObservation) {
+        mutable.update {
+            // A choice made before this state keeps only what still exists.
+            val kept = it.selected?.takeIf { id -> view.turn == view.seat && view.hand.any { card -> card.id == id } }
+            it.copy(
+                view = view,
+                staged = null,
+                thinking = false,
+                winner = view.winner,
+                busy = false,
+                selected = kept,
+                take = if (kept == null) emptySet() else it.take,
+            )
+        }
     }
 
     private suspend fun open() {
@@ -285,6 +358,15 @@ class ScopaTableViewModel(
         }
         persist()
         val move = (outcome as Outcome.Accepted).events.filterIsInstance<ScopaEvent.Played>().single().move
+        stage(move, ScopaRules.observe(before, HUMAN))
+        delay(pace())
+        announce(outcome)
+        show()
+        if (match.actor == Actor.Nobody) record()
+    }
+
+    /** Puts a play on the table, over what [before] showed. */
+    private fun stage(move: PlayedMove, before: ScopaObservation) {
         mutable.update {
             it.copy(
                 staged = StagedMove(move.seat, move.card, move.taken, move.sweep),
@@ -297,19 +379,16 @@ class ScopaTableViewModel(
                 notice = if (move.sweep) TableNotice.SWEEP else null,
                 noticeSeat = move.seat,
                 // The played card is no longer in hand while it is shown on the table.
-                view = ScopaRules.observe(before, HUMAN).let { view ->
-                    if (move.seat == HUMAN) view.copy(hand = view.hand - move.card) else view
-                },
+                view = if (move.seat == before.seat) before.copy(hand = before.hand - move.card) else before,
             )
         }
-        delay(pace())
-        announce(outcome)
-        show()
-        if (match.actor == Actor.Nobody) record()
     }
 
     private fun announce(outcome: Outcome<ScopaState, ScopaEvent>) {
-        val events = (outcome as? Outcome.Accepted)?.events ?: return
+        announce((outcome as? Outcome.Accepted)?.events ?: return)
+    }
+
+    private fun announce(events: List<ScopaEvent>) {
         events.forEach { event ->
             when (event) {
                 is ScopaEvent.Misdeal -> mutable.update { it.copy(notice = TableNotice.MISDEAL) }
@@ -405,6 +484,13 @@ class ScopaTableViewModel(
         advisor?.cancel()
         // At once, not after saving: a double tap must not get through.
         mutable.update { it.copy(busy = true) }
+        if (shared != null) {
+            viewModelScope.launch {
+                val refused = shared.submit(ScopaAction.Play.of(me, card, take))
+                if (refused != null) mutable.update { it.copy(busy = false, violation = refused) }
+            }
+            return
+        }
         enqueue {
             perform(ScopaAction.Play.of(HUMAN, card, take))
             drive()
@@ -415,12 +501,17 @@ class ScopaTableViewModel(
     fun continueAfterRound() {
         if (mutable.value.roundSummary == null) return
         mutable.update { it.copy(roundSummary = null, notice = null) }
-        enqueue { drive() }
+        if (shared != null) {
+            read.trySend(Unit)
+        } else {
+            enqueue { drive() }
+        }
     }
 
     fun requestAdvice() {
         val state = mutable.value
-        if (!state.myTurn || state.advising) return
+        // Against other people there is no adviser.
+        if (shared != null || !state.myTurn || state.advising) return
         val view = state.view ?: return
         advisor = viewModelScope.launch {
             mutable.update { it.copy(advising = true) }
@@ -441,7 +532,7 @@ class ScopaTableViewModel(
         driver?.cancel()
         advisor?.cancel()
         viewModelScope.launch {
-            store.discard(matchId)
+            if (shared != null) shared.leave() else store.discard(matchId)
             then()
         }
     }

@@ -120,21 +120,38 @@ sealed interface SetteAction {
     data class Stand(val seat: Int) : SetteAction
 }
 
+@Serializable
 sealed interface SetteEvent {
+    @Serializable
+    @SerialName("dealt")
     data class Dealt(val banker: Int) : SetteEvent
 
+    @Serializable
+    @SerialName("drew")
     data class Drew(val seat: Int, val card: Card) : SetteEvent
 
+    @Serializable
+    @SerialName("stood")
     data class Stood(val seat: Int) : SetteEvent
 
+    @Serializable
+    @SerialName("busted")
     data class Busted(val seat: Int, val hidden: Card) : SetteEvent
 
+    @Serializable
+    @SerialName("seven-and-half")
     data class SevenAndHalf(val seat: Int, val reale: Boolean) : SetteEvent
 
+    @Serializable
+    @SerialName("hand-scored")
     data class HandScored(val result: SetteHandResult, val scores: List<Int>) : SetteEvent
 
+    @Serializable
+    @SerialName("bank-passed")
     data class BankPassed(val from: Int, val to: Int) : SetteEvent
 
+    @Serializable
+    @SerialName("match-ended")
     data class MatchEnded(val winner: Int?, val scores: List<Int>) : SetteEvent
 }
 

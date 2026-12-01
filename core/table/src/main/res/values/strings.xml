@@ -65,4 +65,13 @@
     <string name="table_setup_resume">Resume the game in progress</string>
     <string name="table_setup_replaces">Starting a new one deletes the game in progress.</string>
     <string name="table_setup_rules">Read the rules</string>
+
+    <string name="table_menu_exit_shared">Back to the club (the table stays open)</string>
+    <string name="table_menu_close">Close the table</string>
+    <string name="table_menu_leave">Leave the table</string>
+    <string name="table_close_confirm">Close the table? The game ends for everybody.</string>
+    <string name="table_leave_confirm">Leave the table? You can come back with the same invite while the game lasts.</string>
+    <string name="table_match_wait_host">The host decides whether to play again.</string>
+    <string name="table_setup_difficulty_shared">Computer level, for the empty seats</string>
+    <string name="table_setup_open_table">Open the table</string>
 </resources>

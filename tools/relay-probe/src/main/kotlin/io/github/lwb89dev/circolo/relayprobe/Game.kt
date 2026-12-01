@@ -2,6 +2,7 @@ package io.github.lwb89dev.circolo.relayprobe
 
 import io.github.lwb89dev.circolo.briscola.BriscolaAction
 import io.github.lwb89dev.circolo.briscola.BriscolaConfig
+import io.github.lwb89dev.circolo.briscola.BriscolaEvent
 import io.github.lwb89dev.circolo.briscola.BriscolaObservation
 import io.github.lwb89dev.circolo.briscola.BriscolaRules
 import io.github.lwb89dev.circolo.multiplayer.GuestPhase
@@ -16,6 +17,7 @@ import io.github.lwb89dev.circolo.nostr.RelaySocket
 import io.github.lwb89dev.circolo.nostr.newSecretKey
 import io.github.lwb89dev.circolo.poker.PokerAction
 import io.github.lwb89dev.circolo.poker.PokerConfig
+import io.github.lwb89dev.circolo.poker.PokerEvent
 import io.github.lwb89dev.circolo.poker.PokerObservation
 import io.github.lwb89dev.circolo.poker.PokerVariant
 import io.github.lwb89dev.circolo.poker.TexasRules
@@ -28,9 +30,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 /** A game the probe can play by itself: from what a seat sees, whose turn it is and a legal move. */
-class Played<S : Any, A : Any, O : Any>(
+class Played<S : Any, A : Any, E : Any, O : Any>(
     val name: String,
-    val game: OnlineGame<S, A, *, O>,
+    val game: OnlineGame<S, A, E, O>,
     val initial: S,
     val seats: Int,
     val turn: (O) -> Int,
@@ -39,7 +41,7 @@ class Played<S : Any, A : Any, O : Any>(
 
 private fun briscola(players: Int) = Played(
     "briscola",
-    OnlineGame(BriscolaRules, BriscolaAction.serializer(), BriscolaObservation.serializer()),
+    OnlineGame(BriscolaRules, BriscolaAction.serializer(), BriscolaEvent.serializer(), BriscolaObservation.serializer()),
     BriscolaRules.newGame(BriscolaConfig(players)),
     players,
     turn = BriscolaObservation::turn,
@@ -49,7 +51,7 @@ private fun briscola(players: Int) = Played(
 /** The largest table of the app: every move is told to six guests. Everybody just calls. */
 private fun texasForSeven() = Played(
     "texas",
-    OnlineGame(TexasRules, PokerAction.serializer(), PokerObservation.serializer()),
+    OnlineGame(TexasRules, PokerAction.serializer(), PokerEvent.serializer(), PokerObservation.serializer()),
     TexasRules.newGame(PokerConfig(PokerVariant.TEXAS, players = 7, refill = true)),
     seats = 7,
     turn = PokerObservation::turn,
@@ -101,13 +103,17 @@ private class Listening(private val inner: RelayConnector) : RelayConnector {
 }
 
 /** Up to sixty moves through the app's own host and guests: how long until everybody has seen each one. */
-private suspend fun <S : Any, A : Any, O : Any> play(network: RelayConnector, relays: List<String>, played: Played<S, A, O>): String {
+private suspend fun <S : Any, A : Any, E : Any, O : Any> play(
+    network: RelayConnector,
+    relays: List<String>,
+    played: Played<S, A, E, O>,
+): String {
     val connector = Listening(network)
     val players = played.seats
     val title = "== ${played.name}, $players seats, ${relays.joinToString(" ") { it.removePrefix("wss://") }}"
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     val host = HostTable(played.game, played.initial, players, relays, LocalKeySigner(newSecretKey()), connector, scope)
-    val guests = ArrayList<GuestTable<A, O>>()
+    val guests = ArrayList<GuestTable<A, E, O>>()
     try {
         val invite = host.open() ?: return "$title\nFAILED: the table did not open"
         val begun = System.nanoTime()

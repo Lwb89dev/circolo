@@ -2,7 +2,7 @@
 
 Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
 
-Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. Playing online over Nostr is not there yet: signing in with a Nostr account (optional) and the [protocol](docs/protocol/card-game-protocol.md) beneath it are. Site: <https://lwb89dev.github.io/circolo/>.
+Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer or with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -20,7 +20,7 @@ In development. **Not a version to distribute.** The full picture, including wha
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
 | Decks with artwork | Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane, French — awaiting approval |
-| Multiplayer | not yet: protocol and engine only |
+| Playing with others | over Nostr: every game, with the computer in the empty seats; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
 
 ## What is there
@@ -32,7 +32,8 @@ In development. **Not a version to distribute.** The full picture, including wha
 - A collection of the 16 regional decks plus the French one, with records based on sources.
 - English and Italian.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
-- One permission, Internet access: today it is used only for a Nostr account signed in through a remote signer. No telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
+- Tables with others: one phone opens the table and sends an invite link, the others join; the computer takes the empty seats, stands in for whoever drops out, and a closed app can take its table up again. **The phone that opens the table deals and could see every card**: it is a game among people who trust each other.
+- One permission, Internet access: used only for a Nostr account signed in through a remote signer and for tables with others. No telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
 - A donation button in the settings opens a Lightning wallet on the author's address. It unlocks nothing.
 
 ## Building
@@ -51,6 +52,7 @@ You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, po
 ./gradlew engineTest                    # pure Kotlin modules: engine, rules, AI, Nostr, tables
 ./gradlew :app:lintDebug
 ./gradlew :tools:ai-benchmark:run --args="--game=briscola --games=1000 --pairs=2:1,3:2,4:3,5:4"
+./gradlew :tools:relay-probe:run --args="game"   # needs the network: publishes throwaway events on public relays
 ```
 
 ## Card assets
