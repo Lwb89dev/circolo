@@ -66,6 +66,10 @@ object CircoloIcons {
 /** Maximum text width on tablets. */
 val ReadingWidth: Dp = 640.dp
 
+/** Width of a page laid out in two columns, and the width from which there is room for them. */
+val WideWidth: Dp = 960.dp
+val TwoColumnsFrom: Dp = 840.dp
+
 /** Menu screen with title and back arrow; the content scrolls. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -74,6 +78,7 @@ fun PageScaffold(
     onBack: (() -> Unit)?,
     modifier: Modifier = Modifier,
     scroll: Boolean = true,
+    maxWidth: Dp = ReadingWidth,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Scaffold(
@@ -91,7 +96,7 @@ fun PageScaffold(
         },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.TopCenter) {
-            val base = Modifier.widthIn(max = ReadingWidth).fillMaxWidth()
+            val base = Modifier.widthIn(max = maxWidth).fillMaxWidth()
             Column(
                 (if (scroll) base.verticalScroll(rememberScrollState()) else base).padding(horizontal = 20.dp),
                 content = content,

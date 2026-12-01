@@ -345,6 +345,7 @@ fun ScalaTableScreen(
                     Column(
                         Modifier.width(this@BoxWithConstraints.maxWidth * 0.48f).fillMaxHeight().verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) { handArea() }
                 }
             } else {

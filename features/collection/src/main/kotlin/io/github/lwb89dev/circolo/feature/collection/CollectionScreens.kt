@@ -3,6 +3,7 @@ package io.github.lwb89dev.circolo.feature.collection
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -46,6 +47,8 @@ import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.design.SectionTitle
+import io.github.lwb89dev.circolo.design.WideWidth
+import io.github.lwb89dev.circolo.design.TwoColumnsFrom
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.R as DesignR
 
@@ -64,25 +67,41 @@ private fun language(): String = LocalConfiguration.current.locales[0].language
 
 @Composable
 fun CollectionScreen(decks: List<DeckManifest>, favorite: String, onBack: () -> Unit, onOpen: (String) -> Unit) {
-    PageScaffold(stringResource(R.string.collection_title), onBack) {
-        Text(
-            stringResource(R.string.collection_intro, decks.count { it.assets != null }, decks.size),
-            style = MaterialTheme.typography.bodyMedium,
-        )
-        // First the decks you can play with, then the others grouped by suits.
-        val (ready, waiting) = decks.partition { it.assets != null }
-        if (ready.isNotEmpty()) {
-            SectionTitle(stringResource(R.string.collection_ready))
-            ready.forEach { deck -> DeckRow(deck, deck.id == favorite) { onOpen(deck.id) } }
-        }
-        SuitFamily.entries.forEach { family ->
-            val inFamily = waiting.filter { it.family == family }
-            if (inFamily.isNotEmpty()) {
-                SectionTitle(familyName(family))
-                inFamily.forEach { deck -> DeckRow(deck, deck.id == favorite) { onOpen(deck.id) } }
+    PageScaffold(stringResource(R.string.collection_title), onBack, maxWidth = WideWidth) {
+        // Two columns when there is room for them.
+        BoxWithConstraints {
+            val columns = if (maxWidth >= TwoColumnsFrom - 40.dp) 2 else 1
+
+            @Composable
+            fun rows(list: List<DeckManifest>) = list.chunked(columns).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    pair.forEach { deck ->
+                        Box(Modifier.weight(1f)) { DeckRow(deck, deck.id == favorite) { onOpen(deck.id) } }
+                    }
+                    if (pair.size < columns) Spacer(Modifier.weight(1f))
+                }
+            }
+            Column {
+                Text(
+                    stringResource(R.string.collection_intro, decks.count { it.assets != null }, decks.size),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                // First the decks you can play with, then the others grouped by suits.
+                val (ready, waiting) = decks.partition { it.assets != null }
+                if (ready.isNotEmpty()) {
+                    SectionTitle(stringResource(R.string.collection_ready))
+                    rows(ready)
+                }
+                SuitFamily.entries.forEach { family ->
+                    val inFamily = waiting.filter { it.family == family }
+                    if (inFamily.isNotEmpty()) {
+                        SectionTitle(familyName(family))
+                        rows(inFamily)
+                    }
+                }
+                Spacer(Modifier.height(32.dp))
             }
         }
-        Spacer(Modifier.height(32.dp))
     }
 }
 

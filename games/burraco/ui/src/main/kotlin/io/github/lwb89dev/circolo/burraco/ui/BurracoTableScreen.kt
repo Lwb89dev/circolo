@@ -65,6 +65,7 @@ import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
@@ -137,6 +138,7 @@ fun BurracoTableScreen(
             }
         }
 
+        val tablet = isTablet()
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("burraco-table")) {
             val landscape = maxWidth > maxHeight
             val handHeight = if (landscape) min(maxHeight * 0.24f, 110.dp) else min(maxHeight * 0.11f, (maxWidth / 6.5f) / ratio)
@@ -288,7 +290,8 @@ fun BurracoTableScreen(
                         onZoom = zoom,
                         selected = chosen,
                         suggested = suggested(advised),
-                        perRow = 11,
+                        // A tablet has room for two rows with every card in sight.
+                        perRow = if (tablet) 7 else 11,
                         onReorder = viewModel::moveTo,
                         arrivesFrom = { if (it.id in fromPile) Spots.DISCARD else Spots.STOCK },
                     )
@@ -345,6 +348,7 @@ fun BurracoTableScreen(
                     Column(
                         Modifier.width(this@BoxWithConstraints.maxWidth * 0.46f).fillMaxHeight().verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
                     ) { handArea() }
                 }
             } else {

@@ -11,7 +11,10 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -65,6 +68,9 @@ import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.Palette
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ReadingWidth
+import io.github.lwb89dev.circolo.design.WideWidth
+import io.github.lwb89dev.circolo.design.screenScale
+import io.github.lwb89dev.circolo.design.TwoColumnsFrom
 import io.github.lwb89dev.circolo.design.SectionTitle
 import kotlinx.coroutines.delay
 
@@ -103,51 +109,66 @@ fun HomeScreen(
 ) {
     val scroll = rememberScrollState()
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(
-            Modifier.fillMaxSize().verticalScroll(scroll).testTag("home"),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Hero(appName, scroll)
-            Column(Modifier.widthIn(max = ReadingWidth).fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp)) {
-                if (resume != null) {
-                    SectionTitle(stringResource(R.string.home_resume))
-                    OutlinedCard(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text(resume.title, style = MaterialTheme.typography.titleLarge)
-                            Text(resume.detail, style = MaterialTheme.typography.bodyMedium)
-                            CircoloButton(
-                                stringResource(R.string.home_resume_button),
-                                actions.onResume,
-                                Modifier.fillMaxWidth().padding(top = 12.dp).testTag("home-resume"),
-                            )
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            // On a wide screen the games sit two by two.
+            val columns = if (maxWidth >= TwoColumnsFrom) 2 else 1
+            Column(
+                Modifier.fillMaxSize().verticalScroll(scroll).testTag("home"),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Hero(appName, scroll)
+                val width = if (columns > 1) WideWidth else ReadingWidth
+                Column(Modifier.widthIn(max = width).fillMaxWidth().navigationBarsPadding().padding(horizontal = 20.dp)) {
+                    if (resume != null) {
+                        SectionTitle(stringResource(R.string.home_resume))
+                        OutlinedCard(Modifier.fillMaxWidth()) {
+                            Column(Modifier.padding(16.dp)) {
+                                Text(resume.title, style = MaterialTheme.typography.titleLarge)
+                                Text(resume.detail, style = MaterialTheme.typography.bodyMedium)
+                                CircoloButton(
+                                    stringResource(R.string.home_resume_button),
+                                    actions.onResume,
+                                    Modifier.fillMaxWidth().padding(top = 12.dp).testTag("home-resume"),
+                                )
+                            }
                         }
                     }
-                }
-                SectionTitle(stringResource(R.string.home_play))
-                // On entry the games arrive one after the other and open their fan.
-                games.forEachIndexed { index, game -> GameCard(game, actions, if (index < 3) index * 110 else 0) }
-                coming?.let {
-                    Text(
-                        it,
-                        Modifier.padding(top = 12.dp),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                    SectionTitle(stringResource(R.string.home_play))
+                    // On entry the games arrive one after the other and open their fan.
+                    games.chunked(columns).forEachIndexed { row, cards ->
+                        Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            cards.forEachIndexed { column, game ->
+                                val index = row * columns + column
+                                GameCard(game, actions, if (index < 3) index * 110 else 0, Modifier.weight(1f).fillMaxHeight())
+                            }
+                            if (cards.size < columns) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                    coming?.let {
+                        Text(
+                            it,
+                            Modifier.padding(top = 12.dp),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
 
-                SectionTitle(stringResource(R.string.home_club))
-                val full = Modifier.fillMaxWidth().padding(bottom = 8.dp)
-                CircoloOutlinedButton(stringResource(R.string.home_learn), actions.onLearn, full.testTag("home-learn"))
-                CircoloOutlinedButton(
-                    stringResource(R.string.home_collection), actions.onCollection, full.testTag("home-collection"),
-                )
-                CircoloOutlinedButton(
-                    stringResource(R.string.home_statistics), actions.onStatistics, full.testTag("home-statistics"),
-                )
-                CircoloOutlinedButton(
-                    stringResource(R.string.home_settings), actions.onSettings, full.testTag("home-settings"),
-                )
-                Spacer(Modifier.height(24.dp))
+                    SectionTitle(stringResource(R.string.home_club))
+                    val places = listOf(
+                        Triple(R.string.home_learn, actions.onLearn, "home-learn"),
+                        Triple(R.string.home_collection, actions.onCollection, "home-collection"),
+                        Triple(R.string.home_statistics, actions.onStatistics, "home-statistics"),
+                        Triple(R.string.home_settings, actions.onSettings, "home-settings"),
+                    )
+                    places.chunked(columns).forEach { buttons ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            buttons.forEach { (label, open, tag) ->
+                                CircoloOutlinedButton(stringResource(label), open, Modifier.weight(1f).padding(bottom = 8.dp).testTag(tag))
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                }
             }
         }
         // When scrolling, the header goes away: green appears behind the status bar, so the light icons stay
@@ -169,8 +190,10 @@ private fun Hero(appName: String, scroll: ScrollState) {
     // The photograph settles on entry and then scrolls more slowly than the page.
     val zoom = remember { Animatable(if (reduced) 1f else 1.14f) }
     LaunchedEffect(Unit) { zoom.animateTo(1f, tween(1_200, easing = FastOutSlowInEasing)) }
-    // In landscape the header is lowered, to keep the game in progress in view.
-    val short = LocalConfiguration.current.screenHeightDp < 500
+    // In landscape the header is lowered, to keep the game in progress in view. The height counts as laid out, that
+    // is after the enlargement of tablets.
+    val screen = LocalConfiguration.current
+    val short = screen.screenHeightDp / screenScale(screen.smallestScreenWidthDp) < 620
     Box(Modifier.fillMaxWidth().height(if (short) 140.dp else 240.dp).clipToBounds()) {
         Image(
             painterResource(R.drawable.home_tavolo),
@@ -223,12 +246,12 @@ private fun entrance(delayMillis: Int): Pair<Animatable<Float, AnimationVector1D
 }
 
 @Composable
-private fun GameCard(game: HomeGame, actions: HomeActions, delayMillis: Int) {
+private fun GameCard(game: HomeGame, actions: HomeActions, delayMillis: Int, modifier: Modifier = Modifier) {
     // The first game keeps the historical tags used in the tests.
     val suffix = if (game.id == "scopa") "" else "-${game.id}"
     val (rise, watch) = entrance(delayMillis)
     OutlinedCard(
-        Modifier.fillMaxWidth().padding(bottom = 12.dp).then(watch).graphicsLayer {
+        modifier.padding(bottom = 12.dp).then(watch).graphicsLayer {
             alpha = rise.value.coerceIn(0f, 1f)
             translationY = (1f - rise.value) * 36.dp.toPx()
         },
@@ -241,6 +264,8 @@ private fun GameCard(game: HomeGame, actions: HomeActions, delayMillis: Int) {
                 Text(game.description, style = MaterialTheme.typography.bodyMedium)
             }
         }
+        // Side by side, the buttons of two cards line up.
+        Spacer(Modifier.weight(1f))
         Row(
             Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),

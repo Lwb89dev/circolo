@@ -63,6 +63,7 @@ import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.LocalTableFeedback
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.Presentation
+import io.github.lwb89dev.circolo.design.ScaleToScreen
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.feature.collection.CollectionScreen
 import io.github.lwb89dev.circolo.feature.collection.DeckScreen
@@ -132,10 +133,12 @@ fun CircoloRoot(container: AppContainer) {
     CircoloTheme(presentation) {
         val feedback = rememberTableFeedback(container.sounds, current?.sound != false, current?.haptics != false)
         CompositionLocalProvider(LocalDeckLibrary provides container.decks, LocalTableFeedback provides feedback) {
-            if (current == null) {
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-            } else {
-                CircoloNavigation(container, current)
+            ScaleToScreen {
+                if (current == null) {
+                    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
+                } else {
+                    CircoloNavigation(container, current)
+                }
             }
         }
     }

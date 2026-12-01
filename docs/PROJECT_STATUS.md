@@ -35,7 +35,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Table settings | ✅ 4 | the Caffè one should be improved |
 | English and Italian | ✅ | a few plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |
-| Landscape and tablets | ◐ | landscape layouts exist; not checked on screen for the newer games |
+| Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations; poker also on a small phone. **Not tried on a real tablet or a foldable** |
 | End-of-hand count | ✅ | points counted one by one, a tap shows everything |
 | Home | ✅ | games and fans open on entry, parallax header |
 | Animations | ✅ | deal, spinning throw, draw, trick going to the winner, discards and melds; celebrations for scopa, burraco, sette e mezzo, napoletana, going out and strong poker hands; chips flying to the pot; screen transitions. They respect "reduce animations". Smoothness **not measured on a phone** |

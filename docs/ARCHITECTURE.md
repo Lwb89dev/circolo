@@ -65,6 +65,7 @@ Modules planned by the project that do not exist yet (`core/nostr`, `core/multip
 - `core/table` runs the games of every title except Scopa (which still has its own ViewModel: to be migrated). A game provides a `TableGame` (rules, saving, opponents, result) and its own screen; `app/GameCatalog.kt` lists them with one `GameEntry` each.
 - `TableViewModel` (and `ScopaTableViewModel`) performs moves in a single coroutine at a time; the AI runs on `Dispatchers.Default`, is cancelled with the coroutine and has a time cap.
 - Separate portrait and landscape layouts; cards are never cut or distorted.
+- On screens with a smallest width over 600 dp everything, text included, is enlarged in proportion (up to a third), so tables fill the screen (`core/design/ScreenScale.kt`). Wide screens lay the home and the collection in two columns.
 - Images loaded off the main thread, in a bounded LRU cache (80 MB at most).
 
 ## Languages

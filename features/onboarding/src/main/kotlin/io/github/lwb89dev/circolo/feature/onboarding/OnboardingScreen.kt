@@ -121,7 +121,8 @@ fun OnboardingScreen(deck: String, onDone: () -> Unit, onStartScopa: () -> Unit)
                         }
                     }
                 },
-                Modifier.fillMaxWidth().widthIn(max = ReadingWidth).testTag("onboarding-next"),
+                // The limit comes first: after fillMaxWidth it would be ignored.
+                Modifier.widthIn(max = 480.dp).fillMaxWidth().testTag("onboarding-next"),
             )
             // The space stays occupied so that the main button does not jump.
             Box(Modifier.height(48.dp)) {

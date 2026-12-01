@@ -58,6 +58,7 @@ import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.poker.HandCategory
@@ -119,21 +120,23 @@ fun PokerTableScreen(
 
         Chips(ui, view)
 
+        val tablet = isTablet()
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("poker-table")) {
             val landscape = maxWidth > maxHeight
             // Tablets and unfolded phones: bigger cards, and the table gets the whole width.
-            val large = min(maxWidth, maxHeight) >= 600.dp
+            val large = tablet
             val ratio = deckStyle(deck).ratio
             // A full table on a small phone: one line per seat and shorter controls.
             val compact = !large && players > 4 && if (landscape) maxWidth < 760.dp else maxHeight < 700.dp
+            val tall = large && !landscape
             val handHeight = when {
                 // Five cards side by side must fit the width of the controls with some air.
-                large -> min(min(maxHeight * 0.18f, 200.dp), (min(maxWidth, CONTROLS_WIDTH) / 5.6f) / ratio)
+                tall -> min(min(maxHeight * 0.18f, 200.dp), (min(maxWidth, CONTROLS_WIDTH) / 5.6f) / ratio)
                 landscape -> min(maxHeight * if (compact) 0.22f else 0.3f, 130.dp)
                 else -> min(maxHeight * 0.14f, (maxWidth / 6f) / ratio)
             }
             val boardHeight = when {
-                large -> min(maxHeight * 0.15f, (maxWidth / 8f) / ratio)
+                tall -> min(maxHeight * 0.15f, (maxWidth / 8f) / ratio)
                 landscape -> maxHeight * if (compact) 0.17f else 0.2f
                 else -> min(maxHeight * 0.11f, (maxWidth / 6.2f) / ratio)
             }
@@ -143,8 +146,9 @@ fun PokerTableScreen(
                 players > 4 && !large -> boardHeight * 0.5f
                 else -> boardHeight * 0.62f
             }
-            // Seats go around the table only if the community cards fit between the two side columns.
-            val around = large && maxWidth >= boardHeight * ratio * 6.4f + RING_SEAT * 2 + 24.dp
+            // Seats go around the table only if the community cards fit between the two side columns, and there is
+            // height for two seats on a side above the controls: otherwise the controls go to the right.
+            val around = large && maxHeight >= RING_HEIGHT && maxWidth >= boardHeight * ratio * 6.4f + RING_SEAT * 2 + 24.dp
 
             @Composable
             fun header() {
@@ -272,7 +276,7 @@ fun PokerTableScreen(
             }
 
             when {
-                landscape && !large -> Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+                landscape && !around -> Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
                     Column(Modifier.weight(1f).fillMaxHeight()) {
                         header()
                         rows(Modifier.weight(1f).fillMaxWidth())
@@ -331,6 +335,7 @@ fun PokerTableScreen(
 }
 
 private val RING_SEAT = 150.dp
+private val RING_HEIGHT = 700.dp
 private val CONTROLS_WIDTH = 640.dp
 
 /**
