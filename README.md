@@ -2,7 +2,7 @@
 
 Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
 
-Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer or with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
+Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. The other seven games can also be played with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -13,14 +13,14 @@ Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poke
 
 ## Status
 
-In development. **Not a version to distribute.** The full picture, including what is missing, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+First release: **0.1.0**. The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 | | |
 |---|---|
 | Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
-| Playing with others | over Nostr: every game, with the computer in the empty seats; not yet tried between two phones on mobile networks |
+| Playing with others | over Nostr in seven games, with the computer in empty seats; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
 
 ## What is there
@@ -43,8 +43,11 @@ You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, po
 
 ```bash
 ./gradlew :app:assembleDebug      # APK in app/build/outputs/apk/debug/
-./gradlew :app:assembleRelease    # unsigned APK, optimised with R8
+./gradlew :app:assembleRelease    # signed APK when local release signing is configured
+./gradlew :app:bundleRelease      # signed Android App Bundle with the same local key
 ```
+
+See [`docs/RELEASING.md`](docs/RELEASING.md) to configure the private release keystore.
 
 ## Checking
 
