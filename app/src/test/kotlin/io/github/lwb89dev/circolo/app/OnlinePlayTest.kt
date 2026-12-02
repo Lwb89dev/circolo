@@ -12,6 +12,8 @@ import io.github.lwb89dev.circolo.briscola.BriscolaConfig
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaGame
 import io.github.lwb89dev.circolo.burraco.BurracoConfig
 import io.github.lwb89dev.circolo.burraco.ui.BurracoGame
+import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
 import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.feature.online.HostSession
 import io.github.lwb89dev.circolo.feature.online.KeptTable
@@ -250,6 +252,12 @@ class OnlinePlayTest {
     @Test
     fun burraco() = runTest {
         wholeGame(BurracoGame.gameId, game(BurracoGame.gameId, 4, BurracoGame.encode(BurracoConfig(players = 4, targetScore = 100))))
+    }
+
+    @Test
+    fun briscolaChiamataForFiveWithARematch() = runTest {
+        val config = ChiamataConfig(hands = 2)
+        wholeGame(ChiamataGame.gameId, game(ChiamataGame.gameId, 5, ChiamataGame.encode(config)), rematch = true)
     }
 
     @Test

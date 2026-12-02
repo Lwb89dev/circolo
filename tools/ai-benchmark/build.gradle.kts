@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":games:setteemezzo:ai"))
     implementation(project(":games:scala40:ai"))
     implementation(project(":games:burraco:ai"))
+    implementation(project(":games:chiamata:ai"))
     implementation(project(":games:poker:ai"))
     implementation(libs.kotlinx.serialization.json)
 }

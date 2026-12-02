@@ -41,4 +41,5 @@
     <string name="compat_adapted">Kohandusega</string>
     <string name="compat_unverified">Vajab kontrollimist</string>
     <string name="compat_no">Ei</string>
+    <string name="game_chiamata">Briscola chiamata</string>
 </resources>

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 — Briscola chiamata (2026-12-02)
+
+### New
+
+- **Briscola chiamata**, the five-player game: an auction, then the winner calls a card; whoever holds it is their secret partner and its suit is trumps. Five computer levels, open-card practice, advice, statistics, tables with others over Nostr, and written rules (`docs/rules/briscola-chiamata.md`). Master and Champion are not yet distinguishable from Expert.
+- All new texts are available in the 25 languages of the app (the 23 added ones are still machine translations).
+
+### Fixed
+
+- Scala Quaranta, Expert level: the computer no longer discards when it could still lay down or add cards and go out; it now looks a few moves ahead for a way to finish the hand.
+- Burraco: a card dragged out of the hand can be dropped on one of your melds to add it. The card stays in view while dragged, and an interrupted gesture can no longer leave it lost.
+
+### Changed
+
+- Version code 2.
+
 ## 0.1.0 — First release (2026-12-01)
 
 Circolo 40 brings traditional Italian card games to Android. Play offline against the computer, practise with open cards,

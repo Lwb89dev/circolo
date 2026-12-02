@@ -41,4 +41,6 @@
     <string name="table_service_channel">オープンテーブル</string>
     <string name="table_service_title">テーブルが開いています</string>
     <string name="table_service_text">ゲームはこの端末で動いています。タップして戻ります。</string>
+    <string name="players_five">5人、指名まではそれぞれ単独</string>
+    <string name="chiamata_description">5人でテーブルを囲もう：競りに勝ち、カードを指名し、他の人に気づかれる前に秘密のパートナーを見つけよう。</string>
 </resources>

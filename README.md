@@ -2,7 +2,7 @@
 
 Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
 
-Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. The other seven games can also be played with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
+Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. The other eight games can also be played with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -13,14 +13,14 @@ Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poke
 
 ## Status
 
-First release: [**0.1.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Latest release: [**0.2.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.2.0) (the first one was [0.1.0](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0)). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 | | |
 |---|---|
-| Playable | Scopa, Briscola, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
-| Opponents | 3 to 7 levels depending on the game; they cannot see your cards |
+| Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
+| Opponents | 3 to 7 levels depending on the game; they cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
-| Playing with others | over Nostr in seven games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
+| Playing with others | over Nostr in eight games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
 | Distribution | signed GitHub release available; Zapstore publication is waiting for the app ownership proof |
 

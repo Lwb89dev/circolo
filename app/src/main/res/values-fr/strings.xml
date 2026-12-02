@@ -41,4 +41,6 @@
     <string name="table_service_channel">Table ouverte</string>
     <string name="table_service_title">Votre table est ouverte</string>
     <string name="table_service_text">La partie se déroule sur cet appareil. Touchez pour y revenir.</string>
+    <string name="players_five">5 joueurs, chacun pour soi jusqu\'à l\'appel</string>
+    <string name="chiamata_description">À cinq autour de la table : gagnez les enchères, appelez une carte et démasquez votre partenaire secret avant que les autres ne le découvrent.</string>
 </resources>

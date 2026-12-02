@@ -182,6 +182,7 @@ private fun DeckContent(deck: DeckManifest, favorite: Boolean, onBack: () -> Uni
         listOf(
             GameId.SCOPA to R.string.game_scopa,
             GameId.BRISCOLA to R.string.game_briscola,
+            GameId.BRISCOLA_CHIAMATA to R.string.game_chiamata,
             GameId.TRESSETTE to R.string.game_tressette,
             GameId.SETTE_E_MEZZO to R.string.game_setteemezzo,
             GameId.SCALA_QUARANTA to R.string.game_scala40,

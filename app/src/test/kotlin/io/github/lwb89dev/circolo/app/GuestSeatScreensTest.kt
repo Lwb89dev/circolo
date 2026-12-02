@@ -21,6 +21,13 @@ import io.github.lwb89dev.circolo.burraco.BurracoObservation
 import io.github.lwb89dev.circolo.burraco.ui.BurracoGame
 import io.github.lwb89dev.circolo.burraco.ui.BurracoTableScreen
 import io.github.lwb89dev.circolo.burraco.ui.BurracoViewModel
+import io.github.lwb89dev.circolo.chiamata.ChiamataAction
+import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ChiamataEvent
+import io.github.lwb89dev.circolo.chiamata.ChiamataObservation
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataTableScreen
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataViewModel
 import io.github.lwb89dev.circolo.design.CircoloTheme
 import io.github.lwb89dev.circolo.design.DeckLibrary
 import io.github.lwb89dev.circolo.design.LocalDeckLibrary
@@ -197,6 +204,16 @@ class GuestSeatScreensTest {
         val model = BriscolaViewModel(store, null, pace = { 0L }, shared = game)
         play(game, "briscola-table", model::proceed, { model.table.value.pause != null && !model.table.value.finished }, { model.table.value.finished }) {
             BriscolaTableScreen(model, TableTheme.CIRCOLO, false, {}, {})
+        }
+    }
+
+    @Test
+    fun briscolaChiamata() {
+        val config = ChiamataGame.encode(ChiamataConfig(hands = 2))
+        val game = rehearsal<Any, ChiamataAction, ChiamataEvent, ChiamataObservation>(ChiamataGame.gameId, setup(5, config), me = 3)
+        val model = ChiamataViewModel(store, null, pace = { 0L }, shared = game)
+        play(game, "chiamata-table", model::proceed, { model.table.value.pause != null && !model.table.value.finished }, { model.table.value.finished }) {
+            ChiamataTableScreen(model, TableTheme.CIRCOLO, false, {}, {})
         }
     }
 

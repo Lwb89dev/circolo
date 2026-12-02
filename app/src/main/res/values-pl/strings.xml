@@ -41,4 +41,6 @@
     <string name="table_service_channel">Otwarty stół</string>
     <string name="table_service_title">Twój stół jest otwarty</string>
     <string name="table_service_text">Gra działa na tym urządzeniu. Dotknij, aby wrócić.</string>
+    <string name="players_five">5 graczy, każdy sam za siebie do przywołania</string>
+    <string name="chiamata_description">Pięciu przy stole: wygraj licytację, przywołaj kartę i odkryj swojego tajnego partnera, zanim zrobią to inni.</string>
 </resources>

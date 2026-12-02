@@ -41,4 +41,6 @@
     <string name="table_service_channel">Mesa aberta</string>
     <string name="table_service_title">A sua mesa está aberta</string>
     <string name="table_service_text">O jogo decorre neste dispositivo. Toque para voltar.</string>
+    <string name="players_five">5 jogadores, cada um por si até à chamada</string>
+    <string name="chiamata_description">Cinco à mesa: vença o leilão, chame uma carta e descubra o seu parceiro secreto antes que os outros o descubram.</string>
 </resources>

@@ -41,4 +41,6 @@
     <string name="table_service_channel">Открытый стол</string>
     <string name="table_service_title">Ваш стол открыт</string>
     <string name="table_service_text">Игра идёт на этом устройстве. Нажмите, чтобы вернуться.</string>
+    <string name="players_five">5 игроков, каждый сам за себя до вызова</string>
+    <string name="chiamata_description">Пятеро за столом: выиграйте торги, назовите карту и найдите своего тайного партнёра раньше остальных.</string>
 </resources>

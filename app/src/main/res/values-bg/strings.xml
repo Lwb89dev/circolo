@@ -41,4 +41,6 @@
     <string name="table_service_channel">Отворена маса</string>
     <string name="table_service_title">Масата ти е отворена</string>
     <string name="table_service_text">Играта върви на това устройство. Докосни, за да се върнеш.</string>
+    <string name="players_five">5 играчи, всеки за себе си до повикването</string>
+    <string name="chiamata_description">Петима на масата: спечелете наддаването, повикайте карта и открийте тайния си партньор, преди другите да го открият.</string>
 </resources>

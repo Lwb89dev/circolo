@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-01. Version 0.1.0, first GitHub release.
+Updated 2026-12-02. Version 0.2.0 (version code 2).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
@@ -10,6 +10,7 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 |---|---|---|---|---|
 | Scopa (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✅ |
 | Briscola (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✗ (rules written) |
+| Briscola chiamata (5, each for themselves until the call) | ✅ | ◐ 5 levels; Master and Champion are not distinguishable from Expert | ✅ | ✗ (rules written) |
 | Tressette (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✗ (rules written) |
 | Sette e Mezzo (2–6, no stakes) | ✅ | ◐ 5 levels; Champion is not distinguishable from Master | ✅ | ✗ (rules written) |
 | Scala Quaranta (2–4) | ✅ | ◐ 3 levels | ✅ | ✗ (rules written) |
@@ -23,7 +24,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 
 | Feature | Status | Notes |
 |---|---|---|
-| Universal engine, replay, invariants | ✅ | proven with eight games |
+| Universal engine, replay, invariants | ✅ | proven with nine games |
 | Save and restore | ✅ | one game in progress per title |
 | Statistics | ✅ | per game, against the computer only: games with others are not counted |
 | JSON export/import | ✅ | tried in tests, not by hand on a device |
@@ -35,7 +36,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Table settings | ✅ 4 | the Caffè one should be improved |
 | Languages | ◐ | Italian and English, plus 23 more (EU languages except Maltese and Irish, Chinese, Japanese, Russian), deck texts included. The 23 are **machine translations, not read by native speakers**; not yet looked at on a device in every script. A few Italian plurals to fix |
 | Accessibility | ◐ | TalkBack descriptions, high contrast, labels, reduced animations; **not tried with TalkBack** or with very large fonts |
-| Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations; poker also on a small phone; the online pages and the turn and role tags checked on the same tablet. **Not tried on a real tablet or a foldable** |
+| Landscape and tablets | ✅ | every table, the home, the collection and the settings checked on an emulated 10" tablet in both orientations (Briscola chiamata, the newest, by Robolectric tests and screenshots at phone, small phone and 10" sizes, not on an emulator); poker also on a small phone; the online pages and the turn and role tags checked on the same tablet. **Not tried on a real tablet or a foldable** |
 | Whose turn it is, and who is what | ✅ | the seat and one's own turn lit up; tags for dealer, small and big blind, bank, opener and partner. Seen on an emulator for Briscola, Scopa, Burraco and both pokers |
 | Computer players | ✅ | they pause like a person (never the same twice, longer for the first move of a turn) and are called by one of 3000 common names (100 each for the 27 EU countries, China, Japan and Russia), drawn for every game. Names are not checked by native speakers |
 | End-of-hand count | ✅ | points counted one by one, a tap shows everything |

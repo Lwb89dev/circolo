@@ -14,7 +14,7 @@ core/nostr      (JVM)    events, BIP-340, NIP-19/44/46, relay connections
 core/account    (Andr.)  Nostr sign-in: signer app (NIP-55), bunker, key in the Keystore
 core/multiplayer (JVM)   tables over Nostr: protocol, host, guest (no screens use it yet)
 core/table      (Andr.)  shared table: game ViewModel, frame, hand, setup
-games/<game>/engine (JVM) rules: scopa, briscola, tressette, setteemezzo, scala40, burraco, poker
+games/<game>/engine (JVM) rules: scopa, briscola, chiamata, tressette, setteemezzo, scala40, burraco, poker
 games/<game>/ai     (JVM) opponents
 games/<game>/ui     (Andr.) table, game setup, rules (Scopa also the tutorial)
 features/{home,onboarding,collection,statistics,settings}

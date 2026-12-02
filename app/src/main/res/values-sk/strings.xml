@@ -41,4 +41,6 @@
     <string name="table_service_channel">Otvorený stôl</string>
     <string name="table_service_title">Váš stôl je otvorený</string>
     <string name="table_service_text">Hra beží v tomto zariadení. Ťuknutím sa vrátite.</string>
+    <string name="players_five">5 hráčov, každý sám za seba až do vyvolania</string>
+    <string name="chiamata_description">Piati pri stole: vyhraj dražbu, vyvolaj kartu a odhaľ svojho tajného partnera skôr, než to zistia ostatní.</string>
 </resources>

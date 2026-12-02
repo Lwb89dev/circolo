@@ -41,4 +41,6 @@
     <string name="table_service_channel">Avatud laud</string>
     <string name="table_service_title">Sinu laud on avatud</string>
     <string name="table_service_text">Mäng käib selles seadmes. Naasmiseks puuduta.</string>
+    <string name="players_five">5 mängijat, igaüks enda eest kuni kutseni</string>
+    <string name="chiamata_description">Viis laua ääres: võida enampakkumine, kutsu kaart ja leia oma salajane partner enne, kui teised seda teevad.</string>
 </resources>

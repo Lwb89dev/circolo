@@ -41,4 +41,6 @@
     <string name="table_service_channel">开放牌桌</string>
     <string name="table_service_title">你的牌桌已开放</string>
     <string name="table_service_text">游戏正在这台设备上运行。点按即可返回。</string>
+    <string name="players_five">5名玩家，叫牌之前各自为战</string>
+    <string name="chiamata_description">五人同桌：赢得竞拍，叫一张牌，在别人发现之前找出你的秘密搭档。</string>
 </resources>

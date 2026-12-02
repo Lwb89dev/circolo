@@ -40,6 +40,22 @@ The AI does not change the deal, does not steer the draw and does not get better
 
 The Monte Carlo search (`core/ai/MonteCarlo`) is generic: each game provides a `WorldModel` and a world builder. First choice tried and rejected: simulations with the Casual policy, which made the Master **weaker** than the Expert (45.6%).
 
+## Briscola chiamata: the five levels
+
+Five players, each for themselves until the call, with a hidden partner: the AI receives only its own seat's observation, which never holds other hands nor who holds the called card.
+
+| # | Name | Method |
+|---|---|---|
+| 1 | Beginner | almost always passes (bids only when forced to), and plays a sensible card three times in ten, otherwise a random one |
+| 2 | Casual | bids by the value of its hand (points plus length in its best suit), calls the best card it lacks in that suit, plays by simple rules: takes a trick worth taking, gives points to a sure ally |
+| 3 | Expert | sizes up bid and call by simulation: for each candidate call (the best missing card of every suit) it plays out 30 hands dealt at random among the other seats and bids what it would make 60% of the time, less a margin; it chooses each card by Monte Carlo over 40 compatible worlds |
+| 4 | Master | the same with 60 worlds for the bid, 80 for the call and 120 for the play; it may call a card of its own to play alone when that clearly does better |
+| 5 | Champion | 300 worlds for the play |
+
+**Worlds:** the unseen cards are dealt at random to the other seats with the number of cards each holds; whoever holds the called card in that world is the partner (the caller, if it falls to nobody else). Once the called card has been played the partner is known and used. Inside a simulation every seat knows its side and plays by the Casual's rules, with a small chance of a random card.
+
+**Measured:** see [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Casual beats Beginner and Expert beats Casual clearly; Master and Champion are not distinguishable from Expert.
+
 ## Tressette: the five levels
 
 | # | Name | Method |
@@ -70,7 +86,7 @@ No simulated worlds are needed: probabilities are computed exactly from the comp
 |---|---|---|
 | 1 | Beginner | draws only from the stock, lays down sometimes, discards almost at random |
 | 2 | Casual | takes from the discard pile if it makes a meld, lays down and off everything, keeps pairs |
-| 3 | Expert | measures how much the hand improves with the discard card, takes back jokers, holds jokers and melds in progress, does not discard cards close to those the next player took |
+| 3 | Expert | measures how much the hand improves with the discard card, takes back jokers, holds jokers and melds in progress, does not discard cards close to those the next player took; when a sequence of at most five lay-downs and lay-offs leaves one card, it goes out at once (before, holding a joker could make it miss the win) |
 
 Before opening all levels keep the high cards, needed to reach 40. The hand is evaluated on the observation: other hands and the stock do not exist for the agent.
 

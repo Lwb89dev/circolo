@@ -16,8 +16,8 @@ android {
     defaultConfig {
         // Identity on Zapstore: it never changes after the first release.
         applicationId = "app.circolo40.apk"
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
     }
 
     buildFeatures {
@@ -62,6 +62,7 @@ dependencies {
     implementation(project(":games:setteemezzo:ui"))
     implementation(project(":games:scala40:ui"))
     implementation(project(":games:burraco:ui"))
+    implementation(project(":games:chiamata:ui"))
     implementation(project(":games:poker:ui"))
     implementation(project(":features:home"))
     implementation(project(":features:onboarding"))

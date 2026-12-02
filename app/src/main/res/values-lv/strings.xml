@@ -41,4 +41,6 @@
     <string name="table_service_channel">Atvērts galds</string>
     <string name="table_service_title">Tavs galds ir atvērts</string>
     <string name="table_service_text">Spēle notiek šajā ierīcē. Pieskaries, lai atgrieztos.</string>
+    <string name="players_five">5 spēlētāji, katrs par sevi līdz izsaukumam</string>
+    <string name="chiamata_description">Pieci pie galda: uzvari izsolē, izsauc kārti un atrodi savu slepeno partneri, pirms to atklāj citi.</string>
 </resources>

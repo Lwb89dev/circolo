@@ -41,4 +41,6 @@
     <string name="table_service_channel">Atviras stalas</string>
     <string name="table_service_title">Jūsų stalas atviras</string>
     <string name="table_service_text">Žaidimas vyksta šiame įrenginyje. Palieskite, kad grįžtumėte.</string>
+    <string name="players_five">5 žaidėjai, kiekvienas už save iki kvietimo</string>
+    <string name="chiamata_description">Penki prie stalo: laimėk aukcioną, pakviesk kortą ir surask savo slaptą partnerį anksčiau nei kiti.</string>
 </resources>

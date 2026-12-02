@@ -41,4 +41,6 @@
     <string name="table_service_channel">Masă deschisă</string>
     <string name="table_service_title">Masa ta este deschisă</string>
     <string name="table_service_text">Jocul rulează pe acest dispozitiv. Atinge pentru a reveni.</string>
+    <string name="players_five">5 jucători, fiecare pentru sine până la chemare</string>
+    <string name="chiamata_description">Cinci la masă: câștigă licitația, cheamă o carte și află-ți partenerul secret înainte să afle ceilalți.</string>
 </resources>

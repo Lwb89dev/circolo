@@ -30,6 +30,7 @@
     <string name="deck_sources">Sources</string>
     <string name="game_scopa">Scopa</string>
     <string name="game_briscola">Briscola</string>
+    <string name="game_chiamata">Briscola chiamata</string>
     <string name="game_tressette">Tressette</string>
     <string name="game_setteemezzo">Sette e Mezzo</string>
     <string name="game_scala40">Scala Quaranta</string>

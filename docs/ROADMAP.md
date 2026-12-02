@@ -6,7 +6,7 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 |---|---|---|
 | 0 — Foundations | architecture, engine, design system, manifests, documentation | done |
 | 1 — Scopa | engine, AI, table, tutorial, saving, statistics, Napoletane and Piacentine, tests | done, polish remains |
-| 2 — Briscola, Tressette, Sette e Mezzo | | done, no guided tutorial |
+| 2 — Briscola, Tressette, Sette e Mezzo | Briscola chiamata (five players) added in 0.2.0 | done, no guided tutorial |
 | 3 — Scala Quaranta, Burraco | French deck, hand management | done, no guided tutorial |
 | 4 — Regional collection | 16 decks with artwork | 5 regional out of 16, plus the French one |
 | 5 — Nostr multiplayer | sign-in, protocol, host and guest | playable; to be tried between real phones; deck commitment to do |

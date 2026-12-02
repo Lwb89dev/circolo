@@ -8,6 +8,7 @@
     <!-- There are always at least 2 players: the plural is correct. -->
     <string name="resume_players" tools:ignore="PluralsCandidate">%1$s · %2$d players</string>
     <string name="players_two_or_pairs">2 players, or 4 in pairs</string>
+    <string name="players_five">5 players, each for themselves until the call</string>
     <string name="scopa_description">Capture cards from the table, chase the settebello and sweep when you can.</string>
     <string name="stats_sweeps">Sweeps made</string>
     <string name="stats_settebelli">Settebelli won</string>
@@ -31,6 +32,7 @@
     <string name="burraco_description">Two packs and jokers: meld sequences and sets, make burracos, take the pozzetto and go out.</string>
     <string name="stats_burraco_clean">Clean burracos</string>
     <string name="stats_burraco_other">Semi-clean and dirty burracos</string>
+    <string name="chiamata_description">Five at the table: win the auction, call a card, and find your secret partner before the others find out.</string>
     <string name="briscola_description">Trump tricks: bring home the aces and threes, and do not waste your trumps.</string>
     <string name="stats_hands_won">Hands won</string>
     <string name="stats_hands_lost">Hands lost</string>

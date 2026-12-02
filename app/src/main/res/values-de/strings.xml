@@ -41,4 +41,6 @@
     <string name="table_service_channel">Offener Tisch</string>
     <string name="table_service_title">Dein Tisch ist offen</string>
     <string name="table_service_text">Das Spiel läuft auf diesem Gerät. Tippe, um zurückzukehren.</string>
+    <string name="players_five">5 Spieler, jeder für sich bis zum Ruf</string>
+    <string name="chiamata_description">Fünf am Tisch: Gewinne die Auktion, rufe eine Karte und finde deinen geheimen Partner, bevor es die anderen herausfinden.</string>
 </resources>

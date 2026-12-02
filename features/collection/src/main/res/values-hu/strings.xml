@@ -41,4 +41,5 @@
     <string name="compat_adapted">Adaptációval</string>
     <string name="compat_unverified">Ellenőrizendő</string>
     <string name="compat_no">Nem</string>
+    <string name="game_chiamata">Briscola chiamata</string>
 </resources>

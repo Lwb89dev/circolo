@@ -9,6 +9,9 @@ import io.github.lwb89dev.circolo.briscola.ui.BriscolaGame
 import io.github.lwb89dev.circolo.burraco.BurracoEvent
 import io.github.lwb89dev.circolo.burraco.BurracoObservation
 import io.github.lwb89dev.circolo.burraco.ui.BurracoGame
+import io.github.lwb89dev.circolo.chiamata.ChiamataEvent
+import io.github.lwb89dev.circolo.chiamata.ChiamataObservation
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
 import io.github.lwb89dev.circolo.feature.online.OnlineSpec
 import io.github.lwb89dev.circolo.feature.online.TableVault
 import io.github.lwb89dev.circolo.multiplayer.OnlineGame
@@ -73,6 +76,7 @@ val ONLINE_GAMES: List<OnlineSpec<*, *, *, *>> = listOf(
     online(SetteGame, SetteEvent.serializer(), SetteObservation.serializer()),
     online(ScalaGame, ScalaEvent.serializer(), ScalaObservation.serializer()),
     online(BurracoGame, BurracoEvent.serializer(), BurracoObservation.serializer()),
+    online(ChiamataGame, ChiamataEvent.serializer(), ChiamataObservation.serializer()),
     online(ItalianGame, PokerEvent.serializer(), PokerObservation.serializer()),
     online(TexasGame, PokerEvent.serializer(), PokerObservation.serializer()),
 )

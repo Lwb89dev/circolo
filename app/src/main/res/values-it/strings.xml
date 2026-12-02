@@ -42,4 +42,6 @@
     <string name="table_service_channel">Tavolo aperto</string>
     <string name="table_service_title">Il tuo tavolo è aperto</string>
     <string name="table_service_text">La partita gira su questo dispositivo. Tocca per tornarci.</string>
+    <string name="players_five">5 giocatori, ognuno per sé fino alla chiamata</string>
+    <string name="chiamata_description">In cinque al tavolo: vinci l\'asta, chiama una carta e scova il tuo socio segreto prima che gli altri lo scoprano.</string>
 </resources>

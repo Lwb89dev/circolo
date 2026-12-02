@@ -41,4 +41,5 @@
     <string name="compat_adapted">Pritaikius</string>
     <string name="compat_unverified">Reikia patikrinti</string>
     <string name="compat_no">Ne</string>
+    <string name="game_chiamata">Briscola chiamata</string>
 </resources>

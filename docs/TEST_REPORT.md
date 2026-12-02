@@ -1,16 +1,17 @@
 # Test report
 
-Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
+Run of 2026-12-02 (`engineTest`, `testDebugUnitTest`, `lintDebug`; debug and release assembly for the 0.2.0 release).
 
-**319 automated tests, 0 failed, 0 skipped** (added since the poker was finished: level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play, the service that keeps a hosted table reachable, the tags at the poker table, the names of computer players, the translations of the deck texts). Lint: 0 errors, 35 warnings (23 on plurals; three false alarms of the spelling check on the new translations; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
+**363 automated tests, 0 failed, 0 skipped** (added since the first release: Briscola chiamata, with its rules, computer players, table on phone and tablets and a whole game over relays; the Expert Scala Quaranta going out; dragging a card onto a meld in Burraco. Added before that, since the poker was finished: level 7 at larger tables, whole shared tables for every game, lossy relays with restarts on both sides, every table drawn from a guest's seat, the way into online play, the service that keeps a hosted table reachable, the tags at the poker table, the names of computer players, the translations of the deck texts). Lint: 0 errors, 37 warnings (25 on plurals; three false alarms of the spelling check on the new translations; two haptic constants that exist only from API 30; six Compose and Kotlin conventions; an outdated Compose BOM).
 
 | Game or module | Engine | AI | UI | What they cover |
 |---|---:|---:|---:|---|
 | Scopa | 23 | 5 | 12 | captures, scopa, deal, scoring, property test, tutorial, ViewModel, layout |
 | Briscola | 11 | 3 | 6 | tricks, scoring, 2 and 4 players, levels, ViewModel |
+| Briscola chiamata | 18 | 6 | 6 | auction and its refusals, the call, the secret partner, scoring (multipliers, alone, clean sweep), random games with replay, French-suited deck, no leak of hidden cards, levels, ViewModel |
 | Tressette | 9 | 3 | 2 | following suit, declarations, scoring, ViewModel |
 | Sette e Mezzo | 7 | 3 | 3 | matta, bust, royal, banker, ViewModel |
-| Scala Quaranta | 14 | 2 | 4 | melds, opening, discard pile, joker, forbidden discards, void hand, ViewModel |
+| Scala Quaranta | 14 | 3 | 4 | melds, opening, discard pile, joker, forbidden discards, void hand, Expert going out within five moves, ViewModel |
 | Burraco | 22 | 3 | 4 | melds and wilds (examples from the F.I.Bur. code), burraco, pozzetto, going out, stock, stalemate, ViewModel |
 | Poker (Texas and Italian) | 20 | 9 | 4 | evaluators, side pots, opening and draw, levels, coverage of the trained strategy, the networks that ship playing every size of table, ViewModel |
 | core (cards, engine, design, persistence) | 20 | | | manifests, shuffling, contrasts, saves |
@@ -20,7 +21,7 @@ Run of 2026-12-01 (`test lintDebug`, debug and release assembly).
 | core/nostr | 23 | | | BIP-340, NIP-19 and NIP-44 vectors, events, bunker login and signing, relay transport over TLS |
 | core/account | | | 5 | the three sign-ins, what ends up on disk, sign-out (stand-ins for Amber, the bunker and the Keystore) |
 | core/multiplayer | 49 | | | protocol vectors, seats and refusals, hostile messages and actions, every game through a table, every game on lossy relays with both sides restarting, taking over a table |
-| app | | | 38 | every game opens and a move is played; path welcome → collection → game; dragging on the table; level of a game in progress; settings: deck, account screen, donation; every game played by a host, a guest and computers over relays in memory; every table seen from a guest's seat; invites |
+| app | | | 55 | every game opens and a move is played; Briscola chiamata at phone, small phone and 10" tablet sizes in both orientations (auction panel, call, a whole hand, five-column summary); path welcome → collection → game; dragging on the table; level of a game in progress; settings: deck, account screen, donation; every game played by a host, a guest and computers over relays in memory; every table seen from a guest's seat; invites |
 
 Property tests play random games checking at every move that no card is duplicated or disappears, that nothing gets stuck and that the serialised log replays identically. The benchmarks (tens of thousands of games) never produced illegal moves.
 
@@ -81,7 +82,16 @@ One Android 14 emulator running the optimised (R8) build, against `tools/relay-p
 
 Same emulator, set to 1600 × 2560 at 320 dpi (about 10 inches) in both orientations, and at its phone size: Texas and Italian poker with seven seats, Briscola with two and four, Scopa, Burraco, the online pages. Found and fixed: names at the side seats cut short; the lit seat of an opponent stretched across the whole tablet; poker controls stuck at the top in landscape.
 
+## Briscola chiamata on a phone and on tablets (2026-12-02)
+
+Robolectric tests with real layout, at 411 × 891, 360 × 640, 800 × 1280 and 1280 × 800 dp: the auction panel, the five seats, the trick area and the summary of five columns all stay on screen, and a whole hand is played through. Screenshots of the auction and of the play were looked at on a phone and on both tablet sizes (card faces are drawn as text in those tests). **The call window was not looked at**: its test checks that it opens, can be scrolled and works, but the screenshot did not capture it.
+
 ## Defects found with these checks and fixed
+
+- Briscola chiamata: with four players out of the auction and nobody having bid, the engine closed the auction without a caller instead of asking the last player to bid (found by the engine tests).
+- Briscola chiamata: the bid slider drew 59 tick marks and the system's purple (found in the screenshots).
+- Scala Quaranta, Expert: the computer discarded a card that could have been added to a meld when going out was possible, because it held a joker back at seven cards; it now searches a few lay-downs ahead.
+- Burraco: a card dragged out of the hand could be lost when the gesture was interrupted, and could not be dropped on a meld.
 
 - Cards on the table could **disappear** when the table shrank (the flow container dropped the last row).
 - In landscape the table had zero height.
@@ -100,7 +110,7 @@ Same emulator, set to 1600 × 2560 at 320 dpi (about 10 inches) in both orientat
 ## Not verified
 
 - Sounds and vibration not heard on a phone; animation smoothness not measured on a device (the test emulator draws in software).
-- Briscola, Tressette, Sette e Mezzo, Scala Quaranta and Burraco played by hand on an emulator or device: the screens checked come from Robolectric tests.
+- Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta and Burraco played by hand on an emulator or device: the screens checked come from Robolectric tests.
 - Poker: no whole game played by hand; only a few hands seen at the table, with two and four (five and six seats not looked at); chip sounds not heard.
 - Timing and memory of the trained strategy on a real phone, especially a cheap one.
 - How much the poker level 7 can be exploited by an opponent who studies it, heads-up or at larger tables; it has not played against people.

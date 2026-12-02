@@ -41,4 +41,6 @@
     <string name="table_service_channel">Åbent bord</string>
     <string name="table_service_title">Dit bord er åbent</string>
     <string name="table_service_text">Spillet kører på denne enhed. Tryk for at vende tilbage.</string>
+    <string name="players_five">5 spillere, hver for sig indtil kaldet</string>
+    <string name="chiamata_description">Fem om bordet: vind auktionen, kald et kort og find din hemmelige makker, før de andre opdager det.</string>
 </resources>

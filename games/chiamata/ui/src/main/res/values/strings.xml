@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="chiamata_name">Briscola chiamata</string>
+    <string name="chiamata_tagline">Five players. The winner of the auction calls a card: whoever holds it is their secret partner, and its suit is trumps.</string>
+
+    <string name="chiamata_setup_length">Length</string>
+    <string name="chiamata_length_1">A single hand</string>
+    <string name="chiamata_length_3">Three hands</string>
+    <string name="chiamata_length_5">Five hands: everyone deals once</string>
+
+    <string name="chiamata_level_1_detail">Rarely bids and plays at random</string>
+    <string name="chiamata_level_2_detail">Bids on the strength of its hand, plays simple rules</string>
+    <string name="chiamata_level_3_detail">Sizes up its bid and its call by simulating the hand</string>
+    <string name="chiamata_level_4_detail">Simulates more hands, and may call a card of its own to play alone</string>
+    <string name="chiamata_level_5_detail">Simulates many hands. Never sees your cards.</string>
+
+    <string name="chiamata_hand_of">Hand %1$d of %2$d</string>
+    <string name="chiamata_trump_line">Trump: %1$s</string>
+    <string name="chiamata_bid_line">Bid %1$d</string>
+    <string name="chiamata_called_line">%1$s called: %2$s</string>
+
+    <string name="chiamata_seat_passed">passed</string>
+    <string name="chiamata_seat_bid">bid %1$d</string>
+    <string name="chiamata_seat_caller">caller %1$d</string>
+    <string name="chiamata_seat_alone">alone</string>
+
+    <string name="chiamata_bade">%1$s bids %2$d</string>
+    <string name="chiamata_bade_you">You bid %1$d</string>
+    <string name="chiamata_pass_other">%1$s passes</string>
+    <string name="chiamata_pass_you">You pass</string>
+    <string name="chiamata_must_bid">Everyone else has passed: you must bid</string>
+    <string name="chiamata_auction_won">%1$s wins the auction at %2$d</string>
+    <string name="chiamata_auction_won_you">You win the auction at %1$d</string>
+    <string name="chiamata_called">%1$s calls %2$s</string>
+    <string name="chiamata_called_you">You call %1$s</string>
+    <string name="chiamata_partner_revealed">Partner revealed: %1$s</string>
+    <string name="chiamata_alone_revealed">Alone against four: %1$s</string>
+    <string name="chiamata_played">%1$s plays %2$s</string>
+    <string name="chiamata_played_you">You play %1$s</string>
+    <string name="chiamata_trick_taken">%1$s takes the trick (%2$d points)</string>
+    <string name="chiamata_trick_taken_you">You take the trick (%1$d points)</string>
+
+    <string name="chiamata_bid_button">Bid %1$d</string>
+    <string name="chiamata_pass_button">Pass</string>
+    <string name="chiamata_call_title">Call a card</string>
+    <string name="chiamata_call_prompt">Whoever holds the card you call is your partner, and its suit is trumps.</string>
+    <string name="chiamata_call_own_hint">One of your own cards: you play alone against the other four.</string>
+    <string name="chiamata_call_pick">Pick a card</string>
+    <string name="chiamata_call_button">Call %1$s</string>
+
+    <string name="chiamata_advice_bid">bid %1$d</string>
+    <string name="chiamata_advice_pass">pass</string>
+    <string name="chiamata_advice_call">call %1$s</string>
+    <string name="chiamata_advice_play">play %1$s</string>
+
+    <string name="chiamata_hand_made">Contract made</string>
+    <string name="chiamata_hand_failed">Contract failed</string>
+    <string name="chiamata_row_hand">This hand</string>
+    <string name="chiamata_row_total">Total</string>
+    <string name="chiamata_summary_partner">Caller: %1$s. Called card: %2$s. Partner: %3$s. Bid %4$d, points taken %5$d, multiplier ×%6$d.</string>
+    <string name="chiamata_summary_alone">Caller: %1$s, alone. Called card: %2$s. Bid %3$d, points taken %4$d, multiplier ×%5$d.</string>
+    <string name="chiamata_summary_sweep">Clean sweep: scores doubled.</string>
+
+    <string name="chiamata_rules_title">Briscola chiamata rules</string>
+    <string name="chiamata_rules_goal_title">Goal</string>
+    <string name="chiamata_rules_goal">Five play, each with eight cards from the 40-card deck. Whoever wins the auction (the caller) and their partner try to take at least the points they bid, out of 120. The highest total after the hands wins.</string>
+    <string name="chiamata_rules_auction_title">The auction</string>
+    <string name="chiamata_rules_auction">Starting with the player after the dealer, each player bids at least 61 and more than the last bid, up to 120, or passes for good. The last one left is the caller. If everyone passes, the last player must bid 61.</string>
+    <string name="chiamata_rules_call_title">The call</string>
+    <string name="chiamata_rules_call">The caller names any card of the deck: its suit is trumps, and whoever holds it is the partner. Nobody knows who that is until the card is played. Calling a card of your own means playing alone against the other four.</string>
+    <string name="chiamata_rules_play_title">Play</string>
+    <string name="chiamata_rules_play">The player after the dealer leads, and the winner of each trick leads the next. You do not have to follow suit. The highest trump wins; with none, the highest card of the suit led. Ace 11, three 10, king 4, knight (queen) 3, jack 2.</string>
+    <string name="chiamata_rules_score_title">Scoring</string>
+    <string name="chiamata_rules_score">If the caller\'s side takes at least the bid, the caller wins 2 units and the partner 1, and the other three lose 1 each; otherwise the opposite. Alone, the caller wins or loses 4, and each of the others 1. Units are 1 up to a bid of 70, then one more for every ten. Taking every trick, or none, doubles them.</string>
+</resources>

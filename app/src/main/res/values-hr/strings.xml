@@ -41,4 +41,6 @@
     <string name="table_service_channel">Otvoreni stol</string>
     <string name="table_service_title">Tvoj je stol otvoren</string>
     <string name="table_service_text">Igra se odvija na ovom uređaju. Dodirni za povratak.</string>
+    <string name="players_five">5 igrača, svatko za sebe do prozivanja</string>
+    <string name="chiamata_description">Petero za stolom: dobij dražbu, prozovi kartu i otkrij svojeg tajnog partnera prije nego što to otkriju drugi.</string>
 </resources>

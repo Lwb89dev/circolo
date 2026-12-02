@@ -9,6 +9,9 @@ import io.github.lwb89dev.circolo.ai.ThinkingBudget
 import io.github.lwb89dev.circolo.briscola.BriscolaConfig
 import io.github.lwb89dev.circolo.briscola.BriscolaRules
 import io.github.lwb89dev.circolo.briscola.ai.BriscolaAgents
+import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ChiamataRules
+import io.github.lwb89dev.circolo.chiamata.ai.ChiamataAgents
 import io.github.lwb89dev.circolo.engine.Actor
 import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Match
@@ -169,6 +172,19 @@ private fun bench(game: String): Bench<*, *, *, *> = when (game) {
         },
         agent = { name -> level(name)?.let(BurracoAgents::of) ?: BurracoAgents.experimental(name) },
         result = { state, _, teamA -> Result(teamOutcome(state.winner, teamA), state.scores[teamA], state.scores[1 - teamA]) },
+    )
+    // Five players, each for themselves: contender A takes two seats (0 and 2, or 1 and 3), B the other three. A's
+    // result is the average score per seat of A against that of B (they add up to zero, so it is A's total above zero).
+    "chiamata" -> Bench(
+        rules = ChiamataRules,
+        newState = { _, seed -> ChiamataRules.newGame(ChiamataConfig(hands = 5, firstDealer = (seed % 5).toInt())) },
+        agent = { name -> ChiamataAgents.of(requireNotNull(level(name))) },
+        isA = { seat, teamA -> seat < 4 && seat % 2 == teamA },
+        result = { state, _, teamA ->
+            val a = state.scores.filterIndexed { seat, _ -> seat < 4 && seat % 2 == teamA }.sum()
+            val b = state.scores.sum() - a
+            Result(if (a > 0) 1.0 else if (a < 0) 0.0 else 0.5, a / 2, b / 3)
+        },
     )
     else -> error("unknown game: $game")
 }

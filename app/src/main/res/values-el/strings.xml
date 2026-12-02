@@ -41,4 +41,6 @@
     <string name="table_service_channel">Ανοιχτό τραπέζι</string>
     <string name="table_service_title">Το τραπέζι σου είναι ανοιχτό</string>
     <string name="table_service_text">Το παιχνίδι τρέχει σε αυτή τη συσκευή. Άγγιξε για να επιστρέψεις.</string>
+    <string name="players_five">5 παίκτες, ο καθένας για τον εαυτό του μέχρι την κλήση</string>
+    <string name="chiamata_description">Πέντε στο τραπέζι: κέρδισε τη δημοπρασία, κάλεσε ένα φύλλο και βρες τον μυστικό σου συμπαίκτη πριν τον βρουν οι άλλοι.</string>
 </resources>

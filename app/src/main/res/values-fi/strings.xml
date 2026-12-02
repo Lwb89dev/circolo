@@ -41,4 +41,6 @@
     <string name="table_service_channel">Avoin pöytä</string>
     <string name="table_service_title">Pöytäsi on auki</string>
     <string name="table_service_text">Peli pyörii tällä laitteella. Palaa napauttamalla.</string>
+    <string name="players_five">5 pelaajaa, jokainen yksin kutsuun asti</string>
+    <string name="chiamata_description">Viisi pöydässä: voita huutokauppa, kutsu kortti ja paljasta salainen kumppanisi ennen kuin muut ehtivät.</string>
 </resources>

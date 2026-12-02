@@ -1,0 +1,606 @@
+package io.github.lwb89dev.circolo.chiamata.ui
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlin.math.roundToInt
+import io.github.lwb89dev.circolo.briscola.BriscolaValues
+import io.github.lwb89dev.circolo.chiamata.ChiamataAction
+import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ChiamataEvent
+import io.github.lwb89dev.circolo.chiamata.ChiamataObservation
+import io.github.lwb89dev.circolo.chiamata.ChiamataPhase
+import io.github.lwb89dev.circolo.chiamata.ChiamataRules
+import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.cards.CardId
+import io.github.lwb89dev.circolo.cards.Suit
+import io.github.lwb89dev.circolo.design.CardEmphasis
+import io.github.lwb89dev.circolo.design.PlayingCard
+import io.github.lwb89dev.circolo.design.Spots
+import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.design.cardSlot
+import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.motionAnchor
+import io.github.lwb89dev.circolo.design.motionKey
+import io.github.lwb89dev.circolo.design.suitName
+import io.github.lwb89dev.circolo.design.thrownTilt
+import io.github.lwb89dev.circolo.table.ActionRow
+import io.github.lwb89dev.circolo.table.LocalTableSeats
+import io.github.lwb89dev.circolo.table.OpponentHand
+import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.ScoreHeader
+import io.github.lwb89dev.circolo.table.SeatLabel
+import io.github.lwb89dev.circolo.table.SeatRole
+import io.github.lwb89dev.circolo.table.SideSeat
+import io.github.lwb89dev.circolo.table.StatusLine
+import io.github.lwb89dev.circolo.table.SummaryDialog
+import io.github.lwb89dev.circolo.table.SummaryRow
+import io.github.lwb89dev.circolo.table.TableButton
+import io.github.lwb89dev.circolo.table.TableFrame
+import io.github.lwb89dev.circolo.table.TableOutlinedButton
+import io.github.lwb89dev.circolo.table.TableSetup
+import io.github.lwb89dev.circolo.table.TableUi
+import io.github.lwb89dev.circolo.table.matchTitle
+import io.github.lwb89dev.circolo.table.seatName
+import io.github.lwb89dev.circolo.table.tappable
+import io.github.lwb89dev.circolo.table.turnHighlight
+import io.github.lwb89dev.circolo.table.R as TableR
+
+private typealias Ui = TableUi<ChiamataAction, ChiamataEvent, ChiamataObservation>
+
+private const val PLAYERS = ChiamataConfig.PLAYERS
+
+/** The widest an opponent's seat is lit: half a phone's width, also on a tablet. */
+private val SEAT_LIGHT = 260.dp
+
+@Composable
+fun ChiamataTableScreen(
+    viewModel: ChiamataViewModel,
+    theme: TableTheme,
+    assistant: Boolean,
+    onExit: () -> Unit,
+    onRematch: (TableSetup) -> Unit,
+) {
+    val ui by viewModel.table.collectAsStateWithLifecycle()
+    val selected by viewModel.selected.collectAsStateWithLifecycle()
+    val bid by viewModel.bid.collectAsStateWithLifecycle()
+    val deck = ui.setup?.deckId ?: "napoletane"
+
+    TableFrame(
+        theme = theme,
+        ui = ui,
+        deckId = deck,
+        rulesTitle = stringResource(R.string.chiamata_rules_title),
+        rules = { ChiamataRulesText() },
+        onExit = onExit,
+        onAbandon = { viewModel.abandon(onExit) },
+    ) { menu, zoom ->
+        val view = ui.view!!
+        val me = view.seat
+        // The seat a number of places round the table: 1 on the right, then the two across, then the left.
+        fun after(places: Int) = (me + places) % PLAYERS
+        val names = (0 until PLAYERS).map { seatName(it, PLAYERS, partnership = false) }
+        val shownEvents = ui.shown?.events.orEmpty()
+        // While the move is shown you see the trick with the card just played.
+        val shownPlay = shownEvents.filterIsInstance<ChiamataEvent.Played>().singleOrNull()?.play
+        val taken = shownEvents.filterIsInstance<ChiamataEvent.TrickTaken>().singleOrNull()?.trick
+        val trick = (taken?.plays ?: (view.current + listOfNotNull(shownPlay))).map { it.seat to it.card }
+        val hand = if (shownPlay?.seat == me) view.hand - shownPlay.card else view.hand
+        val biddingNow = ui.myTurn && view.phase == ChiamataPhase.BIDDING
+        val callingNow = ui.myTurn && view.phase == ChiamataPhase.CALLING
+
+        val ratio = deckStyle(deck).ratio
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("chiamata-table")) {
+            val landscape = maxWidth > maxHeight
+            val handHeight = if (landscape) {
+                min(maxHeight * 0.40f, (maxWidth * 0.40f / 3.4f) / ratio)
+            } else {
+                min(maxHeight * 0.20f, (maxWidth / 3.6f) / ratio)
+            }
+            val seatHeight = handHeight * if (landscape) 0.34f else 0.42f
+
+            @Composable
+            fun header() {
+                val details = listOfNotNull(
+                    stringResource(R.string.chiamata_hand_of, view.handIndex + 1, view.config.hands),
+                    view.highBid?.let { stringResource(R.string.chiamata_bid_line, it) },
+                )
+                val trump = view.trumpSuit?.let { stringResource(R.string.chiamata_trump_line, suitName(it)) }
+                val called = view.called?.let {
+                    stringResource(R.string.chiamata_called_line, names[view.caller ?: 0], cardName(it.face))
+                }
+                ScoreHeader(
+                    trump ?: stringResource(R.string.chiamata_name), details, theme, menu,
+                    openCards = ui.setup?.openCards == true, below = called,
+                )
+            }
+
+            @Composable
+            fun opponent(seat: Int, modifier: Modifier = Modifier) {
+                val active = ui.turn == seat || ui.thinking == seat
+                Box(modifier, contentAlignment = Alignment.Center) {
+                    Column(
+                        Modifier.widthIn(max = SEAT_LIGHT).fillMaxWidth().turnHighlight(active, theme).padding(vertical = 4.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        SeatLabel(
+                            names[seat], active, theme,
+                            modifier = Modifier.motionAnchor(Spots.pile(seat)), roles = roles(view, seat),
+                        )
+                        Text(seatDetail(view, seat), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                        OpponentHand(
+                            deck, names[seat], view.handSizes[seat], ui.openHands?.get(seat),
+                            if (ui.openHands != null) seatHeight * 1.2f else seatHeight,
+                            Modifier.fillMaxWidth().padding(top = 4.dp),
+                            zoom,
+                            seat = seat,
+                        )
+                    }
+                }
+            }
+
+            @Composable
+            fun side(seat: Int) {
+                SideSeat(
+                    deck, names[seat], ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
+                    ui.openHands?.get(seat), seatHeight * 0.8f, theme, seatDetail(view, seat), zoom,
+                    seat = seat, roles = roles(view, seat),
+                )
+            }
+
+            @Composable
+            fun middle(modifier: Modifier) {
+                Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    side(after(4))
+                    TrickArea(
+                        deck, trick, handHeight * 0.8f,
+                        Modifier.weight(1f).fillMaxHeight().testTag("trick"),
+                        winner = taken?.winner,
+                        onZoom = zoom,
+                    )
+                    side(after(1))
+                }
+            }
+
+            @Composable
+            fun opponents() {
+                Row(Modifier.fillMaxWidth()) {
+                    opponent(after(3), Modifier.weight(1f))
+                    opponent(after(2), Modifier.weight(1f))
+                }
+            }
+
+            @Composable
+            fun bottom() {
+                StatusLine(statusText(ui, view, names), theme, large = taken != null, mine = ui.myTurn)
+                SeatLabel(
+                    names[me], ui.myTurn, theme, seatDetail(view, me),
+                    Modifier.motionAnchor(Spots.pile(me)), roles = roles(view, me),
+                )
+                PlayerHand(
+                    deck, hand, handHeight,
+                    onTap = viewModel::tap,
+                    onZoom = zoom,
+                    selected = setOfNotNull(selected),
+                    suggested = setOfNotNull((ui.advice as? ChiamataAction.Play)?.card),
+                )
+                if (biddingNow) {
+                    BidPanel(
+                        view, theme, bid,
+                        onChange = viewModel::setBid,
+                        onBid = viewModel::placeBid,
+                        onPass = viewModel::pass,
+                        advice = ui.advice,
+                    )
+                }
+                ActionRow {
+                    if (selected != null) TableOutlinedButton(stringResource(TableR.string.table_button_cancel), theme, viewModel::cancel)
+                    if (view.phase == ChiamataPhase.PLAYING) {
+                        TableButton(
+                            stringResource(if (selected == null) TableR.string.table_button_pick_card else TableR.string.table_button_play),
+                            theme,
+                            viewModel::confirm,
+                            Modifier.testTag("confirm"),
+                            enabled = ui.myTurn && selected != null,
+                        )
+                    }
+                    if ((assistant || ui.setup?.openCards == true) && selected == null) {
+                        TableOutlinedButton(
+                            stringResource(TableR.string.table_button_advice), theme, viewModel::advise,
+                            Modifier.testTag("advice"), enabled = ui.myTurn && !ui.advising,
+                        )
+                    }
+                }
+            }
+
+            if (landscape) {
+                Row(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
+                    Column(Modifier.weight(1f)) {
+                        header()
+                        opponents()
+                        middle(Modifier.weight(1f))
+                    }
+                    Column(
+                        Modifier.width(this@BoxWithConstraints.maxWidth * 0.40f).fillMaxHeight().verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center,
+                    ) { bottom() }
+                }
+            } else {
+                Column(Modifier.fillMaxSize().padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    header()
+                    opponents()
+                    middle(Modifier.weight(1f))
+                    bottom()
+                }
+            }
+        }
+
+        if (callingNow) {
+            CallDialog(view, deck, theme, advice = (ui.advice as? ChiamataAction.Call)?.card, onCall = viewModel::call)
+        }
+    }
+
+    val pause = ui.pause
+    val view = ui.view
+    if (pause != null && view != null && ui.shown == null) {
+        val scored = pause.filterIsInstance<ChiamataEvent.HandScored>().single()
+        val result = scored.result
+        val names = (0 until PLAYERS).map { seatName(it, PLAYERS, partnership = false) }
+        val finished = ui.finished
+        val me = view.seat
+        val title = if (finished) {
+            matchTitle(
+                when {
+                    view.winner == me -> "win"
+                    view.scores[me] == view.scores.max() -> "draw"
+                    else -> "loss"
+                },
+            )
+        } else {
+            stringResource(if (result.made) R.string.chiamata_hand_made else R.string.chiamata_hand_failed)
+        }
+        val rows = listOf(
+            SummaryRow(stringResource(R.string.chiamata_row_hand), result.deltas.map(::signed)),
+            SummaryRow(
+                stringResource(R.string.chiamata_row_total), scored.scores.map(Int::toString), bold = true,
+                from = scored.scores.mapIndexed { seat, total -> total - result.deltas[seat] },
+            ),
+        )
+        val caller = names[result.caller]
+        val card = cardName(result.called.face)
+        val note = buildString {
+            append(
+                if (result.alone) {
+                    stringResource(R.string.chiamata_summary_alone, caller, card, result.bid, result.points, result.multiplier)
+                } else {
+                    stringResource(
+                        R.string.chiamata_summary_partner, caller, card, names[result.partner], result.bid, result.points,
+                        result.multiplier,
+                    )
+                },
+            )
+            if (result.sweep) append(' ').append(stringResource(R.string.chiamata_summary_sweep))
+        }
+        SummaryDialog(
+            title = title,
+            columns = names,
+            rows = rows,
+            finished = finished,
+            onContinue = viewModel::proceed,
+            onRematch = { ui.setup?.let(onRematch) },
+            onLeave = onExit,
+            note = note,
+            won = view.winner == me,
+        )
+    }
+}
+
+private fun signed(points: Int): String = if (points > 0) "+$points" else points.toString()
+
+@Composable
+private fun roles(view: ChiamataObservation, seat: Int): List<SeatRole> = buildList {
+    if (view.dealer == seat) add(SeatRole.DEALER)
+    // The partner is known to all once the called card is out, and to the partner from the deal.
+    val shown = view.revealedPartner == seat && seat != view.caller
+    if (shown || (seat == view.seat && view.isPartner)) add(SeatRole.PARTNER)
+}
+
+/** What is known of a seat besides its name: its bid or that it passed, whether it called, and its score. */
+@Composable
+private fun seatDetail(view: ChiamataObservation, seat: Int): String {
+    val parts = ArrayList<String>(3)
+    val bid = view.highBid
+    when {
+        view.phase == ChiamataPhase.BIDDING && view.passed[seat] -> parts.add(stringResource(R.string.chiamata_seat_passed))
+        view.phase == ChiamataPhase.BIDDING && view.highBidder == seat && bid != null ->
+            parts.add(stringResource(R.string.chiamata_seat_bid, bid))
+        view.phase != ChiamataPhase.BIDDING && view.caller == seat && bid != null ->
+            parts.add(stringResource(R.string.chiamata_seat_caller, bid))
+    }
+    val alone = view.caller == seat && (view.revealedPartner == seat || (seat == view.seat && view.isAlone))
+    if (alone) parts.add(stringResource(R.string.chiamata_seat_alone))
+    parts.add(signed(view.scores[seat]))
+    return parts.joinToString(" · ")
+}
+
+/**
+ * The cards of the trick, each in front of whoever played it: one's own at the bottom, then round to the right, the two
+ * across and the left.
+ */
+@Composable
+private fun TrickArea(
+    deck: String,
+    plays: List<Pair<Int, Card>>,
+    maxCardHeight: Dp,
+    modifier: Modifier = Modifier,
+    winner: Int? = null,
+    onZoom: (Card) -> Unit = {},
+) {
+    val ratio = deckStyle(deck).ratio
+    val seats = LocalTableSeats.current
+    BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
+        // About three cards and a third in width and two and a bit in height must fit.
+        val height = minOf(maxCardHeight, maxHeight / 2.3f, maxWidth / (3.4f * ratio))
+        val width = height * ratio
+        plays.forEach { (seat, card) ->
+            androidx.compose.runtime.key(card.id) {
+                val (dx, dy) = when (seats.placeOf(seat, PLAYERS)) {
+                    0 -> 0.dp to height * 0.60f
+                    1 -> width * 1.15f to height * 0.20f
+                    2 -> width * 0.60f to -height * 0.55f
+                    3 -> -width * 0.60f to -height * 0.55f
+                    else -> -width * 1.15f to height * 0.20f
+                }
+                val name = stringResource(TableR.string.table_played_by, cardName(card.face), seatName(seat, PLAYERS, partnership = false))
+                Box(Modifier.offset(dx, dy)) {
+                    PlayingCard(
+                        deck,
+                        card.face,
+                        Modifier
+                            .cardSlot(
+                                motionKey(card.id), deck, card.face,
+                                from = Spots.seat(seat),
+                                // Trick closed: the cards fly to whoever won it.
+                                exit = winner?.let(Spots::pile),
+                                tilt = thrownTilt(card.id),
+                            )
+                            .height(height)
+                            .semantics { contentDescription = name }
+                            .tappable(onClick = {}, onLongClick = { onZoom(card) })
+                            .testTag("trick-${card.face.key}"),
+                        emphasis = if (winner == seat) CardEmphasis.SELECTED else CardEmphasis.NONE,
+                        describe = false,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun statusText(ui: Ui, view: ChiamataObservation, names: List<String>): String {
+    val me = view.seat
+    val events = ui.shown?.events.orEmpty()
+    val taken = events.filterIsInstance<ChiamataEvent.TrickTaken>().singleOrNull()?.trick
+    val played = events.filterIsInstance<ChiamataEvent.Played>().singleOrNull()?.play
+    val revealed = events.filterIsInstance<ChiamataEvent.PartnerRevealed>().singleOrNull()
+    val called = events.filterIsInstance<ChiamataEvent.Called>().singleOrNull()
+    val won = events.filterIsInstance<ChiamataEvent.AuctionWon>().singleOrNull()
+    val bade = events.filterIsInstance<ChiamataEvent.Bade>().singleOrNull()
+    val passed = events.filterIsInstance<ChiamataEvent.Passed>().singleOrNull()
+    val advice = ui.advice?.let { adviceText(it, view) }
+    return when {
+        revealed != null && revealed.seat == view.caller ->
+            stringResource(R.string.chiamata_alone_revealed, names[revealed.seat])
+        revealed != null -> stringResource(R.string.chiamata_partner_revealed, names[revealed.seat])
+        taken?.winner == me -> stringResource(R.string.chiamata_trick_taken_you, taken.points)
+        taken != null -> stringResource(R.string.chiamata_trick_taken, names[taken.winner], taken.points)
+        called?.caller == me -> stringResource(R.string.chiamata_called_you, cardName(called.card.face))
+        called != null -> stringResource(R.string.chiamata_called, names[called.caller], cardName(called.card.face))
+        won?.caller == me -> stringResource(R.string.chiamata_auction_won_you, won.bid)
+        won != null -> stringResource(R.string.chiamata_auction_won, names[won.caller], won.bid)
+        bade?.seat == me -> stringResource(R.string.chiamata_bade_you, bade.points)
+        bade != null -> stringResource(R.string.chiamata_bade, names[bade.seat], bade.points)
+        passed?.seat == me -> stringResource(R.string.chiamata_pass_you)
+        passed != null -> stringResource(R.string.chiamata_pass_other, names[passed.seat])
+        played?.seat == me -> stringResource(R.string.chiamata_played_you, cardName(played.card.face))
+        played != null -> stringResource(R.string.chiamata_played, names[played.seat], cardName(played.card.face))
+        advice != null -> stringResource(TableR.string.table_advice_prefix, advice)
+        ui.thinking != null -> stringResource(TableR.string.table_thinking, names[ui.thinking!!])
+        ui.myTurn && view.mustBid -> stringResource(R.string.chiamata_must_bid)
+        ui.myTurn -> stringResource(TableR.string.table_turn_yours)
+        ui.turn == me -> stringResource(TableR.string.table_turn_yours)
+        ui.turn >= 0 -> stringResource(TableR.string.table_turn_other, names[ui.turn])
+        else -> ""
+    }
+}
+
+@Composable
+private fun adviceText(action: ChiamataAction, view: ChiamataObservation): String? = when (action) {
+    is ChiamataAction.Bid -> stringResource(R.string.chiamata_advice_bid, action.points)
+    is ChiamataAction.Pass -> stringResource(R.string.chiamata_advice_pass)
+    is ChiamataAction.Call ->
+        ChiamataRules.deck(view.config).firstOrNull { it.id == action.card }
+            ?.let { stringResource(R.string.chiamata_advice_call, cardName(it.face)) }
+    is ChiamataAction.Play ->
+        view.hand.firstOrNull { it.id == action.card }?.let { stringResource(R.string.chiamata_advice_play, cardName(it.face)) }
+    else -> null
+}
+
+/** The auction: choose how many points to take on and bid, or leave it. */
+@Composable
+private fun BidPanel(
+    view: ChiamataObservation,
+    theme: TableTheme,
+    chosen: Int,
+    onChange: (Int) -> Unit,
+    onBid: () -> Unit,
+    onPass: () -> Unit,
+    advice: ChiamataAction?,
+) {
+    val lowest = view.lowestBid
+    val points = chosen.coerceIn(lowest, ChiamataConfig.MAX_BID)
+    Column(Modifier.fillMaxWidth().testTag("bid-panel"), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (lowest < ChiamataConfig.MAX_BID) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                TableOutlinedButton(
+                    "−", theme, { onChange(points - 1) }, Modifier.testTag("bid-less"), enabled = points > lowest,
+                )
+                Slider(
+                    value = points.toFloat(),
+                    onValueChange = { onChange(it.roundToInt()) },
+                    valueRange = lowest.toFloat()..ChiamataConfig.MAX_BID.toFloat(),
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp).testTag("bid-slider"),
+                    colors = SliderDefaults.colors(
+                        thumbColor = theme.accent,
+                        activeTrackColor = theme.accent,
+                        inactiveTrackColor = theme.onTable.copy(alpha = 0.25f),
+                    ),
+                )
+                TableOutlinedButton(
+                    "+", theme, { onChange(points + 1) }, Modifier.testTag("bid-more"), enabled = points < ChiamataConfig.MAX_BID,
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            TableButton(stringResource(R.string.chiamata_bid_button, points), theme, onBid, Modifier.testTag("bid"))
+            TableOutlinedButton(
+                stringResource(R.string.chiamata_pass_button), theme, onPass, Modifier.testTag("pass"),
+                enabled = !view.mustBid,
+            )
+        }
+    }
+    // The adviser's bid becomes the one being set.
+    LaunchedEffect(advice) { if (advice is ChiamataAction.Bid) onChange(advice.points) }
+}
+
+/**
+ * The call, after winning the auction: its suit will be trumps and whoever holds it is the partner. One's own card
+ * is allowed, and means playing alone.
+ */
+@Composable
+private fun CallDialog(
+    view: ChiamataObservation,
+    deck: String,
+    theme: TableTheme,
+    advice: CardId?,
+    onCall: (CardId) -> Unit,
+) {
+    val cards = ChiamataRules.deck(view.config)
+    val bySuit = Suit.entries.filter { suit -> cards.any { it.suit == suit } }
+    val advised = advice?.let { id -> cards.firstOrNull { it.id == id } }
+    val fullest = bySuit.maxBy { suit -> view.hand.count { it.suit == suit } }
+    var suitIndex by rememberSaveable { mutableIntStateOf(bySuit.indexOf(advised?.suit ?: fullest)) }
+    var chosen by rememberSaveable { mutableIntStateOf(-1) }
+    val suit = bySuit[suitIndex.coerceIn(0, bySuit.lastIndex)]
+    val choice = cards.firstOrNull { it.id.value == chosen }
+    val own = choice != null && view.hand.any { it.id == choice.id }
+    val ratio = deckStyle(deck).ratio
+
+    AlertDialog(
+        onDismissRequest = {},
+        modifier = Modifier.testTag("call-dialog"),
+        title = { Text(stringResource(R.string.chiamata_call_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.chiamata_call_prompt), style = MaterialTheme.typography.bodyMedium)
+                // One's own cards, to choose with them in sight.
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val width = min(maxWidth / 8.5f, 44.dp)
+                    Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        view.hand.forEach { card ->
+                            PlayingCard(deck, card.face, Modifier.height(width / ratio), thumbnail = true, describe = false)
+                        }
+                    }
+                }
+                bySuit.chunked(2).forEach { pair ->
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        pair.forEach { s ->
+                            FilterChip(
+                                selected = s == suit,
+                                onClick = { suitIndex = bySuit.indexOf(s); chosen = -1 },
+                                label = { Text(suitName(s), maxLines = 1) },
+                                modifier = Modifier.weight(1f).testTag("call-suit-${s.name.lowercase()}"),
+                            )
+                        }
+                    }
+                }
+                val ranked = cards.filter { it.suit == suit }.sortedByDescending(BriscolaValues::strength)
+                BoxWithConstraints(Modifier.fillMaxWidth()) {
+                    val width = (maxWidth - 4.dp * 4) / 5
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ranked.chunked(5).forEach { row ->
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                row.forEach { card ->
+                                    PlayingCard(
+                                        deck, card.face,
+                                        Modifier.width(width).clickable { chosen = card.id.value }.testTag("call-${card.face.key}"),
+                                        emphasis = when {
+                                            card.id.value == chosen -> CardEmphasis.SELECTED
+                                            card.id == advice -> CardEmphasis.HIGHLIGHTED
+                                            view.hand.any { it.id == card.id } -> CardEmphasis.DIMMED
+                                            else -> CardEmphasis.NONE
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (own) Text(stringResource(R.string.chiamata_call_own_hint), style = MaterialTheme.typography.bodySmall)
+            }
+        },
+        confirmButton = {
+            TableButton(
+                if (choice == null) stringResource(R.string.chiamata_call_pick) else stringResource(R.string.chiamata_call_button, cardName(choice.face)),
+                theme,
+                { choice?.let { onCall(it.id) } },
+                Modifier.testTag("call"),
+                enabled = choice != null,
+            )
+        },
+    )
+}

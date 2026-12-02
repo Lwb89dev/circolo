@@ -41,4 +41,6 @@
     <string name="table_service_channel">Nyitott asztal</string>
     <string name="table_service_title">Az asztalod nyitva van</string>
     <string name="table_service_text">A játék ezen az eszközön fut. Koppints a visszatéréshez.</string>
+    <string name="players_five">5 játékos, mindenki magáért a hívásig</string>
+    <string name="chiamata_description">Öten az asztalnál: nyerd meg az árverést, hívj egy lapot, és találd meg a titkos társadat, mielőtt a többiek rájönnének.</string>
 </resources>

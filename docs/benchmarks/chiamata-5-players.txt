@@ -1,0 +1,11 @@
+chiamata, 5 players, 400 games per comparison (pairs with swapped seats), seed 100, 16 threads.
+
+| A | B | A's score | 95% CI | Draws | Average points A–B | Std dev of margin | A ms mean / p95 | B ms mean / p95 | Violations |
+|---|---|---:|---|---:|---|---:|---|---|---:|
+| 2 | 1 | 80.6% | 76.5–84.2% | 35 | 1.34–-0.79 | 2.44 | 0.04 / 0.09 | 0.02 / 0.04 | 0 |
+| 3 | 2 | 92.5% | 89.5–94.7% | 10 | 3.23–-2.03 | 4.11 | 8.05 / 19.83 | 0.01 / 0.01 | 0 |
+| 4 | 3 | 50.8% | 45.9–55.6% | 36 | 0.13–-0.12 | 5.68 | 20.13 / 55.20 | 7.27 / 18.43 | 0 |
+| 5 | 4 | 52.1% | 47.2–57.0% | 25 | 0.26–-0.17 | 6.16 | 42.40 / 129.32 | 19.21 / 51.77 | 0 |
+| 5 | 3 | 52.6% | 47.7–57.5% | 25 | 0.41–-0.29 | 5.86 | 37.60 / 115.63 | 6.17 / 15.41 | 0 |
+
+Heap in use (sampled at the end of a comparison, all threads together): 405 MiB.

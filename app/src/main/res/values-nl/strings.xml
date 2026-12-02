@@ -41,4 +41,6 @@
     <string name="table_service_channel">Open tafel</string>
     <string name="table_service_title">Je tafel is open</string>
     <string name="table_service_text">Het spel draait op dit apparaat. Tik om terug te gaan.</string>
+    <string name="players_five">5 spelers, ieder voor zich tot de roep</string>
+    <string name="chiamata_description">Met vijf aan tafel: win de veiling, roep een kaart en vind je geheime partner voordat de anderen het doorhebben.</string>
 </resources>

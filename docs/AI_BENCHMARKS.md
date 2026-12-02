@@ -66,6 +66,26 @@ Zero illegal moves. Champion's time per move: 83 ms mean and 185 ms at the 95th 
 
 **Tuning:** the first Expert did not beat Casual with four players (48.5%). The cause was too little weight given to trumps; with different weights for two and four players it now beats it in both cases.
 
+## Briscola chiamata
+
+Measured on 2026-12-02, five players, games of five hands, seed 100, 400 games per row, draws counted as half a win. Raw output: [`chiamata-5-players.txt`](benchmarks/chiamata-5-players.txt).
+
+Everybody plays for themselves, so each comparison seats contender A at two places (0 and 2, or 1 and 3, with the seats swapped on the next game with the same deals) and contender B at the other three. A **wins** a game when A's seats end above zero in total (the scores of a game always add up to zero).
+
+| A against B | A's wins | 95% CI | A: mean ms / p95 per decision |
+|---|---:|---|---:|
+| Casual – Beginner | 80.6% | 76.5–84.2 | 0.04 / 0.09 |
+| Expert – Casual | 92.5% | 89.5–94.7 | 8 / 20 |
+| Master – Expert | 50.8% | 45.9–55.6 | 20 / 55 |
+| Champion – Master | 52.1% | 47.2–57.0 | 42 / 129 |
+| Champion – Expert | 52.6% | 47.7–57.5 | 38 / 116 |
+
+Zero illegal moves. **Master and Champion are not yet distinguishable from the Expert**: more simulated worlds in the play and in the bid do not change the result within the noise of a game as chancy as this one. The levels are offered as they are; telling them apart is open work.
+
+```bash
+./gradlew :tools:ai-benchmark:run --args="--game=chiamata --players=5 --games=400 --seed=100 --pairs=2:1,3:2,4:3,5:4,5:3"
+```
+
 ## Tressette
 
 Measured on 2026-11-30, one hand (on a tie play goes on), seed 40. Raw output: [`tressette-4-players.txt`](benchmarks/tressette-4-players.txt), [`tressette-2-players.txt`](benchmarks/tressette-2-players.txt).

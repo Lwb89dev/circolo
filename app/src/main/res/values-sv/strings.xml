@@ -41,4 +41,6 @@
     <string name="table_service_channel">Öppet bord</string>
     <string name="table_service_title">Ditt bord är öppet</string>
     <string name="table_service_text">Spelet körs på den här enheten. Tryck för att gå tillbaka.</string>
+    <string name="players_five">5 spelare, var och en för sig fram till kallelsen</string>
+    <string name="chiamata_description">Fem vid bordet: vinn budgivningen, kalla ett kort och hitta din hemliga partner innan de andra gör det.</string>
 </resources>

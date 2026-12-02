@@ -4,6 +4,7 @@ package io.github.lwb89dev.circolo.cards
 enum class GameId(val key: String) {
     SCOPA("scopa"),
     BRISCOLA("briscola"),
+    BRISCOLA_CHIAMATA("chiamata"),
     SCALA_QUARANTA("scala40"),
     TRESSETTE("tressette"),
     SETTE_E_MEZZO("setteemezzo"),
@@ -46,7 +47,8 @@ data class DeckCompatibility(
 object Compatibility {
 
     fun of(game: GameId, deck: DeckManifest): DeckCompatibility = when (game) {
-        GameId.SCOPA, GameId.BRISCOLA, GameId.TRESSETTE, GameId.SETTE_E_MEZZO -> fortyCardGame(deck)
+        GameId.SCOPA, GameId.BRISCOLA, GameId.BRISCOLA_CHIAMATA, GameId.TRESSETTE, GameId.SETTE_E_MEZZO ->
+            fortyCardGame(deck)
         GameId.SCALA_QUARANTA, GameId.BURRACO -> doubleDeckGame(deck)
         GameId.TEXAS, GameId.POKER_ITALIANO -> pokerGame(deck)
     }

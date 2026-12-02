@@ -41,4 +41,5 @@
     <string name="compat_adapted">Z dostosowaniem</string>
     <string name="compat_unverified">Do sprawdzenia</string>
     <string name="compat_no">Nie</string>
+    <string name="game_chiamata">Briscola chiamata</string>
 </resources>

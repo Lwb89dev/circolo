@@ -41,4 +41,6 @@
     <string name="table_service_channel">Odprta miza</string>
     <string name="table_service_title">Tvoja miza je odprta</string>
     <string name="table_service_text">Igra teče na tej napravi. Tapni za vrnitev.</string>
+    <string name="players_five">5 igralcev, vsak zase do klica</string>
+    <string name="chiamata_description">Pet za mizo: zmagaj dražbo, pokliči karto in odkrij svojega skrivnega partnerja, preden ga odkrijejo drugi.</string>
 </resources>

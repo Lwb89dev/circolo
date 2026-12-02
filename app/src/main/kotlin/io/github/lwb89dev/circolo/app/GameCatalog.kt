@@ -17,6 +17,14 @@ import io.github.lwb89dev.circolo.briscola.ui.BriscolaSetupScreen
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaSummary
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaTableScreen
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaViewModel
+import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ui.CHIAMATA_GAME_ID
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataRulesText
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataSetupScreen
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataSummary
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataTableScreen
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataViewModel
 import io.github.lwb89dev.circolo.burraco.BurracoConfig
 import io.github.lwb89dev.circolo.burraco.ui.BURRACO_GAME_ID
 import io.github.lwb89dev.circolo.burraco.ui.BurracoGame
@@ -79,6 +87,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.briscola.ui.R as BriscolaR
+import io.github.lwb89dev.circolo.chiamata.ui.R as ChiamataR
 import io.github.lwb89dev.circolo.burraco.ui.R as BurracoR
 import io.github.lwb89dev.circolo.poker.ui.R as PokerR
 import io.github.lwb89dev.circolo.scala40.ui.R as ScalaR
@@ -219,6 +228,81 @@ object BriscolaEntry : GameEntry {
             stringResource(R.string.stats_hands_won) to summaries.sumOf { it.handsWon }.toString(),
             stringResource(R.string.stats_hands_lost) to summaries.sumOf { it.handsLost }.toString(),
             stringResource(R.string.stats_hands_drawn) to summaries.sumOf { it.handsDrawn }.toString(),
+            stringResource(R.string.stats_best_hand) to (summaries.maxOfOrNull { it.bestHand } ?: 0).toString(),
+        )
+    }
+}
+
+object ChiamataEntry : GameEntry {
+    override val id = CHIAMATA_GAME_ID
+    override val game = GameId.BRISCOLA_CHIAMATA
+    override val title = ChiamataR.string.chiamata_name
+    override val players = R.string.players_five
+    override val description = R.string.chiamata_description
+    override val fan = listOf(
+        CardFace.Suited(Suit.COINS, Rank.ACE),
+        CardFace.Suited(Suit.SWORDS, Rank.THREE),
+        CardFace.Suited(Suit.CUPS, Rank.KING),
+    )
+    override val rulesTitle = ChiamataR.string.chiamata_rules_title
+
+    override fun defaultSetup(deck: DeckChoice) = TableSetup(
+        difficulty = 1,
+        deckId = deck.id,
+        players = ChiamataConfig.PLAYERS,
+        config = ChiamataGame.encode(ChiamataConfig(compositionId = deck.compositionId)),
+    )
+
+    @Composable
+    override fun SetupScreen(
+        initial: TableSetup,
+        deck: DeckChoice,
+        canResume: Boolean,
+        onBack: () -> Unit,
+        onResume: () -> Unit,
+        onRules: () -> Unit,
+        onStart: (TableSetup) -> Unit,
+    ) = ChiamataSetupScreen(initial, deck.name, deck.compositionId, canResume, onBack, onResume, onRules, onStart)
+
+    @Composable
+    override fun TableScreen(
+        launch: TableSetup?,
+        dependencies: TableDependencies,
+        onExit: () -> Unit,
+        onRematch: (TableSetup) -> Unit,
+    ) {
+        val model: ChiamataViewModel = viewModel(
+            factory = viewModelFactory {
+                initializer {
+                    ChiamataViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                }
+            },
+        )
+        val ui by model.table.collectAsStateWithLifecycle()
+        NamedSeats(ui.names) { ChiamataTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
+    }
+
+    @Composable
+    override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
+        val model: ChiamataViewModel = sharedModel(session) {
+            ChiamataViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+        }
+        ChiamataTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+    }
+
+    @Composable
+    override fun RulesText() = ChiamataRulesText()
+
+    @Composable
+    override fun resumeDetail(saved: SavedTable, difficulty: Int): String =
+        stringResource(R.string.resume_players, difficultyName(difficulty), saved.players)
+
+    @Composable
+    override fun statistics(results: List<ResultEntity>): List<Pair<String, String>> {
+        val summaries = results.mapNotNull { decodeOrNull(ChiamataSummary.serializer(), it.detailsJson) }
+        return listOf(
+            stringResource(R.string.stats_hands_won) to summaries.sumOf { it.handsWon }.toString(),
+            stringResource(R.string.stats_hands_lost) to summaries.sumOf { it.handsLost }.toString(),
             stringResource(R.string.stats_best_hand) to (summaries.maxOfOrNull { it.bestHand } ?: 0).toString(),
         )
     }
@@ -649,6 +733,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 
 /** The games on the shared table, in home screen order. Scopa has its own screens. */
 val GAME_CATALOG: List<GameEntry> =
-    listOf(BriscolaEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry)
+    listOf(BriscolaEntry, ChiamataEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

@@ -41,4 +41,6 @@
     <string name="table_service_channel">Mesa abierta</string>
     <string name="table_service_title">Tu mesa está abierta</string>
     <string name="table_service_text">La partida se juega en este dispositivo. Toca para volver.</string>
+    <string name="players_five">5 jugadores, cada uno por su cuenta hasta la llamada</string>
+    <string name="chiamata_description">Cinco en la mesa: gana la subasta, llama a una carta y descubre a tu socio secreto antes de que lo hagan los demás.</string>
 </resources>
