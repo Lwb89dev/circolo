@@ -12,6 +12,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
+import androidx.compose.foundation.gestures.awaitTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.drag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -50,6 +51,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -260,6 +263,13 @@ fun SideSeat(
  *
  * @param onReorder if present, cards can be dragged: it receives the card and its new position. Whoever uses it also
  *   offers a way without dragging.
+ * @param onDragCard if present, it is told where the dragged card is (its centre, in the window) while it moves, and
+ *   `null` when it is let go. The card in the hand is then hidden: the caller draws it above everything, so it stays in
+ *   sight when it leaves the hand, which clips what is outside.
+ * @param onDropCard if present, it receives the card and the point (in the window) where it is let go, and answers
+ *   whether it was dropped on something that took it (a meld). In that case the hand is not reordered, and a drop
+ *   outside the hand leaves the order as it was.
+ * @param dragAnywhere the drag starts in any direction, not only sideways: for hands that never need to scroll.
  * @param arrivesFrom where a card that has just entered the hand flies from
  */
 @Composable
@@ -275,6 +285,9 @@ fun PlayerHand(
     dimmed: Set<CardId> = emptySet(),
     perRow: Int = 8,
     onReorder: ((CardId, Int) -> Unit)? = null,
+    onDragCard: ((Card, Offset?) -> Unit)? = null,
+    onDropCard: ((Card, Offset) -> Boolean)? = null,
+    dragAnywhere: Boolean = false,
     arrivesFrom: (Card) -> String = { Spots.STOCK },
 ) {
     val lines = ((cards.size + perRow - 1) / perRow).coerceAtLeast(1)
@@ -316,7 +329,11 @@ fun PlayerHand(
                 }
                 var drag by remember { mutableStateOf(Offset.Zero) }
                 val dragged = drag != Offset.Zero
+                // The centre of the card in the window, while it is at rest: the drag moves from here.
+                var origin by remember { mutableStateOf(Offset.Zero) }
                 val move by rememberUpdatedState(onReorder)
+                val dragging by rememberUpdatedState(onDragCard)
+                val drop by rememberUpdatedState(onDropCard)
                 val x = remember { Animatable(place.x, Dp.VectorConverter) }
                 val y = remember { Animatable(place.y, Dp.VectorConverter) }
                 LaunchedEffect(place.x) { x.animateTo(place.x, tween(glide)) }
@@ -334,40 +351,68 @@ fun PlayerHand(
                                 Modifier
                             } else {
                                 Modifier.pointerInput(card.id, rowSizes, place.index, place.step) {
-                                    // Starts only with a horizontal movement: the vertical one stays with the
-                                    // scrolling of the hand.
+                                    // Starts only with a horizontal movement, unless [dragAnywhere]: the vertical one then
+                                    // stays with the scrolling of the hand.
                                     awaitEachGesture {
-                                        val down = awaitFirstDown(requireUnconsumed = false)
-                                        val start = awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
-                                            change.consume()
-                                            drag = Offset(over, 0f)
-                                        } ?: return@awaitEachGesture
-                                        val completed = drag(start.id) { change ->
-                                            drag += change.positionChange()
-                                            change.consume()
-                                        }
-                                        if (completed) {
-                                            val to = dropIndex(
-                                                rowSizes, place.row, place.column, drag.x, drag.y,
-                                                place.step.toPx(), pitch.toPx(),
-                                            )
-                                            // Resumes from where it was dropped.
-                                            val droppedX = x.value + drag.x.toDp()
-                                            val droppedY = y.value + drag.y.toDp()
-                                            scope.launch {
-                                                x.snapTo(droppedX)
-                                                y.snapTo(droppedY)
-                                                x.animateTo(place.x, tween(glide))
-                                                y.animateTo(place.y, tween(glide))
+                                        var began = false
+                                        // Whatever ends the gesture (a lift, a cancel, the hand changing under it) the card
+                                        // goes back to its place: it must never stay displaced and out of sight.
+                                        try {
+                                            val down = awaitFirstDown(requireUnconsumed = false)
+                                            val start = if (dragAnywhere) {
+                                                awaitTouchSlopOrCancellation(down.id) { change, over ->
+                                                    change.consume()
+                                                    drag = over
+                                                }
+                                            } else {
+                                                awaitHorizontalTouchSlopOrCancellation(down.id) { change, over ->
+                                                    change.consume()
+                                                    drag = Offset(over, 0f)
+                                                }
+                                            } ?: return@awaitEachGesture
+                                            began = true
+                                            dragging?.invoke(card, origin + drag)
+                                            val completed = drag(start.id) { change ->
+                                                drag += change.positionChange()
+                                                change.consume()
+                                                dragging?.invoke(card, origin + drag)
                                             }
-                                            move?.invoke(card.id, to)
+                                            if (completed) {
+                                                val dropped = drop?.invoke(card, origin + drag) == true
+                                                // Let go well outside the hand (and not on a meld): nothing changes.
+                                                val centreY = place.y.toPx() + rowHeight.toPx() / 2 + drag.y
+                                                val outside = drop != null &&
+                                                    (centreY < -rowHeight.toPx() / 2 || centreY > (pitch * rows.size).toPx())
+                                                val to = dropIndex(
+                                                    rowSizes, place.row, place.column, drag.x, drag.y,
+                                                    place.step.toPx(), pitch.toPx(),
+                                                )
+                                                // Resumes from where it was dropped.
+                                                val droppedX = x.value + drag.x.toDp()
+                                                val droppedY = y.value + drag.y.toDp()
+                                                scope.launch {
+                                                    x.snapTo(droppedX)
+                                                    y.snapTo(droppedY)
+                                                    x.animateTo(place.x, tween(glide))
+                                                    y.animateTo(place.y, tween(glide))
+                                                }
+                                                if (!dropped && !outside) move?.invoke(card.id, to)
+                                            }
+                                        } finally {
+                                            drag = Offset.Zero
+                                            if (began) dragging?.invoke(card, null)
                                         }
-                                        drag = Offset.Zero
                                     }
                                 }
                             },
                         )
                         .offset { IntOffset(drag.x.roundToInt(), drag.y.roundToInt()) }
+                        .onGloballyPositioned { at ->
+                            if (drag == Offset.Zero) {
+                                origin = at.positionInRoot() + Offset(at.size.width / 2f, at.size.height / 2f)
+                            }
+                        }
+                        .then(if (dragged && onDragCard != null) Modifier.alpha(0f) else Modifier)
                         .cardSlot(motionKey(card.id), deck, card.face, from = arrivesFrom(card))
                         .height(rowHeight)
                         .semantics {

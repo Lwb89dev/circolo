@@ -194,6 +194,13 @@ class BurracoViewModel(
         submit(BurracoAction.Attach(me, meld, cards))
     }
 
+    /** A card dropped on meld [meld]: the other chosen cards go with it, if it is one of them. */
+    fun attachDropped(meld: Int, card: CardId) {
+        if (table.value.view?.phase != BurracoPhase.PLAY) return
+        val cards = if (card in mutableSelected.value) listOf(card) + chosen().filter { it != card } else listOf(card)
+        submit(BurracoAction.Attach(me, meld, cards))
+    }
+
     fun discard() {
         val card = chosen().singleOrNull() ?: return
         submit(BurracoAction.Discard(me, card))

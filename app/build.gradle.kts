@@ -80,6 +80,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.ext.junit)
+    testImplementation(libs.androidx.room.runtime)
     testImplementation(libs.kotlinx.coroutines.test)
     // A whole game over relays that live in memory.
     testImplementation(testFixtures(project(":core:nostr")))

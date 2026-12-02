@@ -34,6 +34,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -44,6 +49,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
+import androidx.compose.ui.zIndex
+import kotlin.math.roundToInt
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.burraco.Burraco
 import io.github.lwb89dev.circolo.burraco.BurracoAction
@@ -93,6 +100,13 @@ import io.github.lwb89dev.circolo.table.R as TableR
 
 private typealias Ui = TableUi<BurracoAction, BurracoEvent, BurracoObservation>
 
+/** A card being dragged out of the hand: which, where it is in the window, and the meld of ours under it. */
+private class HandDrag {
+    var card by mutableStateOf<Card?>(null)
+    var centre by mutableStateOf(Offset.Zero)
+    var hover by mutableStateOf<Int?>(null)
+}
+
 @Composable
 fun BurracoTableScreen(
     viewModel: BurracoViewModel,
@@ -107,6 +121,11 @@ fun BurracoTableScreen(
     val order by viewModel.order.collectAsStateWithLifecycle()
     var lookingAtPile by remember { mutableStateOf(false) }
     val deck = ui.setup?.deckId ?: "francesi"
+    val drag = remember { HandDrag() }
+    // Where the melds of ours are in the window: a dragged card is dropped on one of them.
+    val meldBounds = remember { HashMap<Int, Rect>() }
+    var meldsArea by remember { mutableStateOf(Rect.Zero) }
+    var tableOrigin by remember { mutableStateOf(Offset.Zero) }
 
     TableFrame(
         theme = theme,
@@ -147,7 +166,17 @@ fun BurracoTableScreen(
         }
 
         val tablet = isTablet()
-        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("burraco-table")) {
+        /** The meld of ours under [point] of the window, if the point is in the visible part of the list. */
+        fun meldAt(point: Offset): Int? = if (!meldsArea.contains(point)) {
+            null
+        } else {
+            view.melds.firstOrNull { it.side == ourSide && meldBounds[it.id]?.contains(point) == true }?.id
+        }
+        BoxWithConstraints(
+            Modifier.fillMaxSize().safeDrawingPadding()
+                .onGloballyPositioned { tableOrigin = it.positionInRoot() }
+                .testTag("burraco-table"),
+        ) {
             val landscape = maxWidth > maxHeight
             val handHeight = if (landscape) min(maxHeight * 0.24f, 110.dp) else min(maxHeight * 0.11f, (maxWidth / 6.5f) / ratio)
             val meldHeight = handHeight * 0.68f
@@ -221,13 +250,20 @@ fun BurracoTableScreen(
                         )
                     }
                     FlowRow(
-                        Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).testTag("melds-$side"),
+                        Modifier.fillMaxWidth()
+                            .onGloballyPositioned { if (side == ourSide) meldsArea = it.boundsInRoot() }
+                            .verticalScroll(rememberScrollState())
+                            .testTag("melds-$side"),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         mine.forEach { meld ->
                             key(meld.id) {
-                                TableMeld(deck, meld, meldHeight, theme, target, { viewModel.attach(meld.id) }, zoom, arriving)
+                                TableMeld(
+                                    deck, meld, meldHeight, theme, target, { viewModel.attach(meld.id) }, zoom, arriving,
+                                    hovered = drag.hover == meld.id,
+                                    onBounds = { if (side == ourSide) meldBounds[meld.id] = it },
+                                )
                             }
                         }
                     }
@@ -305,6 +341,19 @@ fun BurracoTableScreen(
                         // A tablet has room for two rows with every card in sight.
                         perRow = if (tablet) 7 else 11,
                         onReorder = viewModel::moveTo,
+                        // Dragged on a meld of ours, a card (and the chosen ones with it) is added to it.
+                        onDragCard = { card, centre ->
+                            drag.card = centre?.let { card }
+                            drag.hover = if (centre != null && playing) meldAt(centre) else null
+                            if (centre != null) drag.centre = centre
+                        },
+                        onDropCard = { card, centre ->
+                            val meld = if (playing) meldAt(centre) else null
+                            meld?.let { viewModel.attachDropped(it, card.id) }
+                            meld != null
+                        },
+                        // Without much to scroll, the drag may also begin upwards: towards the melds.
+                        dragAnywhere = hand.size <= (if (tablet) 7 else 11) * 3,
                         arrivesFrom = { if (it.id in fromPile) Spots.DISCARD else Spots.STOCK },
                     )
                 }
@@ -372,6 +421,25 @@ fun BurracoTableScreen(
                     melds(ourSide, Modifier.weight(1.2f))
                     handArea()
                 }
+            }
+            // The card under the finger, above everything: the hand would clip it where it leaves it.
+            drag.card?.let { card ->
+                val ghost = handHeight
+                val ghostWidth = ghost * ratio
+                PlayingCard(
+                    deck, card.face,
+                    Modifier
+                        .offset {
+                            IntOffset(
+                                (drag.centre.x - tableOrigin.x - ghostWidth.toPx() / 2).roundToInt(),
+                                (drag.centre.y - tableOrigin.y - ghost.toPx() / 2).roundToInt(),
+                            )
+                        }
+                        .zIndex(10f)
+                        .height(ghost),
+                    emphasis = CardEmphasis.SELECTED,
+                    describe = false,
+                )
             }
         }
 
@@ -540,6 +608,8 @@ private fun TableMeld(
     onAttach: () -> Unit,
     onZoom: (Card) -> Unit,
     arriving: String?,
+    hovered: Boolean = false,
+    onBounds: (Rect) -> Unit = {},
 ) {
     val names = meld.cards.map { cardName(it.face) }.joinToString(", ")
     val burraco = meld.burraco?.let { burracoName(it) }
@@ -549,9 +619,12 @@ private fun TableMeld(
     val step = width * if (meld.cards.size >= 7) 0.3f else 0.42f
     Column(
         Modifier
+            .onGloballyPositioned { onBounds(it.boundsInRoot()) }
             .heightIn(min = 48.dp)
             .then(
                 when {
+                    // A card being dragged is over it: it will be added here.
+                    hovered -> Modifier.border(3.dp, theme.accent, RoundedCornerShape(6.dp))
                     target -> Modifier.border(1.5.dp, theme.accent, RoundedCornerShape(6.dp))
                     burraco != null -> Modifier.border(1.dp, theme.onTable.copy(alpha = 0.5f), RoundedCornerShape(6.dp))
                     else -> Modifier

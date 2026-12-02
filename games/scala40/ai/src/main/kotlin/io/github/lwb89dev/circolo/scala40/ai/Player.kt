@@ -52,6 +52,9 @@ internal class Player(
     // --- Play ----------------------------------------------------------------
 
     private fun play(): ScalaAction {
+        // Going out ends the hand: when a way exists, it beats every other consideration (holding back a joker or a
+        // card useful later included).
+        if (level >= Difficulty.EXPERT) goingOut()?.let { return it }
         if (observation.obligations.isNotEmpty()) return useObligation()
         if (level != Difficulty.BEGINNER || random.nextInt(10) < 6) {
             opening()?.let { return it }
@@ -62,6 +65,30 @@ internal class Player(
             }
         }
         return discard()
+    }
+
+    /**
+     * The first move of a sequence of lay-downs and lay-offs that leaves a single card to discard, which is going out.
+     * It looks only a few moves ahead and stops at [GO_OUT_NODES] positions: the cost stays a fraction of a millisecond.
+     */
+    private fun goingOut(): ScalaAction? {
+        if (hand.size < 2 || hand.size > GO_OUT_HAND) return null
+        var budget = GO_OUT_NODES
+        fun reaches(position: ScalaState, depth: Int): Boolean {
+            if (position.hands[seat].size == 1) return position.obligations.isEmpty() && ScalaRules.canClose(position)
+            if (depth == 0) return false
+            val size = position.hands[seat].size
+            return ScalaRules.legalActions(position).any { action ->
+                if (action is ScalaAction.Discard || budget-- <= 0) return@any false
+                val next = (ScalaRules.apply(position, action) as? Outcome.Accepted)?.state ?: return@any false
+                next.hands[seat].size < size && reaches(next, depth - 1)
+            }
+        }
+        return ScalaRules.legalActions(state).firstOrNull { action ->
+            if (action is ScalaAction.Discard) return@firstOrNull false
+            val next = (ScalaRules.apply(state, action) as? Outcome.Accepted)?.state ?: return@firstOrNull false
+            next.hands[seat].size < hand.size && reaches(next, GO_OUT_DEPTH - 1)
+        }
     }
 
     /** The card taken from the pile or the recovered joker must be put on the table. */
@@ -179,5 +206,12 @@ internal class Player(
             .first { observation.active[it] }
         val gift = if (observation.known[next].any { related(it, card) }) 8.0 else 0.0
         return weight - potential(card) * 1.4 - gift
+    }
+
+    private companion object {
+        /** Beyond this many cards in hand going out is not within reach in a few moves. */
+        const val GO_OUT_HAND = 10
+        const val GO_OUT_DEPTH = 5
+        const val GO_OUT_NODES = 400
     }
 }
