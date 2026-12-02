@@ -11,7 +11,7 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 | 4 — Regional collection | 16 decks with artwork | 5 regional out of 16, plus the French one |
 | 5 — Nostr multiplayer | sign-in, protocol, host and guest | playable; to be tried between real phones; deck commitment to do |
 | 6 — Polish | audio, animations, accessibility, tablets | partly |
-| 7 — Distribution | signing, reproducible builds, SBOM, publication on Zapstore | to do |
+| 7 — Distribution | signing, reproducible builds, SBOM, publication on Zapstore | signing and Zapstore (0.1.0 and 0.2.0) done; reproducible builds and SBOM to do |
 
 ## Suggested next steps
 
@@ -22,4 +22,4 @@ Phases follow the original project. Detailed status is in [PROJECT_STATUS.md](PR
 5. Move Scopa to the shared table (`core/table`).
 6. Artwork for the other 11 regional decks: sources that allow reuse are needed (or own scans).
 7. Play online between two real phones, on mobile networks, with Amber and a bunker; check on real phones that a host in the background stays reachable (some makers stop apps more eagerly); deck commitment.
-8. Signing and publication on Zapstore.
+8. Reproducible builds and SBOM.

@@ -22,7 +22,7 @@ Latest release: [**0.2.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
 | Playing with others | over Nostr in eight games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
 | Tutorials for games other than Scopa | not yet |
-| Distribution | signed GitHub release available; Zapstore publication is waiting for the app ownership proof |
+| Distribution | signed APK on GitHub releases and on Zapstore (`app.circolo40.apk`, version code 2) |
 
 ## What is there
 

@@ -46,7 +46,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
 | Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again, a hosting phone that stays reachable in the background. Tested with relays in memory and, on 2026-12-01, between an emulator and a computer over the default public relays; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
-| Distribution (signing, reproducibility, SBOM, Zapstore) | ◐ | Signed GitHub release v0.1.0; reproducible builds, SBOM and Zapstore publication remain |
+| Distribution (signing, reproducibility, SBOM, Zapstore) | ◐ | Signed GitHub release v0.2.0, also published on Zapstore (version code 2); reproducible builds and SBOM remain |
 
 ## Cards
 
@@ -74,4 +74,4 @@ Resolutions are those of the sources (164 px wide for the Trevisane, up to 520),
 1. Approval of the artwork of the other six decks.
 2. Rights: the British Museum (Napoletane, Romagnole, Bergamasche, Trevisane) and Gallica (Piacentine) make claims on reproductions; current choice: use them, free app on Zapstore.
 3. Final name.
-4. Reproducible builds, SBOM and publication on Zapstore.
+4. Reproducible builds and SBOM.
