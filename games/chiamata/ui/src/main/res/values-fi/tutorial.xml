@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Tarjota vai passata</string>
+    <string name="chiamata_lesson_weak_body">On sinun vuorosi puhua. Mitä teet näillä kahdeksalla kortilla?</string>
+    <string name="chiamata_lesson_weak_done">Oikein: näin vähillä pisteillä ja ilman vahvaa maata on parempi passata.</string>
+    <string name="chiamata_lesson_weak_retry">Näillä korteilla tuskin pääsisit 61:een edes hyvän parin kanssa. Yritä uudelleen.</string>
+    <string name="chiamata_lesson_strong_title">Vahva käsi</string>
+    <string name="chiamata_lesson_strong_body">Entä näillä?</string>
+    <string name="chiamata_lesson_strong_done">Pitkä maa ja paljon pisteitä: kannattaa tarjota.</string>
+    <string name="chiamata_lesson_strong_retry">Sinulla on pitkä maa ässineen sekä lisäksi ässä ja kolmonen: passaaminen olisi sääli.</string>
+    <string name="chiamata_lesson_call_title">Kenet kutsut</string>
+    <string name="chiamata_lesson_call_body">Voitit tarjouskilpailun. Vahva maasi on se, jossa sinulla on viisi korttia. Minkä kortin kutsut?</string>
+    <string name="chiamata_lesson_call_done">Se on vahvin sinulta puuttuva kortti siinä maassa: maasta tulee valtti, ja kolmosen haltija pelaa kanssasi.</string>
+    <string name="chiamata_lesson_call_retry">Silloin valtiksi tulisi maa, jossa sinulla on vähän. Kutsu pitkästä maastasi.</string>
+    <string name="chiamata_lesson_feed_title">Parin auttaminen</string>
+    <string name="chiamata_lesson_feed_body">Olet kutsuja, ja nyt paljastunut parisi pelasi valttiässän, jota mikään ei voita. Mitä annat hänelle?</string>
+    <string name="chiamata_lesson_feed_done">Ässä lahjaksi: 11 pistettä teille.</string>
+    <string name="chiamata_lesson_feed_retry">Se kortti on arvoton. Tikki on parisi: lastaa siihen pisteitä.</string>
+</resources>

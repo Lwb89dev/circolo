@@ -167,6 +167,7 @@ private fun CardText(text: String, modifier: Modifier, color: Color) {
     BasicText(text, modifier, style)
 }
 
+/** The eighth card of Italian, Spanish and German packs has its own name: in Italian it is a "donna", not a "fante". */
 @Composable
 fun rankName(rank: Rank): String = stringResource(
     when (rank) {
@@ -180,7 +181,7 @@ fun rankName(rank: Rank): String = stringResource(
         Rank.EIGHT -> R.string.rank_8
         Rank.NINE -> R.string.rank_9
         Rank.TEN -> R.string.rank_10
-        Rank.JACK -> R.string.rank_jack
+        Rank.JACK -> if (frenchPack()) R.string.rank_jack else R.string.rank_jack_latin
         Rank.KNIGHT -> R.string.rank_knight
         Rank.QUEEN -> R.string.rank_queen
         Rank.KING -> R.string.rank_king
@@ -188,8 +189,11 @@ fun rankName(rank: Rank): String = stringResource(
 )
 
 @Composable
+private fun frenchPack(): Boolean = LocalDeckStyle.current.family == SuitFamily.FRENCH
+
+@Composable
 fun suitName(suit: Suit): String {
-    val french = LocalDeckStyle.current.family == SuitFamily.FRENCH
+    val french = frenchPack()
     return stringResource(
         when (suit) {
             Suit.COINS -> if (french) R.string.suit_french_coins else R.string.suit_coins
@@ -220,7 +224,7 @@ private fun rankShort(rank: Rank): String = stringResource(
         Rank.EIGHT -> R.string.short_8
         Rank.NINE -> R.string.short_9
         Rank.TEN -> R.string.short_10
-        Rank.JACK -> R.string.short_jack
+        Rank.JACK -> if (frenchPack()) R.string.short_jack else R.string.short_jack_latin
         Rank.KNIGHT -> R.string.short_knight
         Rank.QUEEN -> R.string.short_queen
         Rank.KING -> R.string.short_king
@@ -229,7 +233,7 @@ private fun rankShort(rank: Rank): String = stringResource(
 
 @Composable
 private fun suitShort(suit: Suit): String {
-    val french = LocalDeckStyle.current.family == SuitFamily.FRENCH
+    val french = frenchPack()
     return stringResource(
         when (suit) {
             Suit.COINS -> if (french) R.string.short_french_coins else R.string.short_coins

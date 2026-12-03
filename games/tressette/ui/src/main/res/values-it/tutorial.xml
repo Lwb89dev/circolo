@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Rispondere al seme</string>
+    <string name="tressette_lesson_follow_body">L\'avversario è uscito. Hai in mano un tre fortissimo, ma di un altro seme. Che cosa giochi?</string>
+    <string name="tressette_lesson_follow_done">Si risponde al seme se si può, anche con una carta piccola. Il sei supera il cinque: la presa è tua.</string>
+    <string name="tressette_lesson_win_title">Chi è più forte</string>
+    <string name="tressette_lesson_win_body">L\'ordine di forza non segue i numeri. Quale delle tue carte vince la presa?</string>
+    <string name="tressette_lesson_win_done">Il due è secondo solo al tre.</string>
+    <string name="tressette_lesson_win_retry">Quella carta sta sotto: la presa va all\'avversario. Riprova.</string>
+    <string name="tressette_lesson_feed_title">Punti al compagno</string>
+    <string name="tressette_lesson_feed_body">Il tuo compagno è uscito con il tre: nessuno può batterlo. Che cosa gli metti sotto?</string>
+    <string name="tressette_lesson_feed_done">L\'asso vale un punto intero: ora è vostro.</string>
+    <string name="tressette_lesson_feed_retry">Quella carta non vale nulla. La presa è sicura: mettici dei punti.</string>
+</resources>

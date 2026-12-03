@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Κέρδισε στο χρώμα</string>
+    <string name="briscola_lesson_take_body">Ο αντίπαλος βγήκε με ρήγα. Θέλεις αυτή την μπάζα: ποιο φύλλο παίζεις;</string>
+    <string name="briscola_lesson_take_done">Πάρθηκε: ο άσος του ίδιου χρώματος νικά τον ρήγα και η μπάζα αξίζει 15 πόντους.</string>
+    <string name="briscola_lesson_take_retry">Έτσι η μπάζα μένει στον αντίπαλο. Σε αυτό το χρώμα χρειάζεσαι φύλλο πιο δυνατό από τον ρήγα.</string>
+    <string name="briscola_lesson_trump_title">Κόψε με ατού</string>
+    <string name="briscola_lesson_trump_body">Ο αντίπαλος βγήκε με άσο: 11 πόντοι. Δεν έχεις τίποτα πιο δυνατό σε αυτό το χρώμα. Πώς θα τον πάρεις;</string>
+    <string name="briscola_lesson_trump_done">Ακόμη και το μικρότερο ατού νικά άσο άλλου χρώματος.</string>
+    <string name="briscola_lesson_trump_retry">Έτσι ο άσος μένει στον αντίπαλο. Δες ποιο χρώμα είναι ατού.</string>
+    <string name="briscola_lesson_free_title">Καμία υποχρέωση</string>
+    <string name="briscola_lesson_free_body">Το φύλλο στο τραπέζι δεν αξίζει τίποτα και δεν είσαι υποχρεωμένος να απαντήσεις στο χρώμα. Τι αφήνεις;</string>
+    <string name="briscola_lesson_free_done">Σωστά: χάνεις μια μπάζα χωρίς πόντους και κρατάς τα καλά φύλλα.</string>
+    <string name="briscola_lesson_free_wasted">Την κερδίζεις, αλλά ξοδεύεις τον άσο ατού για το τίποτα. Κράτα τον για καλή λεία.</string>
+    <string name="briscola_lesson_free_gift">Μόλις χάρισες ένα τριάρι: 10 πόντους στον αντίπαλο. Δοκίμασε ξανά.</string>
+</resources>

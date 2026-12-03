@@ -19,6 +19,7 @@
     <string name="rank_9">Ysi</string>
     <string name="rank_10">Kymppi</string>
     <string name="rank_jack">Sotilas</string>
+    <string name="rank_jack_latin">Sotilas</string>
     <string name="rank_knight">Ratsumies</string>
     <string name="rank_queen">Rouva</string>
     <string name="rank_king">Kuningas</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">S</string>
+    <string name="short_jack_latin">S</string>
     <string name="short_knight">R</string>
     <string name="short_queen">Q</string>
     <string name="short_king">K</string>

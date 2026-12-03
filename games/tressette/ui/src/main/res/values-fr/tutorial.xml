@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Fournir la couleur</string>
+    <string name="tressette_lesson_follow_body">L\'adversaire a entamé. Vous avez un trois très fort, mais d\'une autre couleur. Que jouez-vous ?</string>
+    <string name="tressette_lesson_follow_done">On fournit si on peut, même avec une petite carte. Le six bat le cinq : le pli est à vous.</string>
+    <string name="tressette_lesson_win_title">Qui est le plus fort</string>
+    <string name="tressette_lesson_win_body">L\'ordre des forces ne suit pas les chiffres. Laquelle de vos cartes prend le pli ?</string>
+    <string name="tressette_lesson_win_done">Le deux n\'est dépassé que par le trois.</string>
+    <string name="tressette_lesson_win_retry">Cette carte est plus faible : le pli va à l\'adversaire. Réessayez.</string>
+    <string name="tressette_lesson_feed_title">Des points au partenaire</string>
+    <string name="tressette_lesson_feed_body">Votre partenaire a entamé du trois : rien ne le bat. Que mettez-vous dessous ?</string>
+    <string name="tressette_lesson_feed_done">L\'as vaut un point entier : il est maintenant à vous.</string>
+    <string name="tressette_lesson_feed_retry">Cette carte ne vaut rien. Le pli est sûr : mettez-y des points.</string>
+</resources>

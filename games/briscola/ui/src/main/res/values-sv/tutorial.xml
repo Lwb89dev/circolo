@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Vinna i färgen</string>
+    <string name="briscola_lesson_take_body">Motståndaren spelar ut en kung. Du vill ha sticket: vilket kort spelar du?</string>
+    <string name="briscola_lesson_take_done">Taget: esset i samma färg slår kungen, och sticket är värt 15 poäng.</string>
+    <string name="briscola_lesson_take_retry">Då går sticket till motståndaren. I den färgen behöver du ett starkare kort än kungen.</string>
+    <string name="briscola_lesson_trump_title">Trumfa</string>
+    <string name="briscola_lesson_trump_body">Motståndaren spelar ut ett ess: 11 poäng. Du har inget starkare i färgen. Hur tar du det?</string>
+    <string name="briscola_lesson_trump_done">Även den minsta trumfen slår ett ess i en annan färg.</string>
+    <string name="briscola_lesson_trump_retry">Då går esset till motståndaren. Titta vilken färg som är trumf.</string>
+    <string name="briscola_lesson_free_title">Inget tvång</string>
+    <string name="briscola_lesson_free_body">Kortet på bordet är värt inget och du behöver inte följa färg. Vad släpper du?</string>
+    <string name="briscola_lesson_free_done">Rätt: du förlorar ett stick utan poäng och behåller de bra korten.</string>
+    <string name="briscola_lesson_free_wasted">Du vinner det, men slösar trumfesset på ingenting. Spara det till ett riktigt byte.</string>
+    <string name="briscola_lesson_free_gift">Du gav just bort en trea: 10 poäng till motståndaren. Försök igen.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Poser une combinaison</string>
+    <string name="burraco_lesson_run_body">Choisissez les cartes qui forment une suite et posez-les.</string>
+    <string name="burraco_lesson_run_done">Trois cartes qui se suivent dans la même couleur : votre combinaison est sur la table.</string>
+    <string name="burraco_lesson_wild_title">Les jokers</string>
+    <string name="burraco_lesson_wild_body">Les jokers et les deux remplacent une carte, un seul par combinaison. Vous avez deux dames : complétez la combinaison.</string>
+    <string name="burraco_lesson_wild_done">Deux dames et le joker forment une combinaison.</string>
+    <string name="burraco_lesson_close_title">Clôturer</string>
+    <string name="burraco_lesson_close_body">Vous avez pris le pozzetto, votre camp a un burraco et il vous reste deux cartes : l\'une s\'ajoute à une combinaison, l\'autre se défausse pour clôturer. Laquelle défaussez-vous ?</string>
+    <string name="burraco_lesson_close_done">Le roi part à la défausse et le joker, posé avant, reste sur la table : vous avez clôturé, 100 points.</string>
+</resources>

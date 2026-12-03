@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Ia la culoare</string>
+    <string name="briscola_lesson_take_body">Adversarul a atacat cu un rege. Vrei această levată: ce carte joci?</string>
+    <string name="briscola_lesson_take_done">Luată: asul aceleiași culori bate regele, iar levata valorează 15 puncte.</string>
+    <string name="briscola_lesson_take_retry">Așa levata rămâne la adversar. În culoarea aceea îți trebuie o carte mai tare decât regele.</string>
+    <string name="briscola_lesson_trump_title">Taie cu atu</string>
+    <string name="briscola_lesson_trump_body">Adversarul a atacat cu un as: 11 puncte. Nu ai nimic mai tare în culoarea aceea. Cum îl iei?</string>
+    <string name="briscola_lesson_trump_done">Chiar și cel mai mic atu bate asul altei culori.</string>
+    <string name="briscola_lesson_trump_retry">Așa asul rămâne la adversar. Vezi ce culoare este atu.</string>
+    <string name="briscola_lesson_free_title">Fără obligații</string>
+    <string name="briscola_lesson_free_body">Cartea de pe masă nu valorează nimic și nu ești obligat să răspunzi la culoare. Ce arunci?</string>
+    <string name="briscola_lesson_free_done">Corect: pierzi o levată fără puncte și păstrezi cărțile bune.</string>
+    <string name="briscola_lesson_free_wasted">O câștigi, dar irosești asul de atu pe nimic. Păstrează-l pentru o pradă adevărată.</string>
+    <string name="briscola_lesson_free_gift">Tocmai ai dăruit un trei: 10 puncte adversarului. Mai încearcă.</string>
+</resources>

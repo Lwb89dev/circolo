@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Válassz játékot: a vezetett parti lépésről lépésre elmagyarázza, nyílt lapokkal.</string>
+    <string name="home_learn_done">Teljesítve ✓</string>
+</resources>

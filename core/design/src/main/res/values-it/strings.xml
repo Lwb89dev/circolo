@@ -20,6 +20,7 @@
     <string name="rank_9">Nove</string>
     <string name="rank_10">Dieci</string>
     <string name="rank_jack">Fante</string>
+    <string name="rank_jack_latin">Donna</string>
     <string name="rank_knight">Cavallo</string>
     <string name="rank_queen">Donna</string>
     <string name="rank_king">Re</string>
@@ -38,6 +39,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">F</string>
+    <string name="short_jack_latin">D</string>
     <string name="short_knight">C</string>
     <string name="short_queen">D</string>
     <string name="short_king">R</string>

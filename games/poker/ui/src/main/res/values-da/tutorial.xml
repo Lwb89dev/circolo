@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Første hånd</string>
+    <string name="poker_lesson_second">Anden hånd</string>
+    <string name="poker_lesson_open_button">Jeg åbner</string>
+    <string name="poker_lesson_change_button">Byt kort</string>
+    <string name="poker_lesson_board">Fælleskort</string>
+    <string name="poker_lesson_i_win">Jeg vinder</string>
+    <string name="poker_lesson_they_win">Modstanderen vinder</string>
+    <string name="poker_lesson_compare_title">Hvilken vinder?</string>
+    <string name="poker_lesson_compare_body">Med det korte kortspil: hvilken af disse to hænder er højest?</string>
+    <string name="poker_lesson_compare_done">Flush slår fuldt hus: med færre kort er den sjældnere.</string>
+    <string name="poker_lesson_compare_retry">Ikke i italiensk poker: kortspillet er kort, og flush er svær at få. Prøv igen.</string>
+    <string name="poker_lesson_tens_title">Kan du åbne?</string>
+    <string name="poker_lesson_tens_body">Du taler først. Hvad gør du?</string>
+    <string name="poker_lesson_tens_done">Et par tiere er ikke nok: der kræves mindst knægte.</string>
+    <string name="poker_lesson_kings_title">Åbne</string>
+    <string name="poker_lesson_kings_body">Og med denne hånd?</string>
+    <string name="poker_lesson_kings_done">Et par konger er over minimum: du åbner.</string>
+    <string name="poker_lesson_kings_retry">Med et par konger kan du åbne: melder du pas, giver du initiativet til andre. Prøv igen.</string>
+    <string name="poker_lesson_draw_title">Byttet</string>
+    <string name="poker_lesson_draw_body">Du har et par. Tryk på de kort, du vil bytte.</string>
+    <string name="poker_lesson_draw_done">Du beholder parret og bytter de tre andre.</string>
+    <string name="poker_lesson_draw_pair">Så smider du dit par væk, og det er din hånd. Prøv igen.</string>
+    <string name="poker_lesson_draw_more">Det er rigtigt at beholde parret, men her kan det betale sig at bytte alle de andre.</string>
+    <string name="poker_lesson_best_title">De fem bedste</string>
+    <string name="poker_lesson_best_body">Kun de fem bedste kort blandt dine to og de fem fælles tæller. Vælg fem.</string>
+    <string name="poker_lesson_best_done">Flush med es højest: langt bedre end parret af syvere på bordet.</string>
+    <string name="poker_lesson_best_retry">Der er noget bedre: tæl kortene i samme farve. Prøv igen.</string>
+    <string name="poker_lesson_showdown_title">Hvem vinder?</string>
+    <string name="poker_lesson_showdown_body">Kortene vises. Hvem får puljen?</string>
+    <string name="poker_lesson_showdown_done">To par hver, men modstanderens begynder med esser.</string>
+    <string name="poker_lesson_showdown_retry">Se på hver spillers højeste par: dine knægte ligger under de esser. Prøv igen.</string>
+    <string name="poker_lesson_free_title">Når det er gratis</string>
+    <string name="poker_lesson_free_body">Din hånd er svag, men ingen har satset, og det er din tur.</string>
+    <string name="poker_lesson_free_done">Det koster intet at checke: du kan altid folde senere.</string>
+    <string name="poker_lesson_free_retry">Folder du nu, opgiver du din del af puljen: så længe ingen satser, er det gratis at checke. Prøv igen.</string>
+</resources>

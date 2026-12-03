@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">要牌还是停牌</string>
+    <string name="sette_lesson_low_body">你的暗牌是三。怎么办？</string>
+    <string name="sette_lesson_low_done">三点还差得远：要牌是对的。</string>
+    <string name="sette_lesson_low_retry">三点几乎总会输给庄家。继续要牌。</string>
+    <string name="sette_lesson_high_title">何时停手</string>
+    <string name="sette_lesson_high_body">你有一张六和一张人头牌：六点半。怎么办？</string>
+    <string name="sette_lesson_high_done">六点半是好点数：再要一张，爆牌的机会大于改善的机会。</string>
+    <string name="sette_lesson_high_retry">有风险：A 或人头牌能帮忙，但其他牌都会让你爆牌，而它们占多数。再试一次。</string>
+</resources>

@@ -19,6 +19,7 @@
     <string name="rank_9">Εννιά</string>
     <string name="rank_10">Δέκα</string>
     <string name="rank_jack">Βαλές</string>
+    <string name="rank_jack_latin">Βαλές</string>
     <string name="rank_knight">Καβαλάρης</string>
     <string name="rank_queen">Ντάμα</string>
     <string name="rank_king">Ρήγας</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">Β</string>
+    <string name="short_jack_latin">Β</string>
     <string name="short_knight">Κ</string>
     <string name="short_queen">Ν</string>
     <string name="short_king">Ρ</string>

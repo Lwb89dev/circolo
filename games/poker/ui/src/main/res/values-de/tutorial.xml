@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Erstes Blatt</string>
+    <string name="poker_lesson_second">Zweites Blatt</string>
+    <string name="poker_lesson_open_button">Ich eröffne</string>
+    <string name="poker_lesson_change_button">Karten tauschen</string>
+    <string name="poker_lesson_board">Gemeinschaftskarten</string>
+    <string name="poker_lesson_i_win">Ich gewinne</string>
+    <string name="poker_lesson_they_win">Der Gegner gewinnt</string>
+    <string name="poker_lesson_compare_title">Was gewinnt?</string>
+    <string name="poker_lesson_compare_body">Mit dem kurzen Blatt: welche dieser beiden Hände ist höher?</string>
+    <string name="poker_lesson_compare_done">Der Flush schlägt das Full House: bei weniger Karten ist er seltener.</string>
+    <string name="poker_lesson_compare_retry">Beim italienischen Poker nicht: das Blatt ist kurz und ein Flush schwer zu bekommen. Versuch es noch einmal.</string>
+    <string name="poker_lesson_tens_title">Kannst du eröffnen?</string>
+    <string name="poker_lesson_tens_body">Du sprichst zuerst. Was tust du?</string>
+    <string name="poker_lesson_tens_done">Ein Zehnerpaar reicht nicht: es braucht mindestens Buben.</string>
+    <string name="poker_lesson_kings_title">Eröffnen</string>
+    <string name="poker_lesson_kings_body">Und mit diesem Blatt?</string>
+    <string name="poker_lesson_kings_done">Ein Königspaar liegt über dem Minimum: du eröffnest.</string>
+    <string name="poker_lesson_kings_retry">Mit einem Königspaar kannst du eröffnen: passen überlässt anderen die Initiative. Versuch es noch einmal.</string>
+    <string name="poker_lesson_draw_title">Der Tausch</string>
+    <string name="poker_lesson_draw_body">Du hast ein Paar. Tippe die Karten an, die du tauschst.</string>
+    <string name="poker_lesson_draw_done">Du behältst das Paar und tauschst die anderen drei.</string>
+    <string name="poker_lesson_draw_pair">So wirfst du dein Paar weg, also deine Hand. Versuch es noch einmal.</string>
+    <string name="poker_lesson_draw_more">Das Paar zu behalten ist richtig, aber hier lohnt es sich, alle anderen zu tauschen.</string>
+    <string name="poker_lesson_best_title">Die besten fünf</string>
+    <string name="poker_lesson_best_body">Es zählen nur die besten fünf aus deinen zwei und den fünf Gemeinschaftskarten. Wähle die fünf.</string>
+    <string name="poker_lesson_best_done">Flush mit Ass: weit besser als das Siebenerpaar auf dem Tisch.</string>
+    <string name="poker_lesson_best_retry">Da geht mehr: zähle die Karten derselben Farbe. Versuch es noch einmal.</string>
+    <string name="poker_lesson_showdown_title">Wer gewinnt?</string>
+    <string name="poker_lesson_showdown_body">Die Karten werden gezeigt. Wer holt den Pot?</string>
+    <string name="poker_lesson_showdown_done">Beide zwei Paare, aber das des Gegners beginnt mit Assen.</string>
+    <string name="poker_lesson_showdown_retry">Sieh dir das höchste Paar jeder Seite an: deine Buben liegen unter diesen Assen. Versuch es noch einmal.</string>
+    <string name="poker_lesson_free_title">Wenn es nichts kostet</string>
+    <string name="poker_lesson_free_body">Dein Blatt ist schwach, aber niemand hat gesetzt und du bist dran.</string>
+    <string name="poker_lesson_free_done">Checken kostet nichts: passen kannst du später immer noch.</string>
+    <string name="poker_lesson_free_retry">Jetzt zu passen gibt deinen Anteil am Pot auf: solange niemand setzt, ist Checken gratis. Versuch es noch einmal.</string>
+</resources>

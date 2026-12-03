@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Přeskočit</string>
-    <string name="tutorial_next">Další</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Provázená hra</string>
-    <string name="tutorial_step">Krok %1$d z %2$d</string>
-    <string name="tutorial_previous">Předchozí krok</string>
-    <string name="tutorial_retry">Zopakovat tento krok</string>
     <string name="tutorial_try">Jste na tahu: dole vyberte kartu, pak karty k sebrání.</string>
-    <string name="tutorial_opponent_cards">Karty soupeře, odkryté</string>
-    <string name="tutorial_table_label">Na stole</string>
-    <string name="tutorial_hand_label">Vaše ruka</string>
-    <string name="tutorial_open_match">Hrát s odkrytými kartami</string>
-    <string name="tutorial_real_match">Vyzvat Začátečníka</string>
     <string name="tutorial_goal_title">Cíl</string>
     <string name="tutorial_goal_body">Střídavě zahráváte kartu, abyste brali karty ze stolu. Po každém rozdání se počítá: karty, mince, settebello, primiera a scopy. Zde pro učení vidíte i karty soupeře.</string>
     <string name="tutorial_sum_title">Sebrání součtem</string>

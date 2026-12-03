@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Bjuda eller passa</string>
+    <string name="chiamata_lesson_weak_body">Det är din tur att tala. Vad gör du med de här åtta korten?</string>
+    <string name="chiamata_lesson_weak_done">Rätt: med så få poäng och ingen stark färg är det bäst att passa.</string>
+    <string name="chiamata_lesson_weak_retry">Med de här korten når du knappast 61, inte ens med en bra partner. Försök igen.</string>
+    <string name="chiamata_lesson_strong_title">En stark hand</string>
+    <string name="chiamata_lesson_strong_body">Och med de här?</string>
+    <string name="chiamata_lesson_strong_done">En lång färg och många poäng: värt ett bud.</string>
+    <string name="chiamata_lesson_strong_retry">Du har en lång färg med esset, och dessutom ett ess och en trea: att passa vore synd.</string>
+    <string name="chiamata_lesson_call_title">Vem ska du kalla</string>
+    <string name="chiamata_lesson_call_body">Du har vunnit budgivningen. Din starka färg är den du har fem kort i. Vilket kort kallar du?</string>
+    <string name="chiamata_lesson_call_done">Det är det starkaste kort du saknar i färgen: färgen blir trumf och den som har trean spelar med dig.</string>
+    <string name="chiamata_lesson_call_retry">Då blir en färg där du har lite trumf. Kalla i din långa färg.</string>
+    <string name="chiamata_lesson_feed_title">Hjälpa partnern</string>
+    <string name="chiamata_lesson_feed_body">Du är kallaren och din nu avslöjade partner har spelat trumfesset, som inget slår. Vad ger du?</string>
+    <string name="chiamata_lesson_feed_done">Ett ess i present: 11 poäng till er sida.</string>
+    <string name="chiamata_lesson_feed_retry">Det kortet är värt inget. Sticket är partnerns: lasta det med poäng.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Pakkuda või passida</string>
+    <string name="chiamata_lesson_weak_body">Sinu kord rääkida. Mida teed nende kaheksa kaardiga?</string>
+    <string name="chiamata_lesson_weak_done">Õige: nii väheste punktidega ja ilma tugeva mastita on parem passida.</string>
+    <string name="chiamata_lesson_weak_retry">Nende kaartidega 61 punktini vaevalt jõuad, isegi hea paarilisega. Proovi uuesti.</string>
+    <string name="chiamata_lesson_strong_title">Tugev käsi</string>
+    <string name="chiamata_lesson_strong_body">Aga nendega?</string>
+    <string name="chiamata_lesson_strong_done">Pikk mast ja palju punkte: tasub pakkuda.</string>
+    <string name="chiamata_lesson_strong_retry">Sul on pikk mast ässaga, lisaks äss ja kolm: passida oleks kahju.</string>
+    <string name="chiamata_lesson_call_title">Keda kutsuda</string>
+    <string name="chiamata_lesson_call_body">Võitsid pakkumise. Sinu tugev mast on see, millest on viis kaarti. Millise kaardi kutsud?</string>
+    <string name="chiamata_lesson_call_done">See on tugevaim kaart, mis sul selles mastis puudub: mast saab trumbiks ja kolme omanik mängib sinuga.</string>
+    <string name="chiamata_lesson_call_retry">Nii saaks trumbiks mast, mida sul on vähe. Kutsu oma pikas mastis.</string>
+    <string name="chiamata_lesson_feed_title">Aita paarilist</string>
+    <string name="chiamata_lesson_feed_body">Sina oled kutsuja ja sinu nüüdseks paljastunud paariline käis trumbiässa, mida miski ei löö. Mida talle annad?</string>
+    <string name="chiamata_lesson_feed_done">Äss kingituseks: 11 punkti teie poolele.</string>
+    <string name="chiamata_lesson_feed_retry">See kaart pole midagi väärt. Tihi on paarilise oma: lao sinna punkte.</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Обявяване или пас</string>
+    <string name="chiamata_lesson_weak_body">Твой ред е да говориш. Какво правиш с тези осем карти?</string>
+    <string name="chiamata_lesson_weak_done">Правилно: с толкова малко точки и без силна боя е по-добре пас.</string>
+    <string name="chiamata_lesson_weak_retry">С тези карти трудно ще стигнеш 61, дори с добър партньор. Опитай пак.</string>
+    <string name="chiamata_lesson_strong_title">Силна ръка</string>
+    <string name="chiamata_lesson_strong_body">А с тези?</string>
+    <string name="chiamata_lesson_strong_done">Дълга боя и много точки: струва си да наддаваш.</string>
+    <string name="chiamata_lesson_strong_retry">Имаш дълга боя с асото, плюс асо и тройка: пасът би бил жалко.</string>
+    <string name="chiamata_lesson_call_title">Кого да повикаш</string>
+    <string name="chiamata_lesson_call_body">Спечели наддаването. Силната ти боя е тази, от която имаш пет карти. Коя карта викаш?</string>
+    <string name="chiamata_lesson_call_done">Това е най-силната карта, която ти липсва в боята: боята става коз, а който държи тройката, играе с теб.</string>
+    <string name="chiamata_lesson_call_retry">Така коз ще стане боя, от която имаш малко. Повикай в дългата си боя.</string>
+    <string name="chiamata_lesson_feed_title">Помощ за партньора</string>
+    <string name="chiamata_lesson_feed_body">Ти си повикващият, а вече разкритият ти партньор игра козовото асо, което нищо не бие. Какво му даваш?</string>
+    <string name="chiamata_lesson_feed_done">Асо в подарък: 11 точки за вашата страна.</string>
+    <string name="chiamata_lesson_feed_retry">Тази карта не струва нищо. Взятката е на партньора: натовари я с точки.</string>
+</resources>

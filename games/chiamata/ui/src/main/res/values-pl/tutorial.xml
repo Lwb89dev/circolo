@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Licytować czy pas</string>
+    <string name="chiamata_lesson_weak_body">Twoja kolej mówić. Co zrobisz z tymi ośmioma kartami?</string>
+    <string name="chiamata_lesson_weak_done">Dobrze: przy tak małej liczbie punktów i bez mocnego koloru lepiej spasować.</string>
+    <string name="chiamata_lesson_weak_retry">Z tymi kartami trudno dojść do 61, nawet z dobrym partnerem. Spróbuj jeszcze raz.</string>
+    <string name="chiamata_lesson_strong_title">Mocna ręka</string>
+    <string name="chiamata_lesson_strong_body">A z tymi?</string>
+    <string name="chiamata_lesson_strong_done">Długi kolor i dużo punktów: warto licytować.</string>
+    <string name="chiamata_lesson_strong_retry">Masz długi kolor z asem, a do tego asa i trójkę: szkoda pasować.</string>
+    <string name="chiamata_lesson_call_title">Kogo przywołać</string>
+    <string name="chiamata_lesson_call_body">Wygrałeś licytację. Twój mocny kolor to ten, z którego masz pięć kart. Którą kartę przywołasz?</string>
+    <string name="chiamata_lesson_call_done">To najmocniejsza karta, której brak ci w kolorze: kolor staje się atutowy, a posiadacz trójki gra z tobą.</string>
+    <string name="chiamata_lesson_call_retry">Wtedy atutem byłby kolor, którego masz mało. Przywołaj w swoim długim kolorze.</string>
+    <string name="chiamata_lesson_feed_title">Pomóż partnerowi</string>
+    <string name="chiamata_lesson_feed_body">Jesteś przywołującym, a ujawniony już partner zagrał atutowego asa, którego nic nie bije. Co mu dasz?</string>
+    <string name="chiamata_lesson_feed_done">As w prezencie: 11 punktów dla was.</string>
+    <string name="chiamata_lesson_feed_retry">Ta karta nie jest nic warta. Lewa należy do partnera: dołóż punkty.</string>
+</resources>

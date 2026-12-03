@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Pomiń</string>
-    <string name="tutorial_next">Dalej</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Gra z przewodnikiem</string>
-    <string name="tutorial_step">Krok %1$d z %2$d</string>
-    <string name="tutorial_previous">Poprzedni krok</string>
-    <string name="tutorial_retry">Powtórz ten krok</string>
     <string name="tutorial_try">Twoja kolej: wybierz na dole kartę, potem karty do zebrania.</string>
-    <string name="tutorial_opponent_cards">Karty przeciwnika, odkryte</string>
-    <string name="tutorial_table_label">Na stole</string>
-    <string name="tutorial_hand_label">Twoja ręka</string>
-    <string name="tutorial_open_match">Graj z odkrytymi kartami</string>
-    <string name="tutorial_real_match">Rzuć wyzwanie Początkującemu</string>
     <string name="tutorial_goal_title">Cel</string>
     <string name="tutorial_goal_body">Na zmianę zagrywasz kartę, aby zebrać karty ze stołu. Po każdym rozdaniu liczy się: karty, monety, settebello, primierę i scopy. Tu dla nauki widzisz też karty przeciwnika.</string>
     <string name="tutorial_sum_title">Zbieranie sumą</string>

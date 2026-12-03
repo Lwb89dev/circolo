@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">In der Farbe stechen</string>
+    <string name="briscola_lesson_take_body">Der Gegner hat einen König ausgespielt. Du willst diesen Stich: welche Karte spielst du?</string>
+    <string name="briscola_lesson_take_done">Gewonnen: das Ass derselben Farbe schlägt den König, und der Stich zählt 15 Punkte.</string>
+    <string name="briscola_lesson_take_retry">So bleibt der Stich beim Gegner. In dieser Farbe brauchst du eine Karte, die stärker als der König ist.</string>
+    <string name="briscola_lesson_trump_title">Mit Trumpf stechen</string>
+    <string name="briscola_lesson_trump_body">Der Gegner hat ein Ass ausgespielt: 11 Punkte. In dieser Farbe hast du nichts Stärkeres. Wie holst du es?</string>
+    <string name="briscola_lesson_trump_done">Selbst der kleinste Trumpf schlägt das Ass einer anderen Farbe.</string>
+    <string name="briscola_lesson_trump_retry">So bleibt das Ass beim Gegner. Sieh nach, welche Farbe Trumpf ist.</string>
+    <string name="briscola_lesson_free_title">Kein Zwang</string>
+    <string name="briscola_lesson_free_body">Die Karte auf dem Tisch ist nichts wert und du musst nicht bedienen. Was gibst du ab?</string>
+    <string name="briscola_lesson_free_done">Richtig: du verlierst einen Stich ohne Punkte und behältst die guten Karten.</string>
+    <string name="briscola_lesson_free_wasted">Du gewinnst ihn, opferst aber das Trumpf-Ass für nichts. Heb es dir für eine echte Beute auf.</string>
+    <string name="briscola_lesson_free_gift">Du hast gerade eine Drei verschenkt: 10 Punkte für den Gegner. Versuch es noch einmal.</string>
+</resources>

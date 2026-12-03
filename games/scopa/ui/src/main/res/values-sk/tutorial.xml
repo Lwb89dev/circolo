@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Preskočiť</string>
-    <string name="tutorial_next">Ďalej</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Sprevádzaná hra</string>
-    <string name="tutorial_step">Krok %1$d z %2$d</string>
-    <string name="tutorial_previous">Predchádzajúci krok</string>
-    <string name="tutorial_retry">Zopakovať tento krok</string>
     <string name="tutorial_try">Ste na ťahu: dole vyberte kartu, potom karty na zobratie.</string>
-    <string name="tutorial_opponent_cards">Karty súpera, odkryté</string>
-    <string name="tutorial_table_label">Na stole</string>
-    <string name="tutorial_hand_label">Vaša ruka</string>
-    <string name="tutorial_open_match">Hrať s odkrytými kartami</string>
-    <string name="tutorial_real_match">Vyzvať Začiatočníka</string>
     <string name="tutorial_goal_title">Cieľ</string>
     <string name="tutorial_goal_body">Striedavo zahrávate kartu, aby ste brali karty zo stola. Po každom rozdaní sa počíta: karty, mince, settebello, primiera a scopy. Tu na učenie vidíte aj karty súpera.</string>
     <string name="tutorial_sum_title">Zobratie súčtom</string>

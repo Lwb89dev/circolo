@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Trío</string>
+    <string name="scala_lesson_run_label">Escalera</string>
+    <string name="scala_lesson_set_title">El trío</string>
+    <string name="scala_lesson_set_body">Elige las cartas que forman un trío y bájalas.</string>
+    <string name="scala_lesson_set_done">Mismo valor y palos todos distintos: es un trío.</string>
+    <string name="scala_lesson_run_title">La escalera</string>
+    <string name="scala_lesson_run_body">Ahora elige las cartas que forman una escalera.</string>
+    <string name="scala_lesson_run_done">Tres cartas seguidas del mismo palo: es una escalera.</string>
+    <string name="scala_lesson_open_title">Abrir con 40</string>
+    <string name="scala_lesson_open_body">Para abrir necesitas al menos 40 puntos en juegos nuevos. Elige todas las cartas que vas a bajar.</string>
+    <string name="scala_lesson_open_done">Treinta de los reyes más doce de la escalera: cuarenta y dos, has abierto.</string>
+    <string name="scala_lesson_discard_title">El descarte</string>
+    <string name="scala_lesson_discard_body">Todavía no has abierto y tienes que descartar. ¿Qué carta puedes tirar?</string>
+    <string name="scala_lesson_discard_done">El rey no encaja en nada de la mesa: puedes descartarlo.</string>
+</resources>

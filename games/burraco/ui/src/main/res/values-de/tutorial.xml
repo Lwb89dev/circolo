@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Eine Auslage eröffnen</string>
+    <string name="burraco_lesson_run_body">Wähle die Karten, die eine Folge bilden, und lege sie aus.</string>
+    <string name="burraco_lesson_run_done">Drei aufeinanderfolgende Karten einer Farbe: deine Auslage liegt auf dem Tisch.</string>
+    <string name="burraco_lesson_wild_title">Die Joker</string>
+    <string name="burraco_lesson_wild_body">Joker und Zweien sind wild: sie ersetzen eine Karte, eine je Auslage. Du hast zwei Damen: vervollständige die Auslage.</string>
+    <string name="burraco_lesson_wild_done">Zwei Damen und der Joker bilden eine Kombination.</string>
+    <string name="burraco_lesson_close_title">Schluss machen</string>
+    <string name="burraco_lesson_close_body">Du hast den Pozzetto genommen, deine Seite hat einen Burraco und dir bleiben zwei Karten: eine legst du an, die andere wirfst du zum Schluss ab. Welche wirfst du ab?</string>
+    <string name="burraco_lesson_close_done">Der König wird abgeworfen und der zuvor angelegte Joker bleibt liegen: du hast Schluss gemacht, 100 Punkte.</string>
+</resources>

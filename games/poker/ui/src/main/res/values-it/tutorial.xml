@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Prima mano</string>
+    <string name="poker_lesson_second">Seconda mano</string>
+    <string name="poker_lesson_open_button">Apro</string>
+    <string name="poker_lesson_change_button">Cambia carte</string>
+    <string name="poker_lesson_board">Carte comuni</string>
+    <string name="poker_lesson_i_win">Vinco io</string>
+    <string name="poker_lesson_they_win">Vince l\'avversario</string>
+    <string name="poker_lesson_compare_title">Quale vince?</string>
+    <string name="poker_lesson_compare_body">Col mazzo corto, quale di questi due punti è più alto?</string>
+    <string name="poker_lesson_compare_done">Il colore batte il full: con meno carte è più raro.</string>
+    <string name="poker_lesson_compare_retry">Nel poker all\'italiana no: il mazzo è corto e il colore è difficile da fare. Riprova.</string>
+    <string name="poker_lesson_tens_title">Si può aprire?</string>
+    <string name="poker_lesson_tens_body">Parli per primo. Che fai?</string>
+    <string name="poker_lesson_tens_done">La coppia di dieci non basta: serve almeno quella di fanti.</string>
+    <string name="poker_lesson_kings_title">Aprire</string>
+    <string name="poker_lesson_kings_body">E con questa mano?</string>
+    <string name="poker_lesson_kings_done">La coppia di re supera il minimo: apri.</string>
+    <string name="poker_lesson_kings_retry">Con la coppia di re puoi aprire: passando lasci l\'iniziativa agli altri. Riprova.</string>
+    <string name="poker_lesson_draw_title">Il cambio</string>
+    <string name="poker_lesson_draw_body">Hai una coppia. Tocca le carte da cambiare.</string>
+    <string name="poker_lesson_draw_done">Tieni la coppia e cambi le altre tre.</string>
+    <string name="poker_lesson_draw_pair">Così butti la coppia, che è il tuo punto. Riprova.</string>
+    <string name="poker_lesson_draw_more">Giusto tenere la coppia, ma qui conviene cambiare tutte le altre.</string>
+    <string name="poker_lesson_best_title">Le cinque migliori</string>
+    <string name="poker_lesson_best_body">Contano solo le cinque carte migliori fra le tue due e le cinque comuni. Scegli le cinque.</string>
+    <string name="poker_lesson_best_done">Colore all\'asso: molto meglio della coppia di sette in tavola.</string>
+    <string name="poker_lesson_best_retry">C\'è di meglio: conta le carte dello stesso seme. Riprova.</string>
+    <string name="poker_lesson_showdown_title">Chi vince?</string>
+    <string name="poker_lesson_showdown_body">Si scoprono le carte. Chi prende il piatto?</string>
+    <string name="poker_lesson_showdown_done">Doppia coppia per entrambi, ma quella dell\'avversario parte dagli assi.</string>
+    <string name="poker_lesson_showdown_retry">Guarda la coppia più alta di ciascuno: i tuoi fanti stanno sotto quegli assi. Riprova.</string>
+    <string name="poker_lesson_free_title">Quando è gratis</string>
+    <string name="poker_lesson_free_body">Hai una mano scarsa, ma nessuno ha puntato e tocca a te.</string>
+    <string name="poker_lesson_free_done">Bussare non costa niente: potrai sempre lasciare dopo.</string>
+    <string name="poker_lesson_free_retry">Lasciare ora regala la tua parte di piatto: finché nessuno punta, bussare è gratis. Riprova.</string>
+</resources>

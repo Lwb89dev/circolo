@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Pujar o pasar</string>
+    <string name="chiamata_lesson_weak_body">Te toca hablar. ¿Qué haces con estas ocho cartas?</string>
+    <string name="chiamata_lesson_weak_done">Bien: con tan pocos puntos y ningún palo fuerte, es mejor pasar.</string>
+    <string name="chiamata_lesson_weak_retry">Con estas cartas difícilmente llegarías a 61, ni con un buen socio. Inténtalo de nuevo.</string>
+    <string name="chiamata_lesson_strong_title">Una mano fuerte</string>
+    <string name="chiamata_lesson_strong_body">¿Y con estas?</string>
+    <string name="chiamata_lesson_strong_done">Un palo largo y muchos puntos: merece la pena pujar.</string>
+    <string name="chiamata_lesson_strong_retry">Tienes un palo largo con el as, y además un as y un tres: pasar sería una lástima.</string>
+    <string name="chiamata_lesson_call_title">A quién llamar</string>
+    <string name="chiamata_lesson_call_body">Has ganado la subasta. Tu palo fuerte es aquel del que tienes cinco cartas. ¿Qué carta llamas?</string>
+    <string name="chiamata_lesson_call_done">Es la carta más fuerte que te falta en ese palo: el palo pasa a ser triunfo y quien tiene el tres juega contigo.</string>
+    <string name="chiamata_lesson_call_retry">Así sería triunfo un palo en el que tienes poco. Llama en tu palo largo.</string>
+    <string name="chiamata_lesson_feed_title">Ayudar al socio</string>
+    <string name="chiamata_lesson_feed_body">Eres el llamador y tu socio, ya descubierto, ha jugado el as de triunfo, que nadie puede superar. ¿Qué le das?</string>
+    <string name="chiamata_lesson_feed_done">Un as de regalo: 11 puntos para vuestro equipo.</string>
+    <string name="chiamata_lesson_feed_retry">Esa carta no vale nada. La baza es de tu socio: cárgala de puntos.</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Πρώτο χέρι</string>
+    <string name="poker_lesson_second">Δεύτερο χέρι</string>
+    <string name="poker_lesson_open_button">Ανοίγω</string>
+    <string name="poker_lesson_change_button">Αλλαγή φύλλων</string>
+    <string name="poker_lesson_board">Κοινά φύλλα</string>
+    <string name="poker_lesson_i_win">Κερδίζω εγώ</string>
+    <string name="poker_lesson_they_win">Κερδίζει ο αντίπαλος</string>
+    <string name="poker_lesson_compare_title">Ποιο κερδίζει;</string>
+    <string name="poker_lesson_compare_body">Με την κοντή τράπουλα: ποιο από τα δύο χέρια είναι ανώτερο;</string>
+    <string name="poker_lesson_compare_done">Το φλας νικά το φουλ: με λιγότερα φύλλα είναι πιο σπάνιο.</string>
+    <string name="poker_lesson_compare_retry">Όχι στο ιταλικό πόκερ: η τράπουλα είναι κοντή και το φλας βγαίνει δύσκολα. Δοκίμασε ξανά.</string>
+    <string name="poker_lesson_tens_title">Μπορείς να ανοίξεις;</string>
+    <string name="poker_lesson_tens_body">Μιλάς πρώτος. Τι κάνεις;</string>
+    <string name="poker_lesson_tens_done">Ζεύγος δεκαριών δεν φτάνει: χρειάζονται τουλάχιστον βαλέδες.</string>
+    <string name="poker_lesson_kings_title">Άνοιγμα</string>
+    <string name="poker_lesson_kings_body">Και με αυτό το χέρι;</string>
+    <string name="poker_lesson_kings_done">Ζεύγος ρηγάδων περνά το ελάχιστο: ανοίγεις.</string>
+    <string name="poker_lesson_kings_retry">Με ζεύγος ρηγάδων μπορείς να ανοίξεις: με πάσο αφήνεις την πρωτοβουλία στους άλλους. Δοκίμασε ξανά.</string>
+    <string name="poker_lesson_draw_title">Η αλλαγή</string>
+    <string name="poker_lesson_draw_body">Έχεις ένα ζεύγος. Άγγιξε τα φύλλα που αλλάζεις.</string>
+    <string name="poker_lesson_draw_done">Κρατάς το ζεύγος και αλλάζεις τα άλλα τρία.</string>
+    <string name="poker_lesson_draw_pair">Έτσι πετάς το ζεύγος, που είναι το χέρι σου. Δοκίμασε ξανά.</string>
+    <string name="poker_lesson_draw_more">Σωστά κρατάς το ζεύγος, αλλά εδώ συμφέρει να αλλάξεις όλα τα υπόλοιπα.</string>
+    <string name="poker_lesson_best_title">Τα πέντε καλύτερα</string>
+    <string name="poker_lesson_best_body">Μετρούν μόνο τα πέντε καλύτερα φύλλα από τα δύο δικά σου και τα πέντε κοινά. Διάλεξε τα πέντε.</string>
+    <string name="poker_lesson_best_done">Φλας με άσο: πολύ καλύτερο από το ζεύγος εφτάρια στο τραπέζι.</string>
+    <string name="poker_lesson_best_retry">Υπάρχει καλύτερο: μέτρα τα φύλλα του ίδιου χρώματος. Δοκίμασε ξανά.</string>
+    <string name="poker_lesson_showdown_title">Ποιος κερδίζει;</string>
+    <string name="poker_lesson_showdown_body">Τα φύλλα ανοίγουν. Ποιος παίρνει το ποτ;</string>
+    <string name="poker_lesson_showdown_done">Δύο ζευγάρια και οι δύο, αλλά του αντιπάλου αρχίζουν από άσους.</string>
+    <string name="poker_lesson_showdown_retry">Δες το ψηλότερο ζεύγος του καθενός: οι βαλέδες σου είναι κάτω από αυτούς τους άσους. Δοκίμασε ξανά.</string>
+    <string name="poker_lesson_free_title">Όταν είναι δωρεάν</string>
+    <string name="poker_lesson_free_body">Το χέρι σου είναι αδύναμο, αλλά κανείς δεν πόνταρε και είναι η σειρά σου.</string>
+    <string name="poker_lesson_free_done">Το τσεκ δεν κοστίζει τίποτα: μπορείς πάντα να πετάξεις αργότερα.</string>
+    <string name="poker_lesson_free_retry">Αν πετάξεις τώρα χαρίζεις το μερίδιό σου στο ποτ: όσο δεν ποντάρει κανείς, το τσεκ είναι δωρεάν. Δοκίμασε ξανά.</string>
+</resources>

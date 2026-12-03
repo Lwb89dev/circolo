@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Új kombináció kirakása</string>
+    <string name="burraco_lesson_run_body">Válaszd ki a sorozatot alkotó lapokat, és tedd az asztalra.</string>
+    <string name="burraco_lesson_run_done">Három egymást követő azonos színű lap: a kombinációd az asztalon van.</string>
+    <string name="burraco_lesson_wild_title">A jolly lapok</string>
+    <string name="burraco_lesson_wild_body">A jokerek és a kettesek jollyk: egy lapot helyettesítenek, kombinációnként egyet. Két dámád van: egészítsd ki a kombinációt.</string>
+    <string name="burraco_lesson_wild_done">Két dáma és a joker kombinációt alkot.</string>
+    <string name="burraco_lesson_close_title">Kiszállás</string>
+    <string name="burraco_lesson_close_body">Felvetted a pozzettót, a ti oldalatoknak van burracója, és két lapod maradt: az egyiket hozzáteszed, a másikat eldobod a kiszálláshoz. Melyiket dobod?</string>
+    <string name="burraco_lesson_close_done">A király a dobópakliba kerül, az előbb hozzátett joker az asztalon marad: kiszálltál, 100 pont.</string>
+</resources>

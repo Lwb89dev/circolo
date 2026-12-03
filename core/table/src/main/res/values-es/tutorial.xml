@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Partida guiada</string>
+    <string name="table_tutorial_step">Paso %1$d de %2$d</string>
+    <string name="table_tutorial_next">Siguiente</string>
+    <string name="table_tutorial_previous">Paso anterior</string>
+    <string name="table_tutorial_retry">Repetir este paso</string>
+    <string name="table_tutorial_skip">Saltar</string>
+    <string name="table_tutorial_opponent_cards">Cartas del rival, descubiertas</string>
+    <string name="table_tutorial_table">En la mesa</string>
+    <string name="table_tutorial_hand">Tu mano</string>
+    <string name="table_tutorial_open_match">Jugar con cartas descubiertas</string>
+    <string name="table_tutorial_real_match">Reta al Principiante</string>
+    <string name="table_tutorial_end_title">Ya estás listo</string>
+    <string name="table_setup_tutorial">Aprende con la partida guiada</string>
+    <string name="table_tutorial_ranking">De la más fuerte</string>
+    <string name="table_tutorial_example">Ejemplo</string>
+    <string name="table_tutorial_trump">Triunfo</string>
+    <string name="table_tutorial_confirm">Confirmar</string>
+    <string name="table_tutorial_try_cards">Te toca probar: toca las cartas y confirma con el botón.</string>
+    <string name="table_tutorial_try_answer">Te toca probar: elige tu respuesta.</string>
+    <string name="table_tutorial_end_body">Ahora prueba una partida: con las cartas a la vista y consejos, o contra el Principiante. La partida a cartas vistas no cuenta en las estadísticas.</string>
+    <string name="table_tutorial_throw_title">Lanzar la carta</string>
+    <string name="table_tutorial_throw_body">Para jugar una carta puedes tocarla dos veces o deslizarla hacia arriba. Prueba.</string>
+    <string name="table_tutorial_throw_done">¡Jugada! Si lo prefieres, siempre tienes el botón de abajo.</string>
+</resources>

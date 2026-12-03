@@ -93,6 +93,10 @@ import io.github.lwb89dev.circolo.scopa.ui.ScopaSetupScreen
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTableScreen
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTableViewModel
 import io.github.lwb89dev.circolo.scopa.ui.ScopaTutorialScreen
+import io.github.lwb89dev.circolo.feature.home.LearnGame
+import io.github.lwb89dev.circolo.feature.home.LearnScreen
+import io.github.lwb89dev.circolo.table.LessonScreen
+import io.github.lwb89dev.circolo.table.LocalTutorialLink
 import io.github.lwb89dev.circolo.scopa.ui.TableOptions
 import io.github.lwb89dev.circolo.table.NamedSeats
 import io.github.lwb89dev.circolo.table.SavedTable
@@ -271,7 +275,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     onRules = { id ->
                         navigation.navigate(if (id == SCOPA_GAME_ID) RulesRoute else GameRulesRoute(id))
                     },
-                    onLearn = { navigation.navigate(TutorialRoute) },
+                    onLearn = { navigation.navigate(LearnRoute) },
                     onCollection = { navigation.navigate(CollectionRoute) },
                     onStatistics = { navigation.navigate(StatisticsRoute) },
                     onSettings = { navigation.navigate(SettingsRoute) },
@@ -281,7 +285,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         }
         composable<ScopaSetupRoute> {
             Preload(library, deck.id)
-            val latest by container.store.latestMatch.collectAsStateWithLifecycle(null)
+            val canResume by produceState(false) { value = container.store.load(SCOPA_GAME_ID) != null }
             ScopaSetupScreen(
                 initial = ScopaSetup(
                     players = settings.scopaPlayers,
@@ -291,7 +295,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     compositionId = composition,
                 ),
                 deckName = deck.name,
-                canResume = latest?.gameId == SCOPA_GAME_ID,
+                canResume = canResume,
                 onBack = { navigation.popBackStack() },
                 onResume = { navigation.navigate(TableRoute(resume = true)) },
                 onStart = { setup ->
@@ -312,18 +316,20 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             // The last choices made, with the current deck and composition.
             val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
                 ?: entry.defaultSetup(choice)
-            entry.SetupScreen(
-                initial = initial,
-                deck = choice,
-                canResume = canResume,
-                onBack = { navigation.popBackStack() },
-                onResume = { navigation.navigate(GameTableRoute(entry.id)) },
-                onRules = { navigation.navigate(GameRulesRoute(entry.id)) },
-                onStart = { setup ->
-                    update { it.copy(lastSetups = it.lastSetups + (entry.id to encodeSetup(setup))) }
-                    navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup)))
-                },
-            )
+            CompositionLocalProvider(LocalTutorialLink provides { navigation.navigate(GameTutorialRoute(entry.id)) }) {
+                entry.SetupScreen(
+                    initial = initial,
+                    deck = choice,
+                    canResume = canResume,
+                    onBack = { navigation.popBackStack() },
+                    onResume = { navigation.navigate(GameTableRoute(entry.id)) },
+                    onRules = { navigation.navigate(GameRulesRoute(entry.id)) },
+                    onStart = { setup ->
+                        update { it.copy(lastSetups = it.lastSetups + (entry.id to encodeSetup(setup))) }
+                        navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup)))
+                    },
+                )
+            }
         }
         composable<GameTableRoute> { stack ->
             val route = stack.toRoute<GameTableRoute>()
@@ -376,20 +382,65 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 )
             }
         }
+        composable<LearnRoute> {
+            val done = settings.completedTutorials
+            val scopa = LearnGame(
+                SCOPA_GAME_ID,
+                stringResource(io.github.lwb89dev.circolo.scopa.ui.R.string.scopa_name),
+                stringResource(R.string.scopa_description),
+                SCOPA_GAME_ID in done,
+            )
+            val others = GAME_CATALOG.map { entry ->
+                LearnGame(entry.id, stringResource(entry.title), stringResource(entry.description), entry.id in done)
+            }
+            LearnScreen(
+                listOf(scopa) + others,
+                onOpen = { id -> navigation.navigate(if (id == SCOPA_GAME_ID) TutorialRoute else GameTutorialRoute(id)) },
+                onBack = { navigation.popBackStack() },
+            )
+        }
+        composable<GameTutorialRoute> { stack ->
+            val entry = gameEntry(stack.toRoute<GameTutorialRoute>().gameId) ?: return@composable
+            val choice = deckFor(entry.game)
+            Preload(library, choice.id)
+            val saved by produceState(false, entry) { value = container.store.load(entry.id) != null }
+            LessonScreen(
+                steps = remember(entry.id, choice.compositionId) { entry.lesson(choice.compositionId) },
+                deck = choice.id,
+                theme = theme,
+                onExit = { navigation.popBackStack() },
+                onCompleted = { update { it.copy(completedTutorials = it.completedTutorials + entry.id) } },
+                onPlay = { openCards ->
+                    if (saved) {
+                        // A game left halfway is not replaced from here: the settings offer to take it up again.
+                        navigation.navigate(GameSetupRoute(entry.id)) { popUpTo(HomeRoute) }
+                    } else {
+                        // A real game, against the beginner.
+                        val setup = entry.defaultSetup(choice).copy(difficulty = 1, openCards = openCards)
+                        navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup))) { popUpTo(HomeRoute) }
+                    }
+                },
+            )
+        }
         composable<TutorialRoute> {
+            val saved by produceState(false) { value = container.store.load(SCOPA_GAME_ID) != null }
             ScopaTutorialScreen(
                 deck = deck.id,
                 theme = theme,
                 onExit = { navigation.popBackStack() },
                 onCompleted = { update { it.copy(completedTutorials = it.completedTutorials + SCOPA_GAME_ID) } },
                 onPlay = { openCards ->
-                    val setup = ScopaSetup(
-                        difficulty = 1,
-                        deckId = deck.id,
-                        compositionId = composition,
-                        openCards = openCards,
-                    )
-                    navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
+                    if (saved) {
+                        navigation.navigate(ScopaSetupRoute) { popUpTo(HomeRoute) }
+                    } else {
+                        val setup = ScopaSetup(
+                            difficulty = 1,
+                            deckId = deck.id,
+                            compositionId = composition,
+                            openCards = openCards,
+                        )
+                        navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
+                    }
                 },
             )
         }
@@ -618,7 +669,8 @@ private fun SystemBarIcons(navigation: NavController, theme: TableTheme) {
 
 /** A table of any game, the tutorial and a table with others. */
 private fun NavDestination.isTable(): Boolean =
-    hasRoute<TableRoute>() || hasRoute<GameTableRoute>() || hasRoute<TutorialRoute>() || hasRoute<OnlineTableRoute>()
+    hasRoute<TableRoute>() || hasRoute<GameTableRoute>() || hasRoute<TutorialRoute>() || hasRoute<GameTutorialRoute>() ||
+        hasRoute<OnlineTableRoute>()
 
 /**
  * The screen stays lit while a game is on: a hand does not wait for a tap, and a dark screen in the middle of

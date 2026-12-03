@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kaart või jätta</string>
+    <string name="sette_lesson_low_body">Sinu peidetud kaart on kolm. Mida teed?</string>
+    <string name="sette_lesson_low_done">Kolmega on veel pikk maa: kaardi küsimine on õige.</string>
+    <string name="sette_lesson_low_retry">Kolmega võidab pank sind peaaegu alati. Küsi veel.</string>
+    <string name="sette_lesson_high_title">Millal peatuda</string>
+    <string name="sette_lesson_high_body">Sul on kuus ja pildikaart: kuus ja pool. Mida teed?</string>
+    <string name="sette_lesson_high_done">Kuus ja pool on hea tulemus: veel ühe kaardiga läheksid sagedamini lõhki, kui paraneksid.</string>
+    <string name="sette_lesson_high_retry">Riskantne: äss või pildikaart aitab, aga kõik muud kaardid viivad lõhki ja neid on enamik. Proovi uuesti.</string>
+</resources>

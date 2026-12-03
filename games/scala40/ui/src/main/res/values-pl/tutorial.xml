@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Komplet</string>
+    <string name="scala_lesson_run_label">Sekwens</string>
+    <string name="scala_lesson_set_title">Karty tej samej rangi</string>
+    <string name="scala_lesson_set_body">Wybierz karty tworzące komplet i wyłóż je.</string>
+    <string name="scala_lesson_set_done">Ta sama ranga, wszystkie kolory różne: to komplet.</string>
+    <string name="scala_lesson_run_title">Karty po kolei</string>
+    <string name="scala_lesson_run_body">Teraz wybierz karty tworzące sekwens.</string>
+    <string name="scala_lesson_run_done">Trzy kolejne karty w jednym kolorze: to sekwens.</string>
+    <string name="scala_lesson_open_title">Otwarcie za 40</string>
+    <string name="scala_lesson_open_body">Aby otworzyć, potrzeba co najmniej 40 punktów w nowych kombinacjach. Wybierz wszystkie wykładane karty.</string>
+    <string name="scala_lesson_open_done">Trzydzieści z królów i dwanaście z sekwensu: czterdzieści dwa, otwarte.</string>
+    <string name="scala_lesson_discard_title">Zrzutka</string>
+    <string name="scala_lesson_discard_body">Jeszcze nie otworzyłeś, a musisz odrzucić. Którą kartę możesz oddać?</string>
+    <string name="scala_lesson_discard_done">Król nigdzie na stole nie pasuje: możesz go odrzucić.</string>
+</resources>

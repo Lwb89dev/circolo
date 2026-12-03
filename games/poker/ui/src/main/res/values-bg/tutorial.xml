@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Първа ръка</string>
+    <string name="poker_lesson_second">Втора ръка</string>
+    <string name="poker_lesson_open_button">Отварям</string>
+    <string name="poker_lesson_change_button">Смяна на карти</string>
+    <string name="poker_lesson_board">Общи карти</string>
+    <string name="poker_lesson_i_win">Печеля аз</string>
+    <string name="poker_lesson_they_win">Печели противникът</string>
+    <string name="poker_lesson_compare_title">Коя печели?</string>
+    <string name="poker_lesson_compare_body">С късото тесте: коя от тези две ръце е по-висока?</string>
+    <string name="poker_lesson_compare_done">Флъшът бие фул хауса: с по-малко карти е по-рядък.</string>
+    <string name="poker_lesson_compare_retry">Не и в италианския покер: тестето е късо и флъш се прави трудно. Опитай пак.</string>
+    <string name="poker_lesson_tens_title">Можеш ли да отвориш?</string>
+    <string name="poker_lesson_tens_body">Говориш пръв. Какво правиш?</string>
+    <string name="poker_lesson_tens_done">Чифт десетки не стига: трябват поне валета.</string>
+    <string name="poker_lesson_kings_title">Отваряне</string>
+    <string name="poker_lesson_kings_body">А с тази ръка?</string>
+    <string name="poker_lesson_kings_done">Чифт попове е над минимума: отваряш.</string>
+    <string name="poker_lesson_kings_retry">С чифт попове можеш да отвориш: с пас оставяш инициативата на другите. Опитай пак.</string>
+    <string name="poker_lesson_draw_title">Смяната</string>
+    <string name="poker_lesson_draw_body">Имаш чифт. Докосни картите, които сменяш.</string>
+    <string name="poker_lesson_draw_done">Пазиш чифта и сменяш другите три.</string>
+    <string name="poker_lesson_draw_pair">Така хвърляш чифта, а той е ръката ти. Опитай пак.</string>
+    <string name="poker_lesson_draw_more">Да запазиш чифта е правилно, но тук си струва да смениш всички други.</string>
+    <string name="poker_lesson_best_title">Най-добрите пет</string>
+    <string name="poker_lesson_best_body">Броят се само петте най-добри карти от твоите две и петте общи. Избери петте.</string>
+    <string name="poker_lesson_best_done">Флъш с асо: много по-добре от чифта седмици на масата.</string>
+    <string name="poker_lesson_best_retry">Има по-добро: преброй картите от една боя. Опитай пак.</string>
+    <string name="poker_lesson_showdown_title">Кой печели?</string>
+    <string name="poker_lesson_showdown_body">Картите се показват. Кой взема пота?</string>
+    <string name="poker_lesson_showdown_done">Два чифта и за двамата, но този на противника започва с аса.</string>
+    <string name="poker_lesson_showdown_retry">Виж най-високия чифт на всеки: валетата ти са под тези аса. Опитай пак.</string>
+    <string name="poker_lesson_free_title">Когато е безплатно</string>
+    <string name="poker_lesson_free_body">Ръката ти е слаба, но никой не е заложил и е твой ред.</string>
+    <string name="poker_lesson_free_done">Чекът не струва нищо: винаги можеш да хвърлиш картите по-късно.</string>
+    <string name="poker_lesson_free_retry">Ако се откажеш сега, подаряваш своя дял от пота: докато никой не залага, чекът е безплатен. Опитай пак.</string>
+</resources>

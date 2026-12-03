@@ -53,7 +53,6 @@
     <string name="setup_target">Pontok a győzelemhez</string>
     <string name="setup_deck_only">%1$s. A paklit a Gyűjteményben választhatod.</string>
     <string name="setup_replaces">Új játék indítása törli a folyamatban lévőt.</string>
-    <string name="setup_tutorial">Tanulj a vezetett játszmával</string>
     <string name="level_1_detail">Egyszerűen játszik, és hibázik</string>
     <string name="level_2_detail">Jól visz, de nem számolja a lapokat</string>
     <string name="level_3_detail">Emlékszik a kijátszott lapokra, és vigyáz a scopákra</string>

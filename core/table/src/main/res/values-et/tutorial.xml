@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Juhendatud mäng</string>
+    <string name="table_tutorial_step">Samm %1$d / %2$d</string>
+    <string name="table_tutorial_next">Edasi</string>
+    <string name="table_tutorial_previous">Eelmine samm</string>
+    <string name="table_tutorial_retry">Korda seda sammu</string>
+    <string name="table_tutorial_skip">Jäta vahele</string>
+    <string name="table_tutorial_opponent_cards">Vastase kaardid, avatult</string>
+    <string name="table_tutorial_table">Laual</string>
+    <string name="table_tutorial_hand">Sinu käsi</string>
+    <string name="table_tutorial_open_match">Mängi avatud kaartidega</string>
+    <string name="table_tutorial_real_match">Kutsu välja Algaja</string>
+    <string name="table_tutorial_end_title">Oled valmis</string>
+    <string name="table_setup_tutorial">Õpi juhendatud mänguga</string>
+    <string name="table_tutorial_ranking">Tugevaimast alates</string>
+    <string name="table_tutorial_example">Näide</string>
+    <string name="table_tutorial_trump">Trump</string>
+    <string name="table_tutorial_confirm">Kinnita</string>
+    <string name="table_tutorial_try_cards">Proovi: puuduta kaarte ja kinnita nupuga.</string>
+    <string name="table_tutorial_try_answer">Proovi: vali vastus.</string>
+    <string name="table_tutorial_end_body">Nüüd proovi mängu: avatud kaartide ja nõuannetega või Algaja vastu. Avatud kaartidega mäng statistikasse ei lähe.</string>
+    <string name="table_tutorial_throw_title">Viska kaart</string>
+    <string name="table_tutorial_throw_body">Kaardi saab käia, kui puudutad seda kaks korda või libistad üles. Proovi.</string>
+    <string name="table_tutorial_throw_done">Käidud! Kui soovid, on all alati ka nupp.</string>
+</resources>

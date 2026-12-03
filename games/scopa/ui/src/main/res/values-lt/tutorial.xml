@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Praleisti</string>
-    <string name="tutorial_next">Toliau</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Vedamas žaidimas</string>
-    <string name="tutorial_step">%1$d žingsnis iš %2$d</string>
-    <string name="tutorial_previous">Ankstesnis žingsnis</string>
-    <string name="tutorial_retry">Kartoti šį žingsnį</string>
     <string name="tutorial_try">Jūsų eilė: apačioje pasirinkite kortą, paskui imamas kortas.</string>
-    <string name="tutorial_opponent_cards">Priešininko kortos, atverstos</string>
-    <string name="tutorial_table_label">Ant stalo</string>
-    <string name="tutorial_hand_label">Jūsų ranka</string>
-    <string name="tutorial_open_match">Žaisti atverstomis kortomis</string>
-    <string name="tutorial_real_match">Mesti iššūkį Pradedančiajam</string>
     <string name="tutorial_goal_title">Tikslas</string>
     <string name="tutorial_goal_body">Paeiliui žaidžiama korta, kad paimtumėte kortų nuo stalo. Po kiekvieno dalijimo skaičiuojama: kortos, monetos, settebello, primiera ir scopos. Čia mokymuisi matote ir priešininko kortas.</string>
     <string name="tutorial_sum_title">Ėmimas pagal sumą</string>

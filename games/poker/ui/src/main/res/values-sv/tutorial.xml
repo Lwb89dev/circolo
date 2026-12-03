@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Första handen</string>
+    <string name="poker_lesson_second">Andra handen</string>
+    <string name="poker_lesson_open_button">Jag öppnar</string>
+    <string name="poker_lesson_change_button">Byt kort</string>
+    <string name="poker_lesson_board">Gemensamma kort</string>
+    <string name="poker_lesson_i_win">Jag vinner</string>
+    <string name="poker_lesson_they_win">Motståndaren vinner</string>
+    <string name="poker_lesson_compare_title">Vilken vinner?</string>
+    <string name="poker_lesson_compare_body">Med den korta leken: vilken av de här händerna är högst?</string>
+    <string name="poker_lesson_compare_done">Färgen slår kåken: med färre kort är den ovanligare.</string>
+    <string name="poker_lesson_compare_retry">Inte i italiensk poker: leken är kort och färg svår att få. Försök igen.</string>
+    <string name="poker_lesson_tens_title">Kan du öppna?</string>
+    <string name="poker_lesson_tens_body">Du talar först. Vad gör du?</string>
+    <string name="poker_lesson_tens_done">Ett par tior räcker inte: det krävs minst knektar.</string>
+    <string name="poker_lesson_kings_title">Öppna</string>
+    <string name="poker_lesson_kings_body">Och med den här handen?</string>
+    <string name="poker_lesson_kings_done">Ett par kungar är över minimum: du öppnar.</string>
+    <string name="poker_lesson_kings_retry">Med ett par kungar kan du öppna: passar du lämnar du initiativet till andra. Försök igen.</string>
+    <string name="poker_lesson_draw_title">Bytet</string>
+    <string name="poker_lesson_draw_body">Du har ett par. Tryck på korten du vill byta.</string>
+    <string name="poker_lesson_draw_done">Du behåller paret och byter de andra tre.</string>
+    <string name="poker_lesson_draw_pair">Då kastar du bort paret, som är din hand. Försök igen.</string>
+    <string name="poker_lesson_draw_more">Rätt att behålla paret, men här lönar det sig att byta alla de andra.</string>
+    <string name="poker_lesson_best_title">De fem bästa</string>
+    <string name="poker_lesson_best_body">Bara de fem bästa korten av dina två och de fem gemensamma räknas. Välj fem.</string>
+    <string name="poker_lesson_best_done">Färg med ess högst: mycket bättre än sjuparet på bordet.</string>
+    <string name="poker_lesson_best_retry">Det finns något bättre: räkna korten i samma färg. Försök igen.</string>
+    <string name="poker_lesson_showdown_title">Vem vinner?</string>
+    <string name="poker_lesson_showdown_body">Korten visas. Vem tar potten?</string>
+    <string name="poker_lesson_showdown_done">Två par var, men motståndarens börjar med ess.</string>
+    <string name="poker_lesson_showdown_retry">Se på vars och ens högsta par: dina knektar ligger under de essen. Försök igen.</string>
+    <string name="poker_lesson_free_title">När det är gratis</string>
+    <string name="poker_lesson_free_body">Din hand är svag, men ingen har satsat och det är din tur.</string>
+    <string name="poker_lesson_free_done">Att checka kostar inget: du kan alltid lägga dig senare.</string>
+    <string name="poker_lesson_free_retry">Lägger du dig nu ger du bort din del av potten: så länge ingen satsar är det gratis att checka. Försök igen.</string>
+</resources>

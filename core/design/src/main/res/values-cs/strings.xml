@@ -19,6 +19,7 @@
     <string name="rank_9">Devítka</string>
     <string name="rank_10">Desítka</string>
     <string name="rank_jack">Spodek</string>
+    <string name="rank_jack_latin">Spodek</string>
     <string name="rank_knight">Jezdec</string>
     <string name="rank_queen">Dáma</string>
     <string name="rank_king">Král</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">S</string>
+    <string name="short_jack_latin">S</string>
     <string name="short_knight">J</string>
     <string name="short_queen">D</string>
     <string name="short_king">K</string>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Carta o sto</string>
+    <string name="sette_lesson_low_body">La tua carta coperta è un tre. Che fai?</string>
+    <string name="sette_lesson_low_done">Con tre sei lontano: chiedere carta è la scelta giusta.</string>
+    <string name="sette_lesson_low_retry">Con tre il banco ti batte quasi sempre. Chiedi ancora.</string>
+    <string name="sette_lesson_high_title">Quando fermarsi</string>
+    <string name="sette_lesson_high_body">Hai un sei e una figura: sei e mezzo. Che fai?</string>
+    <string name="sette_lesson_high_done">Sei e mezzo è un buon punteggio: chiedendo ancora sballeresti più spesso di quanto miglioreresti.</string>
+    <string name="sette_lesson_high_retry">Rischioso: un asso o una figura ti aiutano, ma tutte le altre carte ti fanno sballare, e sono la maggioranza. Riprova.</string>
+</resources>

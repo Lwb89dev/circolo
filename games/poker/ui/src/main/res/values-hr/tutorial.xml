@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Prva ruka</string>
+    <string name="poker_lesson_second">Druga ruka</string>
+    <string name="poker_lesson_open_button">Otvaram</string>
+    <string name="poker_lesson_change_button">Zamijeni karte</string>
+    <string name="poker_lesson_board">Zajedničke karte</string>
+    <string name="poker_lesson_i_win">Pobjeđujem ja</string>
+    <string name="poker_lesson_they_win">Pobjeđuje protivnik</string>
+    <string name="poker_lesson_compare_title">Što pobjeđuje?</string>
+    <string name="poker_lesson_compare_body">S kratkim špilom: koja je od ovih dviju ruku viša?</string>
+    <string name="poker_lesson_compare_done">Boja tuče full house: s manje karata je rjeđa.</string>
+    <string name="poker_lesson_compare_retry">Ne u talijanskom pokeru: špil je kratak i boju je teško složiti. Pokušaj ponovno.</string>
+    <string name="poker_lesson_tens_title">Možeš li otvoriti?</string>
+    <string name="poker_lesson_tens_body">Govoriš prvi. Što ćeš?</string>
+    <string name="poker_lesson_tens_done">Par desetki nije dovoljan: treba barem dečke.</string>
+    <string name="poker_lesson_kings_title">Otvaranje</string>
+    <string name="poker_lesson_kings_body">A s ovom rukom?</string>
+    <string name="poker_lesson_kings_done">Par kraljeva premašuje minimum: otvaraš.</string>
+    <string name="poker_lesson_kings_retry">S parom kraljeva možeš otvoriti: ako kažeš dalje, inicijativu prepuštaš drugima. Pokušaj ponovno.</string>
+    <string name="poker_lesson_draw_title">Zamjena</string>
+    <string name="poker_lesson_draw_body">Imaš par. Dodirni karte koje mijenjaš.</string>
+    <string name="poker_lesson_draw_done">Zadržavaš par i mijenjaš ostale tri.</string>
+    <string name="poker_lesson_draw_pair">Tako bacaš par, a to je tvoja ruka. Pokušaj ponovno.</string>
+    <string name="poker_lesson_draw_more">Zadržati par je ispravno, ali ovdje se isplati zamijeniti sve ostale.</string>
+    <string name="poker_lesson_best_title">Najboljih pet</string>
+    <string name="poker_lesson_best_body">Broji se samo pet najboljih karata od tvoje dvije i pet zajedničkih. Odaberi pet.</string>
+    <string name="poker_lesson_best_done">Boja s asom: mnogo bolje od para sedmica na stolu.</string>
+    <string name="poker_lesson_best_retry">Ima i bolje: prebroji karte iste boje. Pokušaj ponovno.</string>
+    <string name="poker_lesson_showdown_title">Tko pobjeđuje?</string>
+    <string name="poker_lesson_showdown_body">Karte se pokazuju. Tko nosi pot?</string>
+    <string name="poker_lesson_showdown_done">Obojica imaju dva para, ali protivnikovi počinju asovima.</string>
+    <string name="poker_lesson_showdown_retry">Pogledaj najviši par svakoga: tvoji su dečki ispod tih asova. Pokušaj ponovno.</string>
+    <string name="poker_lesson_free_title">Kad je besplatno</string>
+    <string name="poker_lesson_free_body">Ruka ti je slaba, ali nitko nije uložio i na tebi je red.</string>
+    <string name="poker_lesson_free_done">Check ne košta ništa: uvijek možeš odustati kasnije.</string>
+    <string name="poker_lesson_free_retry">Ako sad odustaneš, odričeš se svog dijela pota: dok nitko ne ulaže, check je besplatan. Pokušaj ponovno.</string>
+</resources>

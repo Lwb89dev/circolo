@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">同花色赢墩</string>
+    <string name="briscola_lesson_take_body">对手出了一张王。你想要这一墩：出哪张牌？</string>
+    <string name="briscola_lesson_take_done">赢下了：同花色的 A 大过王，这一墩值 15 分。</string>
+    <string name="briscola_lesson_take_retry">这样这一墩归对手。在这个花色里你需要比王更大的牌。</string>
+    <string name="briscola_lesson_trump_title">用将牌吃</string>
+    <string name="briscola_lesson_trump_body">对手出了一张 A：11 分。这个花色你没有更大的牌。怎么拿下它？</string>
+    <string name="briscola_lesson_trump_done">最小的将牌也能吃掉别的花色的 A。</string>
+    <string name="briscola_lesson_trump_retry">这样 A 归对手。看看哪个花色是将牌。</string>
+    <string name="briscola_lesson_free_title">不必跟花色</string>
+    <string name="briscola_lesson_free_body">桌上的牌不值分，而且你不必跟花色。你垫哪张？</string>
+    <string name="briscola_lesson_free_done">正确：丢掉一墩没有分的牌，把好牌留下。</string>
+    <string name="briscola_lesson_free_wasted">能赢，但白白浪费了将牌 A。留着它去拿大分吧。</string>
+    <string name="briscola_lesson_free_gift">你刚送出了一张三：对手得 10 分。再试一次。</string>
+</resources>

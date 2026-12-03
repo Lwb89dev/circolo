@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Išdėkite derinį</string>
+    <string name="burraco_lesson_run_body">Pasirinkite kortas, sudarančias seką, ir padėkite ant stalo.</string>
+    <string name="burraco_lesson_run_done">Trys iš eilės einančios tos pačios spalvos kortos: jūsų derinys ant stalo.</string>
+    <string name="burraco_lesson_wild_title">Laisvosios kortos</string>
+    <string name="burraco_lesson_wild_body">Džokeriai ir dviakės yra laisvosios: pakeičia kortą, po vieną derinyje. Turite dvi damas: užbaikite derinį.</string>
+    <string name="burraco_lesson_wild_done">Dvi damos ir džokeris sudaro derinį.</string>
+    <string name="burraco_lesson_close_title">Uždarymas</string>
+    <string name="burraco_lesson_close_body">Paėmėte pozzetto, jūsų pusė turi burraco ir liko dvi kortos: vieną pridedate, kitą numetate ir uždarote. Kurią numesite?</string>
+    <string name="burraco_lesson_close_done">Karalius keliauja į numestas, o anksčiau pridėtas džokeris lieka ant stalo: uždarėte, 100 taškų.</string>
+</resources>

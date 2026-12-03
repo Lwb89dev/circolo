@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Skelbti ar pasuoti</string>
+    <string name="chiamata_lesson_weak_body">Jūsų eilė kalbėti. Ką darysite su šiomis aštuoniomis kortomis?</string>
+    <string name="chiamata_lesson_weak_done">Teisingai: turint tiek mažai taškų ir jokios stiprios spalvos, geriau pasuoti.</string>
+    <string name="chiamata_lesson_weak_retry">Su šiomis kortomis vargu ar surinktumėte 61, net su geru porininku. Bandykite dar.</string>
+    <string name="chiamata_lesson_strong_title">Stipri ranka</string>
+    <string name="chiamata_lesson_strong_body">O su šiomis?</string>
+    <string name="chiamata_lesson_strong_done">Ilga spalva ir daug taškų: verta skelbti.</string>
+    <string name="chiamata_lesson_strong_retry">Turite ilgą spalvą su tūzu, dar tūzą ir trejetą: pasuoti būtų gaila.</string>
+    <string name="chiamata_lesson_call_title">Ką pakviesti</string>
+    <string name="chiamata_lesson_call_body">Laimėjote varžytines. Jūsų stipri spalva yra ta, kurios turite penkias kortas. Kurią kortą kviesite?</string>
+    <string name="chiamata_lesson_call_done">Tai stipriausia jums trūkstama tos spalvos korta: spalva tampa koziriais, o kas turi trejetą, žaidžia su jumis.</string>
+    <string name="chiamata_lesson_call_retry">Tada koziriais taptų spalva, kurios turite mažai. Kvieskite savo ilgojoje spalvoje.</string>
+    <string name="chiamata_lesson_feed_title">Padėkite porininkui</string>
+    <string name="chiamata_lesson_feed_body">Jūs esate kviečiantysis, o jau atsiskleidęs porininkas sužaidė kozirių tūzą, kurio niekas nemuša. Ką jam duosite?</string>
+    <string name="chiamata_lesson_feed_done">Tūzas dovanų: 11 taškų jūsų pusei.</string>
+    <string name="chiamata_lesson_feed_retry">Ši korta nieko neverta. Kirtis porininko: pridėkite taškų.</string>
+</resources>

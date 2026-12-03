@@ -53,7 +53,6 @@
     <string name="setup_target">Poäng för vinst</string>
     <string name="setup_deck_only">%1$s. Välj lek i Samlingen.</string>
     <string name="setup_replaces">Ett nytt spel raderar det pågående.</string>
-    <string name="setup_tutorial">Lär med det guidade partiet</string>
     <string name="level_1_detail">Spelar enkelt och gör fel</string>
     <string name="level_2_detail">Tar bra men räknar inte kort</string>
     <string name="level_3_detail">Minns spelade kort och vaktar mot scopor</string>

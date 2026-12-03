@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kārts vai pietiek</string>
+    <string name="sette_lesson_low_body">Tava slēptā kārts ir trijnieks. Ko darīsi?</string>
+    <string name="sette_lesson_low_done">Ar trīs vēl tālu: prasīt kārti ir pareizi.</string>
+    <string name="sette_lesson_low_retry">Ar trīs banka tevi gandrīz vienmēr uzvarēs. Ņem vēl.</string>
+    <string name="sette_lesson_high_title">Kad apstāties</string>
+    <string name="sette_lesson_high_body">Tev ir sešnieks un figūra: seši ar pusi. Ko darīsi?</string>
+    <string name="sette_lesson_high_done">Seši ar pusi ir labs rezultāts: ar vēl vienu kārti biežāk pārsniegtu, nekā uzlabotu.</string>
+    <string name="sette_lesson_high_retry">Riskanti: dūzis vai figūra palīdz, bet visas pārējās kārtis liek pārsniegt, un to ir vairāk. Mēģini vēlreiz.</string>
+</resources>

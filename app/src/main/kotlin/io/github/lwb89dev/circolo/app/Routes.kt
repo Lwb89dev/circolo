@@ -9,7 +9,14 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object ScopaSetupRoute
 
+/** The list of the guided games. */
+@Serializable data object LearnRoute
+
+/** The guided game of Scopa, which has screens of its own. */
 @Serializable data object TutorialRoute
+
+/** The guided game of a shared-table game. */
+@Serializable data class GameTutorialRoute(val gameId: String)
 
 @Serializable data object RulesRoute
 

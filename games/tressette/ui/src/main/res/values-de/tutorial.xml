@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Farbe bedienen</string>
+    <string name="tressette_lesson_follow_body">Der Gegner hat ausgespielt. Du hast eine mächtige Drei, aber in einer anderen Farbe. Was spielst du?</string>
+    <string name="tressette_lesson_follow_done">Wenn möglich, wird bedient, auch mit einer kleinen Karte. Die Sechs schlägt die Fünf: der Stich gehört dir.</string>
+    <string name="tressette_lesson_win_title">Was ist stärker</string>
+    <string name="tressette_lesson_win_body">Die Rangfolge folgt nicht den Zahlen. Welche deiner Karten gewinnt den Stich?</string>
+    <string name="tressette_lesson_win_done">Die Zwei steht nur hinter der Drei.</string>
+    <string name="tressette_lesson_win_retry">Diese Karte steht niedriger: der Stich geht an den Gegner. Versuch es noch einmal.</string>
+    <string name="tressette_lesson_feed_title">Punkte für den Partner</string>
+    <string name="tressette_lesson_feed_body">Dein Partner hat die Drei ausgespielt: nichts schlägt sie. Was legst du darunter?</string>
+    <string name="tressette_lesson_feed_done">Das Ass zählt einen ganzen Punkt: jetzt gehört er euch.</string>
+    <string name="tressette_lesson_feed_retry">Diese Karte ist nichts wert. Der Stich ist sicher: lege Punkte hinein.</string>
+</resources>

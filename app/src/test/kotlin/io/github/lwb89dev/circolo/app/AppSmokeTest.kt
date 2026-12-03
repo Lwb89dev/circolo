@@ -197,6 +197,50 @@ class AppSmokeTest {
         compose.onNodeWithText("Extreme · 7 players").assertExists()
     }
 
+    /** Finishing a guided game must not throw away a game left halfway. */
+    @Test
+    fun `a guided game leads to the settings when a game is waiting to be taken up`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-briscola").performScrollTo().performClick()
+        waitFor("start")
+        compose.onNodeWithTag("start").performScrollTo().performClick()
+        waitFor("briscola-table")
+        waitFor("hand")
+        compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithText("Leave (the game stays saved)").performClick()
+        waitFor("home-learn")
+        compose.onNodeWithTag("home-learn").performScrollTo().performClick()
+        waitFor("learn-briscola")
+        compose.onNodeWithTag("learn-briscola").performScrollTo().performClick()
+        waitFor("lesson")
+        // Every exercise is skipped, up to the last step.
+        while (compose.onAllNodesWithTag("lesson-open-match").fetchSemanticsNodes().isEmpty()) {
+            val skip = compose.onAllNodesWithTag("lesson-skip").fetchSemanticsNodes().isNotEmpty()
+            compose.onNodeWithTag(if (skip) "lesson-skip" else "lesson-next").performClick()
+            compose.waitForIdle()
+        }
+        compose.onNodeWithTag("lesson-open-match").performClick()
+        waitFor("resume")
+    }
+
+    @Test
+    fun `a Scopa left halfway is still offered after another game has been played`() {
+        enterHome()
+        for ((play, table) in listOf("home-play" to "scopa-table", "home-play-briscola" to "briscola-table")) {
+            waitFor(play)
+            compose.onNodeWithTag(play).performScrollTo().performClick()
+            waitFor("start")
+            compose.onNodeWithTag("start").performScrollTo().performClick()
+            waitFor(table)
+            waitFor("hand")
+            compose.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithText("Leave (the game stays saved)").performClick()
+            waitFor("home")
+        }
+        compose.onNodeWithTag("home-play").performScrollTo().performClick()
+        waitFor("resume")
+    }
+
     @Test
     fun `the preferred deck is chosen in the settings`() {
         enterHome()

@@ -16,8 +16,8 @@ android {
     defaultConfig {
         // Identity on Zapstore: it never changes after the first release.
         applicationId = "app.circolo40.apk"
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
     }
 
     buildFeatures {

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Annoncer ou passer</string>
+    <string name="chiamata_lesson_weak_body">C\'est à vous de parler. Que faites-vous avec ces huit cartes ?</string>
+    <string name="chiamata_lesson_weak_done">Bien : avec si peu de points et aucune couleur forte, mieux vaut passer.</string>
+    <string name="chiamata_lesson_weak_retry">Avec ces cartes, vous atteindriez difficilement 61, même avec un bon partenaire. Réessayez.</string>
+    <string name="chiamata_lesson_strong_title">Une main forte</string>
+    <string name="chiamata_lesson_strong_body">Et avec celles-ci ?</string>
+    <string name="chiamata_lesson_strong_done">Une couleur longue et beaucoup de points : cela vaut une annonce.</string>
+    <string name="chiamata_lesson_strong_retry">Vous avez une couleur longue avec l\'as, plus un as et un trois : passer serait dommage.</string>
+    <string name="chiamata_lesson_call_title">Qui appeler</string>
+    <string name="chiamata_lesson_call_body">Vous avez remporté les enchères. Votre couleur forte est celle dont vous avez cinq cartes. Quelle carte appelez-vous ?</string>
+    <string name="chiamata_lesson_call_done">C\'est la plus forte carte qui vous manque dans cette couleur : elle devient atout et celui qui a le trois joue avec vous.</string>
+    <string name="chiamata_lesson_call_retry">Cela mettrait atout une couleur où vous avez peu. Appelez dans votre couleur longue.</string>
+    <string name="chiamata_lesson_feed_title">Aider son partenaire</string>
+    <string name="chiamata_lesson_feed_body">Vous êtes le preneur et votre partenaire, désormais connu, a joué l\'as d\'atout, que rien ne bat. Que lui donnez-vous ?</string>
+    <string name="chiamata_lesson_feed_done">Un as en cadeau : 11 points pour votre camp.</string>
+    <string name="chiamata_lesson_feed_retry">Cette carte ne vaut rien. Le pli est à votre partenaire : chargez-le de points.</string>
+</resources>

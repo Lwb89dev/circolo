@@ -53,7 +53,6 @@
     <string name="setup_target">获胜所需分数</string>
     <string name="setup_deck_only">%1$s。请在收藏中选择牌组。</string>
     <string name="setup_replaces">开始新游戏会删除进行中的游戏。</string>
-    <string name="setup_tutorial">通过引导对局学习</string>
     <string name="level_1_detail">玩法简单，会出错</string>
     <string name="level_2_detail">收牌不错，但不记牌</string>
     <string name="level_3_detail">记住已出的牌，并提防清桌</string>

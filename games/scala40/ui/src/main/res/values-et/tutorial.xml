@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Kolmik</string>
+    <string name="scala_lesson_run_label">Rida</string>
+    <string name="scala_lesson_set_title">Sama väärtus</string>
+    <string name="scala_lesson_set_body">Vali kaardid, mis moodustavad kolmiku, ja pane välja.</string>
+    <string name="scala_lesson_set_done">Sama väärtus, kõik eri mastid: see on kolmik.</string>
+    <string name="scala_lesson_run_title">Kaardid järjest</string>
+    <string name="scala_lesson_run_body">Nüüd vali kaardid, mis moodustavad rea.</string>
+    <string name="scala_lesson_run_done">Kolm järjestikust sama masti kaarti: see on rida.</string>
+    <string name="scala_lesson_open_title">Avamine 40 punktiga</string>
+    <string name="scala_lesson_open_body">Avamiseks on vaja uutes kombinatsioonides vähemalt 40 punkti. Vali kõik väljapandavad kaardid.</string>
+    <string name="scala_lesson_open_done">Kolmkümmend kuningatest ja kaksteist reast: nelikümmend kaks, avatud.</string>
+    <string name="scala_lesson_discard_title">Äraviskamine</string>
+    <string name="scala_lesson_discard_body">Sa pole veel avanud ja pead ära viskama. Millise kaardi võid loovutada?</string>
+    <string name="scala_lesson_discard_done">Kuningas ei sobi laual kuhugi: võid selle ära visata.</string>
+</resources>

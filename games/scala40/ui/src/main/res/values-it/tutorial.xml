@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Tris</string>
+    <string name="scala_lesson_run_label">Scala</string>
+    <string name="scala_lesson_set_title">Il tris</string>
+    <string name="scala_lesson_set_body">Scegli le carte che formano un tris e calale.</string>
+    <string name="scala_lesson_set_done">Stesso valore, semi tutti diversi: è un tris.</string>
+    <string name="scala_lesson_run_title">La scala</string>
+    <string name="scala_lesson_run_body">Ora scegli le carte che formano una scala.</string>
+    <string name="scala_lesson_run_done">Tre carte in fila dello stesso seme: è una scala.</string>
+    <string name="scala_lesson_open_title">Aprire con 40</string>
+    <string name="scala_lesson_open_body">Per aprire servono almeno 40 punti in combinazioni nuove. Scegli tutte le carte da calare.</string>
+    <string name="scala_lesson_open_done">Trenta di re più dodici di scala: quarantadue, hai aperto.</string>
+    <string name="scala_lesson_discard_title">Lo scarto</string>
+    <string name="scala_lesson_discard_body">Non hai ancora aperto e devi scartare. Quale carta puoi lasciare?</string>
+    <string name="scala_lesson_discard_done">Il re non si attacca a niente in tavola: lo puoi scartare.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Νέος συνδυασμός στο τραπέζι</string>
+    <string name="burraco_lesson_run_body">Διάλεξε τα φύλλα που κάνουν σκάλα και βάλ\' τα στο τραπέζι.</string>
+    <string name="burraco_lesson_run_done">Τρία διαδοχικά φύλλα του ίδιου χρώματος: ο συνδυασμός σου είναι στο τραπέζι.</string>
+    <string name="burraco_lesson_wild_title">Τα μπαλαντέρ</string>
+    <string name="burraco_lesson_wild_body">Τζόκερ και δυάρια είναι μπαλαντέρ: αντικαθιστούν ένα φύλλο, ένα ανά συνδυασμό. Έχεις δύο ντάμες: συμπλήρωσε τον συνδυασμό.</string>
+    <string name="burraco_lesson_wild_done">Δύο ντάμες και ο τζόκερ κάνουν συνδυασμό.</string>
+    <string name="burraco_lesson_close_title">Κλείσιμο</string>
+    <string name="burraco_lesson_close_body">Πήρες το pozzetto, η πλευρά σου έχει burraco και σου μένουν δύο φύλλα: το ένα το προσθέτεις, το άλλο το πετάς για να κλείσεις. Ποιο πετάς;</string>
+    <string name="burraco_lesson_close_done">Ο ρήγας πετιέται και ο τζόκερ, που προστέθηκε πριν, μένει στο τραπέζι: έκλεισες, 100 πόντοι.</string>
+</resources>

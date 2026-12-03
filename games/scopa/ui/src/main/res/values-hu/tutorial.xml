@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Kihagyás</string>
-    <string name="tutorial_next">Tovább</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Vezetett játszma</string>
-    <string name="tutorial_step">%1$d. lépés / %2$d</string>
-    <string name="tutorial_previous">Előző lépés</string>
-    <string name="tutorial_retry">Lépés ismétlése</string>
     <string name="tutorial_try">Te jössz: alul válassz egy lapot, majd az elviendő lapokat.</string>
-    <string name="tutorial_opponent_cards">Az ellenfél lapjai, nyíltan</string>
-    <string name="tutorial_table_label">Az asztalon</string>
-    <string name="tutorial_hand_label">A kezed</string>
-    <string name="tutorial_open_match">Játék nyílt lapokkal</string>
-    <string name="tutorial_real_match">Hívd ki a Kezdőt</string>
     <string name="tutorial_goal_title">A cél</string>
     <string name="tutorial_goal_body">Felváltva kijátszol egy lapot, hogy lapokat vigyél az asztalról. Minden osztás után számolunk: lapok, érmék, settebello, primiera és scopák. Itt a tanulás kedvéért az ellenfél lapjait is látod.</string>
     <string name="tutorial_sum_title">Elvitel összeggel</string>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">第一手牌</string>
+    <string name="poker_lesson_second">第二手牌</string>
+    <string name="poker_lesson_open_button">我开牌</string>
+    <string name="poker_lesson_change_button">换牌</string>
+    <string name="poker_lesson_board">公共牌</string>
+    <string name="poker_lesson_i_win">我赢</string>
+    <string name="poker_lesson_they_win">对手赢</string>
+    <string name="poker_lesson_compare_title">谁赢？</string>
+    <string name="poker_lesson_compare_body">在短牌组中：这两手牌哪手更大？</string>
+    <string name="poker_lesson_compare_done">同花大过葫芦：牌少时同花更难得。</string>
+    <string name="poker_lesson_compare_retry">在意式扑克里并非如此：牌组少，同花很难凑成。再试一次。</string>
+    <string name="poker_lesson_tens_title">能开牌吗？</string>
+    <string name="poker_lesson_tens_body">你第一个表态。怎么办？</string>
+    <string name="poker_lesson_tens_done">一对十不够：至少需要一对 J。</string>
+    <string name="poker_lesson_kings_title">开牌条件</string>
+    <string name="poker_lesson_kings_body">那这手牌呢？</string>
+    <string name="poker_lesson_kings_done">一对 K 超过了最低要求：开牌。</string>
+    <string name="poker_lesson_kings_retry">拿一对 K 可以开牌：放弃就把主动权让给别人。再试一次。</string>
+    <string name="poker_lesson_draw_title">换牌阶段</string>
+    <string name="poker_lesson_draw_body">你有一个对子。点选要换的牌。</string>
+    <string name="poker_lesson_draw_done">保留对子，换掉另外三张。</string>
+    <string name="poker_lesson_draw_pair">这样会丢掉对子，而那正是你的牌力。再试一次。</string>
+    <string name="poker_lesson_draw_more">保留对子是对的，但这里把其他牌全换掉更划算。</string>
+    <string name="poker_lesson_best_title">最好的五张</string>
+    <string name="poker_lesson_best_body">只计算你的两张底牌和五张公共牌中最好的五张。请选出这五张。</string>
+    <string name="poker_lesson_best_done">A 打头的同花：远胜桌上的一对七。</string>
+    <string name="poker_lesson_best_retry">还有更好的：数数同一花色的牌。再试一次。</string>
+    <string name="poker_lesson_showdown_title">谁赢？</string>
+    <string name="poker_lesson_showdown_body">摊牌。谁拿走底池？</string>
+    <string name="poker_lesson_showdown_done">双方都是两对，但对手以一对 A 打头。</string>
+    <string name="poker_lesson_showdown_retry">比较各自最大的对子：你的 J 在那对 A 之下。再试一次。</string>
+    <string name="poker_lesson_free_title">免费的时候</string>
+    <string name="poker_lesson_free_body">你的牌很弱，但还没人下注，轮到你了。</string>
+    <string name="poker_lesson_free_done">过牌不花钱：以后随时可以弃牌。</string>
+    <string name="poker_lesson_free_retry">现在弃牌等于放弃底池份额：无人下注时，过牌是免费的。再试一次。</string>
+</resources>

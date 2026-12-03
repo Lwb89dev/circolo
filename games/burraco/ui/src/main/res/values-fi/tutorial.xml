@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Yhdistelmän avaaminen</string>
+    <string name="burraco_lesson_run_body">Valitse kortit, joista syntyy suora, ja laske ne pöytään.</string>
+    <string name="burraco_lesson_run_done">Kolme peräkkäistä saman maan korttia: yhdistelmäsi on pöydässä.</string>
+    <string name="burraco_lesson_wild_title">Villit kortit</string>
+    <string name="burraco_lesson_wild_body">Jokerit ja kakkoset ovat villejä: ne korvaavat kortin, yksi yhdistelmää kohti. Sinulla on kaksi rouvaa: täydennä yhdistelmä.</string>
+    <string name="burraco_lesson_wild_done">Kaksi rouvaa ja jokeri muodostavat yhdistelmän.</string>
+    <string name="burraco_lesson_close_title">Ulosmeno</string>
+    <string name="burraco_lesson_close_body">Olet ottanut pozzetton, teillä on burraco ja sinulle jää kaksi korttia: toinen liitetään, toisen poistat päästäksesi ulos. Kumman poistat?</string>
+    <string name="burraco_lesson_close_done">Kuningas poistetaan ja ensin liitetty jokeri jää pöytään: pääsit ulos, 100 pistettä.</string>
+</resources>

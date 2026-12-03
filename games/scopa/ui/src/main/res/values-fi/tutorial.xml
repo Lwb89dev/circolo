@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Ohita</string>
-    <string name="tutorial_next">Seuraava</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Opastettu peli</string>
-    <string name="tutorial_step">Vaihe %1$d / %2$d</string>
-    <string name="tutorial_previous">Edellinen vaihe</string>
-    <string name="tutorial_retry">Toista tämä vaihe</string>
     <string name="tutorial_try">Sinun vuorosi: valitse alta kortti ja sitten otettavat kortit.</string>
-    <string name="tutorial_opponent_cards">Vastustajan kortit, avoimina</string>
-    <string name="tutorial_table_label">Pöydässä</string>
-    <string name="tutorial_hand_label">Sinun kätesi</string>
-    <string name="tutorial_open_match">Pelaa avoimin kortein</string>
-    <string name="tutorial_real_match">Haasta Aloittelija</string>
     <string name="tutorial_goal_title">Tavoite</string>
     <string name="tutorial_goal_body">Vuorotellen pelataan kortti, jolla otetaan kortteja pöydästä. Jokaisen jaon jälkeen lasketaan: kortit, kolikot, settebello, primiera ja scopat. Tässä näet oppimista varten myös vastustajan kortit.</string>
     <string name="tutorial_sum_title">Otto summalla</string>

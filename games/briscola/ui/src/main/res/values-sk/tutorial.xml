@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Vziať vo farbe</string>
+    <string name="briscola_lesson_take_body">Súper vyniesol kráľa. Chceš tento štich: ktorú kartu zahráš?</string>
+    <string name="briscola_lesson_take_done">Vzaté: eso rovnakej farby berie kráľa a štich má hodnotu 15 bodov.</string>
+    <string name="briscola_lesson_take_retry">Takto štich ostane súperovi. V tej farbe potrebuješ kartu silnejšiu ako kráľ.</string>
+    <string name="briscola_lesson_trump_title">Prebiť tromfom</string>
+    <string name="briscola_lesson_trump_body">Súper vyniesol eso: 11 bodov. V tej farbe nemáš nič silnejšie. Ako ho vezmeš?</string>
+    <string name="briscola_lesson_trump_done">Aj najmenší tromf berie eso inej farby.</string>
+    <string name="briscola_lesson_trump_retry">Takto eso ostane súperovi. Pozri, ktorá farba je tromfová.</string>
+    <string name="briscola_lesson_free_title">Bez povinnosti</string>
+    <string name="briscola_lesson_free_body">Karta na stole nemá hodnotu a priznávať farbu nemusíš. Čo odhodíš?</string>
+    <string name="briscola_lesson_free_done">Správne: stratíš štich bez bodov a necháš si dobré karty.</string>
+    <string name="briscola_lesson_free_wasted">Vyhráš ho, ale tromfové eso miniaš na nič. Šetri ho na poriadnu korisť.</string>
+    <string name="briscola_lesson_free_gift">Práve si daroval trojku: 10 bodov súperovi. Skús to znova.</string>
+</resources>

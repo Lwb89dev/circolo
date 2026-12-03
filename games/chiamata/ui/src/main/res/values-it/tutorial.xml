@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Puntare o passare</string>
+    <string name="chiamata_lesson_weak_body">Tocca a te parlare. Con queste otto carte, che fai?</string>
+    <string name="chiamata_lesson_weak_done">Giusto: con così pochi punti e nessun seme forte, meglio passare.</string>
+    <string name="chiamata_lesson_weak_retry">Con queste carte difficilmente arriveresti a 61, anche con un buon socio. Riprova.</string>
+    <string name="chiamata_lesson_strong_title">Una mano forte</string>
+    <string name="chiamata_lesson_strong_body">E con queste?</string>
+    <string name="chiamata_lesson_strong_done">Un seme lungo e tanti punti: vale la pena puntare.</string>
+    <string name="chiamata_lesson_strong_retry">Hai un seme lungo con l\'asso, e in più un asso e un tre: passare sarebbe un peccato.</string>
+    <string name="chiamata_lesson_call_title">Chi chiamare</string>
+    <string name="chiamata_lesson_call_body">Hai vinto l\'asta. Il tuo seme forte è quello di cui hai cinque carte. Quale carta chiami?</string>
+    <string name="chiamata_lesson_call_done">È la carta più forte che ti manca in quel seme: il seme diventa briscola e chi ha il tre gioca con te.</string>
+    <string name="chiamata_lesson_call_retry">Così diventerebbe briscola un seme in cui hai poco. Chiama nel tuo seme lungo.</string>
+    <string name="chiamata_lesson_feed_title">Aiutare il socio</string>
+    <string name="chiamata_lesson_feed_body">Sei il chiamante e il tuo socio, ormai scoperto, ha giocato l\'asso di briscola, che nessuno può battere. Che cosa gli dai?</string>
+    <string name="chiamata_lesson_feed_done">Un asso in regalo: 11 punti per la vostra squadra.</string>
+    <string name="chiamata_lesson_feed_retry">Quella carta non vale niente. La presa è del tuo socio: caricala di punti.</string>
+</resources>

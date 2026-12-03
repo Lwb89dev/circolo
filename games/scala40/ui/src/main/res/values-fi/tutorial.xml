@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Kolmoset</string>
+    <string name="scala_lesson_run_label">Suora</string>
+    <string name="scala_lesson_set_title">Samat arvot</string>
+    <string name="scala_lesson_set_body">Valitse kortit, joista syntyy kolmoset, ja laske ne.</string>
+    <string name="scala_lesson_set_done">Sama arvo, kaikki eri maita: nämä ovat kolmoset.</string>
+    <string name="scala_lesson_run_title">Suora peräkkäin</string>
+    <string name="scala_lesson_run_body">Valitse nyt kortit, joista syntyy suora.</string>
+    <string name="scala_lesson_run_done">Kolme peräkkäistä saman maan korttia: se on suora.</string>
+    <string name="scala_lesson_open_title">Avaus 40 pisteellä</string>
+    <string name="scala_lesson_open_body">Avaamiseen tarvitaan vähintään 40 pistettä uusissa yhdistelmissä. Valitse kaikki laskettavat kortit.</string>
+    <string name="scala_lesson_open_done">Kolmekymmentä kuninkaista ja kaksitoista suorasta: neljäkymmentäkaksi, olet avannut.</string>
+    <string name="scala_lesson_discard_title">Poistokortti</string>
+    <string name="scala_lesson_discard_body">Et ole vielä avannut ja sinun pitää panna kortti pois. Minkä saat poistaa?</string>
+    <string name="scala_lesson_discard_done">Kuningas ei sovi mihinkään pöydällä: saat poistaa sen.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Dokładanie do koloru</string>
+    <string name="tressette_lesson_follow_body">Przeciwnik wyszedł. Masz potężną trójkę, ale w innym kolorze. Co zagrasz?</string>
+    <string name="tressette_lesson_follow_done">Do koloru dokłada się, jeśli można, choćby małą kartą. Szóstka bije piątkę: lewa jest twoja.</string>
+    <string name="tressette_lesson_win_title">Która mocniejsza</string>
+    <string name="tressette_lesson_win_body">Kolejność siły nie idzie za liczbami. Która twoja karta bierze lewę?</string>
+    <string name="tressette_lesson_win_done">Dwójka ustępuje tylko trójce.</string>
+    <string name="tressette_lesson_win_retry">Ta karta jest niższa: lewa idzie do przeciwnika. Spróbuj jeszcze raz.</string>
+    <string name="tressette_lesson_feed_title">Punkty dla partnera</string>
+    <string name="tressette_lesson_feed_body">Partner wyszedł trójką: nic jej nie bije. Co dołożysz pod nią?</string>
+    <string name="tressette_lesson_feed_done">As to cały punkt: teraz jest wasz.</string>
+    <string name="tressette_lesson_feed_retry">Ta karta nie jest nic warta. Lewa jest pewna: dołóż punkty.</string>
+</resources>

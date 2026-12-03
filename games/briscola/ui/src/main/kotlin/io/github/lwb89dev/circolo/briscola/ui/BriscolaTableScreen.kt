@@ -57,6 +57,7 @@ import io.github.lwb89dev.circolo.table.TableFrame
 import io.github.lwb89dev.circolo.table.TableOutlinedButton
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.TableUi
+import io.github.lwb89dev.circolo.table.Throwing
 import io.github.lwb89dev.circolo.table.TrickArea
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
@@ -206,6 +207,7 @@ fun BriscolaTableScreen(
                     onZoom = zoom,
                     selected = setOfNotNull(selected),
                     suggested = setOfNotNull((ui.advice as? BriscolaAction.Play)?.card),
+                    throwing = Throwing(ui.myTurn, ui.busy, viewModel::throwCard),
                 )
                 ActionRow {
                     if (selected != null) TableOutlinedButton(stringResource(TableR.string.table_button_cancel), theme, viewModel::cancel)

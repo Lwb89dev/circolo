@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Carta ou ficar</string>
+    <string name="sette_lesson_low_body">A sua carta tapada é um três. O que faz?</string>
+    <string name="sette_lesson_low_done">Com três está longe: pedir carta é o certo.</string>
+    <string name="sette_lesson_low_retry">Com três a banca ganha-lhe quase sempre. Peça mais.</string>
+    <string name="sette_lesson_high_title">Quando parar</string>
+    <string name="sette_lesson_high_body">Tem um seis e uma figura: seis e meio. O que faz?</string>
+    <string name="sette_lesson_high_done">Seis e meio é uma boa pontuação: com mais uma carta rebentaria mais vezes do que melhoraria.</string>
+    <string name="sette_lesson_high_retry">Arriscado: um ás ou uma figura ajudam, mas todas as outras cartas fazem-no rebentar, e são a maioria. Tente de novo.</string>
+</resources>

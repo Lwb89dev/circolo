@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Izvēlies spēli: vadītā partija to izskaidro soli pa solim, ar atklātām kārtīm.</string>
+    <string name="home_learn_done">Pabeigts ✓</string>
+</resources>

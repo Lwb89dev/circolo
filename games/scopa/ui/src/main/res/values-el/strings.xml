@@ -53,7 +53,6 @@
     <string name="setup_target">Πόντοι για τη νίκη</string>
     <string name="setup_deck_only">%1$s. Διάλεξε την τράπουλα στη Συλλογή.</string>
     <string name="setup_replaces">Η έναρξη νέου παιχνιδιού διαγράφει αυτό που ξεκίνησε.</string>
-    <string name="setup_tutorial">Μάθε με την καθοδηγούμενη παρτίδα</string>
     <string name="level_1_detail">Παίζει απλά και κάνει λάθη</string>
     <string name="level_2_detail">Παίρνει καλά αλλά δεν μετρά χαρτιά</string>
     <string name="level_3_detail">Θυμάται τα χαρτιά που παίχτηκαν και προσέχει τις σκόπες</string>

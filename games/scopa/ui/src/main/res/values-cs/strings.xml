@@ -53,7 +53,6 @@
     <string name="setup_target">Body k výhře</string>
     <string name="setup_deck_only">%1$s. Balíček vyberte ve Sbírce.</string>
     <string name="setup_replaces">Zahájení nové hry smaže rozehranou.</string>
-    <string name="setup_tutorial">Učte se s provázenou hrou</string>
     <string name="level_1_detail">Hraje jednoduše a chybuje</string>
     <string name="level_2_detail">Bere dobře, ale karty nepočítá</string>
     <string name="level_3_detail">Pamatuje si zahrané karty a chrání se před scopami</string>

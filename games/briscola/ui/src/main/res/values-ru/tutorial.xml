@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Взять в масть</string>
+    <string name="briscola_lesson_take_body">Соперник зашёл с короля. Вы хотите эту взятку: какую карту сыграть?</string>
+    <string name="briscola_lesson_take_done">Взято: туз той же масти бьёт короля, и взятка стоит 15 очков.</string>
+    <string name="briscola_lesson_take_retry">Так взятка уйдёт сопернику. В этой масти нужна карта старше короля.</string>
+    <string name="briscola_lesson_trump_title">Побить козырем</string>
+    <string name="briscola_lesson_trump_body">Соперник зашёл с туза: 11 очков. Старше в этой масти у вас ничего нет. Как его взять?</string>
+    <string name="briscola_lesson_trump_done">Даже самый маленький козырь бьёт туза другой масти.</string>
+    <string name="briscola_lesson_trump_retry">Так туз уйдёт сопернику. Посмотрите, какая масть козырная.</string>
+    <string name="briscola_lesson_free_title">Без обязательств</string>
+    <string name="briscola_lesson_free_body">Карта на столе ничего не стоит, а ходить в масть не обязательно. Что скинуть?</string>
+    <string name="briscola_lesson_free_done">Верно: вы отдаёте взятку без очков и бережёте хорошие карты.</string>
+    <string name="briscola_lesson_free_wasted">Взяли, но потратили козырного туза впустую. Приберегите его для крупной добычи.</string>
+    <string name="briscola_lesson_free_gift">Вы только что подарили тройку: 10 очков сопернику. Попробуйте ещё раз.</string>
+</resources>

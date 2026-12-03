@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Võta mastis</string>
+    <string name="briscola_lesson_take_body">Vastane käis kuninga. Sa tahad seda tihi: millise kaardi käid?</string>
+    <string name="briscola_lesson_take_done">Võetud: sama masti äss lööb kuningat ja tihi on väärt 15 punkti.</string>
+    <string name="briscola_lesson_take_retry">Nii jääb tihi vastasele. Selles mastis vajad kuningast tugevamat kaarti.</string>
+    <string name="briscola_lesson_trump_title">Löö trumbiga</string>
+    <string name="briscola_lesson_trump_body">Vastane käis ässa: 11 punkti. Selles mastis pole sul midagi tugevamat. Kuidas selle võtad?</string>
+    <string name="briscola_lesson_trump_done">Ka väikseim trump lööb teise masti ässa.</string>
+    <string name="briscola_lesson_trump_retry">Nii jääb äss vastasele. Vaata, milline mast on trump.</string>
+    <string name="briscola_lesson_free_title">Kohustust pole</string>
+    <string name="briscola_lesson_free_body">Laual olev kaart pole midagi väärt ja masti ei pea tunnistama. Mille ära annad?</string>
+    <string name="briscola_lesson_free_done">Õige: kaotad punktideta tihi ja hoiad head kaardid.</string>
+    <string name="briscola_lesson_free_wasted">Võidad selle, aga raiskad trumbiässa tühja peale. Hoia see korraliku saagi jaoks.</string>
+    <string name="briscola_lesson_free_gift">Kinkisid just kolme: 10 punkti vastasele. Proovi uuesti.</string>
+</resources>

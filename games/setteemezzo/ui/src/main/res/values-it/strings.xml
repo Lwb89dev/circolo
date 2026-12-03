@@ -51,7 +51,7 @@
     <string name="sette_rules_goal_title">Obiettivo</string>
     <string name="sette_rules_goal">Battere il banco arrivando il più vicino possibile a sette e mezzo senza superarlo.</string>
     <string name="sette_rules_values_title">Valori</string>
-    <string name="sette_rules_values">Dall\'asso al sette il proprio numero; fante, cavallo (o donna) e re mezzo punto. La matta, se attiva, è il re di denari: vale mezzo o da 1 a 7.</string>
+    <string name="sette_rules_values">Dall\'asso al sette il proprio numero; donna, cavallo e re (coi mazzi francesi fante, donna e re) mezzo punto. La matta, se attiva, è il re di denari: vale mezzo o da 1 a 7.</string>
     <string name="sette_rules_turn_title">Il turno</string>
     <string name="sette_rules_turn">Si riceve una carta coperta. Poi si chiede «carta» quante volte si vuole, oppure si dice «sto». Chi supera sette e mezzo sballa e perde. Il banco gioca per ultimo.</string>
     <string name="sette_rules_score_title">Punti</string>

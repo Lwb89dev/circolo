@@ -53,7 +53,6 @@
     <string name="setup_target">Point for at vinde</string>
     <string name="setup_deck_only">%1$s. Vælg dit spil i Samlingen.</string>
     <string name="setup_replaces">Et nyt spil sletter det igangværende.</string>
-    <string name="setup_tutorial">Lær med det guidede spil</string>
     <string name="level_1_detail">Spiller enkelt og laver fejl</string>
     <string name="level_2_detail">Tager godt, men tæller ikke kort</string>
     <string name="level_3_detail">Husker spillede kort og vogter mod scopaer</string>

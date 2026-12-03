@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Primera mano</string>
+    <string name="poker_lesson_second">Segunda mano</string>
+    <string name="poker_lesson_open_button">Abro</string>
+    <string name="poker_lesson_change_button">Cambiar cartas</string>
+    <string name="poker_lesson_board">Cartas comunes</string>
+    <string name="poker_lesson_i_win">Gano yo</string>
+    <string name="poker_lesson_they_win">Gana el rival</string>
+    <string name="poker_lesson_compare_title">¿Cuál gana?</string>
+    <string name="poker_lesson_compare_body">Con la baraja corta, ¿cuál de estas dos jugadas vale más?</string>
+    <string name="poker_lesson_compare_done">El color gana al full: con menos cartas es más raro.</string>
+    <string name="poker_lesson_compare_retry">En el póker italiano no: la baraja es corta y el color es difícil de hacer. Inténtalo de nuevo.</string>
+    <string name="poker_lesson_tens_title">¿Se puede abrir?</string>
+    <string name="poker_lesson_tens_body">Hablas primero. ¿Qué haces?</string>
+    <string name="poker_lesson_tens_done">Una pareja de dieces no basta: necesitas al menos de jotas.</string>
+    <string name="poker_lesson_kings_title">Abrir</string>
+    <string name="poker_lesson_kings_body">¿Y con esta mano?</string>
+    <string name="poker_lesson_kings_done">Una pareja de reyes supera el mínimo: abres.</string>
+    <string name="poker_lesson_kings_retry">Con pareja de reyes puedes abrir: si pasas dejas la iniciativa a otros. Inténtalo de nuevo.</string>
+    <string name="poker_lesson_draw_title">El descarte</string>
+    <string name="poker_lesson_draw_body">Tienes una pareja. Toca las cartas que quieres cambiar.</string>
+    <string name="poker_lesson_draw_done">Guardas la pareja y cambias las otras tres.</string>
+    <string name="poker_lesson_draw_pair">Así tiras la pareja, que es tu jugada. Inténtalo de nuevo.</string>
+    <string name="poker_lesson_draw_more">Haces bien en guardar la pareja, pero aquí conviene cambiar todas las demás.</string>
+    <string name="poker_lesson_best_title">Las cinco mejores</string>
+    <string name="poker_lesson_best_body">Solo cuentan las cinco mejores cartas entre tus dos y las cinco comunes. Elige las cinco.</string>
+    <string name="poker_lesson_best_done">Color al as: mucho mejor que la pareja de sietes de la mesa.</string>
+    <string name="poker_lesson_best_retry">Hay algo mejor: cuenta las cartas del mismo palo. Inténtalo de nuevo.</string>
+    <string name="poker_lesson_showdown_title">¿Quién gana?</string>
+    <string name="poker_lesson_showdown_body">Se muestran las cartas. ¿Quién se lleva el bote?</string>
+    <string name="poker_lesson_showdown_done">Doble pareja los dos, pero la del rival empieza por ases.</string>
+    <string name="poker_lesson_showdown_retry">Mira la pareja más alta de cada uno: tus jotas están por debajo de esos ases. Inténtalo de nuevo.</string>
+    <string name="poker_lesson_free_title">Cuando es gratis</string>
+    <string name="poker_lesson_free_body">Tienes una mano floja, pero nadie ha apostado y te toca.</string>
+    <string name="poker_lesson_free_done">Pasar no cuesta nada: siempre podrás retirarte después.</string>
+    <string name="poker_lesson_free_retry">Retirarte ahora regala tu parte del bote: mientras nadie apueste, pasar es gratis. Inténtalo de nuevo.</string>
+</resources>

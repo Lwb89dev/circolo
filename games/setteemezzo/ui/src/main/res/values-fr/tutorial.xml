@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Carte ou rester</string>
+    <string name="sette_lesson_low_body">Votre carte cachée est un trois. Que faites-vous ?</string>
+    <string name="sette_lesson_low_done">Avec trois, vous êtes loin : demander une carte est le bon choix.</string>
+    <string name="sette_lesson_low_retry">Avec trois, la banque vous battra presque toujours. Demandez encore.</string>
+    <string name="sette_lesson_high_title">Savoir s\'arrêter</string>
+    <string name="sette_lesson_high_body">Vous avez un six et une figure : six et demi. Que faites-vous ?</string>
+    <string name="sette_lesson_high_done">Six et demi est un bon score : tirer encore vous ferait dépasser plus souvent que progresser.</string>
+    <string name="sette_lesson_high_retry">Risqué : un as ou une figure vous aident, mais toutes les autres cartes vous font dépasser, et elles sont majoritaires. Réessayez.</string>
+</resources>

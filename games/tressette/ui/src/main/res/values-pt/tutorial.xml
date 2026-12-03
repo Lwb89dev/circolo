@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Assistir ao naipe</string>
+    <string name="tressette_lesson_follow_body">O adversário saiu. Tem um três fortíssimo, mas de outro naipe. O que joga?</string>
+    <string name="tressette_lesson_follow_done">Assiste-se ao naipe se possível, mesmo com uma carta pequena. O seis bate o cinco: a vaza é sua.</string>
+    <string name="tressette_lesson_win_title">Qual é mais forte</string>
+    <string name="tressette_lesson_win_body">A ordem de força não segue os números. Qual das suas cartas ganha a vaza?</string>
+    <string name="tressette_lesson_win_done">O dois só está abaixo do três.</string>
+    <string name="tressette_lesson_win_retry">Essa carta é inferior: a vaza vai para o adversário. Tente de novo.</string>
+    <string name="tressette_lesson_feed_title">Pontos ao parceiro</string>
+    <string name="tressette_lesson_feed_body">O parceiro saiu com o três: nada o bate. O que põe por baixo?</string>
+    <string name="tressette_lesson_feed_done">O ás vale um ponto inteiro: agora é vosso.</string>
+    <string name="tressette_lesson_feed_retry">Essa carta não vale nada. A vaza está segura: ponha pontos.</string>
+</resources>

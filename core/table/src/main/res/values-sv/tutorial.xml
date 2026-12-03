@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Guidat parti</string>
+    <string name="table_tutorial_step">Steg %1$d av %2$d</string>
+    <string name="table_tutorial_next">Nästa</string>
+    <string name="table_tutorial_previous">Föregående steg</string>
+    <string name="table_tutorial_retry">Upprepa steget</string>
+    <string name="table_tutorial_skip">Hoppa över</string>
+    <string name="table_tutorial_opponent_cards">Motståndarens kort, öppna</string>
+    <string name="table_tutorial_table">På bordet</string>
+    <string name="table_tutorial_hand">Din hand</string>
+    <string name="table_tutorial_open_match">Spela med öppna kort</string>
+    <string name="table_tutorial_real_match">Utmana Nybörjaren</string>
+    <string name="table_tutorial_end_title">Du är redo</string>
+    <string name="table_setup_tutorial">Lär med det guidade partiet</string>
+    <string name="table_tutorial_ranking">Starkast först</string>
+    <string name="table_tutorial_example">Exempel</string>
+    <string name="table_tutorial_trump">Trumf</string>
+    <string name="table_tutorial_confirm">Bekräfta</string>
+    <string name="table_tutorial_try_cards">Prova själv: tryck på korten och bekräfta med knappen.</string>
+    <string name="table_tutorial_try_answer">Prova själv: välj ditt svar.</string>
+    <string name="table_tutorial_end_body">Prova nu ett parti: med öppna kort och råd, eller mot Nybörjaren. Partiet med öppna kort räknas inte i statistiken.</string>
+    <string name="table_tutorial_throw_title">Kasta kortet</string>
+    <string name="table_tutorial_throw_body">För att spela ett kort kan du trycka två gånger på det eller svepa det uppåt. Prova.</string>
+    <string name="table_tutorial_throw_done">Spelat! Knappen nedtill finns alltid om du hellre vill.</string>
+</resources>

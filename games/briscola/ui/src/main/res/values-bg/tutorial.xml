@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Вземане в боята</string>
+    <string name="briscola_lesson_take_body">Противникът излезе с поп. Искаш тази взятка: коя карта играеш?</string>
+    <string name="briscola_lesson_take_done">Взета: асото от същата боя бие попа и взятката носи 15 точки.</string>
+    <string name="briscola_lesson_take_retry">Така взятката остава за противника. В тази боя ти трябва карта по-силна от попа.</string>
+    <string name="briscola_lesson_trump_title">Цакане с коз</string>
+    <string name="briscola_lesson_trump_body">Противникът излезе с асо: 11 точки. Нямаш нищо по-силно в тази боя. Как ще го вземеш?</string>
+    <string name="briscola_lesson_trump_done">Дори най-малкият коз бие асо от друга боя.</string>
+    <string name="briscola_lesson_trump_retry">Така асото остава за противника. Виж коя боя е коз.</string>
+    <string name="briscola_lesson_free_title">Без задължение</string>
+    <string name="briscola_lesson_free_body">Картата на масата не струва нищо и не си длъжен да отговаряш на боята. Какво ще дадеш?</string>
+    <string name="briscola_lesson_free_done">Правилно: губиш взятка без точки и пазиш добрите карти.</string>
+    <string name="briscola_lesson_free_wasted">Печелиш я, но хабиш козовото асо за нищо. Запази го за сериозна плячка.</string>
+    <string name="briscola_lesson_free_gift">Току-що подари тройка: 10 точки за противника. Опитай пак.</string>
+</resources>

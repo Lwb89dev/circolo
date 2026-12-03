@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Een combinatie openen</string>
+    <string name="burraco_lesson_run_body">Kies de kaarten die een reeks vormen en leg ze neer.</string>
+    <string name="burraco_lesson_run_done">Drie opeenvolgende kaarten van dezelfde kleur: je combinatie ligt op tafel.</string>
+    <string name="burraco_lesson_wild_title">De jokers</string>
+    <string name="burraco_lesson_wild_body">Jokers en tweeën zijn wild: ze vervangen een kaart, één per combinatie. Je hebt twee vrouwen: maak de combinatie af.</string>
+    <string name="burraco_lesson_wild_done">Twee vrouwen en de joker vormen een combinatie.</string>
+    <string name="burraco_lesson_close_title">Uitgaan</string>
+    <string name="burraco_lesson_close_body">Je hebt de pozzetto genomen, jullie hebben een burraco en je houdt twee kaarten over: één leg je aan, de andere leg je weg om uit te gaan. Welke leg je weg?</string>
+    <string name="burraco_lesson_close_done">De heer gaat weg en de eerst aangelegde joker blijft liggen: je bent uit, 100 punten.</string>
+</resources>

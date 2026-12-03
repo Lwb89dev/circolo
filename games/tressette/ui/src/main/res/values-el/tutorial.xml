@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Απάντηση στο χρώμα</string>
+    <string name="tressette_lesson_follow_body">Ο αντίπαλος βγήκε. Έχεις ένα πανίσχυρο τριάρι, αλλά άλλου χρώματος. Τι παίζεις;</string>
+    <string name="tressette_lesson_follow_done">Απαντάς στο χρώμα αν μπορείς, έστω με μικρό φύλλο. Το έξι νικά το πέντε: η μπάζα είναι δική σου.</string>
+    <string name="tressette_lesson_win_title">Ποιο είναι δυνατότερο</string>
+    <string name="tressette_lesson_win_body">Η σειρά δύναμης δεν ακολουθεί τους αριθμούς. Ποιο φύλλο σου κερδίζει την μπάζα;</string>
+    <string name="tressette_lesson_win_done">Το δύο υστερεί μόνο από το τρία.</string>
+    <string name="tressette_lesson_win_retry">Αυτό το φύλλο είναι κατώτερο: η μπάζα πάει στον αντίπαλο. Δοκίμασε ξανά.</string>
+    <string name="tressette_lesson_feed_title">Πόντοι στον σύντροφο</string>
+    <string name="tressette_lesson_feed_body">Ο σύντροφος βγήκε με το τριάρι: τίποτα δεν το νικά. Τι βάζεις από κάτω;</string>
+    <string name="tressette_lesson_feed_done">Ο άσος αξίζει έναν ολόκληρο πόντο: τώρα είναι δικός σας.</string>
+    <string name="tressette_lesson_feed_retry">Αυτό το φύλλο δεν αξίζει τίποτα. Η μπάζα είναι σίγουρη: βάλε πόντους.</string>
+</resources>

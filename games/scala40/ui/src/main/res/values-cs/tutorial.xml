@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Skupina</string>
+    <string name="scala_lesson_run_label">Postupka</string>
+    <string name="scala_lesson_set_title">Stejné hodnoty</string>
+    <string name="scala_lesson_set_body">Vyber karty, které tvoří skupinu, a vylož je.</string>
+    <string name="scala_lesson_set_done">Stejná hodnota, všechny barvy různé: to je skupina.</string>
+    <string name="scala_lesson_run_title">Karty po sobě</string>
+    <string name="scala_lesson_run_body">Teď vyber karty, které tvoří postupku.</string>
+    <string name="scala_lesson_run_done">Tři po sobě jdoucí karty jedné barvy: to je postupka.</string>
+    <string name="scala_lesson_open_title">Zahájení se 40</string>
+    <string name="scala_lesson_open_body">K zahájení je potřeba aspoň 40 bodů v nových kombinacích. Vyber všechny karty, které vyložíš.</string>
+    <string name="scala_lesson_open_done">Třicet za krále a dvanáct za postupku: čtyřicet dva, zahájeno.</string>
+    <string name="scala_lesson_discard_title">Odhoz</string>
+    <string name="scala_lesson_discard_body">Ještě jsi nezahájil a musíš odhodit. Kterou kartu můžeš pustit?</string>
+    <string name="scala_lesson_discard_done">Král se na stole nikam nehodí: můžeš ho odhodit.</string>
+</resources>

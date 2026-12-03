@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Első kéz</string>
+    <string name="poker_lesson_second">Második kéz</string>
+    <string name="poker_lesson_open_button">Nyitok</string>
+    <string name="poker_lesson_change_button">Lapcsere</string>
+    <string name="poker_lesson_board">Közös lapok</string>
+    <string name="poker_lesson_i_win">Én nyerek</string>
+    <string name="poker_lesson_they_win">Az ellenfél nyer</string>
+    <string name="poker_lesson_compare_title">Melyik nyer?</string>
+    <string name="poker_lesson_compare_body">A rövid paklival: a két kéz közül melyik az erősebb?</string>
+    <string name="poker_lesson_compare_done">A szín veri a fullt: kevesebb lappal ritkább.</string>
+    <string name="poker_lesson_compare_retry">Az olasz pókerben nem: a pakli rövid, és színt nehéz összehozni. Próbáld újra.</string>
+    <string name="poker_lesson_tens_title">Tudsz nyitni?</string>
+    <string name="poker_lesson_tens_body">Elsőként beszélsz. Mit teszel?</string>
+    <string name="poker_lesson_tens_done">Egy tízes pár nem elég: legalább bubi kell.</string>
+    <string name="poker_lesson_kings_title">Nyitás a licitben</string>
+    <string name="poker_lesson_kings_body">És ezzel a kézzel?</string>
+    <string name="poker_lesson_kings_done">A királypár a minimum felett van: nyitsz.</string>
+    <string name="poker_lesson_kings_retry">Királypárral nyithatsz: passzal másoknak hagyod a kezdeményezést. Próbáld újra.</string>
+    <string name="poker_lesson_draw_title">A csere</string>
+    <string name="poker_lesson_draw_body">Van egy párod. Koppints a cserélendő lapokra.</string>
+    <string name="poker_lesson_draw_done">Megtartod a párt, és a másik hármat cseréled.</string>
+    <string name="poker_lesson_draw_pair">Így eldobod a párt, pedig az a kezed. Próbáld újra.</string>
+    <string name="poker_lesson_draw_more">A párt helyes megtartani, de itt megéri az összes többit cserélni.</string>
+    <string name="poker_lesson_best_title">A legjobb öt</string>
+    <string name="poker_lesson_best_body">Csak az öt legjobb lap számít a két sajátodból és az öt közösből. Válaszd ki az ötöt.</string>
+    <string name="poker_lesson_best_done">Ász magas szín: sokkal jobb, mint az asztalon lévő hetes pár.</string>
+    <string name="poker_lesson_best_retry">Van jobb is: számold meg az azonos színű lapokat. Próbáld újra.</string>
+    <string name="poker_lesson_showdown_title">Ki nyer?</string>
+    <string name="poker_lesson_showdown_body">A lapok terítve. Ki viszi a potot?</string>
+    <string name="poker_lesson_showdown_done">Mindkettőnek két párja van, de az ellenfélé ászokkal kezdődik.</string>
+    <string name="poker_lesson_showdown_retry">Nézd meg mindkét legmagasabb párt: a bubijaid az ászok alatt vannak. Próbáld újra.</string>
+    <string name="poker_lesson_free_title">Amikor ingyen van</string>
+    <string name="poker_lesson_free_body">Gyenge a kezed, de még senki sem tett, és te jössz.</string>
+    <string name="poker_lesson_free_done">A passzolás tét nélkül semmibe sem kerül: dobni később is tudsz.</string>
+    <string name="poker_lesson_free_retry">Ha most dobsz, lemondasz a pot rád eső részéről: amíg senki sem tesz, a check ingyen van. Próbáld újra.</string>
+</resources>

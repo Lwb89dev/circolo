@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Vyber hru: partia so sprievodcom ju vysvetlí krok za krokom, s odkrytými kartami.</string>
+    <string name="home_learn_done">Dokončené ✓</string>
+</resources>

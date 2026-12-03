@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Přiznat barvu</string>
+    <string name="tressette_lesson_follow_body">Soupeř vynesl. Máš mocnou trojku, ale v jiné barvě. Co zahraješ?</string>
+    <string name="tressette_lesson_follow_done">Barva se přiznává, když to jde, i malou kartou. Šestka bere pětku: štych je tvůj.</string>
+    <string name="tressette_lesson_win_title">Co je silnější</string>
+    <string name="tressette_lesson_win_body">Pořadí síly nejde podle čísel. Která tvoje karta vezme štych?</string>
+    <string name="tressette_lesson_win_done">Dvojku přebije jen trojka.</string>
+    <string name="tressette_lesson_win_retry">Ta karta je nižší: štych jde soupeři. Zkus to znovu.</string>
+    <string name="tressette_lesson_feed_title">Body spoluhráči</string>
+    <string name="tressette_lesson_feed_body">Spoluhráč vynesl trojku: nic ji nepřebije. Co přidáš pod ni?</string>
+    <string name="tressette_lesson_feed_done">Eso má hodnotu celého bodu: teď je váš.</string>
+    <string name="tressette_lesson_feed_retry">Ta karta nemá hodnotu. Štych je jistý: dej do něj body.</string>
+</resources>

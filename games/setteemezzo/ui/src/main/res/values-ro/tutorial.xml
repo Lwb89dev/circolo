@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Carte sau rămâi</string>
+    <string name="sette_lesson_low_body">Cartea ta ascunsă e un trei. Ce faci?</string>
+    <string name="sette_lesson_low_done">Cu trei ești departe: e corect să ceri carte.</string>
+    <string name="sette_lesson_low_retry">Cu trei banca te bate aproape mereu. Mai cere.</string>
+    <string name="sette_lesson_high_title">Când te oprești</string>
+    <string name="sette_lesson_high_body">Ai un șase și o figură: șase și jumătate. Ce faci?</string>
+    <string name="sette_lesson_high_done">Șase și jumătate e un scor bun: cu încă o carte ai depăși mai des decât te-ai îmbunătăți.</string>
+    <string name="sette_lesson_high_retry">Riscant: un as sau o figură ajută, dar toate celelalte cărți te fac să depășești, și sunt majoritatea. Mai încearcă.</string>
+</resources>

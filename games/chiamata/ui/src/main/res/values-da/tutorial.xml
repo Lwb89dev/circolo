@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Melde eller passe</string>
+    <string name="chiamata_lesson_weak_body">Det er din tur til at tale. Hvad gør du med disse otte kort?</string>
+    <string name="chiamata_lesson_weak_done">Rigtigt: med så få point og ingen stærk farve er det bedst at passe.</string>
+    <string name="chiamata_lesson_weak_retry">Med disse kort når du næppe 61, selv med en god makker. Prøv igen.</string>
+    <string name="chiamata_lesson_strong_title">En stærk hånd</string>
+    <string name="chiamata_lesson_strong_body">Og med disse?</string>
+    <string name="chiamata_lesson_strong_done">En lang farve og mange point: værd at melde på.</string>
+    <string name="chiamata_lesson_strong_retry">Du har en lang farve med esset, og desuden et es og en treer: det ville være synd at passe.</string>
+    <string name="chiamata_lesson_call_title">Hvem skal kaldes</string>
+    <string name="chiamata_lesson_call_body">Du har vundet budrunden. Din stærke farve er den, du har fem kort i. Hvilket kort kalder du?</string>
+    <string name="chiamata_lesson_call_done">Det er det stærkeste kort, du mangler i farven: farven bliver trumf, og den, der har treeren, spiller med dig.</string>
+    <string name="chiamata_lesson_call_retry">Så bliver en farve, hvor du har lidt, til trumf. Kald i din lange farve.</string>
+    <string name="chiamata_lesson_feed_title">Hjælp din makker</string>
+    <string name="chiamata_lesson_feed_body">Du er kalderen, og din nu afslørede makker har spillet trumfesset, som intet slår. Hvad giver du?</string>
+    <string name="chiamata_lesson_feed_done">Et es i gave: 11 point til jeres side.</string>
+    <string name="chiamata_lesson_feed_retry">Det kort er intet værd. Stikket er makkerens: læs point på det.</string>
+</resources>

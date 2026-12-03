@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Card or stand</string>
+    <string name="sette_lesson_low_body">Your face-down card is a three. What do you do?</string>
+    <string name="sette_lesson_low_done">With three you are far off: asking for a card is right.</string>
+    <string name="sette_lesson_low_retry">With three the banker will almost always beat you. Ask for more.</string>
+    <string name="sette_lesson_high_title">When to stop</string>
+    <string name="sette_lesson_high_body">You have a six and a court card: six and a half. What do you do?</string>
+    <string name="sette_lesson_high_done">Six and a half is a good score: another card would bust you more often than it would help.</string>
+    <string name="sette_lesson_high_retry">Risky: an ace or a court card would help, but every other card busts you, and they are the majority. Try again.</string>
+</resources>

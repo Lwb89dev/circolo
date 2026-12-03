@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Pune o combinație</string>
+    <string name="burraco_lesson_run_body">Alege cărțile care formează o suită și pune-le pe masă.</string>
+    <string name="burraco_lesson_run_done">Trei cărți consecutive de aceeași culoare: combinația ta e pe masă.</string>
+    <string name="burraco_lesson_wild_title">Cărțile libere</string>
+    <string name="burraco_lesson_wild_body">Jokerii și doiarii sunt cărți libere: înlocuiesc o carte, una pe combinație. Ai două dame: completează combinația.</string>
+    <string name="burraco_lesson_wild_done">Două dame și jokerul formează o combinație.</string>
+    <string name="burraco_lesson_close_title">Închiderea</string>
+    <string name="burraco_lesson_close_body">Ai luat pozzetto, echipa ta are un burraco și îți rămân două cărți: una o lipești, cealaltă o arunci ca să închizi. Pe care o arunci?</string>
+    <string name="burraco_lesson_close_done">Regele merge la aruncat, iar jokerul lipit înainte rămâne pe masă: ai închis, 100 de puncte.</string>
+</resources>

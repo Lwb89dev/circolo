@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Объявить или пас</string>
+    <string name="chiamata_lesson_weak_body">Ваше слово. Что делать с этими восемью картами?</string>
+    <string name="chiamata_lesson_weak_done">Верно: очков так мало и сильной масти нет, лучше пасовать.</string>
+    <string name="chiamata_lesson_weak_retry">С такими картами 61 вряд ли набрать даже с хорошим партнёром. Попробуйте ещё раз.</string>
+    <string name="chiamata_lesson_strong_title">Сильная рука</string>
+    <string name="chiamata_lesson_strong_body">А с этими?</string>
+    <string name="chiamata_lesson_strong_done">Длинная масть и много очков: стоит торговаться.</string>
+    <string name="chiamata_lesson_strong_retry">У вас длинная масть с тузом, да ещё туз и тройка: пасовать было бы жаль.</string>
+    <string name="chiamata_lesson_call_title">Кого назвать</string>
+    <string name="chiamata_lesson_call_body">Вы выиграли торговлю. Ваша сильная масть — та, где пять карт. Какую карту назвать?</string>
+    <string name="chiamata_lesson_call_done">Это самая старшая недостающая карта масти: масть становится козырной, а владелец тройки играет с вами.</string>
+    <string name="chiamata_lesson_call_retry">Тогда козырной станет масть, где у вас мало. Называйте в длинной масти.</string>
+    <string name="chiamata_lesson_feed_title">Помочь партнёру</string>
+    <string name="chiamata_lesson_feed_body">Вы заказчик, и ваш уже раскрытый партнёр сыграл козырного туза, которого ничто не бьёт. Что ему дать?</string>
+    <string name="chiamata_lesson_feed_done">Туз в подарок: 11 очков вашей стороне.</string>
+    <string name="chiamata_lesson_feed_retry">Эта карта ничего не стоит. Взятка партнёра: нагрузите её очками.</string>
+</resources>

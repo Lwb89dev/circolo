@@ -19,6 +19,7 @@
     <string name="rank_9">Деветка</string>
     <string name="rank_10">Десетка</string>
     <string name="rank_jack">Вале</string>
+    <string name="rank_jack_latin">Вале</string>
     <string name="rank_knight">Конник</string>
     <string name="rank_queen">Дама</string>
     <string name="rank_king">Поп</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">В</string>
+    <string name="short_jack_latin">В</string>
     <string name="short_knight">К</string>
     <string name="short_queen">Д</string>
     <string name="short_king">П</string>

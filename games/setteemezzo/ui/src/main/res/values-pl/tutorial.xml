@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Karta czy stój</string>
+    <string name="sette_lesson_low_body">Twoja zakryta karta to trójka. Co robisz?</string>
+    <string name="sette_lesson_low_done">Z trzema jesteś daleko: prośba o kartę jest słuszna.</string>
+    <string name="sette_lesson_low_retry">Z trzema bank prawie zawsze cię pokona. Bierz dalej.</string>
+    <string name="sette_lesson_high_title">Kiedy przestać</string>
+    <string name="sette_lesson_high_body">Masz szóstkę i figurę: sześć i pół. Co robisz?</string>
+    <string name="sette_lesson_high_done">Sześć i pół to dobry wynik: z kolejną kartą częściej przekroczysz, niż się poprawisz.</string>
+    <string name="sette_lesson_high_retry">Ryzykowne: as lub figura pomagają, ale wszystkie inne karty powodują przekroczenie, a jest ich więcej. Spróbuj jeszcze raz.</string>
+</resources>

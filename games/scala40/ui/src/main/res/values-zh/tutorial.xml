@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">刻子</string>
+    <string name="scala_lesson_run_label">顺子</string>
+    <string name="scala_lesson_set_title">同点数组合</string>
+    <string name="scala_lesson_set_body">选出能组成刻子的牌并摆出。</string>
+    <string name="scala_lesson_set_done">点数相同、花色各异：这是刻子。</string>
+    <string name="scala_lesson_run_title">连续的牌</string>
+    <string name="scala_lesson_run_body">现在选出能组成顺子的牌。</string>
+    <string name="scala_lesson_run_done">同花色的三张连续牌：这是顺子。</string>
+    <string name="scala_lesson_open_title">四十分开牌</string>
+    <string name="scala_lesson_open_body">开牌需要新组合至少 40 分。选出所有要摆出的牌。</string>
+    <string name="scala_lesson_open_done">三张王三十分加顺子十二分：四十二分，开牌成功。</string>
+    <string name="scala_lesson_discard_title">弃牌</string>
+    <string name="scala_lesson_discard_body">你还没开牌，必须弃一张。可以丢哪张？</string>
+    <string name="scala_lesson_discard_done">王接不上桌上任何组合：可以弃掉。</string>
+</resources>

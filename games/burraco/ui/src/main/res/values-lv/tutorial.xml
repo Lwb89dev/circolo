@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Izliec kombināciju</string>
+    <string name="burraco_lesson_run_body">Izvēlies kārtis, kas veido secību, un noliec uz galda.</string>
+    <string name="burraco_lesson_run_done">Trīs secīgas viena masta kārtis: tava kombinācija ir uz galda.</string>
+    <string name="burraco_lesson_wild_title">Brīvās kārtis</string>
+    <string name="burraco_lesson_wild_body">Džokeri un divnieki ir brīvās kārtis: aizstāj kārti, pa vienai kombinācijā. Tev ir divas dāmas: papildini kombināciju.</string>
+    <string name="burraco_lesson_wild_done">Divas dāmas un džokers veido kombināciju.</string>
+    <string name="burraco_lesson_close_title">Aizvēršana</string>
+    <string name="burraco_lesson_close_body">Tu paņēmi pozzetto, jūsu pusei ir burraco, un tev palikušas divas kārtis: vienu pieliec, otru atmet, lai aizvērtu. Kuru atmetīsi?</string>
+    <string name="burraco_lesson_close_done">Kungs aiziet atmestajās, bet iepriekš pieliktais džokers paliek uz galda: aizvērts, 100 punkti.</string>
+</resources>

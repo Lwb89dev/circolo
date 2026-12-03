@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Тройка еднакви</string>
+    <string name="scala_lesson_run_label">Поредица</string>
+    <string name="scala_lesson_set_title">Еднаквите карти</string>
+    <string name="scala_lesson_set_body">Избери картите, които образуват еднакви, и ги изложи.</string>
+    <string name="scala_lesson_set_done">Еднаква стойност, всички в различни бои: това е комбинация.</string>
+    <string name="scala_lesson_run_title">Поредните карти</string>
+    <string name="scala_lesson_run_body">Сега избери картите, които образуват поредица.</string>
+    <string name="scala_lesson_run_done">Три поредни карти от една боя: това е поредица.</string>
+    <string name="scala_lesson_open_title">Отваряне с 40</string>
+    <string name="scala_lesson_open_body">За отваряне трябват поне 40 точки в нови комбинации. Избери всички карти, които изкладаш.</string>
+    <string name="scala_lesson_open_done">Тридесет от поповете и дванадесет от поредицата: четиридесет и две, отвори.</string>
+    <string name="scala_lesson_discard_title">Хвърлянето</string>
+    <string name="scala_lesson_discard_body">Още не си отворил и трябва да хвърлиш карта. Коя може да дадеш?</string>
+    <string name="scala_lesson_discard_done">Попът не пасва никъде на масата: можеш да го хвърлиш.</string>
+</resources>

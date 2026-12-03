@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Kleur bekennen</string>
+    <string name="tressette_lesson_follow_body">De tegenstander is uitgekomen. Je hebt een machtige drie, maar van een andere kleur. Wat speel je?</string>
+    <string name="tressette_lesson_follow_done">Je bekent kleur als je kunt, ook met een kleine kaart. De zes verslaat de vijf: de slag is van jou.</string>
+    <string name="tressette_lesson_win_title">Wat is sterker</string>
+    <string name="tressette_lesson_win_body">De volgorde van sterkte volgt de getallen niet. Welke van je kaarten wint de slag?</string>
+    <string name="tressette_lesson_win_done">De twee komt alleen na de drie.</string>
+    <string name="tressette_lesson_win_retry">Die kaart is lager: de slag gaat naar de tegenstander. Probeer opnieuw.</string>
+    <string name="tressette_lesson_feed_title">Punten voor je partner</string>
+    <string name="tressette_lesson_feed_body">Je partner kwam uit met de drie: niets verslaat hem. Wat leg je eronder?</string>
+    <string name="tressette_lesson_feed_done">De aas is een heel punt waard: nu is hij van jullie.</string>
+    <string name="tressette_lesson_feed_retry">Die kaart is niets waard. De slag is veilig: stop er punten in.</string>
+</resources>

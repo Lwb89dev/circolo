@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Tretal</string>
+    <string name="scala_lesson_run_label">Stege</string>
+    <string name="scala_lesson_set_title">Tretalet</string>
+    <string name="scala_lesson_set_body">Välj korten som bildar ett tretal och lägg ut dem.</string>
+    <string name="scala_lesson_set_done">Samma valör, alla olika färger: det är ett tretal.</string>
+    <string name="scala_lesson_run_title">Stegen</string>
+    <string name="scala_lesson_run_body">Välj nu korten som bildar en stege.</string>
+    <string name="scala_lesson_run_done">Tre kort i följd i samma färg: det är en stege.</string>
+    <string name="scala_lesson_open_title">Öppna med 40</string>
+    <string name="scala_lesson_open_body">För att öppna krävs minst 40 poäng i nya utlägg. Välj alla kort du lägger ut.</string>
+    <string name="scala_lesson_open_done">Trettio från kungarna plus tolv från stegen: fyrtiotvå, du har öppnat.</string>
+    <string name="scala_lesson_discard_title">Kasten</string>
+    <string name="scala_lesson_discard_body">Du har inte öppnat än och måste kasta. Vilket kort får du släppa?</string>
+    <string name="scala_lesson_discard_done">Kungen passar ingenstans på bordet: du får kasta den.</string>
+</resources>

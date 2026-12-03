@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Geführte Partie</string>
+    <string name="table_tutorial_step">Schritt %1$d von %2$d</string>
+    <string name="table_tutorial_next">Weiter</string>
+    <string name="table_tutorial_previous">Vorheriger Schritt</string>
+    <string name="table_tutorial_retry">Diesen Schritt wiederholen</string>
+    <string name="table_tutorial_skip">Überspringen</string>
+    <string name="table_tutorial_opponent_cards">Karten des Gegners, offen</string>
+    <string name="table_tutorial_table">Auf dem Tisch</string>
+    <string name="table_tutorial_hand">Deine Hand</string>
+    <string name="table_tutorial_open_match">Mit offenen Karten spielen</string>
+    <string name="table_tutorial_real_match">Den Anfänger herausfordern</string>
+    <string name="table_tutorial_end_title">Du bist bereit</string>
+    <string name="table_setup_tutorial">Mit der geführten Partie lernen</string>
+    <string name="table_tutorial_ranking">Von der stärksten an</string>
+    <string name="table_tutorial_example">Beispiel</string>
+    <string name="table_tutorial_trump">Trumpf</string>
+    <string name="table_tutorial_confirm">Bestätigen</string>
+    <string name="table_tutorial_try_cards">Jetzt du: Karten antippen, dann mit der Taste bestätigen.</string>
+    <string name="table_tutorial_try_answer">Jetzt du: wähle deine Antwort.</string>
+    <string name="table_tutorial_end_body">Probiere nun eine Partie: mit offenen Karten und Tipps oder gegen den Anfänger. Die offene Partie zählt nicht für die Statistik.</string>
+    <string name="table_tutorial_throw_title">Die Karte werfen</string>
+    <string name="table_tutorial_throw_body">Um eine Karte zu spielen, kannst du sie zweimal antippen oder nach oben wischen. Probier es.</string>
+    <string name="table_tutorial_throw_done">Gespielt! Wenn dir das lieber ist, gibt es immer die Taste unten.</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Pirma ranka</string>
+    <string name="poker_lesson_second">Antra ranka</string>
+    <string name="poker_lesson_open_button">Atidarau</string>
+    <string name="poker_lesson_change_button">Keisti kortas</string>
+    <string name="poker_lesson_board">Bendros kortos</string>
+    <string name="poker_lesson_i_win">Laimiu aš</string>
+    <string name="poker_lesson_they_win">Laimi varžovas</string>
+    <string name="poker_lesson_compare_title">Kas laimi?</string>
+    <string name="poker_lesson_compare_body">Su trumpa kalade: kuris iš šių dviejų derinių aukštesnis?</string>
+    <string name="poker_lesson_compare_done">Flešas muša pilną namą: kai kortų mažiau, jis retesnis.</string>
+    <string name="poker_lesson_compare_retry">Itališkame pokeryje – ne: kaladė trumpa ir flešą surinkti sunku. Bandykite dar.</string>
+    <string name="poker_lesson_tens_title">Ar galite atidaryti?</string>
+    <string name="poker_lesson_tens_body">Kalbate pirmas. Ką darysite?</string>
+    <string name="poker_lesson_tens_done">Dešimčių poros neužtenka: reikia bent valetų.</string>
+    <string name="poker_lesson_kings_title">Atidarymas</string>
+    <string name="poker_lesson_kings_body">O su šia ranka?</string>
+    <string name="poker_lesson_kings_done">Karalių pora viršija minimumą: atidarote.</string>
+    <string name="poker_lesson_kings_retry">Su karalių pora galite atidaryti: pasuodami iniciatyvą paliekate kitiems. Bandykite dar.</string>
+    <string name="poker_lesson_draw_title">Keitimas</string>
+    <string name="poker_lesson_draw_body">Turite porą. Palieskite keičiamas kortas.</string>
+    <string name="poker_lesson_draw_done">Pasiliekate porą ir keičiate kitas tris.</string>
+    <string name="poker_lesson_draw_pair">Taip išmetate porą, o tai jūsų ranka. Bandykite dar.</string>
+    <string name="poker_lesson_draw_more">Pasilikti porą teisinga, bet čia apsimoka keisti visas kitas.</string>
+    <string name="poker_lesson_best_title">Geriausios penkios</string>
+    <string name="poker_lesson_best_body">Skaičiuojamos tik penkios geriausios kortos iš jūsų dviejų ir penkių bendrų. Pasirinkite penkias.</string>
+    <string name="poker_lesson_best_done">Flešas su tūzu: daug geriau nei septynakių pora ant stalo.</string>
+    <string name="poker_lesson_best_retry">Yra geriau: suskaičiuokite vienos spalvos kortas. Bandykite dar.</string>
+    <string name="poker_lesson_showdown_title">Kas laimi?</string>
+    <string name="poker_lesson_showdown_body">Kortos atverčiamos. Kas ima banką?</string>
+    <string name="poker_lesson_showdown_done">Abu turi po dvi poras, bet varžovo prasideda tūzais.</string>
+    <string name="poker_lesson_showdown_retry">Pažiūrėkite į aukščiausią kiekvieno porą: jūsų valetai žemiau už tuos tūzus. Bandykite dar.</string>
+    <string name="poker_lesson_free_title">Kai nemokama</string>
+    <string name="poker_lesson_free_body">Ranka silpna, bet niekas nestatė ir jūsų eilė.</string>
+    <string name="poker_lesson_free_done">Čekis nieko nekainuoja: mesti visada galėsite vėliau.</string>
+    <string name="poker_lesson_free_retry">Mesdami dabar atsisakote savo banko dalies: kol niekas nestato, čekis nemokamas. Bandykite dar.</string>
+</resources>

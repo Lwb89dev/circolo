@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Azonos lapok</string>
+    <string name="scala_lesson_run_label">Sorozat</string>
+    <string name="scala_lesson_set_title">Egyforma értékek</string>
+    <string name="scala_lesson_set_body">Válaszd ki az azonos lapokból álló kombinációt, és rakd ki.</string>
+    <string name="scala_lesson_set_done">Azonos érték, mind különböző szín: ez érvényes kombináció.</string>
+    <string name="scala_lesson_run_title">Egymást követő lapok</string>
+    <string name="scala_lesson_run_body">Most válaszd ki azokat a lapokat, amelyek sorozatot alkotnak.</string>
+    <string name="scala_lesson_run_done">Három egymást követő azonos színű lap: ez sorozat.</string>
+    <string name="scala_lesson_open_title">Nyitás 40-nel</string>
+    <string name="scala_lesson_open_body">A nyitáshoz legalább 40 pont kell új kombinációkban. Válaszd ki az összes kirakandó lapot.</string>
+    <string name="scala_lesson_open_done">Harminc a királyokból és tizenkettő a sorozatból: negyvenkettő, nyitottál.</string>
+    <string name="scala_lesson_discard_title">A dobás</string>
+    <string name="scala_lesson_discard_body">Még nem nyitottál, és dobnod kell. Melyik lapot engedheted el?</string>
+    <string name="scala_lesson_discard_done">A király sehová sem illik az asztalon: eldobhatod.</string>
+</resources>

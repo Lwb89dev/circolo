@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Bieden of passen</string>
+    <string name="chiamata_lesson_weak_body">Jij bent aan het woord. Wat doe je met deze acht kaarten?</string>
+    <string name="chiamata_lesson_weak_done">Goed: met zo weinig punten en geen sterke kleur kun je beter passen.</string>
+    <string name="chiamata_lesson_weak_retry">Met deze kaarten haal je moeilijk 61, zelfs met een goede partner. Probeer opnieuw.</string>
+    <string name="chiamata_lesson_strong_title">Een sterke hand</string>
+    <string name="chiamata_lesson_strong_body">En met deze?</string>
+    <string name="chiamata_lesson_strong_done">Een lange kleur en veel punten: een bod waard.</string>
+    <string name="chiamata_lesson_strong_retry">Je hebt een lange kleur met de aas, plus een aas en een drie: passen zou zonde zijn.</string>
+    <string name="chiamata_lesson_call_title">Wie roep je</string>
+    <string name="chiamata_lesson_call_body">Je hebt het bieden gewonnen. Je sterke kleur is die waarvan je vijf kaarten hebt. Welke kaart roep je?</string>
+    <string name="chiamata_lesson_call_done">Het is de sterkste kaart die je in die kleur mist: de kleur wordt troef en wie de drie heeft, speelt met jou.</string>
+    <string name="chiamata_lesson_call_retry">Dan wordt een kleur troef waarin je weinig hebt. Roep in je lange kleur.</string>
+    <string name="chiamata_lesson_feed_title">Je partner helpen</string>
+    <string name="chiamata_lesson_feed_body">Jij bent de roeper en je nu bekende partner speelde de troefaas, die niets kan verslaan. Wat geef je?</string>
+    <string name="chiamata_lesson_feed_done">Een aas cadeau: 11 punten voor jullie.</string>
+    <string name="chiamata_lesson_feed_retry">Die kaart is niets waard. De slag is van je partner: laad hem vol punten.</string>
+</resources>

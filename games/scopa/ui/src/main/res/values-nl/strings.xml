@@ -53,7 +53,6 @@
     <string name="setup_target">Punten om te winnen</string>
     <string name="setup_deck_only">%1$s. Kies je spel in de Verzameling.</string>
     <string name="setup_replaces">Een nieuw spel wist het lopende.</string>
-    <string name="setup_tutorial">Leer met het begeleide spel</string>
     <string name="level_1_detail">Speelt eenvoudig en maakt fouten</string>
     <string name="level_2_detail">Pakt goed maar telt geen kaarten</string>
     <string name="level_3_detail">Onthoudt gespeelde kaarten en waakt voor scopa’s</string>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Ensimmäinen käsi</string>
+    <string name="poker_lesson_second">Toinen käsi</string>
+    <string name="poker_lesson_open_button">Avaan</string>
+    <string name="poker_lesson_change_button">Vaihda kortit</string>
+    <string name="poker_lesson_board">Yhteiset kortit</string>
+    <string name="poker_lesson_i_win">Minä voitan</string>
+    <string name="poker_lesson_they_win">Vastustaja voittaa</string>
+    <string name="poker_lesson_compare_title">Kumpi voittaa?</string>
+    <string name="poker_lesson_compare_body">Lyhyellä pakalla: kumpi näistä käsistä on parempi?</string>
+    <string name="poker_lesson_compare_done">Väri voittaa täyskäden: vähemmillä korteilla se on harvinaisempi.</string>
+    <string name="poker_lesson_compare_retry">Ei italialaisessa pokerissa: pakka on lyhyt ja väri vaikea saada. Yritä uudelleen.</string>
+    <string name="poker_lesson_tens_title">Voitko avata?</string>
+    <string name="poker_lesson_tens_body">Puhut ensin. Mitä teet?</string>
+    <string name="poker_lesson_tens_done">Kymppipari ei riitä: tarvitaan vähintään jätkät.</string>
+    <string name="poker_lesson_kings_title">Avaaminen</string>
+    <string name="poker_lesson_kings_body">Entä tällä kädellä?</string>
+    <string name="poker_lesson_kings_done">Kuningaspari ylittää vaatimuksen: avaat.</string>
+    <string name="poker_lesson_kings_retry">Kuningasparilla voit avata: passaamalla jätät aloitteen muille. Yritä uudelleen.</string>
+    <string name="poker_lesson_draw_title">Vaihto</string>
+    <string name="poker_lesson_draw_body">Sinulla on pari. Napauta vaihdettavia kortteja.</string>
+    <string name="poker_lesson_draw_done">Pidät parin ja vaihdat kolme muuta.</string>
+    <string name="poker_lesson_draw_pair">Näin heität parin pois, ja se on kätesi. Yritä uudelleen.</string>
+    <string name="poker_lesson_draw_more">Parin pitäminen on oikein, mutta tässä kannattaa vaihtaa kaikki muut.</string>
+    <string name="poker_lesson_best_title">Viisi parasta</string>
+    <string name="poker_lesson_best_body">Vain viisi parasta korttia kahdesta omastasi ja viidestä yhteisestä lasketaan. Valitse viisi.</string>
+    <string name="poker_lesson_best_done">Ässäväri: paljon parempi kuin pöydän seiskapari.</string>
+    <string name="poker_lesson_best_retry">Parempaakin löytyy: laske saman maan kortit. Yritä uudelleen.</string>
+    <string name="poker_lesson_showdown_title">Kuka voittaa?</string>
+    <string name="poker_lesson_showdown_body">Kortit näytetään. Kuka saa potin?</string>
+    <string name="poker_lesson_showdown_done">Molemmilla kaksi paria, mutta vastustajan alkaa ässistä.</string>
+    <string name="poker_lesson_showdown_retry">Katso kummankin korkeinta paria: jätkäsi jäävät noiden ässien alle. Yritä uudelleen.</string>
+    <string name="poker_lesson_free_title">Kun se on ilmaista</string>
+    <string name="poker_lesson_free_body">Kätesi on heikko, mutta kukaan ei ole panostanut ja on sinun vuorosi.</string>
+    <string name="poker_lesson_free_done">Sökötys ei maksa mitään: voit aina luovuttaa myöhemmin.</string>
+    <string name="poker_lesson_free_retry">Luovuttamalla nyt annat osuutesi potista pois: niin kauan kuin kukaan ei panosta, sökötys on ilmaista. Yritä uudelleen.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Τριάδα</string>
+    <string name="scala_lesson_run_label">Σκάλα</string>
+    <string name="scala_lesson_set_title">Ίδια αξία</string>
+    <string name="scala_lesson_set_body">Διάλεξε τα φύλλα που κάνουν τριάδα και κατέβασέ τα.</string>
+    <string name="scala_lesson_set_done">Ίδια αξία, όλα διαφορετικά χρώματα: είναι τριάδα.</string>
+    <string name="scala_lesson_run_title">Φύλλα στη σειρά</string>
+    <string name="scala_lesson_run_body">Τώρα διάλεξε τα φύλλα που κάνουν σκάλα.</string>
+    <string name="scala_lesson_run_done">Τρία διαδοχικά φύλλα του ίδιου χρώματος: είναι σκάλα.</string>
+    <string name="scala_lesson_open_title">Άνοιγμα με 40</string>
+    <string name="scala_lesson_open_body">Για να ανοίξεις χρειάζεσαι τουλάχιστον 40 πόντους σε νέους συνδυασμούς. Διάλεξε όλα τα φύλλα που κατεβάζεις.</string>
+    <string name="scala_lesson_open_done">Τριάντα από τους ρηγάδες και δώδεκα από τη σκάλα: σαράντα δύο, άνοιξες.</string>
+    <string name="scala_lesson_discard_title">Η απόρριψη</string>
+    <string name="scala_lesson_discard_body">Δεν έχεις ανοίξει ακόμη και πρέπει να πετάξεις φύλλο. Ποιο μπορείς να αφήσεις;</string>
+    <string name="scala_lesson_discard_done">Ο ρήγας δεν κολλάει πουθενά στο τραπέζι: μπορείς να τον πετάξεις.</string>
+</resources>

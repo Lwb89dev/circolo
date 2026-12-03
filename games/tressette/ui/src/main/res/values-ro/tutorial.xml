@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Răspunde la culoare</string>
+    <string name="tressette_lesson_follow_body">Adversarul a atacat. Ai un trei foarte puternic, dar de altă culoare. Ce joci?</string>
+    <string name="tressette_lesson_follow_done">Se răspunde la culoare dacă se poate, chiar cu o carte mică. Șasele bate cinciul: levata e a ta.</string>
+    <string name="tressette_lesson_win_title">Care e mai tare</string>
+    <string name="tressette_lesson_win_body">Ordinea puterii nu urmează numerele. Care dintre cărțile tale ia levata?</string>
+    <string name="tressette_lesson_win_done">Doiul e depășit doar de trei.</string>
+    <string name="tressette_lesson_win_retry">Cartea aceea e mai mică: levata merge la adversar. Mai încearcă.</string>
+    <string name="tressette_lesson_feed_title">Puncte partenerului</string>
+    <string name="tressette_lesson_feed_body">Partenerul a atacat cu treiul: nimic nu-l bate. Ce pui dedesubt?</string>
+    <string name="tressette_lesson_feed_done">Asul valorează un punct întreg: acum e al vostru.</string>
+    <string name="tressette_lesson_feed_retry">Cartea aceea nu valorează nimic. Levata e sigură: pune puncte în ea.</string>
+</resources>

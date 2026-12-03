@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">ビッドかパスか</string>
+    <string name="chiamata_lesson_weak_body">あなたの番です。この8枚でどうしますか？</string>
+    <string name="chiamata_lesson_weak_done">正解：点が少なく強いスートもないので、パスが良いでしょう。</string>
+    <string name="chiamata_lesson_weak_retry">この手では、良いパートナーがいても61点は難しいでしょう。もう一度。</string>
+    <string name="chiamata_lesson_strong_title">強い手</string>
+    <string name="chiamata_lesson_strong_body">では、この手なら？</string>
+    <string name="chiamata_lesson_strong_done">長いスートと多くの点があります。ビッドする価値があります。</string>
+    <string name="chiamata_lesson_strong_retry">エースを含む長いスートに、さらにエースとスリーがあります。パスは惜しいです。</string>
+    <string name="chiamata_lesson_call_title">誰を指名するか</string>
+    <string name="chiamata_lesson_call_body">競りに勝ちました。強いスートは5枚持っているスートです。どのカードを指名しますか？</string>
+    <string name="chiamata_lesson_call_done">そのスートで持っていない一番強いカードです。このスートが切り札になり、スリーの持ち主が味方になります。</string>
+    <string name="chiamata_lesson_call_retry">それでは枚数の少ないスートが切り札になります。長いスートで指名しましょう。</string>
+    <string name="chiamata_lesson_feed_title">パートナーを助ける</string>
+    <string name="chiamata_lesson_feed_body">あなたは指名者です。正体の分かったパートナーが、何にも負けない切り札のエースを出しました。何を渡しますか？</string>
+    <string name="chiamata_lesson_feed_done">エースをプレゼント：味方に11点です。</string>
+    <string name="chiamata_lesson_feed_retry">そのカードは0点です。トリックはパートナーのものなので、点を乗せましょう。</string>
+</resources>

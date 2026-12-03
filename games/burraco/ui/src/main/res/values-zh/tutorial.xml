@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">摆出新组合</string>
+    <string name="burraco_lesson_run_body">选出能组成顺子的牌放到桌上。</string>
+    <string name="burraco_lesson_run_done">同花色的三张连续牌：你的组合已摆上桌。</string>
+    <string name="burraco_lesson_wild_title">百搭牌</string>
+    <string name="burraco_lesson_wild_body">大小王和二是百搭：可替代一张牌，每组限一张。你有两张 Q：补成一组。</string>
+    <string name="burraco_lesson_wild_done">两张 Q 加一张百搭构成组合。</string>
+    <string name="burraco_lesson_close_title">结束本局</string>
+    <string name="burraco_lesson_close_body">你已拿过波泽托，你方有布拉科，手里剩两张牌：一张接上，另一张弃掉以结束。弃哪张？</string>
+    <string name="burraco_lesson_close_done">王进弃牌堆，先接上的百搭留在桌上：结束成功，得 100 分。</string>
+</resources>

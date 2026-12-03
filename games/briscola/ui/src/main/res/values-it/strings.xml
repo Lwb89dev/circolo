@@ -47,7 +47,7 @@
     <string name="briscola_rules_goal_title">Obiettivo</string>
     <string name="briscola_rules_goal">Raccogliere con le prese più di 60 dei 120 punti del mazzo. Con 60 pari la mano è patta.</string>
     <string name="briscola_rules_values_title">Punti e forza delle carte</string>
-    <string name="briscola_rules_values">Asso 11, tre 10, re 4, cavallo (o donna) 3, fante 2; le altre valgono zero. Dalla più forte: asso, tre, re, cavallo, fante, 7, 6, 5, 4, 2.</string>
+    <string name="briscola_rules_values">Asso 11, tre 10, re 4, cavallo (o fante) 3, donna 2; le altre valgono zero. Dalla più forte: asso, tre, re, cavallo, donna, 7, 6, 5, 4, 2. Coi mazzi francesi: donna 3, fante 2.</string>
     <string name="briscola_rules_deal_title">Distribuzione e pesca</string>
     <string name="briscola_rules_deal">Tre carte a testa; la successiva si scopre sotto il mazzo e il suo seme è la briscola. Dopo ogni presa si pesca, cominciando da chi ha preso. La carta scoperta è l\'ultima a essere pescata.</string>
     <string name="briscola_rules_trick_title">La presa</string>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">叫牌还是过牌</string>
+    <string name="chiamata_lesson_weak_body">轮到你表态。拿着这八张牌怎么办？</string>
+    <string name="chiamata_lesson_weak_done">正确：分数这么少又没有强花色，过牌更好。</string>
+    <string name="chiamata_lesson_weak_retry">拿这手牌即使有好搭档也很难到 61 分。再试一次。</string>
+    <string name="chiamata_lesson_strong_title">强牌</string>
+    <string name="chiamata_lesson_strong_body">那这手呢？</string>
+    <string name="chiamata_lesson_strong_done">花色长、分数多：值得叫牌。</string>
+    <string name="chiamata_lesson_strong_retry">你有一门带 A 的长花色，另有一张 A 和一张三：过牌太可惜了。</string>
+    <string name="chiamata_lesson_call_title">叫谁</string>
+    <string name="chiamata_lesson_call_body">你赢得了叫牌。你的强花色是有五张的那门。你叫哪张牌？</string>
+    <string name="chiamata_lesson_call_done">这是该花色中你缺的最大的牌：这个花色成为将牌，持三者与你同队。</string>
+    <string name="chiamata_lesson_call_retry">这样将牌会是你牌很少的花色。请在长花色里叫牌。</string>
+    <string name="chiamata_lesson_feed_title">帮助搭档</string>
+    <string name="chiamata_lesson_feed_body">你是叫牌者，已经亮明身份的搭档出了无人能敌的将牌 A。你给什么？</string>
+    <string name="chiamata_lesson_feed_done">送上一张 A：你方得 11 分。</string>
+    <string name="chiamata_lesson_feed_retry">那张牌不值分。这一墩是搭档的：往里加分。</string>
+</resources>

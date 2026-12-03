@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Winnen in de kleur</string>
+    <string name="briscola_lesson_take_body">De tegenstander komt uit met een heer. Je wilt deze slag: welke kaart speel je?</string>
+    <string name="briscola_lesson_take_done">Binnen: de aas van dezelfde kleur verslaat de heer, en de slag is 15 punten waard.</string>
+    <string name="briscola_lesson_take_retry">Zo gaat de slag naar de tegenstander. In die kleur heb je een sterkere kaart dan de heer nodig.</string>
+    <string name="briscola_lesson_trump_title">Introeven</string>
+    <string name="briscola_lesson_trump_body">De tegenstander komt uit met een aas: 11 punten. Je hebt niets sterkers in die kleur. Hoe pak je hem?</string>
+    <string name="briscola_lesson_trump_done">Zelfs de kleinste troef verslaat een aas van een andere kleur.</string>
+    <string name="briscola_lesson_trump_retry">Zo gaat de aas naar de tegenstander. Kijk welke kleur troef is.</string>
+    <string name="briscola_lesson_free_title">Geen verplichting</string>
+    <string name="briscola_lesson_free_body">De kaart op tafel is niets waard en je hoeft geen kleur te bekennen. Wat gooi je weg?</string>
+    <string name="briscola_lesson_free_done">Goed: je verliest een slag zonder punten en houdt je goede kaarten.</string>
+    <string name="briscola_lesson_free_wasted">Je wint hem, maar verspilt de troefaas aan niets. Bewaar hem voor een echte buit.</string>
+    <string name="briscola_lesson_free_gift">Je hebt zojuist een drie weggegeven: 10 punten voor de tegenstander. Probeer opnieuw.</string>
+</resources>

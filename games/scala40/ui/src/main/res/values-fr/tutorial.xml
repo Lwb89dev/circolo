@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Brelan</string>
+    <string name="scala_lesson_run_label">Suite</string>
+    <string name="scala_lesson_set_title">Le brelan</string>
+    <string name="scala_lesson_set_body">Choisissez les cartes qui forment un brelan et posez-les.</string>
+    <string name="scala_lesson_set_done">Même valeur, couleurs toutes différentes : c\'est un brelan.</string>
+    <string name="scala_lesson_run_title">La suite</string>
+    <string name="scala_lesson_run_body">Choisissez maintenant les cartes qui forment une suite.</string>
+    <string name="scala_lesson_run_done">Trois cartes qui se suivent dans la même couleur : c\'est une suite.</string>
+    <string name="scala_lesson_open_title">Ouvrir à 40</string>
+    <string name="scala_lesson_open_body">Pour ouvrir, il faut au moins 40 points en nouvelles combinaisons. Choisissez toutes les cartes à poser.</string>
+    <string name="scala_lesson_open_done">Trente avec les rois plus douze avec la suite : quarante-deux, vous avez ouvert.</string>
+    <string name="scala_lesson_discard_title">La défausse</string>
+    <string name="scala_lesson_discard_body">Vous n\'avez pas encore ouvert et devez défausser. Quelle carte pouvez-vous jeter ?</string>
+    <string name="scala_lesson_discard_done">Le roi ne se rajoute nulle part sur la table : vous pouvez le défausser.</string>
+</resources>

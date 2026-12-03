@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Scegli un gioco: la partita guidata lo spiega passo per passo, a carte scoperte.</string>
+    <string name="home_learn_done">Completata ✓</string>
+</resources>

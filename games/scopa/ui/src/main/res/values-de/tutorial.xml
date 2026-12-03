@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Überspringen</string>
-    <string name="tutorial_next">Weiter</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Geführte Partie</string>
-    <string name="tutorial_step">Schritt %1$d von %2$d</string>
-    <string name="tutorial_previous">Vorheriger Schritt</string>
-    <string name="tutorial_retry">Diesen Schritt wiederholen</string>
     <string name="tutorial_try">Du bist dran: Wähle unten eine Karte, dann die Karten zum Nehmen.</string>
-    <string name="tutorial_opponent_cards">Karten des Gegners, offen</string>
-    <string name="tutorial_table_label">Auf dem Tisch</string>
-    <string name="tutorial_hand_label">Deine Hand</string>
-    <string name="tutorial_open_match">Mit offenen Karten spielen</string>
-    <string name="tutorial_real_match">Den Anfänger herausfordern</string>
     <string name="tutorial_goal_title">Das Ziel</string>
     <string name="tutorial_goal_body">Reihum spielst du eine Karte, um Karten vom Tisch zu holen. Nach jeder Runde wird gezählt: Karten, Münzen, Settebello, Primiera und Scopas. Hier siehst du zum Lernen auch die Karten des Gegners.</string>
     <string name="tutorial_sum_title">Stechen mit Summen</string>

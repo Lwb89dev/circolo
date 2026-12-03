@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Reizen oder passen</string>
+    <string name="chiamata_lesson_weak_body">Du bist mit Reden dran. Was tust du mit diesen acht Karten?</string>
+    <string name="chiamata_lesson_weak_done">Richtig: bei so wenig Punkten und keiner starken Farbe passt man besser.</string>
+    <string name="chiamata_lesson_weak_retry">Mit diesen Karten kämst du kaum auf 61, selbst mit einem guten Partner. Versuch es noch einmal.</string>
+    <string name="chiamata_lesson_strong_title">Ein starkes Blatt</string>
+    <string name="chiamata_lesson_strong_body">Und mit diesen?</string>
+    <string name="chiamata_lesson_strong_done">Eine lange Farbe und viele Punkte: ein Gebot lohnt sich.</string>
+    <string name="chiamata_lesson_strong_retry">Du hast eine lange Farbe mit dem Ass, dazu ein Ass und eine Drei: passen wäre schade.</string>
+    <string name="chiamata_lesson_call_title">Wen rufen</string>
+    <string name="chiamata_lesson_call_body">Du hast das Reizen gewonnen. Deine starke Farbe ist die, von der du fünf Karten hast. Welche Karte rufst du?</string>
+    <string name="chiamata_lesson_call_done">Es ist die stärkste Karte, die dir in dieser Farbe fehlt: die Farbe wird Trumpf, und wer die Drei hat, spielt mit dir.</string>
+    <string name="chiamata_lesson_call_retry">So würde eine Farbe Trumpf, in der du wenig hast. Rufe in deiner langen Farbe.</string>
+    <string name="chiamata_lesson_feed_title">Dem Partner helfen</string>
+    <string name="chiamata_lesson_feed_body">Du bist der Ansager, und dein nun bekannter Partner hat das Trumpf-Ass gespielt, das niemand schlagen kann. Was gibst du ihm?</string>
+    <string name="chiamata_lesson_feed_done">Ein Ass als Geschenk: 11 Punkte für eure Seite.</string>
+    <string name="chiamata_lesson_feed_retry">Diese Karte ist nichts wert. Der Stich gehört deinem Partner: lade Punkte darauf.</string>
+</resources>

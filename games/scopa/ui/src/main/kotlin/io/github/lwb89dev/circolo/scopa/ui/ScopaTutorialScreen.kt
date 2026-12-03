@@ -43,17 +43,24 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.cards.CardFace
 import io.github.lwb89dev.circolo.cards.CardId
+import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
+import io.github.lwb89dev.circolo.design.LocalDeckLibrary
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.ProvideDeckStyle
 import io.github.lwb89dev.circolo.design.deckStyle
 import io.github.lwb89dev.circolo.design.TableSurface
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.cardName
+import io.github.lwb89dev.circolo.table.flickUp
+import io.github.lwb89dev.circolo.table.rememberFlick
 import io.github.lwb89dev.circolo.design.R as DesignR
+import io.github.lwb89dev.circolo.table.R as TableR
 
 /**
  * A step-by-step course, with open cards and explanations on the table (no chains of dialogs). It saves no games and
@@ -91,9 +98,9 @@ fun ScopaTutorialScreen(
             Column(Modifier.fillMaxSize().padding(horizontal = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onExit) { Icon(CircoloIcons.Back, stringResource(DesignR.string.action_back)) }
-                    Text(stringResource(R.string.tutorial_title), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+                    Text(stringResource(TableR.string.table_tutorial_title), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
                     Text(
-                        stringResource(R.string.tutorial_step, index + 1, ScopaTutorial.steps.size),
+                        stringResource(TableR.string.table_tutorial_step, index + 1, ScopaTutorial.steps.size),
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
@@ -106,12 +113,12 @@ fun ScopaTutorialScreen(
                         verticalArrangement = Arrangement.SpaceEvenly,
                     ) {
                         if (step.opponent.isNotEmpty()) {
-                            Zone(stringResource(R.string.tutorial_opponent_cards)) {
+                            Zone(stringResource(TableR.string.table_tutorial_opponent_cards)) {
                                 CardLine(deck, step.opponent, cardHeight * 0.7f, "opp")
                             }
                         }
                         if (step.table.isNotEmpty()) {
-                            Zone(stringResource(R.string.tutorial_table_label)) {
+                            Zone(stringResource(TableR.string.table_tutorial_table)) {
                                 CardLine(
                                     deck, shownTable, cardHeight, "table",
                                     emphasis = {
@@ -127,15 +134,28 @@ fun ScopaTutorialScreen(
                             }
                         }
                         if (step.hand.isNotEmpty()) {
-                            Zone(stringResource(R.string.tutorial_hand_label)) {
+                            Zone(stringResource(TableR.string.table_tutorial_hand)) {
                                 CardLine(
                                     deck, shownHand, cardHeight * 1.15f, "hand",
                                     emphasis = { if (it.id == selected) CardEmphasis.SELECTED else CardEmphasis.NONE },
                                     onClick = { card ->
                                         if (judged == null && step.judge != null) {
-                                            selected = card.id
-                                            attempt = null
+                                            // As at the table: the second tap on the chosen card plays it.
+                                            if (selected == card.id) {
+                                                attempt = step.attempt(card.id, take)
+                                            } else {
+                                                selected = card.id
+                                                attempt = null
+                                            }
                                         }
+                                    },
+                                    onSwipe = if (judged == null && step.judge != null) {
+                                        { card ->
+                                            selected = card.id
+                                            attempt = step.attempt(card.id, take)
+                                        }
+                                    } else {
+                                        null
                                     },
                                 )
                             }
@@ -168,7 +188,7 @@ fun ScopaTutorialScreen(
                                 },
                             )
                             is Attempt.Judged -> stringResource(result.verdict.message)
-                            null -> if (step.judge != null) stringResource(R.string.tutorial_try) else null
+                            null -> if (step.judge != null) stringResource(step.hint ?: R.string.tutorial_try) else null
                         }
                         feedback?.let {
                             Text(
@@ -229,23 +249,23 @@ private fun TutorialButtons(
 ) {
     @OptIn(ExperimentalLayoutApi::class)
     FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
-        if (index > 0) TextButton(onPrevious) { Text(stringResource(R.string.tutorial_previous)) }
-        if (interactive && judged) TextButton(onRetry) { Text(stringResource(R.string.tutorial_retry)) }
+        if (index > 0) TextButton(onPrevious) { Text(stringResource(TableR.string.table_tutorial_previous)) }
+        if (interactive && judged) TextButton(onRetry) { Text(stringResource(TableR.string.table_tutorial_retry)) }
         when {
             last -> {
-                TextButton({ onMatch(false) }) { Text(stringResource(R.string.tutorial_real_match)) }
+                TextButton({ onMatch(false) }) { Text(stringResource(TableR.string.table_tutorial_real_match)) }
                 Button({ onMatch(true) }, Modifier.testTag("tutorial-open-match")) {
-                    Text(stringResource(R.string.tutorial_open_match))
+                    Text(stringResource(TableR.string.table_tutorial_open_match))
                 }
             }
             interactive && !judged -> {
-                TextButton(onNext) { Text(stringResource(R.string.tutorial_skip)) }
+                TextButton(onNext) { Text(stringResource(TableR.string.table_tutorial_skip)) }
                 Button(onPlay, Modifier.testTag("tutorial-play"), enabled = canPlay) {
                     Text(stringResource(if (hasTake) R.string.button_take else R.string.button_place))
                 }
             }
             else -> Button(onNext, Modifier.testTag("tutorial-next"), enabled = solved) {
-                Text(stringResource(R.string.tutorial_next))
+                Text(stringResource(TableR.string.table_tutorial_next))
             }
         }
     }
@@ -260,16 +280,34 @@ private fun CardLine(
     tag: String,
     emphasis: (Card) -> CardEmphasis = { CardEmphasis.NONE },
     onClick: ((Card) -> Unit)? = null,
+    onSwipe: ((Card) -> Unit)? = null,
 ) {
+    // French decks have a queen where the Italian ones have the knight.
+    val french = LocalDeckLibrary.current?.manifest(deck)?.composition?.startsWith("french") == true
     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             cards.forEach { card ->
-                val name = cardName(card.face)
+                val face = card.face.let {
+                    if (french && it is CardFace.Suited && it.rank == Rank.KNIGHT) it.copy(rank = Rank.QUEEN) else it
+                }
+                val name = cardName(face)
                 val chosen = emphasis(card) == CardEmphasis.SELECTED
+                val flick = rememberFlick(card.id)
                 PlayingCard(
                     deck,
-                    card.face,
+                    face,
                     Modifier
+                        .zIndex(if (flick.lifted) 1f else 0f)
+                        .then(
+                            if (onSwipe == null) {
+                                Modifier
+                            } else {
+                                Modifier.flickUp(flick, ready = true, pending = false, slot = null) {
+                                    onSwipe(card)
+                                    false
+                                }
+                            },
+                        )
                         .height(height)
                         .width(height * deckStyle(deck).ratio)
                         .semantics {

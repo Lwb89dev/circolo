@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Izlaist</string>
-    <string name="tutorial_next">Tālāk</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Pavadīta spēle</string>
-    <string name="tutorial_step">%1$d. solis no %2$d</string>
-    <string name="tutorial_previous">Iepriekšējais solis</string>
-    <string name="tutorial_retry">Atkārtot šo soli</string>
     <string name="tutorial_try">Tava kārta: apakšā izvēlies kārti, tad ņemamās kārtis.</string>
-    <string name="tutorial_opponent_cards">Pretinieka kārtis, atklātas</string>
-    <string name="tutorial_table_label">Uz galda</string>
-    <string name="tutorial_hand_label">Tava roka</string>
-    <string name="tutorial_open_match">Spēlēt ar atklātām kārtīm</string>
-    <string name="tutorial_real_match">Izaicināt Iesācēju</string>
     <string name="tutorial_goal_title">Mērķis</string>
     <string name="tutorial_goal_body">Pēc kārtas izspēlē kārti, lai paņemtu kārtis no galda. Pēc katra dalījuma skaita: kārtis, monētas, settebello, primieru un scopas. Šeit mācībām redzi arī pretinieka kārtis.</string>
     <string name="tutorial_sum_title">Ņemšana pēc summas</string>

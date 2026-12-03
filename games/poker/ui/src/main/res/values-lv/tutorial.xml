@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Pirmā roka</string>
+    <string name="poker_lesson_second">Otrā roka</string>
+    <string name="poker_lesson_open_button">Atklāju</string>
+    <string name="poker_lesson_change_button">Mainīt kārtis</string>
+    <string name="poker_lesson_board">Kopīgās kārtis</string>
+    <string name="poker_lesson_i_win">Uzvaru es</string>
+    <string name="poker_lesson_they_win">Uzvar pretinieks</string>
+    <string name="poker_lesson_compare_title">Kurš uzvar?</string>
+    <string name="poker_lesson_compare_body">Ar īso kavu: kura no šīm divām kombinācijām ir augstāka?</string>
+    <string name="poker_lesson_compare_done">Flešs sit pilno māju: ar mazāk kārtīm tas ir retāks.</string>
+    <string name="poker_lesson_compare_retry">Itāļu pokerā ne: kava ir īsa un flešu savākt grūti. Mēģini vēlreiz.</string>
+    <string name="poker_lesson_tens_title">Vai vari atklāt?</string>
+    <string name="poker_lesson_tens_body">Tu runā pirmais. Ko darīsi?</string>
+    <string name="poker_lesson_tens_done">Desmitnieku pāra nepietiek: vajag vismaz kalpus.</string>
+    <string name="poker_lesson_kings_title">Atklāšana</string>
+    <string name="poker_lesson_kings_body">Un ar šo roku?</string>
+    <string name="poker_lesson_kings_done">Kungu pāris pārsniedz minimumu: tu atklāj.</string>
+    <string name="poker_lesson_kings_retry">Ar kungu pāri vari atklāt: pasējot atstāj iniciatīvu citiem. Mēģini vēlreiz.</string>
+    <string name="poker_lesson_draw_title">Maiņa</string>
+    <string name="poker_lesson_draw_body">Tev ir pāris. Pieskaries maināmajām kārtīm.</string>
+    <string name="poker_lesson_draw_done">Tu paturi pāri un maini pārējās trīs.</string>
+    <string name="poker_lesson_draw_pair">Tā tu izmet pāri, bet tā ir tava roka. Mēģini vēlreiz.</string>
+    <string name="poker_lesson_draw_more">Paturēt pāri ir pareizi, taču šeit izdevīgi mainīt visas pārējās.</string>
+    <string name="poker_lesson_best_title">Labākās piecas</string>
+    <string name="poker_lesson_best_body">Skaitās tikai piecas labākās kārtis no tavām divām un piecām kopīgajām. Izvēlies piecas.</string>
+    <string name="poker_lesson_best_done">Flešs ar dūzi: daudz labāk par septītnieku pāri uz galda.</string>
+    <string name="poker_lesson_best_retry">Ir kas labāks: saskaiti viena masta kārtis. Mēģini vēlreiz.</string>
+    <string name="poker_lesson_showdown_title">Kurš uzvar?</string>
+    <string name="poker_lesson_showdown_body">Kārtis tiek atklātas. Kurš ņem banku?</string>
+    <string name="poker_lesson_showdown_done">Abiem divi pāri, bet pretinieka sākas ar dūžiem.</string>
+    <string name="poker_lesson_showdown_retry">Paskaties uz katra augstāko pāri: tavi kalpi ir zem šiem dūžiem. Mēģini vēlreiz.</string>
+    <string name="poker_lesson_free_title">Kad tas ir par brīvu</string>
+    <string name="poker_lesson_free_body">Tava roka ir vāja, bet neviens nav licis likmi un ir tava kārta.</string>
+    <string name="poker_lesson_free_done">Čeks neko nemaksā: nomest vienmēr varēsi vēlāk.</string>
+    <string name="poker_lesson_free_retry">Nometot tagad, tu atsakies no savas bankas daļas: kamēr neviens neliek, čeks ir bez maksas. Mēģini vēlreiz.</string>
+</resources>

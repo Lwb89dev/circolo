@@ -53,7 +53,6 @@
     <string name="setup_target">Puntos para ganar</string>
     <string name="setup_deck_only">%1$s. Elige tu baraja en la Colección.</string>
     <string name="setup_replaces">Empezar una partida nueva borra la que está en curso.</string>
-    <string name="setup_tutorial">Aprende con la partida guiada</string>
     <string name="level_1_detail">Juega sencillo y se equivoca</string>
     <string name="level_2_detail">Captura bien pero no cuenta las cartas</string>
     <string name="level_3_detail">Recuerda las cartas jugadas y evita las escobas</string>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Primeira mão</string>
+    <string name="poker_lesson_second">Segunda mão</string>
+    <string name="poker_lesson_open_button">Abro</string>
+    <string name="poker_lesson_change_button">Trocar cartas</string>
+    <string name="poker_lesson_board">Cartas comuns</string>
+    <string name="poker_lesson_i_win">Ganho eu</string>
+    <string name="poker_lesson_they_win">Ganha o adversário</string>
+    <string name="poker_lesson_compare_title">Qual ganha?</string>
+    <string name="poker_lesson_compare_body">Com o baralho curto, qual destas duas mãos vale mais?</string>
+    <string name="poker_lesson_compare_done">O flush bate o full: com menos cartas é mais raro.</string>
+    <string name="poker_lesson_compare_retry">No póquer italiano não: o baralho é curto e o flush é difícil de fazer. Tente de novo.</string>
+    <string name="poker_lesson_tens_title">Pode abrir?</string>
+    <string name="poker_lesson_tens_body">É o primeiro a falar. O que faz?</string>
+    <string name="poker_lesson_tens_done">Um par de dez não chega: são precisos pelo menos valetes.</string>
+    <string name="poker_lesson_kings_title">Abrir</string>
+    <string name="poker_lesson_kings_body">E com esta mão?</string>
+    <string name="poker_lesson_kings_done">Um par de reis supera o mínimo: abre.</string>
+    <string name="poker_lesson_kings_retry">Com um par de reis pode abrir: ao passar deixa a iniciativa aos outros. Tente de novo.</string>
+    <string name="poker_lesson_draw_title">A troca</string>
+    <string name="poker_lesson_draw_body">Tem um par. Toque nas cartas a trocar.</string>
+    <string name="poker_lesson_draw_done">Guarda o par e troca as outras três.</string>
+    <string name="poker_lesson_draw_pair">Assim deita fora o par, que é o seu jogo. Tente de novo.</string>
+    <string name="poker_lesson_draw_more">Guardar o par está certo, mas aqui compensa trocar todas as outras.</string>
+    <string name="poker_lesson_best_title">As cinco melhores</string>
+    <string name="poker_lesson_best_body">Só contam as cinco melhores cartas entre as suas duas e as cinco comuns. Escolha as cinco.</string>
+    <string name="poker_lesson_best_done">Flush ao ás: muito melhor do que o par de setes na mesa.</string>
+    <string name="poker_lesson_best_retry">Há melhor: conte as cartas do mesmo naipe. Tente de novo.</string>
+    <string name="poker_lesson_showdown_title">Quem ganha?</string>
+    <string name="poker_lesson_showdown_body">Mostram-se as cartas. Quem leva o pote?</string>
+    <string name="poker_lesson_showdown_done">Dois pares para ambos, mas o do adversário começa nos ases.</string>
+    <string name="poker_lesson_showdown_retry">Veja o par mais alto de cada um: os seus valetes ficam abaixo desses ases. Tente de novo.</string>
+    <string name="poker_lesson_free_title">Quando é de graça</string>
+    <string name="poker_lesson_free_body">A sua mão é fraca, mas ninguém apostou e é a sua vez.</string>
+    <string name="poker_lesson_free_done">Passar não custa nada: pode sempre desistir depois.</string>
+    <string name="poker_lesson_free_retry">Desistir agora entrega a sua parte do pote: enquanto ninguém aposta, passar é grátis. Tente de novo.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Opening a meld</string>
+    <string name="burraco_lesson_run_body">Choose the cards that make a run and put them down.</string>
+    <string name="burraco_lesson_run_done">Three cards in a row of the same suit: your meld is on the table.</string>
+    <string name="burraco_lesson_wild_title">Wild cards</string>
+    <string name="burraco_lesson_wild_body">Jokers and twos are wild: they stand in for a card, one per meld. You have two queens: complete the meld.</string>
+    <string name="burraco_lesson_wild_done">Two queens and the joker make a set.</string>
+    <string name="burraco_lesson_close_title">Going out</string>
+    <string name="burraco_lesson_close_body">You have taken the pozzetto, your side has a burraco and two cards are left: one goes on a meld, the other you discard to go out. Which do you discard?</string>
+    <string name="burraco_lesson_close_done">The king is discarded and the joker, laid off first, stays on the table: you are out, 100 points.</string>
+</resources>

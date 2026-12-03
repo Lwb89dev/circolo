@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Prima mână</string>
+    <string name="poker_lesson_second">A doua mână</string>
+    <string name="poker_lesson_open_button">Deschid</string>
+    <string name="poker_lesson_change_button">Schimbă cărți</string>
+    <string name="poker_lesson_board">Cărți comune</string>
+    <string name="poker_lesson_i_win">Câștig eu</string>
+    <string name="poker_lesson_they_win">Câștigă adversarul</string>
+    <string name="poker_lesson_compare_title">Care câștigă?</string>
+    <string name="poker_lesson_compare_body">Cu pachetul scurt: care dintre aceste două mâini e mai mare?</string>
+    <string name="poker_lesson_compare_done">Culoarea bate full house: cu mai puține cărți e mai rară.</string>
+    <string name="poker_lesson_compare_retry">Nu în pokerul italian: pachetul e scurt și culoarea se face greu. Mai încearcă.</string>
+    <string name="poker_lesson_tens_title">Poți deschide?</string>
+    <string name="poker_lesson_tens_body">Vorbești primul. Ce faci?</string>
+    <string name="poker_lesson_tens_done">O pereche de zeci nu ajunge: îți trebuie cel puțin valeți.</string>
+    <string name="poker_lesson_kings_title">Deschiderea</string>
+    <string name="poker_lesson_kings_body">Dar cu mâna aceasta?</string>
+    <string name="poker_lesson_kings_done">O pereche de regi trece de minim: deschizi.</string>
+    <string name="poker_lesson_kings_retry">Cu o pereche de regi poți deschide: dacă spui pas lași inițiativa altora. Mai încearcă.</string>
+    <string name="poker_lesson_draw_title">Schimbul</string>
+    <string name="poker_lesson_draw_body">Ai o pereche. Atinge cărțile pe care le schimbi.</string>
+    <string name="poker_lesson_draw_done">Păstrezi perechea și schimbi celelalte trei.</string>
+    <string name="poker_lesson_draw_pair">Așa arunci perechea, adică jocul tău. Mai încearcă.</string>
+    <string name="poker_lesson_draw_more">E bine să păstrezi perechea, dar aici merită să schimbi toate celelalte.</string>
+    <string name="poker_lesson_best_title">Cele mai bune cinci</string>
+    <string name="poker_lesson_best_body">Contează doar cele mai bune cinci cărți dintre cele două ale tale și cele cinci comune. Alege cinci.</string>
+    <string name="poker_lesson_best_done">Culoare cu as: mult mai bine decât perechea de șapte de pe masă.</string>
+    <string name="poker_lesson_best_retry">Există ceva mai bun: numără cărțile de aceeași culoare. Mai încearcă.</string>
+    <string name="poker_lesson_showdown_title">Cine câștigă?</string>
+    <string name="poker_lesson_showdown_body">Cărțile se arată. Cine ia potul?</string>
+    <string name="poker_lesson_showdown_done">Două perechi fiecare, dar ale adversarului încep cu ași.</string>
+    <string name="poker_lesson_showdown_retry">Uită-te la perechea cea mai mare a fiecăruia: valeții tăi sunt sub acei ași. Mai încearcă.</string>
+    <string name="poker_lesson_free_title">Când e gratis</string>
+    <string name="poker_lesson_free_body">Ai o mână slabă, dar nimeni n-a mizat și e rândul tău.</string>
+    <string name="poker_lesson_free_done">Check nu costă nimic: poți renunța oricând mai târziu.</string>
+    <string name="poker_lesson_free_retry">Dacă renunți acum, îți cedezi partea din pot: cât timp nimeni nu mizează, check e gratis. Mai încearcă.</string>
+</resources>

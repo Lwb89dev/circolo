@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">スキップ</string>
-    <string name="tutorial_next">次へ</string>
     <string name="tutorial_primiera_title">プリミエラ</string>
-    <string name="tutorial_title">ガイド付きゲーム</string>
-    <string name="tutorial_step">%2$dステップ中%1$dステップ目</string>
-    <string name="tutorial_previous">前のステップ</string>
-    <string name="tutorial_retry">このステップをやり直す</string>
     <string name="tutorial_try">あなたの番です：下からカードを選び、次に取るカードを選んでください。</string>
-    <string name="tutorial_opponent_cards">対戦相手のカード（オープン）</string>
-    <string name="tutorial_table_label">場</string>
-    <string name="tutorial_hand_label">あなたの手札</string>
-    <string name="tutorial_open_match">オープンカードで遊ぶ</string>
-    <string name="tutorial_real_match">初心者に挑戦</string>
     <string name="tutorial_goal_title">目的</string>
     <string name="tutorial_goal_body">交互にカードを出して、場のカードを取ります。ラウンドの終わりに、カード、コイン、セッテベッロ、プリミエラ、スコパを数えます。ここでは学習のため、対戦相手のカードも見えます。</string>
     <string name="tutorial_sum_title">合計で取る</string>

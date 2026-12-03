@@ -53,7 +53,6 @@
     <string name="setup_target">Võidupunktid</string>
     <string name="setup_deck_only">%1$s. Vali oma pakk Kogust.</string>
     <string name="setup_replaces">Uue mängu alustamine kustutab pooleliolevat.</string>
-    <string name="setup_tutorial">Õpi juhendatud mänguga</string>
     <string name="level_1_detail">Mängib lihtsalt ja eksib</string>
     <string name="level_2_detail">Võtab hästi, aga kaarte ei loe</string>
     <string name="level_3_detail">Mäletab mängitud kaarte ja hoidub scopadest</string>

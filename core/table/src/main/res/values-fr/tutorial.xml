@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Partie guidée</string>
+    <string name="table_tutorial_step">Étape %1$d sur %2$d</string>
+    <string name="table_tutorial_next">Suivant</string>
+    <string name="table_tutorial_previous">Étape précédente</string>
+    <string name="table_tutorial_retry">Refaire cette étape</string>
+    <string name="table_tutorial_skip">Passer</string>
+    <string name="table_tutorial_opponent_cards">Cartes de l’adversaire, face visible</string>
+    <string name="table_tutorial_table">Sur la table</string>
+    <string name="table_tutorial_hand">Votre main</string>
+    <string name="table_tutorial_open_match">Jouer à cartes ouvertes</string>
+    <string name="table_tutorial_real_match">Défier le Débutant</string>
+    <string name="table_tutorial_end_title">Vous êtes prêt</string>
+    <string name="table_setup_tutorial">Apprenez avec la partie guidée</string>
+    <string name="table_tutorial_ranking">De la plus forte</string>
+    <string name="table_tutorial_example">Exemple</string>
+    <string name="table_tutorial_trump">Atout</string>
+    <string name="table_tutorial_confirm">Confirmer</string>
+    <string name="table_tutorial_try_cards">À vous d\'essayer : touchez les cartes, puis confirmez avec le bouton.</string>
+    <string name="table_tutorial_try_answer">À vous d\'essayer : choisissez votre réponse.</string>
+    <string name="table_tutorial_end_body">Essayez maintenant une partie : à cartes ouvertes avec des conseils, ou contre le Débutant. La partie à cartes ouvertes ne compte pas dans les statistiques.</string>
+    <string name="table_tutorial_throw_title">Lancer la carte</string>
+    <string name="table_tutorial_throw_body">Pour jouer une carte, touchez-la deux fois ou faites-la glisser vers le haut. Essayez.</string>
+    <string name="table_tutorial_throw_done">Jouée ! Si vous préférez, le bouton du bas est toujours là.</string>
+</resources>

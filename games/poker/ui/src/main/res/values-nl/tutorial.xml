@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Eerste hand</string>
+    <string name="poker_lesson_second">Tweede hand</string>
+    <string name="poker_lesson_open_button">Ik open</string>
+    <string name="poker_lesson_change_button">Kaarten ruilen</string>
+    <string name="poker_lesson_board">Gemeenschappelijke kaarten</string>
+    <string name="poker_lesson_i_win">Ik win</string>
+    <string name="poker_lesson_they_win">De tegenstander wint</string>
+    <string name="poker_lesson_compare_title">Welke wint?</string>
+    <string name="poker_lesson_compare_body">Met het korte spel: welke van deze twee handen is hoger?</string>
+    <string name="poker_lesson_compare_done">De flush verslaat de full house: met minder kaarten is hij zeldzamer.</string>
+    <string name="poker_lesson_compare_retry">Niet bij Italiaans poker: het spel is kort en een flush moeilijk te maken. Probeer opnieuw.</string>
+    <string name="poker_lesson_tens_title">Kun je openen?</string>
+    <string name="poker_lesson_tens_body">Jij spreekt eerst. Wat doe je?</string>
+    <string name="poker_lesson_tens_done">Een paar tienen is niet genoeg: je hebt minstens boeren nodig.</string>
+    <string name="poker_lesson_kings_title">Openen</string>
+    <string name="poker_lesson_kings_body">En met deze hand?</string>
+    <string name="poker_lesson_kings_done">Een paar heren ligt boven het minimum: je opent.</string>
+    <string name="poker_lesson_kings_retry">Met een paar heren kun je openen: passen laat het initiatief aan anderen. Probeer opnieuw.</string>
+    <string name="poker_lesson_draw_title">Ruilen</string>
+    <string name="poker_lesson_draw_body">Je hebt een paar. Tik op de kaarten die je ruilt.</string>
+    <string name="poker_lesson_draw_done">Je houdt het paar en ruilt de andere drie.</string>
+    <string name="poker_lesson_draw_pair">Zo gooi je je paar weg, en dat is je hand. Probeer opnieuw.</string>
+    <string name="poker_lesson_draw_more">Het paar houden is goed, maar hier loont het alle andere te ruilen.</string>
+    <string name="poker_lesson_best_title">De beste vijf</string>
+    <string name="poker_lesson_best_body">Alleen de beste vijf kaarten uit jouw twee en de vijf gemeenschappelijke tellen. Kies er vijf.</string>
+    <string name="poker_lesson_best_done">Flush met de aas: veel beter dan het paar zevens op tafel.</string>
+    <string name="poker_lesson_best_retry">Er is iets beters: tel de kaarten van dezelfde kleur. Probeer opnieuw.</string>
+    <string name="poker_lesson_showdown_title">Wie wint?</string>
+    <string name="poker_lesson_showdown_body">De kaarten gaan open. Wie krijgt de pot?</string>
+    <string name="poker_lesson_showdown_done">Allebei twee paar, maar dat van de tegenstander begint met azen.</string>
+    <string name="poker_lesson_showdown_retry">Kijk naar ieders hoogste paar: jouw boeren staan onder die azen. Probeer opnieuw.</string>
+    <string name="poker_lesson_free_title">Als het gratis is</string>
+    <string name="poker_lesson_free_body">Je hand is zwak, maar niemand heeft ingezet en jij bent aan de beurt.</string>
+    <string name="poker_lesson_free_done">Checken kost niets: passen kan altijd later nog.</string>
+    <string name="poker_lesson_free_retry">Nu passen geeft je deel van de pot op: zolang niemand inzet is checken gratis. Probeer opnieuw.</string>
+</resources>

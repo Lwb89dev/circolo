@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Карта или стига</string>
+    <string name="sette_lesson_low_body">Скритата ти карта е тройка. Какво правиш?</string>
+    <string name="sette_lesson_low_done">С три си далеч: да поискаш карта е правилно.</string>
+    <string name="sette_lesson_low_retry">С три банката почти винаги ще те бие. Искай още.</string>
+    <string name="sette_lesson_high_title">Кога да спреш</string>
+    <string name="sette_lesson_high_body">Имаш шестица и фигура: шест и половина. Какво правиш?</string>
+    <string name="sette_lesson_high_done">Шест и половина е добър резултат: с още карта по-често ще преминеш, отколкото ще се подобриш.</string>
+    <string name="sette_lesson_high_retry">Рисковано: асо или фигура помагат, но всички други карти те прехвърлят, а те са повече. Опитай пак.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Pasirinkite žaidimą: vedama partija paaiškina jį žingsnis po žingsnio, atviromis kortomis.</string>
+    <string name="home_learn_done">Baigta ✓</string>
+</resources>

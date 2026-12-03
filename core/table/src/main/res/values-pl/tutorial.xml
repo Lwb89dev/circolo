@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Gra z przewodnikiem</string>
+    <string name="table_tutorial_step">Krok %1$d z %2$d</string>
+    <string name="table_tutorial_next">Dalej</string>
+    <string name="table_tutorial_previous">Poprzedni krok</string>
+    <string name="table_tutorial_retry">Powtórz ten krok</string>
+    <string name="table_tutorial_skip">Pomiń</string>
+    <string name="table_tutorial_opponent_cards">Karty przeciwnika, odkryte</string>
+    <string name="table_tutorial_table">Na stole</string>
+    <string name="table_tutorial_hand">Twoja ręka</string>
+    <string name="table_tutorial_open_match">Graj z odkrytymi kartami</string>
+    <string name="table_tutorial_real_match">Rzuć wyzwanie Początkującemu</string>
+    <string name="table_tutorial_end_title">Jesteś gotowy</string>
+    <string name="table_setup_tutorial">Ucz się z grą z przewodnikiem</string>
+    <string name="table_tutorial_ranking">Od najmocniejszej</string>
+    <string name="table_tutorial_example">Przykład</string>
+    <string name="table_tutorial_trump">Atut</string>
+    <string name="table_tutorial_confirm">Zatwierdź</string>
+    <string name="table_tutorial_try_cards">Spróbuj: dotknij kart i zatwierdź przyciskiem.</string>
+    <string name="table_tutorial_try_answer">Spróbuj: wybierz odpowiedź.</string>
+    <string name="table_tutorial_end_body">Teraz spróbuj partii: w otwarte karty z podpowiedziami albo przeciw Początkującemu. Partia w otwarte karty nie liczy się do statystyk.</string>
+    <string name="table_tutorial_throw_title">Rzuć kartę</string>
+    <string name="table_tutorial_throw_body">Aby zagrać kartę, dotknij jej dwa razy albo przesuń ją w górę. Spróbuj.</string>
+    <string name="table_tutorial_throw_done">Zagrana! Jeśli wolisz, na dole zawsze jest przycisk.</string>
+</resources>

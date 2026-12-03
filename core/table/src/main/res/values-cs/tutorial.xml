@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Provázená hra</string>
+    <string name="table_tutorial_step">Krok %1$d z %2$d</string>
+    <string name="table_tutorial_next">Další</string>
+    <string name="table_tutorial_previous">Předchozí krok</string>
+    <string name="table_tutorial_retry">Zopakovat tento krok</string>
+    <string name="table_tutorial_skip">Přeskočit</string>
+    <string name="table_tutorial_opponent_cards">Karty soupeře, odkryté</string>
+    <string name="table_tutorial_table">Na stole</string>
+    <string name="table_tutorial_hand">Vaše ruka</string>
+    <string name="table_tutorial_open_match">Hrát s odkrytými kartami</string>
+    <string name="table_tutorial_real_match">Vyzvat Začátečníka</string>
+    <string name="table_tutorial_end_title">Jste připraveni</string>
+    <string name="table_setup_tutorial">Učte se s provázenou hrou</string>
+    <string name="table_tutorial_ranking">Od nejsilnější</string>
+    <string name="table_tutorial_example">Příklad</string>
+    <string name="table_tutorial_trump">Trumf</string>
+    <string name="table_tutorial_confirm">Potvrdit</string>
+    <string name="table_tutorial_try_cards">Zkus to: klepni na karty a potvrď tlačítkem.</string>
+    <string name="table_tutorial_try_answer">Zkus to: vyber odpověď.</string>
+    <string name="table_tutorial_end_body">Teď zkus partii: s odkrytými kartami a radami, nebo proti Začátečníkovi. Partie s odkrytými kartami se do statistik nepočítá.</string>
+    <string name="table_tutorial_throw_title">Hodit kartu</string>
+    <string name="table_tutorial_throw_body">Kartu zahraješ dvojím klepnutím nebo přejetím nahoru. Zkus to.</string>
+    <string name="table_tutorial_throw_done">Zahráno! Pokud chceš, dole je vždy tlačítko.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kort eller stanna</string>
+    <string name="sette_lesson_low_body">Ditt dolda kort är en trea. Vad gör du?</string>
+    <string name="sette_lesson_low_done">Med tre är du långt ifrån: att ta kort är rätt.</string>
+    <string name="sette_lesson_low_retry">Med tre slår banken dig nästan alltid. Ta fler.</string>
+    <string name="sette_lesson_high_title">När ska man sluta</string>
+    <string name="sette_lesson_high_body">Du har en sexa och ett klätt kort: sex och en halv. Vad gör du?</string>
+    <string name="sette_lesson_high_done">Sex och en halv är en bra poäng: med ett kort till skulle du oftare spricka än bli bättre.</string>
+    <string name="sette_lesson_high_retry">Riskabelt: ett ess eller klätt kort hjälper, men alla andra får dig att spricka, och de är i majoritet. Försök igen.</string>
+</resources>

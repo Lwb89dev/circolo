@@ -19,6 +19,7 @@
     <string name="rank_9">Negen</string>
     <string name="rank_10">Tien</string>
     <string name="rank_jack">Boer</string>
+    <string name="rank_jack_latin">Boer</string>
     <string name="rank_knight">Ruiter</string>
     <string name="rank_queen">Vrouw</string>
     <string name="rank_king">Heer</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">B</string>
+    <string name="short_jack_latin">B</string>
     <string name="short_knight">R</string>
     <string name="short_queen">V</string>
     <string name="short_king">H</string>

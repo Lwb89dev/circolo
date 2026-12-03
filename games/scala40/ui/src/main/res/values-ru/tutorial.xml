@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Сет</string>
+    <string name="scala_lesson_run_label">Ряд</string>
+    <string name="scala_lesson_set_title">Сет из одинаковых</string>
+    <string name="scala_lesson_set_body">Выберите карты, образующие сет, и выложите их.</string>
+    <string name="scala_lesson_set_done">Одно достоинство, все масти разные: это сет.</string>
+    <string name="scala_lesson_run_title">Ряд по порядку</string>
+    <string name="scala_lesson_run_body">Теперь выберите карты, образующие ряд.</string>
+    <string name="scala_lesson_run_done">Три карты подряд одной масти: это ряд.</string>
+    <string name="scala_lesson_open_title">Открыться с 40</string>
+    <string name="scala_lesson_open_body">Чтобы открыться, нужно не меньше 40 очков в новых комбинациях. Выберите все карты, которые выложите.</string>
+    <string name="scala_lesson_open_done">Тридцать за королей плюс двенадцать за ряд: сорок два, вы открылись.</string>
+    <string name="scala_lesson_discard_title">Сброс</string>
+    <string name="scala_lesson_discard_body">Вы ещё не открылись и должны сбросить карту. Какую можно отдать?</string>
+    <string name="scala_lesson_discard_done">Король никуда не подкладывается на столе: его можно сбросить.</string>
+</resources>

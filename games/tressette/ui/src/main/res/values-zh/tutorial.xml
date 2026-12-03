@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">跟花色</string>
+    <string name="tressette_lesson_follow_body">对手先出牌。你有一张很大的三，但花色不同。出哪张？</string>
+    <string name="tressette_lesson_follow_done">能跟花色就必须跟，哪怕是小牌。六大过五：这一墩是你的。</string>
+    <string name="tressette_lesson_win_title">哪张更大</string>
+    <string name="tressette_lesson_win_body">大小顺序并不按数字排列。你的哪张牌能赢这一墩？</string>
+    <string name="tressette_lesson_win_done">二只比三小。</string>
+    <string name="tressette_lesson_win_retry">那张牌较小：这一墩归对手。再试一次。</string>
+    <string name="tressette_lesson_feed_title">给搭档送分</string>
+    <string name="tressette_lesson_feed_body">搭档出了三：没有牌能赢它。你在下面放什么？</string>
+    <string name="tressette_lesson_feed_done">A 值整整一分：现在归你方了。</string>
+    <string name="tressette_lesson_feed_retry">那张牌不值分。这一墩稳拿：放些分进去。</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">同じ数字の組</string>
+    <string name="scala_lesson_run_label">続き札</string>
+    <string name="scala_lesson_set_title">同じランクをそろえる</string>
+    <string name="scala_lesson_set_body">同じ数字の組になるカードを選んで出しましょう。</string>
+    <string name="scala_lesson_set_done">同じランクで、スートはすべて違います。組の完成です。</string>
+    <string name="scala_lesson_run_title">並びをそろえる</string>
+    <string name="scala_lesson_run_body">次は、続き札になるカードを選びましょう。</string>
+    <string name="scala_lesson_run_done">同じスートの連続した3枚、続き札の完成です。</string>
+    <string name="scala_lesson_open_title">40点でオープン</string>
+    <string name="scala_lesson_open_body">オープンには新しい組み合わせで40点以上が必要です。出すカードをすべて選んでください。</string>
+    <string name="scala_lesson_open_done">キングで30点、続き札で12点、合計42点でオープンできました。</string>
+    <string name="scala_lesson_discard_title">捨て札</string>
+    <string name="scala_lesson_discard_body">まだオープンしていないので、1枚捨てます。どのカードを手放せますか？</string>
+    <string name="scala_lesson_discard_done">キングは場のどこにも付けられないので、捨てられます。</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Winning in suit</string>
+    <string name="briscola_lesson_take_body">Your opponent has led a king. You want this trick: which card do you play?</string>
+    <string name="briscola_lesson_take_done">Taken: the ace of the same suit beats the king, and the trick is worth 15 points.</string>
+    <string name="briscola_lesson_take_retry">That leaves the trick to your opponent. In that suit you need a card stronger than the king.</string>
+    <string name="briscola_lesson_trump_title">Trumping</string>
+    <string name="briscola_lesson_trump_body">Your opponent has led an ace: 11 points. You have nothing stronger in that suit. How do you take it?</string>
+    <string name="briscola_lesson_trump_done">Even the smallest trump beats an ace of another suit.</string>
+    <string name="briscola_lesson_trump_retry">That leaves the ace to your opponent. Look at which suit is trumps.</string>
+    <string name="briscola_lesson_free_title">No obligation</string>
+    <string name="briscola_lesson_free_body">The card on the table is worth nothing and you do not have to follow suit. What do you let go?</string>
+    <string name="briscola_lesson_free_done">Right: you lose a trick worth nothing and keep your good cards.</string>
+    <string name="briscola_lesson_free_wasted">You win it, but you spend the ace of trumps on nothing. Save it for a real prize.</string>
+    <string name="briscola_lesson_free_gift">You have just given away a three: 10 points to your opponent. Try again.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Избери игра: воденото разиграване я обяснява стъпка по стъпка, с открити карти.</string>
+    <string name="home_learn_done">Завършено ✓</string>
+</resources>

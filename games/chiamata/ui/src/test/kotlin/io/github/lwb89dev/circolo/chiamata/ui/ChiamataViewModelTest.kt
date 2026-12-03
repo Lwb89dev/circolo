@@ -134,6 +134,25 @@ class ChiamataViewModelTest {
     }
 
     @Test
+    fun `a card is thrown only once the auction is over`() = runTest(dispatcher) {
+        val model = viewModel(setup())
+        val bidding = await(model) { it.myTurn }
+        assertTrue(!model.throwCard(bidding.view!!.hand.first()))
+        var turns = 0
+        while (model.table.value.view!!.phase != ChiamataPhase.PLAYING) {
+            actFor(model)
+            await(model) { it.myTurn || it.finished || it.pause != null && it.shown == null }
+            if (model.table.value.pause != null) model.proceed()
+            check(++turns < 40) { "the auction does not end" }
+        }
+        await(model) { it.myTurn }
+        val card = model.table.value.view!!.hand.last()
+        assertTrue(model.throwCard(card))
+        assertTrue(!model.throwCard(card))
+        await(model) { it.view!!.hand.none { held -> held.id == card.id } }
+    }
+
+    @Test
     fun `a finished game enters the statistics with the player's points`() = runTest(dispatcher) {
         val model = viewModel(setup(hands = 2, difficulty = 1))
         var turns = 0

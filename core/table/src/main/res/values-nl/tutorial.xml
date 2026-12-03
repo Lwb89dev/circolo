@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Begeleid spel</string>
+    <string name="table_tutorial_step">Stap %1$d van %2$d</string>
+    <string name="table_tutorial_next">Volgende</string>
+    <string name="table_tutorial_previous">Vorige stap</string>
+    <string name="table_tutorial_retry">Deze stap herhalen</string>
+    <string name="table_tutorial_skip">Overslaan</string>
+    <string name="table_tutorial_opponent_cards">Kaarten van de tegenstander, open</string>
+    <string name="table_tutorial_table">Op tafel</string>
+    <string name="table_tutorial_hand">Jouw hand</string>
+    <string name="table_tutorial_open_match">Met open kaarten spelen</string>
+    <string name="table_tutorial_real_match">Daag de Beginner uit</string>
+    <string name="table_tutorial_end_title">Je bent klaar</string>
+    <string name="table_setup_tutorial">Leer met het begeleide spel</string>
+    <string name="table_tutorial_ranking">Van sterk naar zwak</string>
+    <string name="table_tutorial_example">Voorbeeld</string>
+    <string name="table_tutorial_trump">Troef</string>
+    <string name="table_tutorial_confirm">Bevestigen</string>
+    <string name="table_tutorial_try_cards">Probeer zelf: tik op de kaarten en bevestig met de knop.</string>
+    <string name="table_tutorial_try_answer">Probeer zelf: kies je antwoord.</string>
+    <string name="table_tutorial_end_body">Probeer nu een partij: met open kaarten en advies, of tegen de Beginner. De partij met open kaarten telt niet mee in de statistieken.</string>
+    <string name="table_tutorial_throw_title">De kaart gooien</string>
+    <string name="table_tutorial_throw_body">Om een kaart te spelen kun je er twee keer op tikken of hem omhoog vegen. Probeer het.</string>
+    <string name="table_tutorial_throw_done">Gespeeld! Als je dat liever doet, is er altijd de knop onderaan.</string>
+</resources>

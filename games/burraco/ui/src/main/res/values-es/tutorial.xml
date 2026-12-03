@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Abrir un juego</string>
+    <string name="burraco_lesson_run_body">Elige las cartas que forman una escalera y ponlas en la mesa.</string>
+    <string name="burraco_lesson_run_done">Tres cartas seguidas del mismo palo: tu juego está en la mesa.</string>
+    <string name="burraco_lesson_wild_title">Los comodines</string>
+    <string name="burraco_lesson_wild_body">Los jokers y los doses son comodines: sustituyen una carta, uno por juego. Tienes dos damas: completa el juego.</string>
+    <string name="burraco_lesson_wild_done">Dos damas y el joker forman una combinación.</string>
+    <string name="burraco_lesson_close_title">Cerrar</string>
+    <string name="burraco_lesson_close_body">Has cogido el pozzetto, tenéis un burraco y te quedan dos cartas: una se añade a un juego y la otra la descartas para cerrar. ¿Cuál descartas?</string>
+    <string name="burraco_lesson_close_done">El rey va al descarte y el joker, añadido antes, se queda en la mesa: has cerrado, 100 puntos.</string>
+</resources>

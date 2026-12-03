@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Ganar en el palo</string>
+    <string name="briscola_lesson_take_body">Tu rival ha salido con un rey. Quieres esta baza: ¿qué carta juegas?</string>
+    <string name="briscola_lesson_take_done">Ganada: el as del mismo palo supera al rey, y la baza vale 15 puntos.</string>
+    <string name="briscola_lesson_take_retry">Así la baza se la queda tu rival. En ese palo necesitas una carta más fuerte que el rey.</string>
+    <string name="briscola_lesson_trump_title">Fallar con triunfo</string>
+    <string name="briscola_lesson_trump_body">Tu rival ha salido con un as: 11 puntos. No tienes nada más fuerte en ese palo. ¿Cómo lo ganas?</string>
+    <string name="briscola_lesson_trump_done">Hasta el triunfo más pequeño gana a un as de otro palo.</string>
+    <string name="briscola_lesson_trump_retry">Así el as se lo queda tu rival. Mira cuál es el palo de triunfo.</string>
+    <string name="briscola_lesson_free_title">Sin obligación</string>
+    <string name="briscola_lesson_free_body">La carta de la mesa no vale nada y no estás obligado a asistir al palo. ¿Qué carta sueltas?</string>
+    <string name="briscola_lesson_free_done">Bien: pierdes una baza sin puntos y guardas las cartas buenas.</string>
+    <string name="briscola_lesson_free_wasted">La ganas, pero gastas el as de triunfo para nada. Guárdalo para un buen botín.</string>
+    <string name="briscola_lesson_free_gift">Acabas de regalar un tres: 10 puntos para tu rival. Inténtalo de nuevo.</string>
+</resources>

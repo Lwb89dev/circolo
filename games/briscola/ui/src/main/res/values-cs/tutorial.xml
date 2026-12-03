@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Vzít v barvě</string>
+    <string name="briscola_lesson_take_body">Soupeř vynesl krále. Chceš tenhle štych: kterou kartu zahraješ?</string>
+    <string name="briscola_lesson_take_done">Vzato: eso téže barvy bere krále a štych má hodnotu 15 bodů.</string>
+    <string name="briscola_lesson_take_retry">Takhle štych zůstane soupeři. V té barvě potřebuješ kartu silnější než král.</string>
+    <string name="briscola_lesson_trump_title">Přebít trumfem</string>
+    <string name="briscola_lesson_trump_body">Soupeř vynesl eso: 11 bodů. V té barvě nemáš nic silnějšího. Jak ho vezmeš?</string>
+    <string name="briscola_lesson_trump_done">I nejmenší trumf bere eso jiné barvy.</string>
+    <string name="briscola_lesson_trump_retry">Takhle eso zůstane soupeři. Podívej se, která barva je trumfová.</string>
+    <string name="briscola_lesson_free_title">Bez povinnosti</string>
+    <string name="briscola_lesson_free_body">Karta na stole nemá žádnou hodnotu a přiznávat barvu nemusíš. Co odhodíš?</string>
+    <string name="briscola_lesson_free_done">Správně: ztratíš štych bez bodů a necháš si dobré karty.</string>
+    <string name="briscola_lesson_free_wasted">Vyhraješ ho, ale trumfové eso vyplýtváš pro nic. Šetři ho na pořádnou kořist.</string>
+    <string name="briscola_lesson_free_gift">Právě jsi daroval trojku: 10 bodů soupeři. Zkus to znovu.</string>
+</resources>

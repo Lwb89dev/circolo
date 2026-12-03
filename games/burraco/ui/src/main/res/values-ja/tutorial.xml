@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">組み合わせを出す</string>
+    <string name="burraco_lesson_run_body">続き札になるカードを選んで場に出しましょう。</string>
+    <string name="burraco_lesson_run_done">同じスートの連続した3枚。あなたの組み合わせが場に出ました。</string>
+    <string name="burraco_lesson_wild_title">ワイルドカード</string>
+    <string name="burraco_lesson_wild_body">ジョーカーと2はワイルドで、組み合わせごとに1枚まで代わりになります。クイーンが2枚あります。組み合わせを完成させましょう。</string>
+    <string name="burraco_lesson_wild_done">クイーン2枚とジョーカーで組み合わせになります。</string>
+    <string name="burraco_lesson_close_title">上がり</string>
+    <string name="burraco_lesson_close_body">ポッツェットを取り、味方にブラーコがあり、手札は2枚です。1枚を付け、もう1枚を捨てて上がります。どちらを捨てますか？</string>
+    <string name="burraco_lesson_close_done">キングを捨て、先に付けたジョーカーは場に残ります。上がりで100点です。</string>
+</resources>

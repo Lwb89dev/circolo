@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Pavadīta spēle</string>
+    <string name="table_tutorial_step">%1$d. solis no %2$d</string>
+    <string name="table_tutorial_next">Tālāk</string>
+    <string name="table_tutorial_previous">Iepriekšējais solis</string>
+    <string name="table_tutorial_retry">Atkārtot šo soli</string>
+    <string name="table_tutorial_skip">Izlaist</string>
+    <string name="table_tutorial_opponent_cards">Pretinieka kārtis, atklātas</string>
+    <string name="table_tutorial_table">Uz galda</string>
+    <string name="table_tutorial_hand">Tava roka</string>
+    <string name="table_tutorial_open_match">Spēlēt ar atklātām kārtīm</string>
+    <string name="table_tutorial_real_match">Izaicināt Iesācēju</string>
+    <string name="table_tutorial_end_title">Tu esi gatavs</string>
+    <string name="table_setup_tutorial">Mācies pavadītā spēlē</string>
+    <string name="table_tutorial_ranking">No stiprākās</string>
+    <string name="table_tutorial_example">Piemērs</string>
+    <string name="table_tutorial_trump">Trumpis</string>
+    <string name="table_tutorial_confirm">Apstiprināt</string>
+    <string name="table_tutorial_try_cards">Izmēģini: pieskaries kārtīm un apstiprini ar pogu.</string>
+    <string name="table_tutorial_try_answer">Izmēģini: izvēlies atbildi.</string>
+    <string name="table_tutorial_end_body">Tagad izmēģini partiju: ar atklātām kārtīm un padomiem vai pret Iesācēju. Partija ar atklātām kārtīm statistikā netiek ieskaitīta.</string>
+    <string name="table_tutorial_throw_title">Izmet kārti</string>
+    <string name="table_tutorial_throw_body">Kārti var izspēlēt, pieskaroties tai divreiz vai pavelkot uz augšu. Izmēģini.</string>
+    <string name="table_tutorial_throw_done">Izspēlēta! Ja vēlies, apakšā vienmēr ir poga.</string>
+</resources>

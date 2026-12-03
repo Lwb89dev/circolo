@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Vezetett játszma</string>
+    <string name="table_tutorial_step">%1$d. lépés / %2$d</string>
+    <string name="table_tutorial_next">Tovább</string>
+    <string name="table_tutorial_previous">Előző lépés</string>
+    <string name="table_tutorial_retry">Lépés ismétlése</string>
+    <string name="table_tutorial_skip">Kihagyás</string>
+    <string name="table_tutorial_opponent_cards">Az ellenfél lapjai, nyíltan</string>
+    <string name="table_tutorial_table">Az asztalon</string>
+    <string name="table_tutorial_hand">A kezed</string>
+    <string name="table_tutorial_open_match">Játék nyílt lapokkal</string>
+    <string name="table_tutorial_real_match">Hívd ki a Kezdőt</string>
+    <string name="table_tutorial_end_title">Készen állsz</string>
+    <string name="table_setup_tutorial">Tanulj a vezetett játszmával</string>
+    <string name="table_tutorial_ranking">A legerősebbtől</string>
+    <string name="table_tutorial_example">Példa</string>
+    <string name="table_tutorial_trump">Adu</string>
+    <string name="table_tutorial_confirm">Megerősítés</string>
+    <string name="table_tutorial_try_cards">Próbáld ki: koppints a lapokra, majd erősítsd meg a gombbal.</string>
+    <string name="table_tutorial_try_answer">Próbáld ki: válaszd ki a választ.</string>
+    <string name="table_tutorial_end_body">Most próbálj ki egy partit: nyílt lapokkal és tanácsokkal, vagy a Kezdő ellen. A nyílt lapos parti nem számít a statisztikába.</string>
+    <string name="table_tutorial_throw_title">Dobd ki a lapot</string>
+    <string name="table_tutorial_throw_body">Egy lapot kijátszhatsz dupla koppintással vagy felfelé húzással. Próbáld ki.</string>
+    <string name="table_tutorial_throw_done">Kijátszva! Ha jobban tetszik, alul mindig ott a gomb.</string>
+</resources>

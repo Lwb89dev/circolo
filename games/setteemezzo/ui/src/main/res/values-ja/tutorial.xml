@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">引くか止めるか</string>
+    <string name="sette_lesson_low_body">伏せたカードは3です。どうしますか？</string>
+    <string name="sette_lesson_low_done">3ではまだ遠いので、もう1枚引くのが正解です。</string>
+    <string name="sette_lesson_low_retry">3では親にほぼ負けます。もっと引きましょう。</string>
+    <string name="sette_lesson_high_title">止め時</string>
+    <string name="sette_lesson_high_body">6と絵札で6.5です。どうしますか？</string>
+    <string name="sette_lesson_high_done">6.5は良い点です。もう1枚引くと、良くなるよりバーストすることの方が多いです。</string>
+    <string name="sette_lesson_high_retry">危険です。エースか絵札なら助かりますが、他のカードはすべてバーストで、その方が多いです。もう一度。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Åbne en udlægning</string>
+    <string name="burraco_lesson_run_body">Vælg de kort, der danner en følge, og læg dem ned.</string>
+    <string name="burraco_lesson_run_done">Tre kort i træk i samme farve: din udlægning ligger på bordet.</string>
+    <string name="burraco_lesson_wild_title">Jokerne</string>
+    <string name="burraco_lesson_wild_body">Jokere og toere er vilde: de erstatter et kort, én pr. udlægning. Du har to damer: fuldfør udlægningen.</string>
+    <string name="burraco_lesson_wild_done">To damer og jokeren danner en kombination.</string>
+    <string name="burraco_lesson_close_title">Gå ud</string>
+    <string name="burraco_lesson_close_body">Du har taget pozzettoen, I har en burraco, og du har to kort tilbage: et lægges til, det andet smider du for at gå ud. Hvilket smider du?</string>
+    <string name="burraco_lesson_close_done">Kongen smides, og jokeren, der blev lagt til først, bliver liggende: du er ude, 100 point.</string>
+</resources>

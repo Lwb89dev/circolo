@@ -122,6 +122,25 @@ class BriscolaViewModelTest {
     }
 
     @Test
+    fun `a thrown card is played at once, whichever was selected`() = runTest(dispatcher) {
+        val model = viewModel(setup())
+        await(model) { it.myTurn }
+        val hand = model.table.value.view!!.hand
+        model.tap(hand[0])
+        assertTrue(model.throwCard(hand[1]))
+        assertTrue(model.table.value.busy)
+        // A second swipe while the move is on its way changes nothing.
+        assertTrue(!model.throwCard(hand[0]))
+        await(model) { it.myTurn && it.view!!.tricks.isNotEmpty() }
+        val played = store.load(BRISCOLA_GAME_ID)!!.actions
+            .map { Json.decodeFromString(BriscolaAction.serializer(), it) }
+            .filterIsInstance<BriscolaAction.Play>()
+            .map { it.card }
+            .filter { id -> hand.any { it.id == id } }
+        assertEquals(listOf(hand[1].id), played)
+    }
+
+    @Test
     fun `a finished game enters the statistics with its points`() = runTest(dispatcher) {
         val model = viewModel(setup(hands = 2, difficulty = 1))
         var turns = 0

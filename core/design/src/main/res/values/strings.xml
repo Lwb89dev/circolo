@@ -20,6 +20,7 @@
     <string name="rank_9">Nine</string>
     <string name="rank_10">Ten</string>
     <string name="rank_jack">Jack</string>
+    <string name="rank_jack_latin">Jack</string>
     <string name="rank_knight">Knight</string>
     <string name="rank_queen">Queen</string>
     <string name="rank_king">King</string>
@@ -38,6 +39,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">J</string>
+    <string name="short_jack_latin">J</string>
     <string name="short_knight">Kn</string>
     <string name="short_queen">Q</string>
     <string name="short_king">K</string>

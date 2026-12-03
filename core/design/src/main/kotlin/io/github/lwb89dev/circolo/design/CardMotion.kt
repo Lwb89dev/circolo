@@ -129,6 +129,7 @@ class CardMotion internal constructor(
         var deck: String = ""
         var exit: String? = null
         var slap = false
+        var thrown = false
     }
 
     private val anchors = HashMap<String, Spot>()
@@ -144,6 +145,11 @@ class CardMotion internal constructor(
 
     internal fun anchor(name: String, spot: Spot) {
         anchors[name] = spot
+    }
+
+    /** The card of [key] was swiped out of the hand: it is heard as one's own even if it was let go well above it. */
+    fun thrown(key: String) {
+        records[key]?.thrown = true
     }
 
     internal fun attach(key: String) {
@@ -183,7 +189,9 @@ class CardMotion internal constructor(
         val flips = previous == null && record.face != null && from != null && from != Spots.seat(0)
         // Leaving your own hand for the table, not merely settling back.
         val hand = anchors[Spots.seat(0)]
-        val own = previous != null && hand != null && hand.contains(previous.center) && !hand.contains(spot.center)
+        val own = previous != null && hand != null && (record.thrown || hand.contains(previous.center)) &&
+            !hand.contains(spot.center)
+        record.thrown = false
         launch(
             Flight(
                 ++number, key, record.deck, record.face, flips, source, { record.spot ?: spot },

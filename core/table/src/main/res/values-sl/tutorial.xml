@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Vodena igra</string>
+    <string name="table_tutorial_step">Korak %1$d od %2$d</string>
+    <string name="table_tutorial_next">Naprej</string>
+    <string name="table_tutorial_previous">Prejšnji korak</string>
+    <string name="table_tutorial_retry">Ponovi ta korak</string>
+    <string name="table_tutorial_skip">Preskoči</string>
+    <string name="table_tutorial_opponent_cards">Karte nasprotnika, odkrite</string>
+    <string name="table_tutorial_table">Na mizi</string>
+    <string name="table_tutorial_hand">Tvoja roka</string>
+    <string name="table_tutorial_open_match">Igraj z odkritimi kartami</string>
+    <string name="table_tutorial_real_match">Izzovi Začetnika</string>
+    <string name="table_tutorial_end_title">Vse je pripravljeno</string>
+    <string name="table_setup_tutorial">Uči se z vodeno igro</string>
+    <string name="table_tutorial_ranking">Od najmočnejše</string>
+    <string name="table_tutorial_example">Primer</string>
+    <string name="table_tutorial_trump">Adut</string>
+    <string name="table_tutorial_confirm">Potrdi</string>
+    <string name="table_tutorial_try_cards">Poskusi: tapni karte in potrdi z gumbom.</string>
+    <string name="table_tutorial_try_answer">Poskusi: izberi odgovor.</string>
+    <string name="table_tutorial_end_body">Zdaj poskusi igro: z odprtimi kartami in nasveti ali proti Začetniku. Igra z odprtimi kartami se ne šteje v statistiko.</string>
+    <string name="table_tutorial_throw_title">Vrzi karto</string>
+    <string name="table_tutorial_throw_body">Karto odigraš tako, da jo tapneš dvakrat ali povlečeš navzgor. Poskusi.</string>
+    <string name="table_tutorial_throw_done">Odigrana! Če ti je ljubše, je spodaj vedno tudi gumb.</string>
+</resources>

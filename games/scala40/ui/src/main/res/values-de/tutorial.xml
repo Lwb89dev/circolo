@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Satz</string>
+    <string name="scala_lesson_run_label">Folge</string>
+    <string name="scala_lesson_set_title">Der Satz</string>
+    <string name="scala_lesson_set_body">Wähle die Karten, die einen Satz bilden, und lege sie aus.</string>
+    <string name="scala_lesson_set_done">Gleicher Wert, lauter verschiedene Farben: das ist ein Satz.</string>
+    <string name="scala_lesson_run_title">Die Folge</string>
+    <string name="scala_lesson_run_body">Wähle nun die Karten, die eine Folge bilden.</string>
+    <string name="scala_lesson_run_done">Drei aufeinanderfolgende Karten einer Farbe: das ist eine Folge.</string>
+    <string name="scala_lesson_open_title">Mit 40 herauskommen</string>
+    <string name="scala_lesson_open_body">Zum Herauskommen brauchst du mindestens 40 Punkte in neuen Auslagen. Wähle alle Karten, die du auslegst.</string>
+    <string name="scala_lesson_open_done">Dreißig aus den Königen plus zwölf aus der Folge: zweiundvierzig, du bist draußen.</string>
+    <string name="scala_lesson_discard_title">Der Abwurf</string>
+    <string name="scala_lesson_discard_body">Du bist noch nicht herausgekommen und musst abwerfen. Welche Karte kannst du loswerden?</string>
+    <string name="scala_lesson_discard_done">Der König passt nirgends auf dem Tisch an: du darfst ihn abwerfen.</string>
+</resources>

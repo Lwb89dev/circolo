@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Izloži kombinaciju</string>
+    <string name="burraco_lesson_run_body">Odaberi karte koje čine skalu i položi ih na stol.</string>
+    <string name="burraco_lesson_run_done">Tri uzastopne karte iste boje: tvoja je kombinacija na stolu.</string>
+    <string name="burraco_lesson_wild_title">Divlje karte</string>
+    <string name="burraco_lesson_wild_body">Jokeri i dvojke su divlje: zamjenjuju kartu, po jednu u kombinaciji. Imaš dvije dame: dopuni kombinaciju.</string>
+    <string name="burraco_lesson_wild_done">Dvije dame i joker čine kombinaciju.</string>
+    <string name="burraco_lesson_close_title">Zatvaranje</string>
+    <string name="burraco_lesson_close_body">Uzeo si pozzetto, vaša strana ima burraco i ostale su ti dvije karte: jednu dodaješ, drugu bacaš i zatvaraš. Koju bacaš?</string>
+    <string name="burraco_lesson_close_done">Kralj ide na odbacivanje, a prije dodani joker ostaje na stolu: zatvorio si, 100 bodova.</string>
+</resources>

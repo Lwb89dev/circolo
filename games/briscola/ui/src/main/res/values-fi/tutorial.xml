@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Voitto samalla maalla</string>
+    <string name="briscola_lesson_take_body">Vastustaja avasi kuninkaalla. Haluat tämän tikin: minkä kortin pelaat?</string>
+    <string name="briscola_lesson_take_done">Otettu: saman maan ässä voittaa kuninkaan, ja tikki on 15 pisteen arvoinen.</string>
+    <string name="briscola_lesson_take_retry">Näin tikki jää vastustajalle. Siinä maassa tarvitset kuningasta vahvemman kortin.</string>
+    <string name="briscola_lesson_trump_title">Valtilla voittaminen</string>
+    <string name="briscola_lesson_trump_body">Vastustaja avasi ässällä: 11 pistettä. Sinulla ei ole siinä maassa mitään vahvempaa. Miten otat sen?</string>
+    <string name="briscola_lesson_trump_done">Pieninkin valtti voittaa toisen maan ässän.</string>
+    <string name="briscola_lesson_trump_retry">Näin ässä jää vastustajalle. Katso, mikä maa on valtti.</string>
+    <string name="briscola_lesson_free_title">Ei pakkoa</string>
+    <string name="briscola_lesson_free_body">Pöydällä oleva kortti on arvoton, eikä maata tarvitse tunnustaa. Mistä luovut?</string>
+    <string name="briscola_lesson_free_done">Oikein: menetät arvottoman tikin ja pidät hyvät kortit.</string>
+    <string name="briscola_lesson_free_wasted">Voitat sen, mutta tuhlaat valttiässän turhaan. Säästä se kunnon saaliiseen.</string>
+    <string name="briscola_lesson_free_gift">Lahjoitit juuri kolmosen: 10 pistettä vastustajalle. Yritä uudelleen.</string>
+</resources>

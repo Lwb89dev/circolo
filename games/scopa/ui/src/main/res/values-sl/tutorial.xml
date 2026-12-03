@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Preskoči</string>
-    <string name="tutorial_next">Naprej</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Vodena igra</string>
-    <string name="tutorial_step">Korak %1$d od %2$d</string>
-    <string name="tutorial_previous">Prejšnji korak</string>
-    <string name="tutorial_retry">Ponovi ta korak</string>
     <string name="tutorial_try">Tvoj red: spodaj izberi karto, nato karte za pobiranje.</string>
-    <string name="tutorial_opponent_cards">Karte nasprotnika, odkrite</string>
-    <string name="tutorial_table_label">Na mizi</string>
-    <string name="tutorial_hand_label">Tvoja roka</string>
-    <string name="tutorial_open_match">Igraj z odkritimi kartami</string>
-    <string name="tutorial_real_match">Izzovi Začetnika</string>
     <string name="tutorial_goal_title">Cilj</string>
     <string name="tutorial_goal_body">Izmenično igraš karto, da pobereš karte z mize. Po vsaki delitvi se šteje: karte, kovanci, settebello, primiera in scope. Tu zaradi učenja vidiš tudi karte nasprotnika.</string>
     <string name="tutorial_sum_title">Pobiranje z vsoto</string>

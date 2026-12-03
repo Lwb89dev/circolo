@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Opastettu peli</string>
+    <string name="table_tutorial_step">Vaihe %1$d / %2$d</string>
+    <string name="table_tutorial_next">Seuraava</string>
+    <string name="table_tutorial_previous">Edellinen vaihe</string>
+    <string name="table_tutorial_retry">Toista tämä vaihe</string>
+    <string name="table_tutorial_skip">Ohita</string>
+    <string name="table_tutorial_opponent_cards">Vastustajan kortit, avoimina</string>
+    <string name="table_tutorial_table">Pöydässä</string>
+    <string name="table_tutorial_hand">Sinun kätesi</string>
+    <string name="table_tutorial_open_match">Pelaa avoimin kortein</string>
+    <string name="table_tutorial_real_match">Haasta Aloittelija</string>
+    <string name="table_tutorial_end_title">Olet valmis</string>
+    <string name="table_setup_tutorial">Opi opastetussa pelissä</string>
+    <string name="table_tutorial_ranking">Vahvimmasta alkaen</string>
+    <string name="table_tutorial_example">Esimerkki</string>
+    <string name="table_tutorial_trump">Valtti</string>
+    <string name="table_tutorial_confirm">Vahvista</string>
+    <string name="table_tutorial_try_cards">Kokeile itse: napauta kortteja ja vahvista painikkeella.</string>
+    <string name="table_tutorial_try_answer">Kokeile itse: valitse vastaus.</string>
+    <string name="table_tutorial_end_body">Kokeile nyt peliä: avoimin kortein neuvojen kanssa tai Aloittelijaa vastaan. Avoimin kortein pelattu peli ei näy tilastoissa.</string>
+    <string name="table_tutorial_throw_title">Kortin heittäminen</string>
+    <string name="table_tutorial_throw_body">Voit pelata kortin napauttamalla sitä kahdesti tai pyyhkäisemällä sen ylöspäin. Kokeile.</string>
+    <string name="table_tutorial_throw_done">Pelattu! Alhaalla on aina myös painike, jos haluat.</string>
+</resources>

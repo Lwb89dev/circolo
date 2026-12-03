@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">跳过</string>
-    <string name="tutorial_next">下一步</string>
     <string name="tutorial_primiera_title">普里米耶拉</string>
-    <string name="tutorial_title">引导对局</string>
-    <string name="tutorial_step">第 %1$d 步，共 %2$d 步</string>
-    <string name="tutorial_previous">上一步</string>
-    <string name="tutorial_retry">重复这一步</string>
     <string name="tutorial_try">轮到你：在下方选一张牌，再选要收的牌。</string>
-    <string name="tutorial_opponent_cards">对手的牌，明牌</string>
-    <string name="tutorial_table_label">在桌上</string>
-    <string name="tutorial_hand_label">你的手牌</string>
-    <string name="tutorial_open_match">用明牌玩</string>
-    <string name="tutorial_real_match">挑战新手</string>
     <string name="tutorial_goal_title">目标</string>
     <string name="tutorial_goal_body">轮流打出一张牌，从桌上收牌。每一局结束后会计算：牌数、金币、七金牌、普里米耶拉和清桌。这里为了学习，你也能看到对手的牌。</string>
     <string name="tutorial_sum_title">按总和收牌</string>

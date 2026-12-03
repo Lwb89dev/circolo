@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Carta o plantarse</string>
+    <string name="sette_lesson_low_body">Tu carta tapada es un tres. ¿Qué haces?</string>
+    <string name="sette_lesson_low_done">Con tres estás lejos: pedir carta es lo correcto.</string>
+    <string name="sette_lesson_low_retry">Con tres la banca te ganará casi siempre. Pide más.</string>
+    <string name="sette_lesson_high_title">Cuándo parar</string>
+    <string name="sette_lesson_high_body">Tienes un seis y una figura: seis y medio. ¿Qué haces?</string>
+    <string name="sette_lesson_high_done">Seis y medio es una buena puntuación: pidiendo otra carta te pasarías más veces de las que mejorarías.</string>
+    <string name="sette_lesson_high_retry">Arriesgado: un as o una figura te ayudan, pero todas las demás cartas te hacen pasarte, y son mayoría. Inténtalo de nuevo.</string>
+</resources>

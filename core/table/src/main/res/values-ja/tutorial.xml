@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">ガイド付きゲーム</string>
+    <string name="table_tutorial_step">%2$dステップ中%1$dステップ目</string>
+    <string name="table_tutorial_next">次へ</string>
+    <string name="table_tutorial_previous">前のステップ</string>
+    <string name="table_tutorial_retry">このステップをやり直す</string>
+    <string name="table_tutorial_skip">スキップ</string>
+    <string name="table_tutorial_opponent_cards">対戦相手のカード（オープン）</string>
+    <string name="table_tutorial_table">場</string>
+    <string name="table_tutorial_hand">あなたの手札</string>
+    <string name="table_tutorial_open_match">オープンカードで遊ぶ</string>
+    <string name="table_tutorial_real_match">初心者に挑戦</string>
+    <string name="table_tutorial_end_title">準備完了です</string>
+    <string name="table_setup_tutorial">ガイド付きゲームで学ぶ</string>
+    <string name="table_tutorial_ranking">強い順</string>
+    <string name="table_tutorial_example">例</string>
+    <string name="table_tutorial_trump">切り札</string>
+    <string name="table_tutorial_confirm">決定</string>
+    <string name="table_tutorial_try_cards">やってみよう：カードをタップして、ボタンで決定します。</string>
+    <string name="table_tutorial_try_answer">やってみよう：答えを選んでください。</string>
+    <string name="table_tutorial_end_body">では実際に遊んでみましょう。カードを開いてアドバイス付き、または初心者が相手です。カードを開いた対局は成績に入りません。</string>
+    <string name="table_tutorial_throw_title">カードを投げる</string>
+    <string name="table_tutorial_throw_body">カードは2回タップするか、上にスワイプして出せます。試してみましょう。</string>
+    <string name="table_tutorial_throw_done">出せました！下のボタンもいつでも使えます。</string>
+</resources>

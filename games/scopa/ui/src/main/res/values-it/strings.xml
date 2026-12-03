@@ -15,7 +15,6 @@
     <string name="setup_start">Siediti al tavolo</string>
     <string name="setup_resume">Riprendi la partita in corso</string>
     <string name="setup_replaces">Iniziandone una nuova, quella in corso viene cancellata.</string>
-    <string name="setup_tutorial">Impara con la partita guidata</string>
 
     <string name="level_1">Principiante</string>
     <string name="level_1_detail">Gioca semplice e sbaglia volentieri</string>
@@ -121,7 +120,7 @@
     <string name="rules_goal_title">Obiettivo</string>
     <string name="rules_goal">Raccogliere carte dal tavolo e fare più punti. Vince chi raggiunge per primo il punteggio stabilito con il totale più alto; a parità si gioca ancora.</string>
     <string name="rules_values_title">Valori di presa</string>
-    <string name="rules_values">Asso 1, dal due al sette il proprio numero, fante 8, cavallo (o donna) 9, re 10.</string>
+    <string name="rules_values">Asso 1, dal due al sette il proprio numero, donna 8, cavallo (o fante) 9, re 10. Coi mazzi francesi: fante 8, donna 9, re 10.</string>
     <string name="rules_turn_title">Il turno</string>
     <string name="rules_turn">Si gioca una carta. Se sul tavolo c\'è una carta di pari valore si prende quella (una sola). Altrimenti si possono prendere carte la cui somma è uguale. Se si può prendere, è obbligatorio. Se non si prende nulla, la carta resta sul tavolo.</string>
     <string name="rules_deal_title">La distribuzione</string>

@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Saltar</string>
-    <string name="tutorial_next">Seguinte</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Partida guiada</string>
-    <string name="tutorial_step">Passo %1$d de %2$d</string>
-    <string name="tutorial_previous">Passo anterior</string>
-    <string name="tutorial_retry">Repetir este passo</string>
     <string name="tutorial_try">É a sua vez: escolha uma carta em baixo, depois as que quer apanhar.</string>
-    <string name="tutorial_opponent_cards">Cartas do adversário, à vista</string>
-    <string name="tutorial_table_label">Na mesa</string>
-    <string name="tutorial_hand_label">A sua mão</string>
-    <string name="tutorial_open_match">Jogar com cartas à vista</string>
-    <string name="tutorial_real_match">Desafiar o Principiante</string>
     <string name="tutorial_goal_title">O objetivo</string>
     <string name="tutorial_goal_body">À vez, joga uma carta para apanhar cartas da mesa. Após cada ronda contam-se cartas, ouros, settebello, primiera e scopas. Aqui vê também as cartas do adversário, para aprender.</string>
     <string name="tutorial_sum_title">Apanhar por soma</string>

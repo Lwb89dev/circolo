@@ -53,7 +53,6 @@
     <string name="setup_target">Bodovi za pobjedu</string>
     <string name="setup_deck_only">%1$s. Špil odaberi u Zbirci.</string>
     <string name="setup_replaces">Pokretanje nove igre briše započetu.</string>
-    <string name="setup_tutorial">Uči uz vođenu igru</string>
     <string name="level_1_detail">Igra jednostavno i griješi</string>
     <string name="level_2_detail">Dobro uzima, ali ne broji karte</string>
     <string name="level_3_detail">Pamti odigrane karte i čuva se scopa</string>

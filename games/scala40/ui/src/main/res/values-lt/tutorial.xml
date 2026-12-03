@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Rinkinys</string>
+    <string name="scala_lesson_run_label">Seka</string>
+    <string name="scala_lesson_set_title">Vienodos vertės</string>
+    <string name="scala_lesson_set_body">Pasirinkite kortas, sudarančias rinkinį, ir išdėkite.</string>
+    <string name="scala_lesson_set_done">Ta pati vertė, visos spalvos skirtingos: tai rinkinys.</string>
+    <string name="scala_lesson_run_title">Kortos iš eilės</string>
+    <string name="scala_lesson_run_body">Dabar pasirinkite kortas, sudarančias seką.</string>
+    <string name="scala_lesson_run_done">Trys iš eilės einančios tos pačios spalvos kortos: tai seka.</string>
+    <string name="scala_lesson_open_title">Atidarymas su 40</string>
+    <string name="scala_lesson_open_body">Atidaryti reikia bent 40 taškų naujuose deriniuose. Pasirinkite visas išdedamas kortas.</string>
+    <string name="scala_lesson_open_done">Trisdešimt už karalius ir dvylika už seką: keturiasdešimt du, atidarėte.</string>
+    <string name="scala_lesson_discard_title">Numetimas</string>
+    <string name="scala_lesson_discard_body">Dar neatidarėte ir turite numesti kortą. Kurią galite atiduoti?</string>
+    <string name="scala_lesson_discard_done">Karalius niekur ant stalo netinka: galite jį numesti.</string>
+</resources>

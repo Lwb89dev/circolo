@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Pane kombinatsioon välja</string>
+    <string name="burraco_lesson_run_body">Vali kaardid, mis moodustavad rea, ja pane lauale.</string>
+    <string name="burraco_lesson_run_done">Kolm järjestikust sama masti kaarti: sinu kombinatsioon on laual.</string>
+    <string name="burraco_lesson_wild_title">Metsikud kaardid</string>
+    <string name="burraco_lesson_wild_body">Jokkerid ja kahed on metsikud: asendavad kaardi, üks kombinatsiooni kohta. Sul on kaks emandat: täienda kombinatsioon.</string>
+    <string name="burraco_lesson_wild_done">Kaks emandat ja jokker moodustavad kombinatsiooni.</string>
+    <string name="burraco_lesson_close_title">Lõpetamine</string>
+    <string name="burraco_lesson_close_body">Oled pozzetto võtnud, teie poolel on burraco ja sulle jääb kaks kaarti: ühe lisad, teise viskad ära ja lõpetad. Kumma viskad?</string>
+    <string name="burraco_lesson_close_done">Kuningas läheb ära ja enne lisatud jokker jääb lauale: lõpetasid, 100 punkti.</string>
+</resources>

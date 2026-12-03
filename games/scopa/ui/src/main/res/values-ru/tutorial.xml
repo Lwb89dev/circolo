@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Пропустить</string>
-    <string name="tutorial_next">Далее</string>
     <string name="tutorial_primiera_title">Примьера</string>
-    <string name="tutorial_title">Игра с подсказками</string>
-    <string name="tutorial_step">Шаг %1$d из %2$d</string>
-    <string name="tutorial_previous">Предыдущий шаг</string>
-    <string name="tutorial_retry">Повторить этот шаг</string>
     <string name="tutorial_try">Ваш ход: выберите внизу карту, затем карты для взятия.</string>
-    <string name="tutorial_opponent_cards">Карты соперника, открытые</string>
-    <string name="tutorial_table_label">На столе</string>
-    <string name="tutorial_hand_label">Ваша рука</string>
-    <string name="tutorial_open_match">Играть с открытыми картами</string>
-    <string name="tutorial_real_match">Бросить вызов Новичку</string>
     <string name="tutorial_goal_title">Цель</string>
     <string name="tutorial_goal_body">По очереди вы играете карту, чтобы брать карты со стола. После каждой раздачи считаются: карты, монеты, сеттебелло, примьера и скопы. Здесь для обучения видны и карты соперника.</string>
     <string name="tutorial_sum_title">Взятие по сумме</string>

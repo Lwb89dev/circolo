@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Dražit, nebo pas</string>
+    <string name="chiamata_lesson_weak_body">Jsi na řadě. Co uděláš s těmito osmi kartami?</string>
+    <string name="chiamata_lesson_weak_done">Správně: s tak málo body a bez silné barvy je lepší pasovat.</string>
+    <string name="chiamata_lesson_weak_retry">S těmito kartami se na 61 dostaneš těžko, i s dobrým spoluhráčem. Zkus to znovu.</string>
+    <string name="chiamata_lesson_strong_title">Silný list</string>
+    <string name="chiamata_lesson_strong_body">A s těmito?</string>
+    <string name="chiamata_lesson_strong_done">Dlouhá barva a hodně bodů: vyplatí se dražit.</string>
+    <string name="chiamata_lesson_strong_retry">Máš dlouhou barvu s esem a k tomu eso a trojku: pasovat by byla škoda.</string>
+    <string name="chiamata_lesson_call_title">Koho vyvolat</string>
+    <string name="chiamata_lesson_call_body">Vyhrál jsi dražbu. Tvoje silná barva je ta, ze které máš pět karet. Kterou kartu vyvoláš?</string>
+    <string name="chiamata_lesson_call_done">Je to nejsilnější karta, která ti v barvě chybí: barva se stane trumfem a kdo má trojku, hraje s tebou.</string>
+    <string name="chiamata_lesson_call_retry">Pak by trumfem byla barva, které máš málo. Vyvolej ve své dlouhé barvě.</string>
+    <string name="chiamata_lesson_feed_title">Pomoz spoluhráči</string>
+    <string name="chiamata_lesson_feed_body">Jsi vyvolávající a tvůj už odhalený spoluhráč zahrál trumfové eso, které nic nepřebije. Co mu dáš?</string>
+    <string name="chiamata_lesson_feed_done">Eso darem: 11 bodů pro vaši stranu.</string>
+    <string name="chiamata_lesson_feed_retry">Ta karta nemá hodnotu. Štych patří spoluhráči: nalož do něj body.</string>
+</resources>

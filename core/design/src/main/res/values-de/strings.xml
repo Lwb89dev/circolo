@@ -19,6 +19,7 @@
     <string name="rank_9">Neun</string>
     <string name="rank_10">Zehn</string>
     <string name="rank_jack">Bube</string>
+    <string name="rank_jack_latin">Bube</string>
     <string name="rank_knight">Reiter</string>
     <string name="rank_queen">Dame</string>
     <string name="rank_king">König</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">B</string>
+    <string name="short_jack_latin">B</string>
     <string name="short_knight">R</string>
     <string name="short_queen">D</string>
     <string name="short_king">K</string>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Színre szín</string>
+    <string name="tressette_lesson_follow_body">Az ellenfél indított. Van egy hatalmas hármasod, de más színből. Mit játszol?</string>
+    <string name="tressette_lesson_follow_done">Színt kell adni, ha lehet, akár kis lappal is. A hatos veri az ötöst: tiéd az ütés.</string>
+    <string name="tressette_lesson_win_title">Melyik az erősebb</string>
+    <string name="tressette_lesson_win_body">Az erősorrend nem a számokat követi. Melyik lapod viszi az ütést?</string>
+    <string name="tressette_lesson_win_done">A kettes csak a hármas mögött áll.</string>
+    <string name="tressette_lesson_win_retry">Ez a lap gyengébb: az ütés az ellenfélé. Próbáld újra.</string>
+    <string name="tressette_lesson_feed_title">Pont a társnak</string>
+    <string name="tressette_lesson_feed_body">A társad hármassal indult: semmi sem veri. Mit teszel alá?</string>
+    <string name="tressette_lesson_feed_done">Az ász egész pontot ér: most már a tiétek.</string>
+    <string name="tressette_lesson_feed_retry">Ez a lap semmit sem ér. Az ütés biztos: tegyél bele pontot.</string>
+</resources>

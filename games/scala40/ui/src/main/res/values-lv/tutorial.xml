@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Komplekts</string>
+    <string name="scala_lesson_run_label">Secība</string>
+    <string name="scala_lesson_set_title">Vienāda vērtība</string>
+    <string name="scala_lesson_set_body">Izvēlies kārtis, kas veido komplektu, un izliec tās.</string>
+    <string name="scala_lesson_set_done">Vienāda vērtība, visi masti atšķirīgi: tas ir komplekts.</string>
+    <string name="scala_lesson_run_title">Kārtis pēc kārtas</string>
+    <string name="scala_lesson_run_body">Tagad izvēlies kārtis, kas veido secību.</string>
+    <string name="scala_lesson_run_done">Trīs secīgas viena masta kārtis: tā ir secība.</string>
+    <string name="scala_lesson_open_title">Atklāšana ar 40</string>
+    <string name="scala_lesson_open_body">Lai atklātu, vajag vismaz 40 punktus jaunās kombinācijās. Izvēlies visas izliekamās kārtis.</string>
+    <string name="scala_lesson_open_done">Trīsdesmit no kungiem un divpadsmit no secības: četrdesmit divi, atklāts.</string>
+    <string name="scala_lesson_discard_title">Atmešana</string>
+    <string name="scala_lesson_discard_body">Tu vēl neesi atklājis un tev jāatmet. Kuru kārti vari atdot?</string>
+    <string name="scala_lesson_discard_done">Kungs nekur uz galda neder: vari to atmest.</string>
+</resources>

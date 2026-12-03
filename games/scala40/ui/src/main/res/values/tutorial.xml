@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Set</string>
+    <string name="scala_lesson_run_label">Run</string>
+    <string name="scala_lesson_set_title">The set</string>
+    <string name="scala_lesson_set_body">Choose the cards that make a set and lay them down.</string>
+    <string name="scala_lesson_set_done">Same rank, all different suits: that is a set.</string>
+    <string name="scala_lesson_run_title">The run</string>
+    <string name="scala_lesson_run_body">Now choose the cards that make a run.</string>
+    <string name="scala_lesson_run_done">Three cards in a row of the same suit: that is a run.</string>
+    <string name="scala_lesson_open_title">Opening with 40</string>
+    <string name="scala_lesson_open_body">To open you need at least 40 points in new melds. Choose all the cards to lay down.</string>
+    <string name="scala_lesson_open_done">Thirty from the kings plus twelve from the run: forty-two, you are open.</string>
+    <string name="scala_lesson_discard_title">The discard</string>
+    <string name="scala_lesson_discard_body">You have not opened yet and you must discard. Which card can you let go?</string>
+    <string name="scala_lesson_discard_done">The king fits nowhere on the table: you may discard it.</string>
+</resources>

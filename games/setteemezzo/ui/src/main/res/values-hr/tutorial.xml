@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Karta ili stani</string>
+    <string name="sette_lesson_low_body">Tvoja skrivena karta je trojka. Što ćeš?</string>
+    <string name="sette_lesson_low_done">S tri si daleko: tražiti kartu je ispravno.</string>
+    <string name="sette_lesson_low_retry">S tri te banka gotovo uvijek pobjeđuje. Uzmi još.</string>
+    <string name="sette_lesson_high_title">Kada stati</string>
+    <string name="sette_lesson_high_body">Imaš šesticu i figuru: šest i pol. Što ćeš?</string>
+    <string name="sette_lesson_high_done">Šest i pol dobar je rezultat: s još jednom kartom češće bi prešao nego se popravio.</string>
+    <string name="sette_lesson_high_retry">Riskantno: as ili figura pomažu, ali sve ostale karte te prebacuju, a njih je većina. Pokušaj ponovno.</string>
+</resources>

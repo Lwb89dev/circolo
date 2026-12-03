@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Spring over</string>
-    <string name="tutorial_next">Næste</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Guidet spil</string>
-    <string name="tutorial_step">Trin %1$d af %2$d</string>
-    <string name="tutorial_previous">Forrige trin</string>
-    <string name="tutorial_retry">Gentag dette trin</string>
     <string name="tutorial_try">Din tur: vælg et kort nedenfor og så de kort, du vil tage.</string>
-    <string name="tutorial_opponent_cards">Modstanderens kort, åbne</string>
-    <string name="tutorial_table_label">På bordet</string>
-    <string name="tutorial_hand_label">Din hånd</string>
-    <string name="tutorial_open_match">Spil med åbne kort</string>
-    <string name="tutorial_real_match">Udfordr Begynderen</string>
     <string name="tutorial_goal_title">Målet</string>
     <string name="tutorial_goal_body">På skift spiller du et kort for at tage kort fra bordet. Efter hver givning tælles: kort, mønter, settebello, primiera og scopaer. Her ser du også modstanderens kort for at lære.</string>
     <string name="tutorial_sum_title">Tag med sum</string>

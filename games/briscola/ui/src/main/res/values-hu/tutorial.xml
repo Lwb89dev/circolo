@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Ütés színben</string>
+    <string name="briscola_lesson_take_body">Az ellenfél királlyal indult. Kell neked ez az ütés: melyik lapot játszod ki?</string>
+    <string name="briscola_lesson_take_done">Elvitted: az azonos színű ász veri a királyt, és az ütés 15 pontot ér.</string>
+    <string name="briscola_lesson_take_retry">Így az ütés az ellenfélé. Ebben a színben a királynál erősebb lap kell.</string>
+    <string name="briscola_lesson_trump_title">Ütés aduval</string>
+    <string name="briscola_lesson_trump_body">Az ellenfél ásszal indult: 11 pont. Ebben a színben nincs erősebbed. Hogyan viszed el?</string>
+    <string name="briscola_lesson_trump_done">A legkisebb adu is veri más szín ászát.</string>
+    <string name="briscola_lesson_trump_retry">Így az ász az ellenfélé marad. Nézd meg, melyik szín az adu.</string>
+    <string name="briscola_lesson_free_title">Nincs kényszer</string>
+    <string name="briscola_lesson_free_body">Az asztalon lévő lap semmit sem ér, és nem kötelező színt adni. Mit engedsz el?</string>
+    <string name="briscola_lesson_free_done">Helyes: pont nélküli ütést veszítesz, a jó lapokat megtartod.</string>
+    <string name="briscola_lesson_free_wasted">Elviszed, de az adu ászt elpazarolod a semmire. Tartsd meg egy rendes zsákmányra.</string>
+    <string name="briscola_lesson_free_gift">Épp most ajándékoztál el egy hármast: 10 pontot az ellenfélnek. Próbáld újra.</string>
+</resources>

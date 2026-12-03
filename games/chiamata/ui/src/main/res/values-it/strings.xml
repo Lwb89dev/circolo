@@ -60,7 +60,7 @@
     <string name="chiamata_rules_call_title">La chiamata</string>
     <string name="chiamata_rules_call">Il chiamante nomina una carta qualsiasi del mazzo: il suo seme è briscola e chi la possiede è il socio. Nessuno sa chi sia finché la carta non viene giocata. Chiamare una carta propria significa giocare da solo contro gli altri quattro.</string>
     <string name="chiamata_rules_play_title">Il gioco</string>
-    <string name="chiamata_rules_play">Il giocatore dopo il mazziere attacca e chi vince ogni mano attacca la successiva. Non c\'è obbligo di rispondere al seme. Vince la briscola più alta; se non ce ne sono, la carta più alta del seme di mano. Asso 11, tre 10, re 4, cavallo (donna) 3, fante 2.</string>
+    <string name="chiamata_rules_play">Il giocatore dopo il mazziere attacca e chi vince ogni mano attacca la successiva. Non c\'è obbligo di rispondere al seme. Vince la briscola più alta; se non ce ne sono, la carta più alta del seme di mano. Asso 11, tre 10, re 4, cavallo (o fante) 3, donna 2; coi mazzi francesi donna 3, fante 2.</string>
     <string name="chiamata_rules_score_title">Il punteggio</string>
     <string name="chiamata_rules_score">Se la squadra del chiamante prende almeno la puntata, il chiamante vince 2 unità e il socio 1, e gli altri tre ne perdono 1 ciascuno; altrimenti il contrario. Da solo, il chiamante vince o perde 4 e ognuno degli altri 1. L\'unità vale 1 fino a una puntata di 70, poi uno in più ogni dieci. Prendere tutte le mani, o nessuna, raddoppia.</string>
 </resources>

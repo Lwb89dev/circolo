@@ -53,7 +53,6 @@
     <string name="setup_target">Pontos para ganhar</string>
     <string name="setup_deck_only">%1$s. Escolha o baralho na Coleção.</string>
     <string name="setup_replaces">Começar um novo jogo apaga o que está em curso.</string>
-    <string name="setup_tutorial">Aprenda com a partida guiada</string>
     <string name="level_1_detail">Joga simples e erra</string>
     <string name="level_2_detail">Apanha bem mas não conta cartas</string>
     <string name="level_3_detail">Lembra-se das cartas jogadas e protege-se das scopas</string>

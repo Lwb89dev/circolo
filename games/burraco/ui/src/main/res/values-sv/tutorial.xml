@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Öppna ett utlägg</string>
+    <string name="burraco_lesson_run_body">Välj korten som bildar en stege och lägg ner dem.</string>
+    <string name="burraco_lesson_run_done">Tre kort i följd i samma färg: ditt utlägg ligger på bordet.</string>
+    <string name="burraco_lesson_wild_title">Jokrarna</string>
+    <string name="burraco_lesson_wild_body">Jokrar och tvåor är vilda: de ersätter ett kort, en per utlägg. Du har två damer: komplettera utlägget.</string>
+    <string name="burraco_lesson_wild_done">Två damer och jokern bildar en kombination.</string>
+    <string name="burraco_lesson_close_title">Gå ut</string>
+    <string name="burraco_lesson_close_body">Du har tagit pozzetton, ni har en burraco och du har två kort kvar: ett läggs till, det andra kastar du för att gå ut. Vilket kastar du?</string>
+    <string name="burraco_lesson_close_done">Kungen kastas och jokern, som lades till först, ligger kvar: du har gått ut, 100 poäng.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Φύλλο ή στάση</string>
+    <string name="sette_lesson_low_body">Το κρυφό σου φύλλο είναι τριάρι. Τι κάνεις;</string>
+    <string name="sette_lesson_low_done">Με τρία είσαι μακριά: σωστό να ζητήσεις φύλλο.</string>
+    <string name="sette_lesson_low_retry">Με τρία η μάνα σε νικά σχεδόν πάντα. Ζήτησε κι άλλο.</string>
+    <string name="sette_lesson_high_title">Πότε να σταματήσεις</string>
+    <string name="sette_lesson_high_body">Έχεις ένα έξι και μια φιγούρα: έξι και μισό. Τι κάνεις;</string>
+    <string name="sette_lesson_high_done">Το έξι και μισό είναι καλό σκορ: με ακόμη ένα φύλλο θα καιγόσουν πιο συχνά απ\' όσο θα βελτιωνόσουν.</string>
+    <string name="sette_lesson_high_retry">Ριψοκίνδυνο: ένας άσος ή μια φιγούρα βοηθούν, αλλά όλα τα άλλα φύλλα σε καίνε, και είναι τα περισσότερα. Δοκίμασε ξανά.</string>
+</resources>

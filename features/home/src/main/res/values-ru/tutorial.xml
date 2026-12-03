@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Выберите игру: партия с подсказками объясняет её шаг за шагом, в открытую.</string>
+    <string name="home_learn_done">Пройдено ✓</string>
+</resources>

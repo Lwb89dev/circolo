@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Première main</string>
+    <string name="poker_lesson_second">Deuxième main</string>
+    <string name="poker_lesson_open_button">J\'ouvre</string>
+    <string name="poker_lesson_change_button">Changer les cartes</string>
+    <string name="poker_lesson_board">Cartes communes</string>
+    <string name="poker_lesson_i_win">Je gagne</string>
+    <string name="poker_lesson_they_win">L\'adversaire gagne</string>
+    <string name="poker_lesson_compare_title">Qui l\'emporte ?</string>
+    <string name="poker_lesson_compare_body">Avec le jeu réduit, laquelle de ces deux combinaisons est la plus forte ?</string>
+    <string name="poker_lesson_compare_done">La couleur bat le full : avec moins de cartes, elle est plus rare.</string>
+    <string name="poker_lesson_compare_retry">Pas au poker italien : le jeu est réduit et la couleur est difficile à faire. Réessayez.</string>
+    <string name="poker_lesson_tens_title">Peut-on ouvrir ?</string>
+    <string name="poker_lesson_tens_body">Vous parlez en premier. Que faites-vous ?</string>
+    <string name="poker_lesson_tens_done">Une paire de dix ne suffit pas : il faut au moins des valets.</string>
+    <string name="poker_lesson_kings_title">Ouvrir</string>
+    <string name="poker_lesson_kings_body">Et avec cette main ?</string>
+    <string name="poker_lesson_kings_done">Une paire de rois dépasse le minimum : vous ouvrez.</string>
+    <string name="poker_lesson_kings_retry">Avec une paire de rois vous pouvez ouvrir : passer laisse l\'initiative aux autres. Réessayez.</string>
+    <string name="poker_lesson_draw_title">L\'écart</string>
+    <string name="poker_lesson_draw_body">Vous avez une paire. Touchez les cartes à changer.</string>
+    <string name="poker_lesson_draw_done">Vous gardez la paire et changez les trois autres.</string>
+    <string name="poker_lesson_draw_pair">Vous jetez ainsi votre paire, qui est votre jeu. Réessayez.</string>
+    <string name="poker_lesson_draw_more">Garder la paire est juste, mais ici il vaut mieux changer toutes les autres.</string>
+    <string name="poker_lesson_best_title">Les cinq meilleures</string>
+    <string name="poker_lesson_best_body">Seules comptent les cinq meilleures cartes parmi vos deux et les cinq communes. Choisissez les cinq.</string>
+    <string name="poker_lesson_best_done">Couleur à l\'as : bien mieux que la paire de sept sur la table.</string>
+    <string name="poker_lesson_best_retry">Il y a mieux : comptez les cartes d\'une même couleur. Réessayez.</string>
+    <string name="poker_lesson_showdown_title">Qui gagne ?</string>
+    <string name="poker_lesson_showdown_body">Les cartes sont abattues. Qui remporte le pot ?</string>
+    <string name="poker_lesson_showdown_done">Double paire chacun, mais celle de l\'adversaire commence par les as.</string>
+    <string name="poker_lesson_showdown_retry">Regardez la plus haute paire de chacun : vos valets sont sous ces as. Réessayez.</string>
+    <string name="poker_lesson_free_title">Quand c\'est gratuit</string>
+    <string name="poker_lesson_free_body">Votre main est faible, mais personne n\'a misé et c\'est à vous.</string>
+    <string name="poker_lesson_free_done">Checker ne coûte rien : vous pourrez toujours vous coucher ensuite.</string>
+    <string name="poker_lesson_free_retry">Vous coucher maintenant abandonne votre part du pot : tant que personne ne mise, checker est gratuit. Réessayez.</string>
+</resources>

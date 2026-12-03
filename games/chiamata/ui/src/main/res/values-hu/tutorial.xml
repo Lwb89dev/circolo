@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Licit vagy passz</string>
+    <string name="chiamata_lesson_weak_body">Te következel a licitben. Mit teszel ezzel a nyolc lappal?</string>
+    <string name="chiamata_lesson_weak_done">Helyes: ilyen kevés ponttal és erős szín nélkül jobb passzolni.</string>
+    <string name="chiamata_lesson_weak_retry">Ezekkel a lapokkal aligha jutsz 61-ig, még jó társsal sem. Próbáld újra.</string>
+    <string name="chiamata_lesson_strong_title">Erős kéz</string>
+    <string name="chiamata_lesson_strong_body">És ezekkel?</string>
+    <string name="chiamata_lesson_strong_done">Hosszú szín és sok pont: megéri licitálni.</string>
+    <string name="chiamata_lesson_strong_retry">Van egy hosszú színed ásszal, meg egy ászod és egy hármasod: kár volna passzolni.</string>
+    <string name="chiamata_lesson_call_title">Kit hívj</string>
+    <string name="chiamata_lesson_call_body">Megnyerted a licitet. Az erős színed az, amelyikből öt lapod van. Melyik lapot hívod?</string>
+    <string name="chiamata_lesson_call_done">Ez a legerősebb lap, amely hiányzik a színből: a szín lesz az adu, és akinél a hármas van, veled játszik.</string>
+    <string name="chiamata_lesson_call_retry">Így olyan szín lenne az adu, amelyből kevés lapod van. A hosszú színedben hívj.</string>
+    <string name="chiamata_lesson_feed_title">Segítsd a társad</string>
+    <string name="chiamata_lesson_feed_body">Te hívtál, és a már leleplezett társad kijátszotta az adu ászt, amelyet semmi sem üt. Mit adsz neki?</string>
+    <string name="chiamata_lesson_feed_done">Ajándék ász: 11 pont a ti oldalatoknak.</string>
+    <string name="chiamata_lesson_feed_retry">Ez a lap semmit sem ér. Az ütés a társadé: rakd meg pontokkal.</string>
+</resources>

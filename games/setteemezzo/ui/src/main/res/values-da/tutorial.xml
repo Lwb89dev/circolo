@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kort eller stå</string>
+    <string name="sette_lesson_low_body">Dit skjulte kort er en treer. Hvad gør du?</string>
+    <string name="sette_lesson_low_done">Med tre er du langt fra: det er rigtigt at bede om et kort.</string>
+    <string name="sette_lesson_low_retry">Med tre slår banken dig næsten altid. Bed om flere.</string>
+    <string name="sette_lesson_high_title">Hvornår stoppe</string>
+    <string name="sette_lesson_high_body">Du har en sekser og et billedkort: seks og en halv. Hvad gør du?</string>
+    <string name="sette_lesson_high_done">Seks og en halv er en god score: med et kort mere ville du oftere sprække end forbedre dig.</string>
+    <string name="sette_lesson_high_retry">Risikabelt: et es eller et billedkort hjælper, men alle andre kort får dig til at sprække, og de er i flertal. Prøv igen.</string>
+</resources>

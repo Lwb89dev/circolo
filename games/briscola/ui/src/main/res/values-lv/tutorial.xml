@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Paņem mastā</string>
+    <string name="briscola_lesson_take_body">Pretinieks izgāja ar kungu. Tu gribi šo stiķi: kuru kārti spēlēsi?</string>
+    <string name="briscola_lesson_take_done">Paņemts: tā paša masta dūzis sit kungu, un stiķis ir 15 punktu vērts.</string>
+    <string name="briscola_lesson_take_retry">Tā stiķis paliek pretiniekam. Šajā mastā vajag kārti, kas stiprāka par kungu.</string>
+    <string name="briscola_lesson_trump_title">Pārsit ar trumpi</string>
+    <string name="briscola_lesson_trump_body">Pretinieks izgāja ar dūzi: 11 punkti. Šajā mastā tev nav nekā stiprāka. Kā to paņemt?</string>
+    <string name="briscola_lesson_trump_done">Pat mazākais trumpis sit cita masta dūzi.</string>
+    <string name="briscola_lesson_trump_retry">Tā dūzis paliek pretiniekam. Paskaties, kurš masts ir trumpis.</string>
+    <string name="briscola_lesson_free_title">Bez pienākuma</string>
+    <string name="briscola_lesson_free_body">Kārts uz galda neko nav vērta, un mastā nav jāatbild. Ko nometīsi?</string>
+    <string name="briscola_lesson_free_done">Pareizi: tu zaudē stiķi bez punktiem un paturi labās kārtis.</string>
+    <string name="briscola_lesson_free_wasted">Tu to paņem, bet trumpja dūzi izšķied velti. Pataupi to kārtīgam guvumam.</string>
+    <string name="briscola_lesson_free_gift">Tu tikko atdāvināji trijnieku: 10 punkti pretiniekam. Mēģini vēlreiz.</string>
+</resources>

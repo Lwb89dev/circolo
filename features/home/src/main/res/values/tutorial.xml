@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Pick a game: the guided game explains it step by step, with the cards face up.</string>
+    <string name="home_learn_done">Completed ✓</string>
+</resources>

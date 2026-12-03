@@ -19,6 +19,7 @@
     <string name="rank_9">Ni</string>
     <string name="rank_10">Ti</string>
     <string name="rank_jack">Knægt</string>
+    <string name="rank_jack_latin">Knægt</string>
     <string name="rank_knight">Rytter</string>
     <string name="rank_queen">Dame</string>
     <string name="rank_king">Konge</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">Kn</string>
+    <string name="short_jack_latin">Kn</string>
     <string name="short_knight">R</string>
     <string name="short_queen">D</string>
     <string name="short_king">K</string>

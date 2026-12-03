@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Licitezi sau pas</string>
+    <string name="chiamata_lesson_weak_body">E rândul tău să vorbești. Ce faci cu aceste opt cărți?</string>
+    <string name="chiamata_lesson_weak_done">Corect: cu atât de puține puncte și fără o culoare tare, e mai bine pas.</string>
+    <string name="chiamata_lesson_weak_retry">Cu aceste cărți greu ajungi la 61, chiar cu un partener bun. Mai încearcă.</string>
+    <string name="chiamata_lesson_strong_title">O mână puternică</string>
+    <string name="chiamata_lesson_strong_body">Dar cu acestea?</string>
+    <string name="chiamata_lesson_strong_done">O culoare lungă și multe puncte: merită licitat.</string>
+    <string name="chiamata_lesson_strong_retry">Ai o culoare lungă cu asul, plus un as și un trei: ar fi păcat să spui pas.</string>
+    <string name="chiamata_lesson_call_title">Pe cine chemi</string>
+    <string name="chiamata_lesson_call_body">Ai câștigat licitația. Culoarea ta tare este cea din care ai cinci cărți. Ce carte chemi?</string>
+    <string name="chiamata_lesson_call_done">Este cea mai tare carte care îți lipsește în culoare: culoarea devine atu, iar cine are treiul joacă cu tine.</string>
+    <string name="chiamata_lesson_call_retry">Așa ar deveni atu o culoare din care ai puțin. Cheamă în culoarea ta lungă.</string>
+    <string name="chiamata_lesson_feed_title">Ajută partenerul</string>
+    <string name="chiamata_lesson_feed_body">Ești chemătorul, iar partenerul, acum dezvăluit, a jucat asul de atu, pe care nimic nu-l bate. Ce îi dai?</string>
+    <string name="chiamata_lesson_feed_done">Un as în dar: 11 puncte pentru echipa voastră.</string>
+    <string name="chiamata_lesson_feed_retry">Cartea aceea nu valorează nimic. Levata e a partenerului: încarc-o cu puncte.</string>
+</resources>

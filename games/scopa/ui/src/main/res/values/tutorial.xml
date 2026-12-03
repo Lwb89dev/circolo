@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_title">Guided game</string>
-    <string name="tutorial_step">Step %1$d of %2$d</string>
-    <string name="tutorial_next">Next</string>
-    <string name="tutorial_previous">Previous step</string>
-    <string name="tutorial_retry">Repeat this step</string>
-    <string name="tutorial_skip">Skip</string>
     <string name="tutorial_try">Your turn: choose a card below, then the cards to take.</string>
-    <string name="tutorial_opponent_cards">Opponent’s cards, face up</string>
-    <string name="tutorial_table_label">On the table</string>
-    <string name="tutorial_hand_label">Your hand</string>
-    <string name="tutorial_open_match">Play with open cards</string>
-    <string name="tutorial_real_match">Challenge the Beginner</string>
 
     <string name="tutorial_goal_title">The goal</string>
     <string name="tutorial_goal_body">In turn, you play a card to capture cards from the table. After each deal you score: cards, coins, settebello, primiera and scope. Here you also see the opponent’s cards, to learn.</string>

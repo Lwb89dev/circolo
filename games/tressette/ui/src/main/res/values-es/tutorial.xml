@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Asistir al palo</string>
+    <string name="tressette_lesson_follow_body">Tu rival ha salido. Tienes un tres muy fuerte, pero de otro palo. ¿Qué juegas?</string>
+    <string name="tressette_lesson_follow_done">Se asiste al palo si se puede, aunque sea con una carta pequeña. El seis gana al cinco: la baza es tuya.</string>
+    <string name="tressette_lesson_win_title">Cuál es más fuerte</string>
+    <string name="tressette_lesson_win_body">El orden de fuerza no sigue los números. ¿Cuál de tus cartas gana la baza?</string>
+    <string name="tressette_lesson_win_done">El dos solo está por debajo del tres.</string>
+    <string name="tressette_lesson_win_retry">Esa carta es inferior: la baza va a tu rival. Inténtalo de nuevo.</string>
+    <string name="tressette_lesson_feed_title">Puntos al compañero</string>
+    <string name="tressette_lesson_feed_body">Tu compañero ha salido con el tres: nadie puede superarlo. ¿Qué le echas debajo?</string>
+    <string name="tressette_lesson_feed_done">El as vale un punto entero: ahora es vuestro.</string>
+    <string name="tressette_lesson_feed_retry">Esa carta no vale nada. La baza es segura: échale puntos.</string>
+</resources>

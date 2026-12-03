@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Vinde i farven</string>
+    <string name="briscola_lesson_take_body">Modstanderen har spillet en konge ud. Du vil have stikket: hvilket kort spiller du?</string>
+    <string name="briscola_lesson_take_done">Taget: esset i samme farve slår kongen, og stikket er 15 point værd.</string>
+    <string name="briscola_lesson_take_retry">Så går stikket til modstanderen. I den farve skal du bruge et stærkere kort end kongen.</string>
+    <string name="briscola_lesson_trump_title">Trumfe</string>
+    <string name="briscola_lesson_trump_body">Modstanderen har spillet et es ud: 11 point. Du har intet stærkere i farven. Hvordan tager du det?</string>
+    <string name="briscola_lesson_trump_done">Selv den mindste trumf slår et es i en anden farve.</string>
+    <string name="briscola_lesson_trump_retry">Så går esset til modstanderen. Se, hvilken farve der er trumf.</string>
+    <string name="briscola_lesson_free_title">Ingen pligt</string>
+    <string name="briscola_lesson_free_body">Kortet på bordet er intet værd, og du behøver ikke bekende. Hvad slipper du?</string>
+    <string name="briscola_lesson_free_done">Rigtigt: du mister et stik uden point og beholder de gode kort.</string>
+    <string name="briscola_lesson_free_wasted">Du vinder det, men bruger trumfesset på ingenting. Gem det til et rigtigt bytte.</string>
+    <string name="briscola_lesson_free_gift">Du har lige foræret en treer væk: 10 point til modstanderen. Prøv igen.</string>
+</resources>

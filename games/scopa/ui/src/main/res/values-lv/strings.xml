@@ -53,7 +53,6 @@
     <string name="setup_target">Punkti uzvarai</string>
     <string name="setup_deck_only">%1$s. Kavu izvēlies Kolekcijā.</string>
     <string name="setup_replaces">Jaunas spēles sākšana dzēsīs iesākto.</string>
-    <string name="setup_tutorial">Mācies pavadītā spēlē</string>
     <string name="level_1_detail">Spēlē vienkārši un kļūdās</string>
     <string name="level_2_detail">Labi ņem, bet kārtis neskaita</string>
     <string name="level_3_detail">Atceras izspēlētās kārtis un sargās no scopām</string>

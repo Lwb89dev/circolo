@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Alege un joc: partida ghidată îl explică pas cu pas, cu cărțile la vedere.</string>
+    <string name="home_learn_done">Terminat ✓</string>
+</resources>

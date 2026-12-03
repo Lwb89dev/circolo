@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Водена игра</string>
+    <string name="table_tutorial_step">Стъпка %1$d от %2$d</string>
+    <string name="table_tutorial_next">Напред</string>
+    <string name="table_tutorial_previous">Предишна стъпка</string>
+    <string name="table_tutorial_retry">Повтори тази стъпка</string>
+    <string name="table_tutorial_skip">Пропусни</string>
+    <string name="table_tutorial_opponent_cards">Картите на противника, открити</string>
+    <string name="table_tutorial_table">На масата</string>
+    <string name="table_tutorial_hand">Твоята ръка</string>
+    <string name="table_tutorial_open_match">Играй с открити карти</string>
+    <string name="table_tutorial_real_match">Предизвикай Начинаещия</string>
+    <string name="table_tutorial_end_title">Всичко е готово</string>
+    <string name="table_setup_tutorial">Учи с водената игра</string>
+    <string name="table_tutorial_ranking">От най-силната</string>
+    <string name="table_tutorial_example">Пример</string>
+    <string name="table_tutorial_trump">Коз</string>
+    <string name="table_tutorial_confirm">Потвърди</string>
+    <string name="table_tutorial_try_cards">Опитай: докосни картите и потвърди с бутона.</string>
+    <string name="table_tutorial_try_answer">Опитай: избери отговора си.</string>
+    <string name="table_tutorial_end_body">Сега опитай игра: с открити карти и съвети или срещу Начинаещ. Играта с открити карти не се брои в статистиката.</string>
+    <string name="table_tutorial_throw_title">Хвърляне на карта</string>
+    <string name="table_tutorial_throw_body">За да изиграеш карта, докосни я два пъти или я плъзни нагоре. Опитай.</string>
+    <string name="table_tutorial_throw_done">Изиграна! Ако предпочиташ, бутонът отдолу е винаги там.</string>
+</resources>

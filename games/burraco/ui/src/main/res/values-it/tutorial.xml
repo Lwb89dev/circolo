@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Aprire un gioco</string>
+    <string name="burraco_lesson_run_body">Scegli le carte che formano una sequenza e mettile in tavola.</string>
+    <string name="burraco_lesson_run_done">Tre carte in fila dello stesso seme: il tuo gioco è in tavola.</string>
+    <string name="burraco_lesson_wild_title">Le matte</string>
+    <string name="burraco_lesson_wild_body">Jolly e due sono matte: sostituiscono una carta, una sola per gioco. Hai due donne: completa il gioco.</string>
+    <string name="burraco_lesson_wild_done">Due donne e il jolly fanno una combinazione.</string>
+    <string name="burraco_lesson_close_title">Chiudere</string>
+    <string name="burraco_lesson_close_body">Hai preso il pozzetto, avete un burraco e ti restano due carte: una si lega, l\'altra la scarti per chiudere. Quale scarti?</string>
+    <string name="burraco_lesson_close_done">Il re va nello scarto e il jolly, legato prima, resta in tavola: hai chiuso, 100 punti.</string>
+</resources>

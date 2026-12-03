@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Karte oder halten</string>
+    <string name="sette_lesson_low_body">Deine verdeckte Karte ist eine Drei. Was tust du?</string>
+    <string name="sette_lesson_low_done">Mit drei bist du weit weg: eine Karte zu verlangen ist richtig.</string>
+    <string name="sette_lesson_low_retry">Mit drei schlägt dich die Bank fast immer. Verlange mehr.</string>
+    <string name="sette_lesson_high_title">Wann aufhören</string>
+    <string name="sette_lesson_high_body">Du hast eine Sechs und eine Bildkarte: sechseinhalb. Was tust du?</string>
+    <string name="sette_lesson_high_done">Sechseinhalb ist ein guter Wert: mit einer weiteren Karte würdest du dich öfter überkaufen als verbessern.</string>
+    <string name="sette_lesson_high_retry">Riskant: ein Ass oder eine Bildkarte helfen, aber alle anderen Karten überkaufen dich, und sie sind in der Mehrheit. Versuch es noch einmal.</string>
+</resources>

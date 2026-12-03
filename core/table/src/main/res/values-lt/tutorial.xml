@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Vedamas žaidimas</string>
+    <string name="table_tutorial_step">%1$d žingsnis iš %2$d</string>
+    <string name="table_tutorial_next">Toliau</string>
+    <string name="table_tutorial_previous">Ankstesnis žingsnis</string>
+    <string name="table_tutorial_retry">Kartoti šį žingsnį</string>
+    <string name="table_tutorial_skip">Praleisti</string>
+    <string name="table_tutorial_opponent_cards">Priešininko kortos, atverstos</string>
+    <string name="table_tutorial_table">Ant stalo</string>
+    <string name="table_tutorial_hand">Jūsų ranka</string>
+    <string name="table_tutorial_open_match">Žaisti atverstomis kortomis</string>
+    <string name="table_tutorial_real_match">Mesti iššūkį Pradedančiajam</string>
+    <string name="table_tutorial_end_title">Jūs pasiruošę</string>
+    <string name="table_setup_tutorial">Mokykitės vedamame žaidime</string>
+    <string name="table_tutorial_ranking">Nuo stipriausios</string>
+    <string name="table_tutorial_example">Pavyzdys</string>
+    <string name="table_tutorial_trump">Koziris</string>
+    <string name="table_tutorial_confirm">Patvirtinti</string>
+    <string name="table_tutorial_try_cards">Pabandykite: palieskite kortas ir patvirtinkite mygtuku.</string>
+    <string name="table_tutorial_try_answer">Pabandykite: pasirinkite atsakymą.</string>
+    <string name="table_tutorial_end_body">Dabar pabandykite partiją: atviromis kortomis su patarimais arba prieš Pradedantįjį. Partija atviromis kortomis į statistiką neįskaičiuojama.</string>
+    <string name="table_tutorial_throw_title">Meskite kortą</string>
+    <string name="table_tutorial_throw_body">Kortą galite sužaisti palietę ją du kartus arba braukdami aukštyn. Pabandykite.</string>
+    <string name="table_tutorial_throw_done">Sužaista! Jei patogiau, apačioje visada yra mygtukas.</string>
+</resources>

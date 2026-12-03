@@ -55,6 +55,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -87,6 +88,8 @@ import io.github.lwb89dev.circolo.table.SeatRole
 import io.github.lwb89dev.circolo.table.onAccent
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.teamName
+import io.github.lwb89dev.circolo.table.flickUp
+import io.github.lwb89dev.circolo.table.rememberFlick
 import io.github.lwb89dev.circolo.table.turnHighlight
 
 data class TableOptions(
@@ -130,7 +133,8 @@ fun ScopaTableScreen(
                     options = options,
                     onMenu = { menu = true },
                     onZoom = { zoomed = it },
-                    onSelect = viewModel::selectCard,
+                    onSelect = viewModel::tapCard,
+                    onThrow = viewModel::throwCard,
                     onToggle = viewModel::toggleTable,
                     onConfirm = viewModel::confirm,
                     onCancel = viewModel::clearSelection,
@@ -176,6 +180,7 @@ private fun TableLayout(
     onMenu: () -> Unit,
     onZoom: (Card) -> Unit,
     onSelect: (CardId) -> Unit,
+    onThrow: (CardId) -> Boolean,
     onToggle: (CardId) -> Unit,
     onConfirm: () -> Unit,
     onCancel: () -> Unit,
@@ -217,7 +222,7 @@ private fun TableLayout(
                 ) {
                     DeckAndStatus(ui, view, deck, seatHeight, options.theme)
                     PlayerInfo(view, me, options.theme)
-                    Hand(ui, view, deck, handHeight, onSelect, onZoom)
+                    Hand(ui, view, deck, handHeight, onSelect, onThrow, onZoom)
                     Actions(ui, options, onConfirm, onCancel, onAdvice)
                 }
             }
@@ -231,7 +236,7 @@ private fun TableLayout(
                 middle(handHeight * 0.9f, seatHeight, Modifier.weight(1f))
                 DeckAndStatus(ui, view, deck, seatHeight, options.theme)
                 PlayerInfo(view, me, options.theme, Modifier.align(Alignment.CenterHorizontally))
-                Hand(ui, view, deck, handHeight, onSelect, onZoom)
+                Hand(ui, view, deck, handHeight, onSelect, onThrow, onZoom)
                 Actions(ui, options, onConfirm, onCancel, onAdvice)
             }
         }
@@ -652,6 +657,7 @@ private fun Hand(
     deck: String,
     height: Dp,
     onSelect: (CardId) -> Unit,
+    onThrow: (CardId) -> Boolean,
     onZoom: (Card) -> Unit,
 ) {
     val feedback = LocalTableFeedback.current
@@ -666,11 +672,14 @@ private fun Hand(
                 val name = stringResource(R.string.in_hand, cardName(card.face))
                 val state = if (selected) stringResource(R.string.state_selected) else ""
                 val lift by animateDpAsState(if (selected) (-12).dp else 0.dp, label = "lift")
+                val flick = rememberFlick(card.id)
                 PlayingCard(
                     deck,
                     card.face,
                     Modifier
+                        .zIndex(if (flick.lifted) 1f else 0f)
                         .offset { IntOffset(0, lift.roundToPx()) }
+                        .flickUp(flick, ui.myTurn, ui.busy, motionKey(card.id)) { onThrow(card.id) }
                         .cardSlot(motionKey(card.id), deck, card.face, from = Spots.STOCK)
                         .height(height)
                         .semantics {

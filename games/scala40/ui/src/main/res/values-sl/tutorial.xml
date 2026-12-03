@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Tris</string>
+    <string name="scala_lesson_run_label">Lestvica</string>
+    <string name="scala_lesson_set_title">Enake vrednosti</string>
+    <string name="scala_lesson_set_body">Izberi karte, ki tvorijo tris, in jih izloži.</string>
+    <string name="scala_lesson_set_done">Enaka vrednost, vse barve različne: to je tris.</string>
+    <string name="scala_lesson_run_title">Karte po vrsti</string>
+    <string name="scala_lesson_run_body">Zdaj izberi karte, ki tvorijo lestvico.</string>
+    <string name="scala_lesson_run_done">Tri zaporedne karte iste barve: to je lestvica.</string>
+    <string name="scala_lesson_open_title">Odprtje s 40</string>
+    <string name="scala_lesson_open_body">Za odprtje potrebuješ vsaj 40 točk v novih kombinacijah. Izberi vse karte, ki jih izložiš.</string>
+    <string name="scala_lesson_open_done">Trideset za kralje in dvanajst za lestvico: dvainštirideset, odprto.</string>
+    <string name="scala_lesson_discard_title">Odmet</string>
+    <string name="scala_lesson_discard_body">Še nisi odprl in moraš odvreči. Katero karto lahko daš stran?</string>
+    <string name="scala_lesson_discard_done">Kralj se na mizi nikamor ne prilega: lahko ga odvržeš.</string>
+</resources>

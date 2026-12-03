@@ -19,6 +19,7 @@
     <string name="rank_9">Nueve</string>
     <string name="rank_10">Diez</string>
     <string name="rank_jack">Sota</string>
+    <string name="rank_jack_latin">Sota</string>
     <string name="rank_knight">Caballo</string>
     <string name="rank_queen">Reina</string>
     <string name="rank_king">Rey</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">S</string>
+    <string name="short_jack_latin">S</string>
     <string name="short_knight">C</string>
     <string name="short_queen">D</string>
     <string name="short_king">R</string>

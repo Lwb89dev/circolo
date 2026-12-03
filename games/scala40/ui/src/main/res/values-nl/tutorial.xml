@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Set</string>
+    <string name="scala_lesson_run_label">Reeks</string>
+    <string name="scala_lesson_set_title">De set</string>
+    <string name="scala_lesson_set_body">Kies de kaarten die een set vormen en leg ze uit.</string>
+    <string name="scala_lesson_set_done">Dezelfde waarde, allemaal verschillende kleuren: dat is een set.</string>
+    <string name="scala_lesson_run_title">De reeks</string>
+    <string name="scala_lesson_run_body">Kies nu de kaarten die een reeks vormen.</string>
+    <string name="scala_lesson_run_done">Drie opeenvolgende kaarten van dezelfde kleur: dat is een reeks.</string>
+    <string name="scala_lesson_open_title">Uitkomen met 40</string>
+    <string name="scala_lesson_open_body">Om uit te komen heb je minstens 40 punten in nieuwe combinaties nodig. Kies alle kaarten die je uitlegt.</string>
+    <string name="scala_lesson_open_done">Dertig van de heren plus twaalf van de reeks: tweeënveertig, je bent uit.</string>
+    <string name="scala_lesson_discard_title">De aflegkaart</string>
+    <string name="scala_lesson_discard_body">Je bent nog niet uitgekomen en moet wegleggen. Welke kaart mag weg?</string>
+    <string name="scala_lesson_discard_done">De heer past nergens aan op tafel: je mag hem wegleggen.</string>
+</resources>

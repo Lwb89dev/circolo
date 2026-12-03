@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Atbildēt mastā</string>
+    <string name="tressette_lesson_follow_body">Pretinieks izgāja. Tev ir varens trijnieks, bet cita masta. Ko spēlēsi?</string>
+    <string name="tressette_lesson_follow_done">Mastā atbild, ja var, kaut ar mazu kārti. Sešnieks sit piecnieku: stiķis ir tavs.</string>
+    <string name="tressette_lesson_win_title">Kura stiprāka</string>
+    <string name="tressette_lesson_win_body">Stipruma secība neseko skaitļiem. Kura tava kārts paņem stiķi?</string>
+    <string name="tressette_lesson_win_done">Divnieks atpaliek tikai no trijnieka.</string>
+    <string name="tressette_lesson_win_retry">Šī kārts ir zemāka: stiķis aiziet pretiniekam. Mēģini vēlreiz.</string>
+    <string name="tressette_lesson_feed_title">Punkti partnerim</string>
+    <string name="tressette_lesson_feed_body">Partneris izgāja ar trijnieku: to nekas nesit. Ko liksi apakšā?</string>
+    <string name="tressette_lesson_feed_done">Dūzis ir vesela punkta vērts: tagad tas ir jūsu.</string>
+    <string name="tressette_lesson_feed_retry">Šī kārts neko nav vērta. Stiķis ir drošs: ieliec tajā punktus.</string>
+</resources>

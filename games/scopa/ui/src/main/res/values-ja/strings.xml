@@ -53,7 +53,6 @@
     <string name="setup_target">勝利に必要な点数</string>
     <string name="setup_deck_only">%1$s。デッキはコレクションで選べます。</string>
     <string name="setup_replaces">新しいゲームを始めると、進行中のゲームは削除されます。</string>
-    <string name="setup_tutorial">ガイド付きゲームで学ぶ</string>
     <string name="level_1_detail">単純にプレイし、ミスをする</string>
     <string name="level_2_detail">うまく取るが、カードは数えない</string>
     <string name="level_3_detail">出たカードを覚え、スコパを警戒する</string>

@@ -113,6 +113,36 @@ class ScopaTableViewModelTest {
     }
 
     @Test
+    fun `a second tap plays a card that leaves no choice`() = runTest(dispatcher) {
+        val model = viewModel(ScopaSetup())
+        await(model) { it.myTurn }
+        val view = model.ui.value.view!!
+        val card = view.hand.first { held -> view.legalPlays().count { it.card == held.id } == 1 }
+        model.tapCard(card.id)
+        assertEquals(card.id, model.ui.value.selected)
+        assertTrue(model.ui.value.myTurn)
+        model.tapCard(card.id)
+        assertTrue(model.ui.value.busy)
+        await(model) { it.myTurn && it.view!!.moves.size >= 2 }
+        assertEquals(3, store.load(SCOPA_GAME_ID)!!.actions.size)
+    }
+
+    @Test
+    fun `a thrown card is played once, even if another one was selected`() = runTest(dispatcher) {
+        val model = viewModel(ScopaSetup())
+        await(model) { it.myTurn }
+        val view = model.ui.value.view!!
+        val card = view.hand.first { held -> view.legalPlays().count { it.card == held.id } == 1 }
+        val other = view.hand.first { it.id != card.id }
+        model.selectCard(other.id)
+        assertTrue(model.throwCard(card.id))
+        assertTrue(!model.throwCard(other.id))
+        await(model) { it.myTurn && it.view!!.moves.size >= 2 }
+        assertTrue(model.ui.value.view!!.hand.none { it.id == card.id })
+        assertEquals(3, store.load(SCOPA_GAME_ID)!!.actions.size)
+    }
+
+    @Test
     fun `an invalid choice is explained and changes nothing`() = runTest(dispatcher) {
         val model = viewModel(ScopaSetup())
         await(model) { it.myTurn }

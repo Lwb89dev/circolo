@@ -73,7 +73,7 @@ fun ScopaSetupScreen(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (!shared) TextButton(onTutorial, Modifier.testTag("open-tutorial")) { Text(stringResource(R.string.setup_tutorial)) }
+        if (!shared) TextButton(onTutorial, Modifier.testTag("open-tutorial")) { Text(stringResource(io.github.lwb89dev.circolo.table.R.string.table_setup_tutorial)) }
 
         SectionTitle(stringResource(R.string.setup_players))
         ChoiceGroup(

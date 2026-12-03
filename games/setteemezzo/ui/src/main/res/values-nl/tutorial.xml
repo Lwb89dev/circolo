@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kaart of passen</string>
+    <string name="sette_lesson_low_body">Je dichte kaart is een drie. Wat doe je?</string>
+    <string name="sette_lesson_low_done">Met drie ben je ver weg: een kaart vragen is juist.</string>
+    <string name="sette_lesson_low_retry">Met drie verslaat de bank je bijna altijd. Vraag er nog een.</string>
+    <string name="sette_lesson_high_title">Wanneer stoppen</string>
+    <string name="sette_lesson_high_body">Je hebt een zes en een plaatje: zes en een half. Wat doe je?</string>
+    <string name="sette_lesson_high_done">Zes en een half is een goede score: met nog een kaart ga je vaker kapot dan dat je verbetert.</string>
+    <string name="sette_lesson_high_retry">Riskant: een aas of plaatje helpt, maar alle andere kaarten doen je kapotgaan, en die zijn in de meerderheid. Probeer opnieuw.</string>
+</resources>

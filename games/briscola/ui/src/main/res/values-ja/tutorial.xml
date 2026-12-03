@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">同じスートで勝つ</string>
+    <string name="briscola_lesson_take_body">相手がキングを出しました。このトリックがほしい場合、どのカードを出しますか？</string>
+    <string name="briscola_lesson_take_done">獲得：同じスートのエースはキングに勝ち、このトリックは15点です。</string>
+    <string name="briscola_lesson_take_retry">それではトリックは相手のものです。このスートではキングより強いカードが必要です。</string>
+    <string name="briscola_lesson_trump_title">切り札で取る</string>
+    <string name="briscola_lesson_trump_body">相手がエース（11点）を出しました。このスートにはもっと強いカードがありません。どう取りますか？</string>
+    <string name="briscola_lesson_trump_done">一番小さい切り札でも、他のスートのエースに勝ちます。</string>
+    <string name="briscola_lesson_trump_retry">それではエースは相手のものです。どのスートが切り札か確認しましょう。</string>
+    <string name="briscola_lesson_free_title">フォローの義務なし</string>
+    <string name="briscola_lesson_free_body">場のカードは0点で、同じスートを出す義務はありません。何を捨てますか？</string>
+    <string name="briscola_lesson_free_done">正解：点のないトリックを譲り、良いカードを残しました。</string>
+    <string name="briscola_lesson_free_wasted">取れますが、切り札のエースがもったいないです。大きな得点のために取っておきましょう。</string>
+    <string name="briscola_lesson_free_gift">スリーを渡してしまいました。相手に10点です。もう一度。</string>
+</resources>

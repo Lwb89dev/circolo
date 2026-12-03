@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Карта или хватит</string>
+    <string name="sette_lesson_low_body">Ваша закрытая карта — тройка. Что делать?</string>
+    <string name="sette_lesson_low_done">С тремя до цели далеко: взять карту правильно.</string>
+    <string name="sette_lesson_low_retry">С тремя банк почти всегда вас обыграет. Берите ещё.</string>
+    <string name="sette_lesson_high_title">Когда остановиться</string>
+    <string name="sette_lesson_high_body">У вас шестёрка и фигура: шесть с половиной. Что делать?</string>
+    <string name="sette_lesson_high_done">Шесть с половиной — хороший счёт: с новой картой перебор случится чаще, чем улучшение.</string>
+    <string name="sette_lesson_high_retry">Рискованно: туз или фигура помогут, а все остальные карты дают перебор, и их больше. Попробуйте ещё раз.</string>
+</resources>

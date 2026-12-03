@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Wyłóż kombinację</string>
+    <string name="burraco_lesson_run_body">Wybierz karty tworzące sekwens i połóż je na stole.</string>
+    <string name="burraco_lesson_run_done">Trzy kolejne karty w jednym kolorze: twoja kombinacja leży na stole.</string>
+    <string name="burraco_lesson_wild_title">Dzikie karty</string>
+    <string name="burraco_lesson_wild_body">Jokery i dwójki są dzikie: zastępują kartę, po jednej na kombinację. Masz dwie damy: uzupełnij kombinację.</string>
+    <string name="burraco_lesson_wild_done">Dwie damy i joker tworzą kombinację.</string>
+    <string name="burraco_lesson_close_title">Zamknięcie</string>
+    <string name="burraco_lesson_close_body">Masz wzięte pozzetto, twoja strona ma burraco, a tobie zostały dwie karty: jedną dołożysz, drugą odrzucisz, by zamknąć. Którą odrzucisz?</string>
+    <string name="burraco_lesson_close_done">Król idzie na stos, a dołożony wcześniej joker zostaje na stole: zamknięte, 100 punktów.</string>
+</resources>

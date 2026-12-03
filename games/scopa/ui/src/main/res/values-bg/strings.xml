@@ -53,7 +53,6 @@
     <string name="setup_target">Точки за победа</string>
     <string name="setup_deck_only">%1$s. Избери тестето в Колекцията.</string>
     <string name="setup_replaces">Започването на нова игра изтрива започнатата.</string>
-    <string name="setup_tutorial">Учи с водената игра</string>
     <string name="level_1_detail">Играе просто и греши</string>
     <string name="level_2_detail">Взима добре, но не брои карти</string>
     <string name="level_3_detail">Помни изиграните карти и пази от скопи</string>

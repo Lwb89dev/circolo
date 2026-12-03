@@ -53,7 +53,6 @@
     <string name="setup_target">Points pour gagner</string>
     <string name="setup_deck_only">%1$s. Choisissez votre jeu dans la Collection.</string>
     <string name="setup_replaces">Commencer une nouvelle partie supprime celle en cours.</string>
-    <string name="setup_tutorial">Apprenez avec la partie guidée</string>
     <string name="level_1_detail">Joue simplement et se trompe</string>
     <string name="level_2_detail">Prend bien mais ne compte pas les cartes</string>
     <string name="level_3_detail">Retient les cartes jouées et se méfie des scopas</string>

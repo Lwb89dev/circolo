@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Partita guidata</string>
+    <string name="table_tutorial_step">Passo %1$d di %2$d</string>
+    <string name="table_tutorial_next">Avanti</string>
+    <string name="table_tutorial_previous">Passo precedente</string>
+    <string name="table_tutorial_retry">Ripeti il passo</string>
+    <string name="table_tutorial_skip">Salta</string>
+    <string name="table_tutorial_opponent_cards">Carte dell\'avversario, scoperte</string>
+    <string name="table_tutorial_table">In tavola</string>
+    <string name="table_tutorial_hand">La tua mano</string>
+    <string name="table_tutorial_open_match">Gioca a carte scoperte</string>
+    <string name="table_tutorial_real_match">Sfida il Principiante</string>
+    <string name="table_tutorial_end_title">Sei pronto</string>
+    <string name="table_setup_tutorial">Impara con la partita guidata</string>
+    <string name="table_tutorial_ranking">Dalla più forte</string>
+    <string name="table_tutorial_example">Esempio</string>
+    <string name="table_tutorial_trump">Briscola</string>
+    <string name="table_tutorial_confirm">Conferma</string>
+    <string name="table_tutorial_try_cards">Prova tu: tocca le carte, poi conferma con il pulsante.</string>
+    <string name="table_tutorial_try_answer">Prova tu: scegli la risposta.</string>
+    <string name="table_tutorial_end_body">Ora prova una partita: a carte scoperte con i consigli, oppure contro il Principiante. La partita a carte scoperte non entra nelle statistiche.</string>
+    <string name="table_tutorial_throw_title">Lanciare la carta</string>
+    <string name="table_tutorial_throw_body">Per giocare una carta puoi toccarla due volte, oppure farla scorrere verso l\'alto. Prova.</string>
+    <string name="table_tutorial_throw_done">Giocata! Se preferisci, c\'è sempre il pulsante in basso.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Karta ali obstani</string>
+    <string name="sette_lesson_low_body">Tvoja skrita karta je trojka. Kaj narediš?</string>
+    <string name="sette_lesson_low_done">S tremi si daleč: zahtevati karto je prav.</string>
+    <string name="sette_lesson_low_retry">S tremi te banka skoraj vedno premaga. Vzemi še.</string>
+    <string name="sette_lesson_high_title">Kdaj se ustaviti</string>
+    <string name="sette_lesson_high_body">Imaš šestico in figuro: šest in pol. Kaj narediš?</string>
+    <string name="sette_lesson_high_done">Šest in pol je dober rezultat: z novo karto bi pogosteje presegel, kot se izboljšal.</string>
+    <string name="sette_lesson_high_retry">Tvegano: as ali figura pomagata, z vsemi drugimi kartami pa presežeš, in teh je večina. Poskusi znova.</string>
+</resources>

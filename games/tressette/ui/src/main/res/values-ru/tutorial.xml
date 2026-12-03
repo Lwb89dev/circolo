@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Ходить в масть</string>
+    <string name="tressette_lesson_follow_body">Соперник сделал ход. У вас могучая тройка, но другой масти. Что сыграть?</string>
+    <string name="tressette_lesson_follow_done">В масть ходят, если можно, пусть и мелкой картой. Шестёрка бьёт пятёрку: взятка ваша.</string>
+    <string name="tressette_lesson_win_title">Что старше</string>
+    <string name="tressette_lesson_win_body">Старшинство не следует числам. Какая из ваших карт берёт взятку?</string>
+    <string name="tressette_lesson_win_done">Двойка уступает только тройке.</string>
+    <string name="tressette_lesson_win_retry">Эта карта младше: взятка уходит сопернику. Попробуйте ещё раз.</string>
+    <string name="tressette_lesson_feed_title">Очки партнёру</string>
+    <string name="tressette_lesson_feed_body">Партнёр зашёл с тройки: её ничто не бьёт. Что положить под неё?</string>
+    <string name="tressette_lesson_feed_done">Туз стоит целое очко: теперь оно ваше.</string>
+    <string name="tressette_lesson_feed_retry">Эта карта ничего не стоит. Взятка надёжна: положите в неё очки.</string>
+</resources>

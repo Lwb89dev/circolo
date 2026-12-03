@@ -19,6 +19,7 @@
     <string name="rank_9">Devītnieks</string>
     <string name="rank_10">Desmitnieks</string>
     <string name="rank_jack">Kalps</string>
+    <string name="rank_jack_latin">Kalps</string>
     <string name="rank_knight">Jātnieks</string>
     <string name="rank_queen">Dāma</string>
     <string name="rank_king">Kungs</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">Kl</string>
+    <string name="short_jack_latin">Kl</string>
     <string name="short_knight">J</string>
     <string name="short_queen">Dm</string>
     <string name="short_king">K</string>

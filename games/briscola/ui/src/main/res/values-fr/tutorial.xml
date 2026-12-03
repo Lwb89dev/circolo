@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Gagner à la couleur</string>
+    <string name="briscola_lesson_take_body">L\'adversaire a entamé d\'un roi. Vous voulez ce pli : quelle carte jouez-vous ?</string>
+    <string name="briscola_lesson_take_done">Pris : l\'as de la même couleur bat le roi, et le pli vaut 15 points.</string>
+    <string name="briscola_lesson_take_retry">Ainsi le pli reste à l\'adversaire. Dans cette couleur, il faut une carte plus forte que le roi.</string>
+    <string name="briscola_lesson_trump_title">Couper à l\'atout</string>
+    <string name="briscola_lesson_trump_body">L\'adversaire a entamé d\'un as : 11 points. Vous n\'avez rien de plus fort dans cette couleur. Comment le prendre ?</string>
+    <string name="briscola_lesson_trump_done">Même le plus petit atout bat un as d\'une autre couleur.</string>
+    <string name="briscola_lesson_trump_retry">Ainsi l\'as reste à l\'adversaire. Regardez quelle couleur est atout.</string>
+    <string name="briscola_lesson_free_title">Aucune obligation</string>
+    <string name="briscola_lesson_free_body">La carte sur la table ne vaut rien et vous n\'êtes pas obligé de fournir. Que lâchez-vous ?</string>
+    <string name="briscola_lesson_free_done">Bien : vous perdez un pli sans points et gardez vos bonnes cartes.</string>
+    <string name="briscola_lesson_free_wasted">Vous prenez, mais vous dépensez l\'as d\'atout pour rien. Gardez-le pour une belle prise.</string>
+    <string name="briscola_lesson_free_gift">Vous venez d\'offrir un trois : 10 points à l\'adversaire. Réessayez.</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Trio</string>
+    <string name="scala_lesson_run_label">Sequência</string>
+    <string name="scala_lesson_set_title">O trio</string>
+    <string name="scala_lesson_set_body">Escolha as cartas que formam um trio e baixe-as.</string>
+    <string name="scala_lesson_set_done">Mesmo valor, naipes todos diferentes: é um trio.</string>
+    <string name="scala_lesson_run_title">A sequência</string>
+    <string name="scala_lesson_run_body">Agora escolha as cartas que formam uma sequência.</string>
+    <string name="scala_lesson_run_done">Três cartas seguidas do mesmo naipe: é uma sequência.</string>
+    <string name="scala_lesson_open_title">Abrir com 40</string>
+    <string name="scala_lesson_open_body">Para abrir são precisos pelo menos 40 pontos em jogos novos. Escolha todas as cartas a baixar.</string>
+    <string name="scala_lesson_open_done">Trinta dos reis mais doze da sequência: quarenta e dois, abriu.</string>
+    <string name="scala_lesson_discard_title">O descarte</string>
+    <string name="scala_lesson_discard_body">Ainda não abriu e tem de descartar. Que carta pode largar?</string>
+    <string name="scala_lesson_discard_done">O rei não encaixa em nada na mesa: pode descartá-lo.</string>
+</resources>

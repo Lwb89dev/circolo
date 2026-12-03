@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-02. Version 0.2.0 (version code 2).
+Updated 2026-12-03. Version 0.3.0 (version code 3).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
@@ -9,14 +9,14 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 | Game | Engine | AI | Table | Guided tutorial |
 |---|---|---|---|---|
 | Scopa (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✅ |
-| Briscola (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✗ (rules written) |
-| Briscola chiamata (5, each for themselves until the call) | ✅ | ◐ 5 levels; Master and Champion are not distinguishable from Expert | ✅ | ✗ (rules written) |
-| Tressette (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✗ (rules written) |
-| Sette e Mezzo (2–6, no stakes) | ✅ | ◐ 5 levels; Champion is not distinguishable from Master | ✅ | ✗ (rules written) |
-| Scala Quaranta (2–4) | ✅ | ◐ 3 levels | ✅ | ✗ (rules written) |
-| Burraco (2, or 4 in pairs) | ✅ | ◐ 4 levels | ✅ | ✗ (rules written) |
-| Italian poker (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✗ (rules written) |
-| Texas Hold'em no-limit (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✗ (rules written) |
+| Briscola (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✅ |
+| Briscola chiamata (5, each for themselves until the call) | ✅ | ◐ 5 levels; Master and Champion are not distinguishable from Expert | ✅ | ✅ |
+| Tressette (2, or 4 in pairs) | ✅ | ✅ 5 levels | ✅ | ✅ |
+| Sette e Mezzo (2–6, no stakes) | ✅ | ◐ 5 levels; Champion is not distinguishable from Master | ✅ | ✅ |
+| Scala Quaranta (2–4) | ✅ | ◐ 3 levels | ✅ | ✅ |
+| Burraco (2, or 4 in pairs) | ✅ | ◐ 4 levels | ✅ | ✅ |
+| Italian poker (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✅ |
+| Texas Hold'em no-limit (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✅ |
 
 Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are small (around 52–55%): it says so there.
 
@@ -29,7 +29,8 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Statistics | ✅ | per game, against the computer only: games with others are not counted |
 | JSON export/import | ✅ | tried in tests, not by hand on a device |
 | Onboarding | ✅ | |
-| Tutorial | ◐ | scenarios and open cards for Scopa; for the other games only the open-card game and the rules |
+| Tutorial | ✅ | a guided game for each of the nine games: situations with the cards face up and exercises judged by the rules engine; the plain explanations are the written rules. All walked through on an emulated phone, some also on an emulated 10" tablet. **Not tried by someone who does not know the games** |
+| Throwing a card | ✅ in Scopa, Briscola, Briscola chiamata | swipe up or tap twice; the button stays. Tried on an emulator (Briscola, Scopa) and by tests, **not with a finger on a real phone** |
 | Advice | ✅ | |
 | Deck collection | ◐ | 17 records, artwork for 8; no tuck boxes |
 | Settings | ✅ | preferred deck and donation over Lightning included |

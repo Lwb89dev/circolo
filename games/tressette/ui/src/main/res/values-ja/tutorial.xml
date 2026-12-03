@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">スートに従う</string>
+    <string name="tressette_lesson_follow_body">相手がリードしました。強いスリーがありますが、別のスートです。何を出しますか？</string>
+    <string name="tressette_lesson_follow_done">できれば小さいカードでも同じスートを出します。6は5に勝つので、トリックはあなたのものです。</string>
+    <string name="tressette_lesson_win_title">どれが強いか</string>
+    <string name="tressette_lesson_win_body">強さの順は数字どおりではありません。どのカードでトリックを取れますか？</string>
+    <string name="tressette_lesson_win_done">2より強いのは3だけです。</string>
+    <string name="tressette_lesson_win_retry">そのカードは弱いので、トリックは相手のものです。もう一度。</string>
+    <string name="tressette_lesson_feed_title">味方に点を渡す</string>
+    <string name="tressette_lesson_feed_body">パートナーがスリーを出しました。何にも負けません。下に何を出しますか？</string>
+    <string name="tressette_lesson_feed_done">エースはまるまる1点です。味方のものになりました。</string>
+    <string name="tressette_lesson_feed_retry">そのカードは0点です。トリックは確実なので、点を入れましょう。</string>
+</resources>

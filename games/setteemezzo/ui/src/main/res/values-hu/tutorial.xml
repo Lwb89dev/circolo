@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Lap vagy megállás</string>
+    <string name="sette_lesson_low_body">A rejtett lapod hármas. Mit teszel?</string>
+    <string name="sette_lesson_low_done">Hárommal messze vagy: helyes lapot kérni.</string>
+    <string name="sette_lesson_low_retry">Hárommal a bank szinte mindig megver. Kérj még.</string>
+    <string name="sette_lesson_high_title">Mikor állj meg</string>
+    <string name="sette_lesson_high_body">Van egy hatosod és egy figurád: hat és fél. Mit teszel?</string>
+    <string name="sette_lesson_high_done">A hat és fél jó eredmény: még egy lappal gyakrabban mennél túl, mint amennyiszer javítanál.</string>
+    <string name="sette_lesson_high_retry">Kockázatos: egy ász vagy figura segít, de minden más lappal túlmész, és azokból van több. Próbáld újra.</string>
+</resources>

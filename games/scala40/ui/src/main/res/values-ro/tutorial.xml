@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Grup</string>
+    <string name="scala_lesson_run_label">Suită</string>
+    <string name="scala_lesson_set_title">Aceeași valoare</string>
+    <string name="scala_lesson_set_body">Alege cărțile care formează un grup și așază-le.</string>
+    <string name="scala_lesson_set_done">Aceeași valoare, culori toate diferite: e un grup.</string>
+    <string name="scala_lesson_run_title">Cărți la rând</string>
+    <string name="scala_lesson_run_body">Acum alege cărțile care formează o suită.</string>
+    <string name="scala_lesson_run_done">Trei cărți consecutive de aceeași culoare: e o suită.</string>
+    <string name="scala_lesson_open_title">Deschidere cu 40</string>
+    <string name="scala_lesson_open_body">Ca să deschizi îți trebuie cel puțin 40 de puncte în combinații noi. Alege toate cărțile pe care le așezi.</string>
+    <string name="scala_lesson_open_done">Treizeci din regi plus doisprezece din suită: patruzeci și doi, ai deschis.</string>
+    <string name="scala_lesson_discard_title">Aruncarea</string>
+    <string name="scala_lesson_discard_body">Încă n-ai deschis și trebuie să arunci. Ce carte poți lăsa?</string>
+    <string name="scala_lesson_discard_done">Regele nu se lipește nicăieri pe masă: îl poți arunca.</string>
+</resources>

@@ -71,6 +71,15 @@ import io.github.lwb89dev.circolo.setteemezzo.ui.SetteSummary
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableConfig
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteTableScreen
 import io.github.lwb89dev.circolo.setteemezzo.ui.SetteViewModel
+import io.github.lwb89dev.circolo.briscola.ui.briscolaLesson
+import io.github.lwb89dev.circolo.burraco.ui.burracoLesson
+import io.github.lwb89dev.circolo.chiamata.ui.chiamataLesson
+import io.github.lwb89dev.circolo.poker.ui.italianPokerLesson
+import io.github.lwb89dev.circolo.poker.ui.texasLesson
+import io.github.lwb89dev.circolo.scala40.ui.scalaLesson
+import io.github.lwb89dev.circolo.setteemezzo.ui.setteLesson
+import io.github.lwb89dev.circolo.table.LessonStep
+import io.github.lwb89dev.circolo.tressette.ui.tressetteLesson
 import io.github.lwb89dev.circolo.table.NamedSeats
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -122,6 +131,9 @@ interface GameEntry {
 
     fun defaultSetup(deck: DeckChoice): TableSetup
 
+    /** The steps of the guided game, laid out with the cards of [compositionId]. */
+    fun lesson(compositionId: String): List<LessonStep>
+
     @Composable
     fun SetupScreen(
         initial: TableSetup,
@@ -169,6 +181,8 @@ object BriscolaEntry : GameEntry {
         CardFace.Suited(Suit.CUPS, Rank.KING),
     )
     override val rulesTitle = BriscolaR.string.briscola_rules_title
+
+    override fun lesson(compositionId: String) = briscolaLesson(compositionId)
 
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
@@ -246,6 +260,8 @@ object ChiamataEntry : GameEntry {
     )
     override val rulesTitle = ChiamataR.string.chiamata_rules_title
 
+    override fun lesson(compositionId: String) = chiamataLesson(compositionId)
+
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
         deckId = deck.id,
@@ -320,6 +336,8 @@ object TressetteEntry : GameEntry {
         CardFace.Suited(Suit.CLUBS, Rank.ACE),
     )
     override val rulesTitle = TressetteR.string.tressette_rules_title
+
+    override fun lesson(compositionId: String) = tressetteLesson(compositionId)
 
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
@@ -397,6 +415,8 @@ object SetteEntry : GameEntry {
     )
     override val rulesTitle = SetteR.string.sette_rules_title
 
+    override fun lesson(compositionId: String) = setteLesson(compositionId)
+
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
         deckId = deck.id,
@@ -473,6 +493,8 @@ object ScalaEntry : GameEntry {
     )
     override val rulesTitle = ScalaR.string.scala_rules_title
 
+    override fun lesson(compositionId: String) = scalaLesson(compositionId)
+
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
         deckId = deck.id,
@@ -547,6 +569,8 @@ object BurracoEntry : GameEntry {
         CardFace.Joker(0),
     )
     override val rulesTitle = BurracoR.string.burraco_rules_title
+
+    override fun lesson(compositionId: String) = burracoLesson(compositionId)
 
     override fun defaultSetup(deck: DeckChoice) = TableSetup(
         difficulty = 1,
@@ -690,6 +714,8 @@ object TexasEntry : PokerEntry(TexasGame, PokerVariant.TEXAS) {
     )
     override val rulesTitle = PokerR.string.poker_texas_rules_title
 
+    override fun lesson(compositionId: String) = texasLesson(compositionId)
+
     @Composable
     override fun RulesText() = TexasRulesText()
 }
@@ -705,6 +731,8 @@ object ItalianPokerEntry : PokerEntry(ItalianGame, PokerVariant.ITALIAN) {
         CardFace.Suited(Suit.CLUBS, Rank.QUEEN),
     )
     override val rulesTitle = PokerR.string.poker_italian_rules_title
+
+    override fun lesson(compositionId: String) = italianPokerLesson(compositionId)
 
     @Composable
     override fun RulesText() = ItalianPokerRulesText()

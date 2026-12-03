@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Esimene käsi</string>
+    <string name="poker_lesson_second">Teine käsi</string>
+    <string name="poker_lesson_open_button">Avan</string>
+    <string name="poker_lesson_change_button">Vaheta kaarte</string>
+    <string name="poker_lesson_board">Ühiskaardid</string>
+    <string name="poker_lesson_i_win">Võidan mina</string>
+    <string name="poker_lesson_they_win">Võidab vastane</string>
+    <string name="poker_lesson_compare_title">Kumb võidab?</string>
+    <string name="poker_lesson_compare_body">Lühikese pakiga: kumb neist kahest käest on kõrgem?</string>
+    <string name="poker_lesson_compare_done">Mast lööb maja: väiksema arvu kaartidega on see haruldasem.</string>
+    <string name="poker_lesson_compare_retry">Itaalia pokkeris mitte: pakk on lühike ja masti on raske saada. Proovi uuesti.</string>
+    <string name="poker_lesson_tens_title">Kas saad avada?</string>
+    <string name="poker_lesson_tens_body">Räägid esimesena. Mida teed?</string>
+    <string name="poker_lesson_tens_done">Kümnete paarist ei piisa: vaja on vähemalt soldateid.</string>
+    <string name="poker_lesson_kings_title">Avamise tingimus</string>
+    <string name="poker_lesson_kings_body">Aga selle käega?</string>
+    <string name="poker_lesson_kings_done">Kuningate paar ületab miinimumi: avad.</string>
+    <string name="poker_lesson_kings_retry">Kuningate paariga saad avada: passides jätad algatuse teistele. Proovi uuesti.</string>
+    <string name="poker_lesson_draw_title">Vahetus</string>
+    <string name="poker_lesson_draw_body">Sul on paar. Puuduta vahetatavaid kaarte.</string>
+    <string name="poker_lesson_draw_done">Hoiad paari ja vahetad ülejäänud kolm.</string>
+    <string name="poker_lesson_draw_pair">Nii viskad paari ära, aga see ongi sinu käsi. Proovi uuesti.</string>
+    <string name="poker_lesson_draw_more">Paari hoidmine on õige, kuid siin tasub vahetada kõik ülejäänud.</string>
+    <string name="poker_lesson_best_title">Parim viisik</string>
+    <string name="poker_lesson_best_body">Loevad ainult viis parimat kaarti sinu kahest ja viiest ühiskaardist. Vali viis.</string>
+    <string name="poker_lesson_best_done">Ässaga mast: palju parem kui seitsmete paar laual.</string>
+    <string name="poker_lesson_best_retry">On paremat: loe sama masti kaardid kokku. Proovi uuesti.</string>
+    <string name="poker_lesson_showdown_title">Kes võidab?</string>
+    <string name="poker_lesson_showdown_body">Kaardid avatakse. Kes võtab poti?</string>
+    <string name="poker_lesson_showdown_done">Mõlemal kaks paari, kuid vastase omad algavad ässadest.</string>
+    <string name="poker_lesson_showdown_retry">Vaata kummagi kõrgeimat paari: sinu soldatid jäävad nende ässade alla. Proovi uuesti.</string>
+    <string name="poker_lesson_free_title">Kui see on tasuta</string>
+    <string name="poker_lesson_free_body">Sinu käsi on nõrk, kuid keegi pole panustanud ja on sinu kord.</string>
+    <string name="poker_lesson_free_done">Check ei maksa midagi: loobuda saad alati hiljem.</string>
+    <string name="poker_lesson_free_retry">Loobudes praegu annad oma osa potist ära: kuni keegi ei panusta, on check tasuta. Proovi uuesti.</string>
+</resources>

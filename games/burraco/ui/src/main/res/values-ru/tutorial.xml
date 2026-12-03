@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Открыть комбинацию</string>
+    <string name="burraco_lesson_run_body">Выберите карты, образующие ряд, и выложите на стол.</string>
+    <string name="burraco_lesson_run_done">Три карты подряд одной масти: ваша комбинация на столе.</string>
+    <string name="burraco_lesson_wild_title">Дикие карты</string>
+    <string name="burraco_lesson_wild_body">Джокеры и двойки дикие: заменяют одну карту, по одной на комбинацию. У вас две дамы: дополните комбинацию.</string>
+    <string name="burraco_lesson_wild_done">Две дамы и джокер составляют комбинацию.</string>
+    <string name="burraco_lesson_close_title">Закрытие</string>
+    <string name="burraco_lesson_close_body">Вы взяли поццетто, у вашей стороны есть буррако, и осталось две карты: одну подложите, другую сбросьте, чтобы закрыть. Какую сбросить?</string>
+    <string name="burraco_lesson_close_done">Король уходит в сброс, а подложенный раньше джокер остаётся на столе: вы закрыли, 100 очков.</string>
+</resources>

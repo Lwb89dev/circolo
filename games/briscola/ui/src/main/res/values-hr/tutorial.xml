@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Uzmi u boji</string>
+    <string name="briscola_lesson_take_body">Protivnik je izašao kraljem. Želiš taj štih: koju kartu igraš?</string>
+    <string name="briscola_lesson_take_done">Uzeto: as iste boje tuče kralja, a štih vrijedi 15 bodova.</string>
+    <string name="briscola_lesson_take_retry">Tako štih ostaje protivniku. U toj boji treba ti karta jača od kralja.</string>
+    <string name="briscola_lesson_trump_title">Uzmi adutom</string>
+    <string name="briscola_lesson_trump_body">Protivnik je izašao asom: 11 bodova. U toj boji nemaš ništa jače. Kako ćeš ga uzeti?</string>
+    <string name="briscola_lesson_trump_done">I najmanji adut tuče asa druge boje.</string>
+    <string name="briscola_lesson_trump_retry">Tako as ostaje protivniku. Pogledaj koja je boja adut.</string>
+    <string name="briscola_lesson_free_title">Bez obveze</string>
+    <string name="briscola_lesson_free_body">Karta na stolu ne vrijedi ništa i boju ne moraš poštovati. Što ćeš baciti?</string>
+    <string name="briscola_lesson_free_done">Točno: gubiš štih bez bodova i čuvaš dobre karte.</string>
+    <string name="briscola_lesson_free_wasted">Dobivaš ga, ali trošiš adutskog asa ni za što. Čuvaj ga za pravi plijen.</string>
+    <string name="briscola_lesson_free_gift">Upravo si poklonio trojku: 10 bodova protivniku. Pokušaj ponovno.</string>
+</resources>

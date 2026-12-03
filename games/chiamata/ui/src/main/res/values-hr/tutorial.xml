@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Licitirati ili dalje</string>
+    <string name="chiamata_lesson_weak_body">Na tebi je da govoriš. Što ćeš s ovih osam karata?</string>
+    <string name="chiamata_lesson_weak_done">Točno: s tako malo bodova i bez jake boje bolje je reći dalje.</string>
+    <string name="chiamata_lesson_weak_retry">S ovim kartama teško ćeš doći do 61, čak i s dobrim partnerom. Pokušaj ponovno.</string>
+    <string name="chiamata_lesson_strong_title">Jaka ruka</string>
+    <string name="chiamata_lesson_strong_body">A s ovima?</string>
+    <string name="chiamata_lesson_strong_done">Duga boja i puno bodova: isplati se licitirati.</string>
+    <string name="chiamata_lesson_strong_retry">Imaš dugu boju s asom, uz to asa i trojku: bilo bi šteta odustati.</string>
+    <string name="chiamata_lesson_call_title">Koga prozvati</string>
+    <string name="chiamata_lesson_call_body">Dobio si licitaciju. Tvoja jaka boja je ona od koje imaš pet karata. Koju kartu prozivaš?</string>
+    <string name="chiamata_lesson_call_done">To je najjača karta koja ti nedostaje u boji: boja postaje adut, a tko ima trojku igra s tobom.</string>
+    <string name="chiamata_lesson_call_retry">Tako bi adut postala boja koje imaš malo. Prozovi u svojoj dugoj boji.</string>
+    <string name="chiamata_lesson_feed_title">Pomozi partneru</string>
+    <string name="chiamata_lesson_feed_body">Ti prozivaš, a tvoj već otkriveni partner odigrao je adutskog asa kojeg ništa ne tuče. Što mu daješ?</string>
+    <string name="chiamata_lesson_feed_done">As na dar: 11 bodova za vašu stranu.</string>
+    <string name="chiamata_lesson_feed_retry">Ta karta ne vrijedi ništa. Štih je partnerov: natovari ga bodovima.</string>
+</resources>

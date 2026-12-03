@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Välj ett spel: det guidade partiet förklarar det steg för steg, med öppna kort.</string>
+    <string name="home_learn_done">Klar ✓</string>
+</resources>

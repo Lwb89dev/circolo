@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Ens</string>
+    <string name="scala_lesson_run_label">Følge</string>
+    <string name="scala_lesson_set_title">De ens kort</string>
+    <string name="scala_lesson_set_body">Vælg de kort, der danner tre ens, og læg dem ud.</string>
+    <string name="scala_lesson_set_done">Samme værdi, alle i forskellige farver: det er tre ens.</string>
+    <string name="scala_lesson_run_title">Følgen</string>
+    <string name="scala_lesson_run_body">Vælg nu de kort, der danner en følge.</string>
+    <string name="scala_lesson_run_done">Tre kort i træk i samme farve: det er en følge.</string>
+    <string name="scala_lesson_open_title">Åbne med 40</string>
+    <string name="scala_lesson_open_body">For at åbne kræves mindst 40 point i nye udlægninger. Vælg alle de kort, du lægger ud.</string>
+    <string name="scala_lesson_open_done">Tredive fra kongerne plus tolv fra følgen: toogfyrre, du har åbnet.</string>
+    <string name="scala_lesson_discard_title">Afkastet</string>
+    <string name="scala_lesson_discard_body">Du har ikke åbnet endnu og skal smide et kort. Hvilket må du slippe?</string>
+    <string name="scala_lesson_discard_done">Kongen passer ingen steder på bordet: du må smide den.</string>
+</resources>

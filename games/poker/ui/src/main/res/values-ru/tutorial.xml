@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Первая рука</string>
+    <string name="poker_lesson_second">Вторая рука</string>
+    <string name="poker_lesson_open_button">Открываюсь</string>
+    <string name="poker_lesson_change_button">Сменить карты</string>
+    <string name="poker_lesson_board">Общие карты</string>
+    <string name="poker_lesson_i_win">Выигрываю я</string>
+    <string name="poker_lesson_they_win">Выигрывает соперник</string>
+    <string name="poker_lesson_compare_title">Что старше?</string>
+    <string name="poker_lesson_compare_body">В укороченной колоде: какая из этих двух рук сильнее?</string>
+    <string name="poker_lesson_compare_done">Флеш бьёт фул-хаус: когда карт меньше, он реже.</string>
+    <string name="poker_lesson_compare_retry">Не в итальянском покере: колода укорочена и флеш собрать трудно. Попробуйте ещё раз.</string>
+    <string name="poker_lesson_tens_title">Можно открыться?</string>
+    <string name="poker_lesson_tens_body">Вы говорите первым. Что делать?</string>
+    <string name="poker_lesson_tens_done">Пары десяток мало: нужны хотя бы валеты.</string>
+    <string name="poker_lesson_kings_title">Открытие</string>
+    <string name="poker_lesson_kings_body">А с этой рукой?</string>
+    <string name="poker_lesson_kings_done">Пара королей выше минимума: вы открываетесь.</string>
+    <string name="poker_lesson_kings_retry">С парой королей можно открыться: пасуя, вы отдаёте инициативу другим. Попробуйте ещё раз.</string>
+    <string name="poker_lesson_draw_title">Обмен</string>
+    <string name="poker_lesson_draw_body">У вас пара. Коснитесь карт, которые хотите сменить.</string>
+    <string name="poker_lesson_draw_done">Вы оставляете пару и меняете три остальные.</string>
+    <string name="poker_lesson_draw_pair">Так вы выбросите пару, а это и есть ваша игра. Попробуйте ещё раз.</string>
+    <string name="poker_lesson_draw_more">Пару оставить верно, но здесь выгодно сменить все остальные.</string>
+    <string name="poker_lesson_best_title">Лучшие пять</string>
+    <string name="poker_lesson_best_body">Считаются только пять лучших карт из ваших двух и пяти общих. Выберите пять.</string>
+    <string name="poker_lesson_best_done">Флеш с тузом: гораздо лучше пары семёрок на столе.</string>
+    <string name="poker_lesson_best_retry">Есть получше: посчитайте карты одной масти. Попробуйте ещё раз.</string>
+    <string name="poker_lesson_showdown_title">Кто выиграл?</string>
+    <string name="poker_lesson_showdown_body">Карты открываются. Кто забирает банк?</string>
+    <string name="poker_lesson_showdown_done">По две пары у обоих, но у соперника старшая — тузы.</string>
+    <string name="poker_lesson_showdown_retry">Посмотрите на старшую пару каждого: ваши валеты ниже этих тузов. Попробуйте ещё раз.</string>
+    <string name="poker_lesson_free_title">Когда бесплатно</string>
+    <string name="poker_lesson_free_body">Рука слабая, но никто не ставил, и ваша очередь.</string>
+    <string name="poker_lesson_free_done">Чек ничего не стоит: сбросить карты всегда можно позже.</string>
+    <string name="poker_lesson_free_retry">Сбросив сейчас, вы отдаёте свою долю банка: пока никто не ставит, чек бесплатен. Попробуйте ещё раз.</string>
+</resources>

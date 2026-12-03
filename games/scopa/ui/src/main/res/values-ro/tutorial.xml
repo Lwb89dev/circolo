@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Omite</string>
-    <string name="tutorial_next">Înainte</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Partidă ghidată</string>
-    <string name="tutorial_step">Pasul %1$d din %2$d</string>
-    <string name="tutorial_previous">Pasul anterior</string>
-    <string name="tutorial_retry">Repetă acest pas</string>
     <string name="tutorial_try">Rândul tău: alege jos o carte, apoi cărțile de luat.</string>
-    <string name="tutorial_opponent_cards">Cărțile adversarului, descoperite</string>
-    <string name="tutorial_table_label">Pe masă</string>
-    <string name="tutorial_hand_label">Mâna ta</string>
-    <string name="tutorial_open_match">Joacă cu cărți descoperite</string>
-    <string name="tutorial_real_match">Provoacă Începătorul</string>
     <string name="tutorial_goal_title">Scopul</string>
     <string name="tutorial_goal_body">Pe rând joci o carte pentru a lua cărți de pe masă. După fiecare mână se numără: cărți, monede, settebello, primiera și scope. Aici, pentru învățare, vezi și cărțile adversarului.</string>
     <string name="tutorial_sum_title">Luare cu sumă</string>

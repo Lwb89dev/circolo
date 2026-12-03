@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Solīt vai pasēt</string>
+    <string name="chiamata_lesson_weak_body">Tava kārta runāt. Ko darīsi ar šīm astoņām kārtīm?</string>
+    <string name="chiamata_lesson_weak_done">Pareizi: ar tik maz punktiem un bez stipra masta labāk pasēt.</string>
+    <string name="chiamata_lesson_weak_retry">Ar šīm kārtīm 61 diezin vai sasniegsi, pat ar labu partneri. Mēģini vēlreiz.</string>
+    <string name="chiamata_lesson_strong_title">Stipra roka</string>
+    <string name="chiamata_lesson_strong_body">Un ar šīm?</string>
+    <string name="chiamata_lesson_strong_done">Garš masts un daudz punktu: ir vērts solīt.</string>
+    <string name="chiamata_lesson_strong_retry">Tev ir garš masts ar dūzi, vēl dūzis un trijnieks: pasēt būtu žēl.</string>
+    <string name="chiamata_lesson_call_title">Ko izsaukt</string>
+    <string name="chiamata_lesson_call_body">Tu uzvarēji solīšanā. Tavs stiprais masts ir tas, no kura tev ir piecas kārtis. Kuru kārti izsauksi?</string>
+    <string name="chiamata_lesson_call_done">Tā ir stiprākā kārts, kuras tev šajā mastā trūkst: masts kļūst par trumpi, un trijnieka turētājs spēlē ar tevi.</string>
+    <string name="chiamata_lesson_call_retry">Tad par trumpi kļūtu masts, kura tev ir maz. Izsauc savā garajā mastā.</string>
+    <string name="chiamata_lesson_feed_title">Palīdzi partnerim</string>
+    <string name="chiamata_lesson_feed_body">Tu esi izsaucējs, un tavs jau atklātais partneris izspēlēja trumpja dūzi, ko nekas nesit. Ko viņam iedosi?</string>
+    <string name="chiamata_lesson_feed_done">Dūzis dāvanā: 11 punkti jūsu pusei.</string>
+    <string name="chiamata_lesson_feed_retry">Šī kārts neko nav vērta. Stiķis ir partnera: pieliec tam punktus.</string>
+</resources>

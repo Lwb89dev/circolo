@@ -468,6 +468,25 @@ class ScopaTableViewModel(
         }
     }
 
+    /** A tap chooses the card; a tap on the chosen one, as in a double tap, plays it. */
+    fun tapCard(id: CardId) {
+        if (mutable.value.selected == id) confirm() else selectCard(id)
+    }
+
+    /**
+     * Swiped up onto the table: played at once if what it takes is not in doubt. With more captures to choose from, the
+     * card is only chosen and the player is asked which cards to take.
+     *
+     * @return whether the card was played
+     */
+    fun throwCard(id: CardId): Boolean {
+        if (!mutable.value.myTurn) return false
+        if (mutable.value.selected != id) selectCard(id)
+        if (mutable.value.selected != id) return false
+        confirm()
+        return mutable.value.violation == null
+    }
+
     fun toggleTable(id: CardId) {
         val state = mutable.value
         if (!state.myTurn) return

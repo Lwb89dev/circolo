@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Καθοδηγούμενη παρτίδα</string>
+    <string name="table_tutorial_step">Βήμα %1$d από %2$d</string>
+    <string name="table_tutorial_next">Επόμενο</string>
+    <string name="table_tutorial_previous">Προηγούμενο βήμα</string>
+    <string name="table_tutorial_retry">Επανάληψη αυτού του βήματος</string>
+    <string name="table_tutorial_skip">Παράλειψη</string>
+    <string name="table_tutorial_opponent_cards">Χαρτιά του αντιπάλου, ανοιχτά</string>
+    <string name="table_tutorial_table">Στο τραπέζι</string>
+    <string name="table_tutorial_hand">Το χέρι σου</string>
+    <string name="table_tutorial_open_match">Παίξε με ανοιχτά χαρτιά</string>
+    <string name="table_tutorial_real_match">Πρόκαλεσε τον Αρχάριο</string>
+    <string name="table_tutorial_end_title">Όλα έτοιμα</string>
+    <string name="table_setup_tutorial">Μάθε με την καθοδηγούμενη παρτίδα</string>
+    <string name="table_tutorial_ranking">Από το πιο δυνατό</string>
+    <string name="table_tutorial_example">Παράδειγμα</string>
+    <string name="table_tutorial_trump">Ατού</string>
+    <string name="table_tutorial_confirm">Επιβεβαίωση</string>
+    <string name="table_tutorial_try_cards">Δοκίμασε: άγγιξε τα φύλλα και επιβεβαίωσε με το κουμπί.</string>
+    <string name="table_tutorial_try_answer">Δοκίμασε: διάλεξε την απάντησή σου.</string>
+    <string name="table_tutorial_end_body">Τώρα δοκίμασε μια παρτίδα: με ανοιχτά φύλλα και συμβουλές ή εναντίον του Αρχάριου. Η παρτίδα με ανοιχτά φύλλα δεν μετρά στα στατιστικά.</string>
+    <string name="table_tutorial_throw_title">Ρίξε το φύλλο</string>
+    <string name="table_tutorial_throw_body">Για να παίξεις ένα φύλλο μπορείς να το αγγίξεις δύο φορές ή να το σύρεις προς τα πάνω. Δοκίμασε.</string>
+    <string name="table_tutorial_throw_done">Παίχτηκε! Αν προτιμάς, υπάρχει πάντα το κουμπί κάτω.</string>
+</resources>

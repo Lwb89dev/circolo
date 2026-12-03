@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_learn_intro">Kies een spel: de begeleide partij legt het stap voor stap uit, met open kaarten.</string>
+    <string name="home_learn_done">Voltooid ✓</string>
+</resources>

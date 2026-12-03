@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Bid or pass</string>
+    <string name="chiamata_lesson_weak_body">It is your turn to speak. What do you do with these eight cards?</string>
+    <string name="chiamata_lesson_weak_done">Right: with so few points and no strong suit, it is better to pass.</string>
+    <string name="chiamata_lesson_weak_retry">With these cards you would hardly reach 61, even with a good partner. Try again.</string>
+    <string name="chiamata_lesson_strong_title">A strong hand</string>
+    <string name="chiamata_lesson_strong_body">And with these?</string>
+    <string name="chiamata_lesson_strong_done">A long suit and plenty of points: worth a bid.</string>
+    <string name="chiamata_lesson_strong_retry">You have a long suit with the ace, and an ace and a three besides: passing would be a pity.</string>
+    <string name="chiamata_lesson_call_title">Whom to call</string>
+    <string name="chiamata_lesson_call_body">You have won the auction. Your strong suit is the one where you hold five cards. Which card do you call?</string>
+    <string name="chiamata_lesson_call_done">It is the strongest card you are missing in that suit: the suit becomes trumps and whoever holds the three plays with you.</string>
+    <string name="chiamata_lesson_call_retry">That would make trumps of a suit where you have little. Call in your long suit.</string>
+    <string name="chiamata_lesson_feed_title">Helping your partner</string>
+    <string name="chiamata_lesson_feed_body">You are the caller and your partner, now revealed, has played the ace of trumps, which nothing can beat. What do you give them?</string>
+    <string name="chiamata_lesson_feed_done">An ace as a present: 11 points for your side.</string>
+    <string name="chiamata_lesson_feed_retry">That card is worth nothing. The trick is your partner\'s: load it with points.</string>
+</resources>

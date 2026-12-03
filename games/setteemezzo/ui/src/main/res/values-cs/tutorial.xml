@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Karta, nebo stát</string>
+    <string name="sette_lesson_low_body">Tvoje skrytá karta je trojka. Co uděláš?</string>
+    <string name="sette_lesson_low_done">S trojkou máš daleko: vzít kartu je správně.</string>
+    <string name="sette_lesson_low_retry">S trojkou tě banka skoro vždy porazí. Ber dál.</string>
+    <string name="sette_lesson_high_title">Kdy přestat</string>
+    <string name="sette_lesson_high_body">Máš šestku a figuru: šest a půl. Co uděláš?</string>
+    <string name="sette_lesson_high_done">Šest a půl je dobré skóre: s další kartou bys častěji přetáhl, než si polepšil.</string>
+    <string name="sette_lesson_high_retry">Riskantní: eso nebo figura pomůžou, ale všechny ostatní karty znamenají přetažení a je jich většina. Zkus to znovu.</string>
+</resources>

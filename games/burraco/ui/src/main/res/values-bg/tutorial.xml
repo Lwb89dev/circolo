@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Нова комбинация на масата</string>
+    <string name="burraco_lesson_run_body">Избери картите, които образуват поредица, и ги сложи на масата.</string>
+    <string name="burraco_lesson_run_done">Три поредни карти от една боя: комбинацията ти е на масата.</string>
+    <string name="burraco_lesson_wild_title">Дивите карти</string>
+    <string name="burraco_lesson_wild_body">Жокерите и двойките са диви: заместват една карта, по една на комбинация. Имаш две дами: довърши комбинацията.</string>
+    <string name="burraco_lesson_wild_done">Две дами и жокерът образуват комбинация.</string>
+    <string name="burraco_lesson_close_title">Затваряне</string>
+    <string name="burraco_lesson_close_body">Взел си поцетото, вашата страна има бурако и ти остават две карти: едната се добавя, другата се хвърля за затваряне. Коя хвърляш?</string>
+    <string name="burraco_lesson_close_done">Попът се хвърля, а добавеният преди това жокер остава на масата: затвори, 100 точки.</string>
+</resources>

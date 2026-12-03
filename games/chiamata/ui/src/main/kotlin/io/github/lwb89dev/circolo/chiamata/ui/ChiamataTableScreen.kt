@@ -78,6 +78,7 @@ import io.github.lwb89dev.circolo.table.TableFrame
 import io.github.lwb89dev.circolo.table.TableOutlinedButton
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.TableUi
+import io.github.lwb89dev.circolo.table.Throwing
 import io.github.lwb89dev.circolo.table.matchTitle
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
@@ -221,6 +222,7 @@ fun ChiamataTableScreen(
                     onZoom = zoom,
                     selected = setOfNotNull(selected),
                     suggested = setOfNotNull((ui.advice as? ChiamataAction.Play)?.card),
+                    throwing = Throwing(ui.myTurn && view.phase == ChiamataPhase.PLAYING, ui.busy, viewModel::throwCard),
                 )
                 if (biddingNow) {
                     BidPanel(

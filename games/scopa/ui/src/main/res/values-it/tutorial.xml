@@ -1,17 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tutorial_title">Partita guidata</string>
-    <string name="tutorial_step">Passo %1$d di %2$d</string>
-    <string name="tutorial_next">Avanti</string>
-    <string name="tutorial_previous">Passo precedente</string>
-    <string name="tutorial_retry">Ripeti il passo</string>
-    <string name="tutorial_skip">Salta</string>
     <string name="tutorial_try">Prova tu: scegli una carta in basso, poi le carte da prendere.</string>
-    <string name="tutorial_opponent_cards">Carte dell\'avversario, scoperte</string>
-    <string name="tutorial_table_label">In tavola</string>
-    <string name="tutorial_hand_label">La tua mano</string>
-    <string name="tutorial_open_match">Gioca a carte scoperte</string>
-    <string name="tutorial_real_match">Sfida il Principiante</string>
 
     <string name="tutorial_goal_title">Lo scopo del gioco</string>
     <string name="tutorial_goal_body">A turno si cala una carta per prendere quelle in tavola. Alla fine di ogni smazzata si contano i punti: carte, denari, settebello, primiera e scope. Qui vedi anche le carte dell\'avversario, per imparare.</string>
@@ -22,7 +11,7 @@
     <string name="tutorial_single_body">Stavolta in tavola c\'è anche un sette. Hai ancora il tuo sette: che cosa puoi prendere?</string>
     <string name="tutorial_single_done">Se c\'è una carta di pari valore si prende quella, non la somma. Tre e quattro restano in tavola.</string>
     <string name="tutorial_choice_title">Quando le prese sono più d\'una</string>
-    <string name="tutorial_choice_body">Il cavallo vale nove. In tavola ci sono due modi di fare nove: scegline uno.</string>
+    <string name="tutorial_choice_body">Il cavallo (la donna nei mazzi francesi) vale nove. In tavola ci sono due modi di fare nove: scegline uno.</string>
     <string name="tutorial_choice_three">Asso, tre e cinque: tre carte in un colpo. Anche quattro più cinque era valido: scegli tu, secondo cosa ti serve.</string>
     <string name="tutorial_choice_two">Quattro più cinque è valido. C\'era anche asso, tre e cinque: più carte, ma con un asso in meno in tavola.</string>
     <string name="tutorial_forced_title">Se puoi prendere, devi</string>

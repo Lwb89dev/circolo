@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Följa färg</string>
+    <string name="tressette_lesson_follow_body">Motståndaren har spelat ut. Du har en mäktig trea, men i en annan färg. Vad spelar du?</string>
+    <string name="tressette_lesson_follow_done">Man följer färg om man kan, även med ett litet kort. Sexan slår femman: sticket är ditt.</string>
+    <string name="tressette_lesson_win_title">Vilket är starkast</string>
+    <string name="tressette_lesson_win_body">Styrkeordningen följer inte siffrorna. Vilket av dina kort vinner sticket?</string>
+    <string name="tressette_lesson_win_done">Tvåan går bara efter trean.</string>
+    <string name="tressette_lesson_win_retry">Det kortet är lägre: sticket går till motståndaren. Försök igen.</string>
+    <string name="tressette_lesson_feed_title">Poäng till partnern</string>
+    <string name="tressette_lesson_feed_body">Din partner spelade ut trean: inget slår den. Vad lägger du under?</string>
+    <string name="tressette_lesson_feed_done">Esset är värt en hel poäng: nu är det ert.</string>
+    <string name="tressette_lesson_feed_retry">Det kortet är värt inget. Sticket är säkert: lägg i poäng.</string>
+</resources>

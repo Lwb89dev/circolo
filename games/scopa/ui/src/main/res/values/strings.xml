@@ -14,7 +14,6 @@
     <string name="setup_start">Take a seat</string>
     <string name="setup_resume">Resume the game in progress</string>
     <string name="setup_replaces">Starting a new game deletes the one in progress.</string>
-    <string name="setup_tutorial">Learn with the guided game</string>
 
     <string name="level_1">Beginner</string>
     <string name="level_1_detail">Plays simply and makes mistakes</string>

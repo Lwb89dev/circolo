@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Following suit</string>
+    <string name="tressette_lesson_follow_body">Your opponent has led. You hold a mighty three, but of another suit. What do you play?</string>
+    <string name="tressette_lesson_follow_done">You follow suit if you can, even with a small card. The six beats the five: the trick is yours.</string>
+    <string name="tressette_lesson_win_title">Which is stronger</string>
+    <string name="tressette_lesson_win_body">The order of strength does not follow the numbers. Which of your cards wins the trick?</string>
+    <string name="tressette_lesson_win_done">The two is second only to the three.</string>
+    <string name="tressette_lesson_win_retry">That card ranks lower: the trick goes to your opponent. Try again.</string>
+    <string name="tressette_lesson_feed_title">Points for your partner</string>
+    <string name="tressette_lesson_feed_body">Your partner led the three: nothing can beat it. What do you put under it?</string>
+    <string name="tressette_lesson_feed_done">The ace is worth a whole point: now it is yours and your partner\'s.</string>
+    <string name="tressette_lesson_feed_retry">That card is worth nothing. The trick is safe: put points into it.</string>
+</resources>

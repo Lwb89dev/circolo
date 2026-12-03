@@ -120,6 +120,14 @@ class BriscolaViewModel(
         if (mutableSelected.value == card.id) confirm() else mutableSelected.value = card.id
     }
 
+    /** Swiped up onto the table: played at once. */
+    fun throwCard(card: Card): Boolean {
+        if (!table.value.myTurn) return false
+        mutableSelected.value = card.id
+        confirm()
+        return true
+    }
+
     fun cancel() {
         mutableSelected.value = null
     }

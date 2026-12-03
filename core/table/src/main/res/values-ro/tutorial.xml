@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="table_tutorial_title">Partidă ghidată</string>
+    <string name="table_tutorial_step">Pasul %1$d din %2$d</string>
+    <string name="table_tutorial_next">Înainte</string>
+    <string name="table_tutorial_previous">Pasul anterior</string>
+    <string name="table_tutorial_retry">Repetă acest pas</string>
+    <string name="table_tutorial_skip">Omite</string>
+    <string name="table_tutorial_opponent_cards">Cărțile adversarului, descoperite</string>
+    <string name="table_tutorial_table">Pe masă</string>
+    <string name="table_tutorial_hand">Mâna ta</string>
+    <string name="table_tutorial_open_match">Joacă cu cărți descoperite</string>
+    <string name="table_tutorial_real_match">Provoacă Începătorul</string>
+    <string name="table_tutorial_end_title">Ești gata</string>
+    <string name="table_setup_tutorial">Învață cu partida ghidată</string>
+    <string name="table_tutorial_ranking">De la cea mai tare</string>
+    <string name="table_tutorial_example">Exemplu</string>
+    <string name="table_tutorial_trump">Atu</string>
+    <string name="table_tutorial_confirm">Confirmă</string>
+    <string name="table_tutorial_try_cards">Încearcă: atinge cărțile și confirmă cu butonul.</string>
+    <string name="table_tutorial_try_answer">Încearcă: alege răspunsul.</string>
+    <string name="table_tutorial_end_body">Acum încearcă un joc: cu cărțile la vedere și sfaturi, sau contra Începătorului. Jocul cu cărți la vedere nu intră în statistici.</string>
+    <string name="table_tutorial_throw_title">Aruncă cartea</string>
+    <string name="table_tutorial_throw_body">Ca să joci o carte o poți atinge de două ori sau o poți glisa în sus. Încearcă.</string>
+    <string name="table_tutorial_throw_done">Jucată! Dacă preferi, butonul de jos e mereu acolo.</string>
+</resources>

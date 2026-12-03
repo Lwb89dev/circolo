@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">Pierwsza ręka</string>
+    <string name="poker_lesson_second">Druga ręka</string>
+    <string name="poker_lesson_open_button">Otwieram</string>
+    <string name="poker_lesson_change_button">Wymień karty</string>
+    <string name="poker_lesson_board">Karty wspólne</string>
+    <string name="poker_lesson_i_win">Wygrywam ja</string>
+    <string name="poker_lesson_they_win">Wygrywa przeciwnik</string>
+    <string name="poker_lesson_compare_title">Która wygrywa?</string>
+    <string name="poker_lesson_compare_body">W krótkiej talii: który z tych dwóch układów jest wyższy?</string>
+    <string name="poker_lesson_compare_done">Kolor bije fulla: przy mniejszej liczbie kart jest rzadszy.</string>
+    <string name="poker_lesson_compare_retry">Nie w pokerze włoskim: talia jest krótka i o kolor trudno. Spróbuj jeszcze raz.</string>
+    <string name="poker_lesson_tens_title">Czy możesz otworzyć?</string>
+    <string name="poker_lesson_tens_body">Mówisz pierwszy. Co robisz?</string>
+    <string name="poker_lesson_tens_done">Para dziesiątek nie wystarczy: potrzeba przynajmniej waletów.</string>
+    <string name="poker_lesson_kings_title">Otwarcie</string>
+    <string name="poker_lesson_kings_body">A z tym układem?</string>
+    <string name="poker_lesson_kings_done">Para króli przewyższa minimum: otwierasz.</string>
+    <string name="poker_lesson_kings_retry">Z parą króli możesz otworzyć: pasując, oddajesz inicjatywę innym. Spróbuj jeszcze raz.</string>
+    <string name="poker_lesson_draw_title">Wymiana</string>
+    <string name="poker_lesson_draw_body">Masz parę. Dotknij kart do wymiany.</string>
+    <string name="poker_lesson_draw_done">Zatrzymujesz parę i wymieniasz trzy pozostałe.</string>
+    <string name="poker_lesson_draw_pair">Tak wyrzucasz parę, czyli cały swój układ. Spróbuj jeszcze raz.</string>
+    <string name="poker_lesson_draw_more">Zatrzymać parę to dobrze, ale tu opłaca się wymienić wszystkie pozostałe.</string>
+    <string name="poker_lesson_best_title">Najlepsza piątka</string>
+    <string name="poker_lesson_best_body">Liczy się tylko pięć najlepszych kart spośród twoich dwóch i pięciu wspólnych. Wybierz pięć.</string>
+    <string name="poker_lesson_best_done">Kolor z asem: dużo lepiej niż para siódemek na stole.</string>
+    <string name="poker_lesson_best_retry">Jest coś lepszego: policz karty w jednym kolorze. Spróbuj jeszcze raz.</string>
+    <string name="poker_lesson_showdown_title">Kto wygrywa?</string>
+    <string name="poker_lesson_showdown_body">Karty zostają odkryte. Kto bierze pulę?</string>
+    <string name="poker_lesson_showdown_done">Obaj mają dwie pary, ale u przeciwnika zaczynają się od asów.</string>
+    <string name="poker_lesson_showdown_retry">Spójrz na najwyższą parę każdego: twoje walety są poniżej tych asów. Spróbuj jeszcze raz.</string>
+    <string name="poker_lesson_free_title">Gdy nic nie kosztuje</string>
+    <string name="poker_lesson_free_body">Twoja ręka jest słaba, ale nikt nie postawił i jest twoja kolej.</string>
+    <string name="poker_lesson_free_done">Czekanie nic nie kosztuje: spasować możesz zawsze później.</string>
+    <string name="poker_lesson_free_retry">Pasując teraz, oddajesz swój udział w puli: dopóki nikt nie stawia, czekanie jest darmowe. Spróbuj jeszcze raz.</string>
+</resources>

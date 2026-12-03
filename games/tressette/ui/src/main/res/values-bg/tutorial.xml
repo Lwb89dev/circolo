@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Отговаряне на боя</string>
+    <string name="tressette_lesson_follow_body">Противникът излезе. Имаш мощна тройка, но от друга боя. Какво играеш?</string>
+    <string name="tressette_lesson_follow_done">На боята се отговаря, ако може, дори с малка карта. Шестицата бие петицата: взятката е твоя.</string>
+    <string name="tressette_lesson_win_title">Кое е по-силно</string>
+    <string name="tressette_lesson_win_body">Редът по сила не следва числата. Коя твоя карта печели взятката?</string>
+    <string name="tressette_lesson_win_done">Двойката отстъпва само на тройката.</string>
+    <string name="tressette_lesson_win_retry">Тази карта е по-слаба: взятката отива при противника. Опитай пак.</string>
+    <string name="tressette_lesson_feed_title">Точки за партньора</string>
+    <string name="tressette_lesson_feed_body">Партньорът излезе с тройката: нищо не я бие. Какво слагаш под нея?</string>
+    <string name="tressette_lesson_feed_done">Асото струва цяла точка: вече е ваша.</string>
+    <string name="tressette_lesson_feed_retry">Тази карта не струва нищо. Взятката е сигурна: сложи точки в нея.</string>
+</resources>

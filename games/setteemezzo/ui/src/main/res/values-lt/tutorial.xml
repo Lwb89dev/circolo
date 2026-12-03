@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Korta ar gana</string>
+    <string name="sette_lesson_low_body">Jūsų paslėpta korta yra trejetas. Ką darysite?</string>
+    <string name="sette_lesson_low_done">Su trimis dar toli: teisinga prašyti kortos.</string>
+    <string name="sette_lesson_low_retry">Su trimis bankas beveik visada jus įveiks. Imkite dar.</string>
+    <string name="sette_lesson_high_title">Kada sustoti</string>
+    <string name="sette_lesson_high_body">Turite šešetą ir figūrą: šeši su puse. Ką darysite?</string>
+    <string name="sette_lesson_high_done">Šeši su puse – geras rezultatas: su dar viena korta dažniau persiimtumėte, nei pagerintumėte.</string>
+    <string name="sette_lesson_high_retry">Rizikinga: tūzas ar figūra padeda, bet visos kitos kortos reiškia perviršį, ir jų daugiau. Bandykite dar.</string>
+</resources>

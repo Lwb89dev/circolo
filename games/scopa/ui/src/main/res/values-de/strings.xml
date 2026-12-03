@@ -53,7 +53,6 @@
     <string name="setup_target">Punkte zum Sieg</string>
     <string name="setup_deck_only">%1$s. Wähle dein Deck in der Sammlung.</string>
     <string name="setup_replaces">Ein neues Spiel löscht das laufende.</string>
-    <string name="setup_tutorial">Mit der geführten Partie lernen</string>
     <string name="level_1_detail">Spielt einfach und macht Fehler</string>
     <string name="level_2_detail">Sticht gut, zählt aber keine Karten</string>
     <string name="level_3_detail">Merkt sich Karten und hütet sich vor Scopas</string>

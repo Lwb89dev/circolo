@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Vyložit kombinaci</string>
+    <string name="burraco_lesson_run_body">Vyber karty, které tvoří postupku, a polož je na stůl.</string>
+    <string name="burraco_lesson_run_done">Tři po sobě jdoucí karty jedné barvy: tvoje kombinace je na stole.</string>
+    <string name="burraco_lesson_wild_title">Divoké karty</string>
+    <string name="burraco_lesson_wild_body">Žolíky a dvojky jsou divoké: nahrazují kartu, jednu na kombinaci. Máš dvě dámy: doplň kombinaci.</string>
+    <string name="burraco_lesson_wild_done">Dvě dámy a žolík tvoří kombinaci.</string>
+    <string name="burraco_lesson_close_title">Zavření</string>
+    <string name="burraco_lesson_close_body">Vzal sis pozzetto, vaše strana má burraco a zbývají ti dvě karty: jednu přiložíš, druhou odhodíš a zavřeš. Kterou odhodíš?</string>
+    <string name="burraco_lesson_close_done">Král jde na odhoz a dříve přiložený žolík zůstane na stole: zavřel jsi, 100 bodů.</string>
+</resources>

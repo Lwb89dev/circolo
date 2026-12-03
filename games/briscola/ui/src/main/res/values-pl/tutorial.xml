@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Weź w kolorze</string>
+    <string name="briscola_lesson_take_body">Przeciwnik wyszedł królem. Chcesz tę lewę: którą kartę zagrasz?</string>
+    <string name="briscola_lesson_take_done">Wzięta: as w tym samym kolorze bije króla, a lewa jest warta 15 punktów.</string>
+    <string name="briscola_lesson_take_retry">Tak lewa zostaje u przeciwnika. W tym kolorze potrzebujesz karty mocniejszej od króla.</string>
+    <string name="briscola_lesson_trump_title">Przebij atutem</string>
+    <string name="briscola_lesson_trump_body">Przeciwnik wyszedł asem: 11 punktów. Nie masz w tym kolorze nic mocniejszego. Jak go wziąć?</string>
+    <string name="briscola_lesson_trump_done">Nawet najmniejszy atut bije asa innego koloru.</string>
+    <string name="briscola_lesson_trump_retry">Tak as zostaje u przeciwnika. Sprawdź, który kolor jest atutowy.</string>
+    <string name="briscola_lesson_free_title">Bez przymusu</string>
+    <string name="briscola_lesson_free_body">Karta na stole nie jest nic warta, a dokładać do koloru nie trzeba. Co zrzucisz?</string>
+    <string name="briscola_lesson_free_done">Dobrze: tracisz lewę bez punktów i zachowujesz dobre karty.</string>
+    <string name="briscola_lesson_free_wasted">Wygrywasz ją, ale marnujesz atutowego asa na nic. Zachowaj go na porządny łup.</string>
+    <string name="briscola_lesson_free_gift">Właśnie oddałeś trójkę: 10 punktów dla przeciwnika. Spróbuj jeszcze raz.</string>
+</resources>

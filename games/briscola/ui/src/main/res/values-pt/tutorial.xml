@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Ganhar no naipe</string>
+    <string name="briscola_lesson_take_body">O adversário saiu com um rei. Quer esta vaza: que carta joga?</string>
+    <string name="briscola_lesson_take_done">Ganha: o ás do mesmo naipe bate o rei, e a vaza vale 15 pontos.</string>
+    <string name="briscola_lesson_take_retry">Assim a vaza fica para o adversário. Nesse naipe precisa de uma carta mais forte do que o rei.</string>
+    <string name="briscola_lesson_trump_title">Cortar com trunfo</string>
+    <string name="briscola_lesson_trump_body">O adversário saiu com um ás: 11 pontos. Não tem nada mais forte nesse naipe. Como o apanha?</string>
+    <string name="briscola_lesson_trump_done">Até o trunfo mais pequeno bate o ás de outro naipe.</string>
+    <string name="briscola_lesson_trump_retry">Assim o ás fica para o adversário. Veja qual é o naipe de trunfo.</string>
+    <string name="briscola_lesson_free_title">Sem obrigação</string>
+    <string name="briscola_lesson_free_body">A carta na mesa não vale nada e não é obrigado a assistir ao naipe. O que larga?</string>
+    <string name="briscola_lesson_free_done">Certo: perde uma vaza sem pontos e guarda as cartas boas.</string>
+    <string name="briscola_lesson_free_wasted">Ganha-a, mas gasta o ás de trunfo para nada. Guarde-o para um bom prémio.</string>
+    <string name="briscola_lesson_free_gift">Acabou de oferecer um três: 10 pontos ao adversário. Tente de novo.</string>
+</resources>

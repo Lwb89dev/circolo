@@ -271,6 +271,7 @@ fun SideSeat(
  *   outside the hand leaves the order as it was.
  * @param dragAnywhere the drag starts in any direction, not only sideways: for hands that never need to scroll.
  * @param arrivesFrom where a card that has just entered the hand flies from
+ * @param throwing if present, a card can also be played by swiping it up. Not together with [onReorder].
  */
 @Composable
 fun PlayerHand(
@@ -289,6 +290,7 @@ fun PlayerHand(
     onDropCard: ((Card, Offset) -> Boolean)? = null,
     dragAnywhere: Boolean = false,
     arrivesFrom: (Card) -> String = { Spots.STOCK },
+    throwing: Throwing? = null,
 ) {
     val lines = ((cards.size + perRow - 1) / perRow).coerceAtLeast(1)
     val rows = if (lines > 1) cards.chunked((cards.size + lines - 1) / lines) else listOf(cards)
@@ -340,12 +342,13 @@ fun PlayerHand(
                 LaunchedEffect(place.y) { y.animateTo(place.y, tween(glide)) }
                 val lift by animateDpAsState(if (isSelected) (-12).dp else 0.dp, tween(glide / 2), label = "lift")
                 val scope = rememberCoroutineScope()
+                val flick = rememberFlick(card.id)
                 PlayingCard(
                     deck,
                     card.face,
                     Modifier
                         .offset { IntOffset(x.value.roundToPx(), (y.value + lift).roundToPx()) }
-                        .zIndex(if (dragged) cards.size.toFloat() else place.index.toFloat())
+                        .zIndex(if (dragged || flick.lifted) cards.size.toFloat() else place.index.toFloat())
                         .then(
                             if (onReorder == null) {
                                 Modifier
@@ -403,6 +406,15 @@ fun PlayerHand(
                                             if (began) dragging?.invoke(card, null)
                                         }
                                     }
+                                }
+                            },
+                        )
+                        .then(
+                            if (throwing == null) {
+                                Modifier
+                            } else {
+                                Modifier.flickUp(flick, throwing.ready, throwing.pending, motionKey(card.id)) {
+                                    throwing.play(card)
                                 }
                             },
                         )

@@ -55,7 +55,7 @@
     <string name="tressette_rules_goal_title">Obiettivo</string>
     <string name="tressette_rules_goal">Raggiungere per primi il punteggio scelto sommando i punti delle prese e delle accuse.</string>
     <string name="tressette_rules_values_title">Forza e punti</string>
-    <string name="tressette_rules_values">Dalla più forte: 3, 2, asso, re, cavallo, fante, 7, 6, 5, 4. L\'asso vale 1 punto; 3, 2 e figure un terzo; l\'ultima presa 1. Le frazioni si scartano a fine mano: le prese valgono 11 punti in tutto.</string>
+    <string name="tressette_rules_values">Dalla più forte: 3, 2, asso, re, cavallo, donna (coi mazzi francesi: re, donna, fante), 7, 6, 5, 4. L\'asso vale 1 punto; 3, 2 e figure un terzo; l\'ultima presa 1. Le frazioni si scartano a fine mano: le prese valgono 11 punti in tutto.</string>
     <string name="tressette_rules_trick_title">La presa</string>
     <string name="tressette_rules_trick">Chi segue deve rispondere al seme, se può. Vince la carta più forte del seme di uscita. Non c\'è briscola.</string>
     <string name="tressette_rules_declare_title">Accuse</string>

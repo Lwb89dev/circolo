@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="burraco_lesson_run_title">Abrir um jogo</string>
+    <string name="burraco_lesson_run_body">Escolha as cartas que formam uma sequência e ponha-as na mesa.</string>
+    <string name="burraco_lesson_run_done">Três cartas seguidas do mesmo naipe: o seu jogo está na mesa.</string>
+    <string name="burraco_lesson_wild_title">Os jokers</string>
+    <string name="burraco_lesson_wild_body">Jokers e dois são cartas livres: substituem uma carta, uma só por jogo. Tem duas damas: complete o jogo.</string>
+    <string name="burraco_lesson_wild_done">Duas damas e o joker formam uma combinação.</string>
+    <string name="burraco_lesson_close_title">Fechar</string>
+    <string name="burraco_lesson_close_body">Apanhou o pozzetto, a sua equipa tem um burraco e restam-lhe duas cartas: uma junta-se a um jogo, a outra descarta-se para fechar. Qual descarta?</string>
+    <string name="burraco_lesson_close_done">O rei vai para o descarte e o joker, juntado antes, fica na mesa: fechou, 100 pontos.</string>
+</resources>

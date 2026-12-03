@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sette_lesson_low_title">Kortti vai jää</string>
+    <string name="sette_lesson_low_body">Piilokorttisi on kolmonen. Mitä teet?</string>
+    <string name="sette_lesson_low_done">Kolmosella olet kaukana: kortin pyytäminen on oikein.</string>
+    <string name="sette_lesson_low_retry">Kolmosella pankki voittaa sinut lähes aina. Pyydä lisää.</string>
+    <string name="sette_lesson_high_title">Milloin lopettaa</string>
+    <string name="sette_lesson_high_body">Sinulla on kuutonen ja kuvakortti: kuusi ja puoli. Mitä teet?</string>
+    <string name="sette_lesson_high_done">Kuusi ja puoli on hyvä tulos: uudella kortilla menisit yli useammin kuin parantaisit.</string>
+    <string name="sette_lesson_high_retry">Riskialtista: ässä tai kuvakortti auttaa, mutta kaikki muut vievät yli, ja niitä on enemmistö. Yritä uudelleen.</string>
+</resources>

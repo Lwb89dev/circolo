@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">First hand</string>
+    <string name="poker_lesson_second">Second hand</string>
+    <string name="poker_lesson_open_button">Open</string>
+    <string name="poker_lesson_change_button">Change cards</string>
+    <string name="poker_lesson_board">Community cards</string>
+    <string name="poker_lesson_i_win">I win</string>
+    <string name="poker_lesson_they_win">Opponent wins</string>
+    <string name="poker_lesson_compare_title">Which wins?</string>
+    <string name="poker_lesson_compare_body">With the short deck, which of these two hands ranks higher?</string>
+    <string name="poker_lesson_compare_done">The flush beats the full house: with fewer cards it is rarer.</string>
+    <string name="poker_lesson_compare_retry">Not in Italian poker: the deck is short and a flush is hard to make. Try again.</string>
+    <string name="poker_lesson_tens_title">Can you open?</string>
+    <string name="poker_lesson_tens_body">You speak first. What do you do?</string>
+    <string name="poker_lesson_tens_done">A pair of tens is not enough: you need at least jacks.</string>
+    <string name="poker_lesson_kings_title">Opening</string>
+    <string name="poker_lesson_kings_body">And with this hand?</string>
+    <string name="poker_lesson_kings_done">A pair of kings is above the minimum: you open.</string>
+    <string name="poker_lesson_kings_retry">With a pair of kings you can open: passing leaves the lead to others. Try again.</string>
+    <string name="poker_lesson_draw_title">The draw</string>
+    <string name="poker_lesson_draw_body">You have a pair. Tap the cards to change.</string>
+    <string name="poker_lesson_draw_done">You keep the pair and change the other three.</string>
+    <string name="poker_lesson_draw_pair">That throws away your pair, which is your hand. Try again.</string>
+    <string name="poker_lesson_draw_more">Keeping the pair is right, but here it pays to change all the others.</string>
+    <string name="poker_lesson_best_title">The best five</string>
+    <string name="poker_lesson_best_body">Only the best five cards among your two and the five community ones count. Choose the five.</string>
+    <string name="poker_lesson_best_done">An ace-high flush: far better than the pair of sevens on the table.</string>
+    <string name="poker_lesson_best_retry">There is something better: count the cards of the same suit. Try again.</string>
+    <string name="poker_lesson_showdown_title">Who wins?</string>
+    <string name="poker_lesson_showdown_body">The cards are shown. Who takes the pot?</string>
+    <string name="poker_lesson_showdown_done">Two pair each, but your opponent\'s starts with aces.</string>
+    <string name="poker_lesson_showdown_retry">Look at the highest pair of each: your jacks rank below those aces. Try again.</string>
+    <string name="poker_lesson_free_title">When it is free</string>
+    <string name="poker_lesson_free_body">Your hand is poor, but nobody has bet and it is your turn.</string>
+    <string name="poker_lesson_free_done">Checking costs nothing: you can always fold later.</string>
+    <string name="poker_lesson_free_retry">Folding now gives up your share of the pot: while nobody bets, checking is free. Try again.</string>
+</resources>

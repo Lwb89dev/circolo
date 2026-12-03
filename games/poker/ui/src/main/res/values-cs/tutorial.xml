@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="poker_lesson_first">První list</string>
+    <string name="poker_lesson_second">Druhý list</string>
+    <string name="poker_lesson_open_button">Zahajuji</string>
+    <string name="poker_lesson_change_button">Vyměnit karty</string>
+    <string name="poker_lesson_board">Společné karty</string>
+    <string name="poker_lesson_i_win">Vyhrávám já</string>
+    <string name="poker_lesson_they_win">Vyhrává soupeř</string>
+    <string name="poker_lesson_compare_title">Co vyhrává?</string>
+    <string name="poker_lesson_compare_body">S krátkým balíkem: která z těchto dvou kombinací je vyšší?</string>
+    <string name="poker_lesson_compare_done">Barva bere full house: s méně kartami je vzácnější.</string>
+    <string name="poker_lesson_compare_retry">V italském pokeru ne: balík je krátký a barva se skládá těžko. Zkus to znovu.</string>
+    <string name="poker_lesson_tens_title">Můžeš zahájit?</string>
+    <string name="poker_lesson_tens_body">Mluvíš první. Co uděláš?</string>
+    <string name="poker_lesson_tens_done">Pár desítek nestačí: je potřeba aspoň kluků.</string>
+    <string name="poker_lesson_kings_title">Zahájení</string>
+    <string name="poker_lesson_kings_body">A s tímto listem?</string>
+    <string name="poker_lesson_kings_done">Pár králů překonává minimum: zahajuješ.</string>
+    <string name="poker_lesson_kings_retry">S párem králů můžeš zahájit: pasem přenecháš iniciativu ostatním. Zkus to znovu.</string>
+    <string name="poker_lesson_draw_title">Výměna</string>
+    <string name="poker_lesson_draw_body">Máš pár. Klepni na karty, které vyměníš.</string>
+    <string name="poker_lesson_draw_done">Necháš si pár a vyměníš ostatní tři.</string>
+    <string name="poker_lesson_draw_pair">Tak zahodíš pár, a to je tvoje hra. Zkus to znovu.</string>
+    <string name="poker_lesson_draw_more">Nechat si pár je správně, ale tady se vyplatí vyměnit všechny ostatní.</string>
+    <string name="poker_lesson_best_title">Nejlepších pět</string>
+    <string name="poker_lesson_best_body">Počítá se jen pět nejlepších karet z tvých dvou a pěti společných. Vyber pět.</string>
+    <string name="poker_lesson_best_done">Barva s esem: mnohem lepší než pár sedmiček na stole.</string>
+    <string name="poker_lesson_best_retry">Jde to lépe: spočítej karty jedné barvy. Zkus to znovu.</string>
+    <string name="poker_lesson_showdown_title">Kdo vyhrává?</string>
+    <string name="poker_lesson_showdown_body">Karty se ukazují. Kdo bere banku?</string>
+    <string name="poker_lesson_showdown_done">Oba mají dva páry, ale soupeřovy začínají esy.</string>
+    <string name="poker_lesson_showdown_retry">Podívej se na nejvyšší pár každého: tvoji kluci jsou pod těmi esy. Zkus to znovu.</string>
+    <string name="poker_lesson_free_title">Když je to zadarmo</string>
+    <string name="poker_lesson_free_body">Máš slabý list, ale nikdo nevsadil a jsi na řadě.</string>
+    <string name="poker_lesson_free_done">Čekání nic nestojí: složit můžeš vždy později.</string>
+    <string name="poker_lesson_free_retry">Když složíš teď, vzdáváš se svého podílu na bance: dokud nikdo nesází, čekání je zdarma. Zkus to znovu.</string>
+</resources>

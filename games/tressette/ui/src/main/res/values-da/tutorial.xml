@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Bekende farve</string>
+    <string name="tressette_lesson_follow_body">Modstanderen har spillet ud. Du har en mægtig treer, men i en anden farve. Hvad spiller du?</string>
+    <string name="tressette_lesson_follow_done">Man bekender, hvis man kan, også med et lille kort. Sekseren slår femmeren: stikket er dit.</string>
+    <string name="tressette_lesson_win_title">Hvad er stærkest</string>
+    <string name="tressette_lesson_win_body">Styrkerækkefølgen følger ikke tallene. Hvilket af dine kort vinder stikket?</string>
+    <string name="tressette_lesson_win_done">Toeren overgås kun af treeren.</string>
+    <string name="tressette_lesson_win_retry">Det kort er lavere: stikket går til modstanderen. Prøv igen.</string>
+    <string name="tressette_lesson_feed_title">Point til makkeren</string>
+    <string name="tressette_lesson_feed_body">Din makker spillede treeren ud: intet slår den. Hvad lægger du under?</string>
+    <string name="tressette_lesson_feed_done">Esset er et helt point værd: nu er det jeres.</string>
+    <string name="tressette_lesson_feed_retry">Det kort er intet værd. Stikket er sikkert: læg point i det.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Laikytis spalvos</string>
+    <string name="tressette_lesson_follow_body">Varžovas pradėjo. Turite galingą trejetą, bet kitos spalvos. Ką žaisite?</string>
+    <string name="tressette_lesson_follow_done">Spalvos laikomasi, jei galima, kad ir maža korta. Šešetas muša penketą: kirtis jūsų.</string>
+    <string name="tressette_lesson_win_title">Kuri stipresnė</string>
+    <string name="tressette_lesson_win_body">Stiprumo tvarka neina pagal skaičius. Kuri jūsų korta paima kirtį?</string>
+    <string name="tressette_lesson_win_done">Dviakė nusileidžia tik trejetui.</string>
+    <string name="tressette_lesson_win_retry">Ši korta žemesnė: kirtis atitenka varžovui. Bandykite dar.</string>
+    <string name="tressette_lesson_feed_title">Taškai porininkui</string>
+    <string name="tressette_lesson_feed_body">Porininkas ėjo trejetu: jo niekas nemuša. Ką padėsite po juo?</string>
+    <string name="tressette_lesson_feed_done">Tūzas vertas viso taško: dabar jis jūsų.</string>
+    <string name="tressette_lesson_feed_retry">Ši korta nieko neverta. Kirtis saugus: įdėkite taškų.</string>
+</resources>

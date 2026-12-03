@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Prendere col seme</string>
+    <string name="briscola_lesson_take_body">L\'avversario è uscito con un re. Vuoi questa presa: che carta giochi?</string>
+    <string name="briscola_lesson_take_done">Presa: l\'asso dello stesso seme batte il re, e la presa vale 15 punti.</string>
+    <string name="briscola_lesson_take_retry">Così la presa resta all\'avversario. In quel seme serve una carta più forte del re.</string>
+    <string name="briscola_lesson_trump_title">Tagliare con la briscola</string>
+    <string name="briscola_lesson_trump_body">L\'avversario è uscito con un asso: 11 punti. In quel seme non hai nulla di più forte. Come lo prendi?</string>
+    <string name="briscola_lesson_trump_done">Anche la briscola più piccola batte un asso di un altro seme.</string>
+    <string name="briscola_lesson_trump_retry">Così l\'asso resta all\'avversario. Guarda qual è il seme di briscola.</string>
+    <string name="briscola_lesson_free_title">Nessun obbligo</string>
+    <string name="briscola_lesson_free_body">La carta in tavola non vale nulla e non sei obbligato a rispondere al seme. Che cosa lasci andare?</string>
+    <string name="briscola_lesson_free_done">Giusto: perdi una presa da zero punti e tieni le carte buone.</string>
+    <string name="briscola_lesson_free_wasted">Prendi, ma spendi l\'asso di briscola per niente. Tienilo per un boccone vero.</string>
+    <string name="briscola_lesson_free_gift">Hai appena regalato un tre: 10 punti all\'avversario. Riprova.</string>
+</resources>

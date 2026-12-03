@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Maan tunnustaminen</string>
+    <string name="tressette_lesson_follow_body">Vastustaja avasi. Sinulla on mahtava kolmonen, mutta toista maata. Mitä pelaat?</string>
+    <string name="tressette_lesson_follow_done">Maata tunnustetaan, jos voidaan, pienelläkin kortilla. Kuutonen voittaa viitosen: tikki on sinun.</string>
+    <string name="tressette_lesson_win_title">Kumpi on vahvempi</string>
+    <string name="tressette_lesson_win_body">Vahvuusjärjestys ei seuraa numeroita. Mikä korteistasi voittaa tikin?</string>
+    <string name="tressette_lesson_win_done">Kakkonen häviää vain kolmoselle.</string>
+    <string name="tressette_lesson_win_retry">Se kortti on heikompi: tikki menee vastustajalle. Yritä uudelleen.</string>
+    <string name="tressette_lesson_feed_title">Pisteitä parille</string>
+    <string name="tressette_lesson_feed_body">Parisi avasi kolmosella: mikään ei voita sitä. Mitä laitat sen alle?</string>
+    <string name="tressette_lesson_feed_done">Ässä on kokonaisen pisteen arvoinen: nyt se on teidän.</string>
+    <string name="tressette_lesson_feed_retry">Se kortti on arvoton. Tikki on varma: laita siihen pisteitä.</string>
+</resources>

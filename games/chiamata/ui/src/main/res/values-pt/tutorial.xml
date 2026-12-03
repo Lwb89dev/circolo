@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Licitar ou passar</string>
+    <string name="chiamata_lesson_weak_body">É a sua vez de falar. O que faz com estas oito cartas?</string>
+    <string name="chiamata_lesson_weak_done">Certo: com tão poucos pontos e nenhum naipe forte, é melhor passar.</string>
+    <string name="chiamata_lesson_weak_retry">Com estas cartas dificilmente chegaria a 61, mesmo com um bom parceiro. Tente de novo.</string>
+    <string name="chiamata_lesson_strong_title">Uma mão forte</string>
+    <string name="chiamata_lesson_strong_body">E com estas?</string>
+    <string name="chiamata_lesson_strong_done">Um naipe comprido e muitos pontos: vale a pena licitar.</string>
+    <string name="chiamata_lesson_strong_retry">Tem um naipe comprido com o ás, e ainda um ás e um três: passar seria uma pena.</string>
+    <string name="chiamata_lesson_call_title">Quem chamar</string>
+    <string name="chiamata_lesson_call_body">Ganhou o leilão. O seu naipe forte é aquele de que tem cinco cartas. Que carta chama?</string>
+    <string name="chiamata_lesson_call_done">É a carta mais forte que lhe falta nesse naipe: o naipe passa a trunfo e quem tem o três joga consigo.</string>
+    <string name="chiamata_lesson_call_retry">Assim passaria a trunfo um naipe em que tem pouco. Chame no seu naipe comprido.</string>
+    <string name="chiamata_lesson_feed_title">Ajudar o parceiro</string>
+    <string name="chiamata_lesson_feed_body">É o chamador e o seu parceiro, já revelado, jogou o ás de trunfo, que ninguém bate. O que lhe dá?</string>
+    <string name="chiamata_lesson_feed_done">Um ás de presente: 11 pontos para a sua equipa.</string>
+    <string name="chiamata_lesson_feed_retry">Essa carta não vale nada. A vaza é do parceiro: carregue-a de pontos.</string>
+</resources>

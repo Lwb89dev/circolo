@@ -1,19 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Machine translation, not yet read by a native speaker. -->
 <resources>
-    <string name="tutorial_skip">Passer</string>
-    <string name="tutorial_next">Suivant</string>
     <string name="tutorial_primiera_title">Primiera</string>
-    <string name="tutorial_title">Partie guidée</string>
-    <string name="tutorial_step">Étape %1$d sur %2$d</string>
-    <string name="tutorial_previous">Étape précédente</string>
-    <string name="tutorial_retry">Refaire cette étape</string>
     <string name="tutorial_try">À vous : choisissez une carte en bas, puis les cartes à prendre.</string>
-    <string name="tutorial_opponent_cards">Cartes de l’adversaire, face visible</string>
-    <string name="tutorial_table_label">Sur la table</string>
-    <string name="tutorial_hand_label">Votre main</string>
-    <string name="tutorial_open_match">Jouer à cartes ouvertes</string>
-    <string name="tutorial_real_match">Défier le Débutant</string>
     <string name="tutorial_goal_title">Le but</string>
     <string name="tutorial_goal_body">À tour de rôle, vous jouez une carte pour prendre des cartes de la table. Après chaque donne, on compte : cartes, deniers, settebello, primiera et scopas. Ici vous voyez aussi les cartes de l’adversaire, pour apprendre.</string>
     <string name="tutorial_sum_title">Prise par somme</string>

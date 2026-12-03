@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 — Guided games for every game, and cards thrown with a swipe (2026-12-03)
+
+### New
+
+- **A guided game for every game**: a few situations with the cards face up, some to read and some to try. "Learn" on the home page lists them, and each game's settings link to its own.
+- In Scopa, Briscola and Briscola chiamata a card can be **thrown with a swipe upwards**. Tapping it twice plays it too (new in Scopa). When a Scopa card has more than one possible capture, it stays selected until the cards to take are chosen.
+- The new texts are available in the 25 languages of the app (the 23 added ones are still machine translations).
+
+### Changed
+
+- Italian: with Italian, Spanish and German packs the eight is called "donna", the nine "cavallo" and the ten "re"; French packs keep "fante", "donna" and "re". Rules and deck records say the same.
+- Version code 3.
+
+### Fixed
+
+- Scopa: its settings offer to resume a saved game even after another game has been played. Before, only the most recent game was offered, and starting a new Scopa replaced the one left halfway without a word.
+- Finishing a guided game no longer replaces a game left halfway: it opens the settings, where that game can be resumed.
+
 ## 0.2.0 — Briscola chiamata (2026-12-02)
 
 ### New

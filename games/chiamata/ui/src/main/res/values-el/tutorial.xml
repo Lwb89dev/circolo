@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="chiamata_lesson_weak_title">Δήλωση ή πάσο</string>
+    <string name="chiamata_lesson_weak_body">Είναι η σειρά σου να μιλήσεις. Τι κάνεις με αυτά τα οκτώ φύλλα;</string>
+    <string name="chiamata_lesson_weak_done">Σωστά: με τόσο λίγους πόντους και χωρίς δυνατό χρώμα, καλύτερα πάσο.</string>
+    <string name="chiamata_lesson_weak_retry">Με αυτά τα φύλλα δύσκολα θα φτάσεις τους 61, ακόμη και με καλό συμπαίκτη. Δοκίμασε ξανά.</string>
+    <string name="chiamata_lesson_strong_title">Δυνατό χέρι</string>
+    <string name="chiamata_lesson_strong_body">Και με αυτά;</string>
+    <string name="chiamata_lesson_strong_done">Μακρύ χρώμα και πολλοί πόντοι: αξίζει να δηλώσεις.</string>
+    <string name="chiamata_lesson_strong_retry">Έχεις μακρύ χρώμα με τον άσο, συν έναν άσο και ένα τριάρι: κρίμα να πας πάσο.</string>
+    <string name="chiamata_lesson_call_title">Ποιον να καλέσεις</string>
+    <string name="chiamata_lesson_call_body">Κέρδισες τη δημοπρασία. Το δυνατό σου χρώμα είναι αυτό από το οποίο έχεις πέντε φύλλα. Ποιο φύλλο καλείς;</string>
+    <string name="chiamata_lesson_call_done">Είναι το δυνατότερο φύλλο που σου λείπει στο χρώμα: το χρώμα γίνεται ατού και όποιος έχει το τριάρι παίζει μαζί σου.</string>
+    <string name="chiamata_lesson_call_retry">Έτσι θα γινόταν ατού ένα χρώμα από το οποίο έχεις λίγα. Κάλεσε στο μακρύ σου χρώμα.</string>
+    <string name="chiamata_lesson_feed_title">Βοήθησε τον σύντροφο</string>
+    <string name="chiamata_lesson_feed_body">Είσαι ο καλών και ο σύντροφός σου, που πια φανερώθηκε, έπαιξε τον άσο ατού, που τίποτα δεν τον νικά. Τι του δίνεις;</string>
+    <string name="chiamata_lesson_feed_done">Άσος δώρο: 11 πόντοι για την πλευρά σας.</string>
+    <string name="chiamata_lesson_feed_retry">Αυτό το φύλλο δεν αξίζει τίποτα. Η μπάζα είναι του συντρόφου: φόρτωσέ την πόντους.</string>
+</resources>

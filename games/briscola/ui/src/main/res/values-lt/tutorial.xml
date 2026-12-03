@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="briscola_lesson_take_title">Imkite ta pačia spalva</string>
+    <string name="briscola_lesson_take_body">Varžovas ėjo karaliumi. Norite šio kirčio: kurią kortą žaisite?</string>
+    <string name="briscola_lesson_take_done">Paimta: tos pačios spalvos tūzas muša karalių, o kirtis vertas 15 taškų.</string>
+    <string name="briscola_lesson_take_retry">Taip kirtis lieka varžovui. Toje spalvoje reikia kortos, stipresnės už karalių.</string>
+    <string name="briscola_lesson_trump_title">Kirskite koziriu</string>
+    <string name="briscola_lesson_trump_body">Varžovas ėjo tūzu: 11 taškų. Toje spalvoje nieko stipresnio neturite. Kaip jį paimti?</string>
+    <string name="briscola_lesson_trump_done">Net mažiausias koziris muša kitos spalvos tūzą.</string>
+    <string name="briscola_lesson_trump_retry">Taip tūzas lieka varžovui. Pažiūrėkite, kuri spalva yra koziriai.</string>
+    <string name="briscola_lesson_free_title">Jokios prievolės</string>
+    <string name="briscola_lesson_free_body">Korta ant stalo nieko neverta, o spalvos laikytis neprivaloma. Ką numesite?</string>
+    <string name="briscola_lesson_free_done">Teisingai: atiduodate kirtį be taškų ir pasiliekate geras kortas.</string>
+    <string name="briscola_lesson_free_wasted">Laimite, bet kozirių tūzą iššvaistote veltui. Pasilikite jį rimtam grobiui.</string>
+    <string name="briscola_lesson_free_gift">Ką tik padovanojote trejetą: 10 taškų varžovui. Bandykite dar.</string>
+</resources>

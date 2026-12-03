@@ -9,6 +9,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -18,6 +19,9 @@ import io.github.lwb89dev.circolo.design.CircoloButton
 import io.github.lwb89dev.circolo.design.CircoloOutlinedButton
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.SectionTitle
+
+/** Opens the guided game of the game being set up; absent where there is none to offer. */
+val LocalTutorialLink = staticCompositionLocalOf<(() -> Unit)?> { null }
 
 /**
  * Settings of a game. Game-specific choices go in [options]; opponent, deck and start are the same for all.
@@ -56,6 +60,10 @@ fun GameSetupScreen(
             )
         }
         TextButton(onRules, Modifier.testTag("setup-rules")) { Text(stringResource(R.string.table_setup_rules)) }
+        val tutorial = LocalTutorialLink.current
+        if (tutorial != null && !shared) {
+            TextButton(tutorial, Modifier.testTag("open-tutorial")) { Text(stringResource(R.string.table_setup_tutorial)) }
+        }
 
         options()
 

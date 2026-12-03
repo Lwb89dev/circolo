@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scala_lesson_set_label">Tris</string>
+    <string name="scala_lesson_run_label">Skala</string>
+    <string name="scala_lesson_set_title">Iste jačine</string>
+    <string name="scala_lesson_set_body">Odaberi karte koje čine tris i izloži ih.</string>
+    <string name="scala_lesson_set_done">Ista jačina, sve boje različite: to je tris.</string>
+    <string name="scala_lesson_run_title">Karte u nizu</string>
+    <string name="scala_lesson_run_body">Sad odaberi karte koje čine skalu.</string>
+    <string name="scala_lesson_run_done">Tri uzastopne karte iste boje: to je skala.</string>
+    <string name="scala_lesson_open_title">Otvaranje s 40</string>
+    <string name="scala_lesson_open_body">Za otvaranje treba barem 40 bodova u novim kombinacijama. Odaberi sve karte koje izlažeš.</string>
+    <string name="scala_lesson_open_done">Trideset od kraljeva i dvanaest od skale: četrdeset i dva, otvoreno.</string>
+    <string name="scala_lesson_discard_title">Odbacivanje</string>
+    <string name="scala_lesson_discard_body">Još nisi otvorio i moraš baciti kartu. Koju smiješ pustiti?</string>
+    <string name="scala_lesson_discard_done">Kralj se nigdje na stolu ne uklapa: možeš ga baciti.</string>
+</resources>

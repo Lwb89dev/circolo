@@ -8,6 +8,7 @@ import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.scopa.Captures
 import io.github.lwb89dev.circolo.scopa.ScopaValues
+import io.github.lwb89dev.circolo.table.R as TableR
 
 private val DECK = DeckCompositions.LATIN_40.instantiate()
 
@@ -23,6 +24,7 @@ data class Verdict(val solved: Boolean, @StringRes val message: Int)
  * A scripted scenario. Other players' cards are face up.
  *
  * @param judge `null` for read-only steps
+ * @param hint what to do, when the usual "choose a card, then what it takes" would not fit
  */
 data class TutorialStep(
     @StringRes val title: Int,
@@ -31,6 +33,7 @@ data class TutorialStep(
     val table: List<Card> = emptyList(),
     val opponent: List<Card> = emptyList(),
     val judge: ((TutorialPlay) -> Verdict)? = null,
+    @StringRes val hint: Int? = null,
 )
 
 /** Result of an attempt. */
@@ -151,6 +154,14 @@ object ScopaTutorial {
             R.string.tutorial_primiera_title,
             R.string.tutorial_primiera_body,
             hand = listOf(SETTEBELLO, card(Rank.SIX, Suit.CUPS), card(Rank.ACE, Suit.SWORDS), card(Rank.KING, Suit.CLUBS)),
+        ),
+        TutorialStep(
+            TableR.string.table_tutorial_throw_title,
+            TableR.string.table_tutorial_throw_body,
+            hand = listOf(card(Rank.KING, Suit.CLUBS)),
+            table = listOf(card(Rank.TWO, Suit.CUPS), card(Rank.FOUR, Suit.SWORDS)),
+            judge = { Verdict(true, TableR.string.table_tutorial_throw_done) },
+            hint = TableR.string.table_tutorial_try_cards,
         ),
         TutorialStep(R.string.tutorial_end_title, R.string.tutorial_end_body),
     )

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Masti tunnistamine</string>
+    <string name="tressette_lesson_follow_body">Vastane käis välja. Sul on vägev kolm, aga teisest mastist. Mida käid?</string>
+    <string name="tressette_lesson_follow_done">Masti tunnistatakse, kui saab, kas või väikese kaardiga. Kuus lööb viit: tihi on sinu.</string>
+    <string name="tressette_lesson_win_title">Kumb on tugevam</string>
+    <string name="tressette_lesson_win_body">Tugevuse järjekord ei käi numbrite järgi. Milline sinu kaart võtab tihi?</string>
+    <string name="tressette_lesson_win_done">Kaks jääb alla ainult kolmele.</string>
+    <string name="tressette_lesson_win_retry">See kaart on madalam: tihi läheb vastasele. Proovi uuesti.</string>
+    <string name="tressette_lesson_feed_title">Punktid paarilisele</string>
+    <string name="tressette_lesson_feed_body">Paariline käis kolme: miski ei löö seda. Mida paned selle alla?</string>
+    <string name="tressette_lesson_feed_done">Äss on väärt terve punkti: nüüd on see teie oma.</string>
+    <string name="tressette_lesson_feed_retry">See kaart pole midagi väärt. Tihi on kindel: pane sinna punkte.</string>
+</resources>

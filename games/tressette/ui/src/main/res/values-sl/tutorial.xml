@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tressette_lesson_follow_title">Sledi barvi</string>
+    <string name="tressette_lesson_follow_body">Nasprotnik je začel. Imaš mogočno trojko, a v drugi barvi. Kaj igraš?</string>
+    <string name="tressette_lesson_follow_done">Barvi se sledi, če se da, tudi z majhno karto. Šestica premaga petico: štih je tvoj.</string>
+    <string name="tressette_lesson_win_title">Katera je močnejša</string>
+    <string name="tressette_lesson_win_body">Vrstni red moči ne sledi številkam. Katera tvoja karta dobi štih?</string>
+    <string name="tressette_lesson_win_done">Dvojka zaostaja le za trojko.</string>
+    <string name="tressette_lesson_win_retry">Ta karta je nižja: štih gre nasprotniku. Poskusi znova.</string>
+    <string name="tressette_lesson_feed_title">Točke partnerju</string>
+    <string name="tressette_lesson_feed_body">Partner je začel s trojko: nič je ne premaga. Kaj položiš pod njo?</string>
+    <string name="tressette_lesson_feed_done">As je vreden celo točko: zdaj je vaš.</string>
+    <string name="tressette_lesson_feed_retry">Ta karta ni vredna nič. Štih je varen: vanj daj točke.</string>
+</resources>

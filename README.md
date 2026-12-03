@@ -13,7 +13,7 @@ Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Sca
 
 ## Status
 
-Latest release: [**0.2.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.2.0) (the first one was [0.1.0](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0)). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+Latest release: [**0.3.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.3.0) (the first one was [0.1.0](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0)). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
 
 | | |
 |---|---|
@@ -21,7 +21,7 @@ Latest release: [**0.2.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
 | Playing with others | over Nostr in eight games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
-| Tutorials for games other than Scopa | not yet |
+| Guided games | one for each of the nine games |
 | Distribution | signed APK on GitHub releases and on Zapstore (`app.circolo40.apk`, version code 2) |
 
 ## What is there
@@ -29,7 +29,8 @@ Latest release: [**0.2.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.
 - A deterministic engine, independent of Android, with replay and saving after every move.
 - Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
 - Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
-- Open-card practice games, advice, local statistics, data export; a guided game for Scopa.
+- Open-card practice games, advice, local statistics, data export; a guided game for every game, with the cards face up and exercises to try.
+- In Scopa, Briscola and Briscola chiamata a card is played by swiping it upwards, by tapping it twice, or with the button.
 - At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the screen stays awake during play, and folded Poker hands can be sped up.
 - Regional and Poker card backs, plus animated deals, captures, melds and poker chips; optional sound and vibration.
 - A collection of the 16 regional decks plus the French one, with records based on sources.

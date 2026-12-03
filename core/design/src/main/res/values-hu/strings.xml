@@ -19,6 +19,7 @@
     <string name="rank_9">Kilences</string>
     <string name="rank_10">Tízes</string>
     <string name="rank_jack">Alsó</string>
+    <string name="rank_jack_latin">Alsó</string>
     <string name="rank_knight">Lovas</string>
     <string name="rank_queen">Dáma</string>
     <string name="rank_king">Király</string>
@@ -36,6 +37,7 @@
     <string name="short_9">9</string>
     <string name="short_10">10</string>
     <string name="short_jack">A</string>
+    <string name="short_jack_latin">A</string>
     <string name="short_knight">L</string>
     <string name="short_queen">D</string>
     <string name="short_king">K</string>
