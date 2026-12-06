@@ -167,7 +167,7 @@ fun OnlineRouteScreen(
         }
     }
 
-    val games = listOf(SCOPA_GAME_ID) + GAME_CATALOG.map { it.id }
+    val games = listOf(SCOPA_GAME_ID) + GAME_CATALOG.filter { it.game != null }.map { it.id }
     OnlineScreen(
         ui = OnlineUi(
             signedIn = signedIn != null,
@@ -322,7 +322,7 @@ private fun ScopaShared(session: TableSession<*, *, *, *>, dependencies: TableDe
                 ScopaTableViewModel(
                     store = dependencies.store,
                     launch = null,
-                    pace = { dependencies.pace },
+                    pace = dependencies.pace,
                     shared = session.table(),
                 )
             }

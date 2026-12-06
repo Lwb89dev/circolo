@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mercante_play">Inizia partita</string>
+    <string name="mercante_resume">Riprendi partita</string>
+    <string name="mercante_rules">Regole</string>
+    <string name="mercante_menu">Menu del tavolo</string>
+    <string name="mercante_rematch">Gioca ancora</string>
+    <string name="mercante_exit">Torna al circolo</string>
+    <string name="mercante_turn">Gioca %1$s</string>
+    <string name="mercante_final_win">Hai vinto la partita</string>
+    <string name="mercante_final_tie">Hai chiuso a pari merito</string>
+    <string name="mercante_final_loss">%1$s vince la partita</string>
+    <string name="mercante_title">Mercante in Fiera</string>
+    <string name="mercante_players">3–8 giocatori</string>
+    <string name="mercante_description">Compra carte all’asta, scambiale e aspetta l’estrazione dei premi.</string>
+    <string name="mercante_choose_players">Giocatori</string>
+    <string name="mercante_player_count">Giocatori · %1$d</string>
+    <string name="mercante_setup">Il gioco fa da banditore. Parti con 60 gettoni, ne versi 10 nel montepremi e ricevi tre carte.</string>
+    <string name="mercante_pot">Montepremi · %1$d</string>
+    <plurals name="mercante_chips">
+        <item quantity="one">%1$d gettone</item>
+        <item quantity="many">%1$d gettoni</item>
+        <item quantity="other">%1$d gettoni</item>
+    </plurals>
+    <string name="mercante_lot">Asta · lotto %1$d di %2$d</string>
+    <string name="mercante_unknown_lot">Lotto al buio · quantità segreta</string>
+    <plurals name="mercante_blind_lot">
+        <item quantity="one">Lotto coperto · %1$d carta</item>
+        <item quantity="many">Lotto coperto · %1$d carte</item>
+        <item quantity="other">Lotto coperto · %1$d carte</item>
+    </plurals>
+    <string name="mercante_bid_status">%1$s ha offerto %2$d</string>
+    <string name="mercante_no_bid">Base d’asta · 1 gettone</string>
+    <string name="mercante_sold">Lotto precedente · %1$s, %2$s</string>
+    <string name="mercante_unsold">Lotto precedente invenduto</string>
+    <string name="mercante_bid">Offri %1$d</string>
+    <string name="mercante_pass">Passa</string>
+    <string name="mercante_less">Riduci l’offerta</string>
+    <string name="mercante_more">Alza l’offerta</string>
+    <string name="mercante_your_cards">Le tue carte in gioco</string>
+    <string name="mercante_reveal">Scopri una carta</string>
+    <string name="mercante_reveal_prize">Scopri il prossimo premio</string>
+    <string name="mercante_last_eliminated">Ultima eliminazione</string>
+    <plurals name="mercante_elimination">
+        <item quantity="one">Estrazione · %1$d carta da eliminare</item>
+        <item quantity="many">Estrazione · %1$d carte da eliminare</item>
+        <item quantity="other">Estrazione · %1$d carte da eliminare</item>
+    </plurals>
+    <string name="mercante_no_elimination">Scopri le carte rosse per eliminare le corrispondenti carte blu.</string>
+    <string name="mercante_eliminated">Carte eliminate</string>
+    <string name="mercante_prizes">Premi</string>
+    <string name="mercante_prize_winner">%1$s · %2$d</string>
+    <string name="mercante_trade">Proponi uno scambio</string>
+    <string name="mercante_trade_person">Tratta con</string>
+    <string name="mercante_trade_give">La tua carta</string>
+    <string name="mercante_trade_receive">La sua carta</string>
+    <string name="mercante_trade_buy">Compra</string>
+    <string name="mercante_trade_sell">Vendi</string>
+    <string name="mercante_trade_swap">Baratta</string>
+    <string name="mercante_trade_propose">Proponi</string>
+    <string name="mercante_trade_cancel">Annulla</string>
+    <string name="mercante_trade_accepted">Proposta accettata</string>
+    <string name="mercante_trade_declined">Proposta rifiutata</string>
+    <string name="mercante_table_cards">Carte dei giocatori</string>
+    <string name="mercante_card_back">Carta coperta</string>
+    <string name="mercante_rules_auction_title">L’asta</string>
+    <string name="mercante_rules_auction">Si usano due mazzi con le stesse 40 figure. Ogni giocatore mette 10 gettoni nel montepremi e riceve tre carte. Il banditore divide le carte blu rimanenti in lotti. Alcuni mostrano le figure, altri sono coperti e altri tengono segreta la quantità. Vince chi offre di più e l’offerta va al montepremi. Passare significa ritirarsi dal lotto.</string>
+    <string name="mercante_rules_draw_title">L’estrazione</string>
+    <string name="mercante_rules_draw">Il banditore riserva da tre a sei carte rosse per i premi. Ogni altra carta rossa scoperta elimina la figura blu corrispondente. Durante l’estrazione puoi proporre di comprare, vendere o barattare carte ancora in gioco. I premi si scoprono per ultimi, dal più piccolo al più grande, e vanno a chi ha la figura blu corrispondente. Vince la partita chi termina con più gettoni.</string>
+    <string name="mercante_rules_deck_title">Il mazzo illustrato</string>
+    <string name="mercante_rules_deck">Illustrazioni Twemoji © Twitter, Inc. e altri contributori, CC BY 4.0. Il banditore digitale estrae le carte premio tra le figure possedute dai giocatori, così i lotti invenduti non possono vincere.</string>
+    <string-array name="mercante_faces">
+        <item>Civetta</item>
+        <item>Coniglio</item>
+        <item>Volpe</item>
+        <item>Gallo</item>
+        <item>Cavallo</item>
+        <item>Cane</item>
+        <item>Gatto</item>
+        <item>Pecora</item>
+        <item>Cinghiale</item>
+        <item>Pesce</item>
+        <item>Uva</item>
+        <item>Mela</item>
+        <item>Pera</item>
+        <item>Ciliegie</item>
+        <item>Carota</item>
+        <item>Fungo</item>
+        <item>Mais</item>
+        <item>Girasole</item>
+        <item>Rosa</item>
+        <item>Grano</item>
+        <item>Anfora</item>
+        <item>Calice</item>
+        <item>Chiave</item>
+        <item>Sveglia</item>
+        <item>Scarpa</item>
+        <item>Cappello</item>
+        <item>Cesto</item>
+        <item>Candela</item>
+        <item>Libri</item>
+        <item>Violino</item>
+        <item>Chitarra</item>
+        <item>Tromba</item>
+        <item>Tamburo</item>
+        <item>Bicicletta</item>
+        <item>Barca a vela</item>
+        <item>Castello</item>
+        <item>Ancora</item>
+        <item>Luna</item>
+        <item>Sole</item>
+        <item>Stella</item>
+    </string-array>
+</resources>

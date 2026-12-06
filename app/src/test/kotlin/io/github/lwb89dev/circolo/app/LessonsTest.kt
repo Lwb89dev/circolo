@@ -19,7 +19,8 @@ class LessonsTest {
 
     private fun lessons(check: (String, List<LessonStep>) -> Unit) {
         for (entry in GAME_CATALOG) {
-            for (composition in compositions(entry.game)) check("${entry.id} $composition", entry.lesson(composition))
+            val game = entry.game ?: continue
+            for (composition in compositions(game)) check("${entry.id} $composition", entry.lesson(composition))
         }
     }
 
@@ -63,9 +64,8 @@ class LessonsTest {
 
     @Test
     fun `the trick games teach how to throw a card`() {
-        listOf("briscola", "chiamata").forEach { id ->
-            val entry = GAME_CATALOG.single { it.id.contains(id) }
-            assertTrue(id, entry.lesson("latin-40").any { it.title == io.github.lwb89dev.circolo.table.R.string.table_tutorial_throw_title })
+        listOf(BriscolaEntry, ChiamataEntry).forEach { entry ->
+            assertTrue(entry.id, entry.lesson("latin-40").any { it.title == io.github.lwb89dev.circolo.table.R.string.table_tutorial_throw_title })
         }
     }
 }

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mahjong_play">Inizia partita</string>
+    <string name="mahjong_resume">Riprendi partita</string>
+    <string name="mahjong_rules">Regole</string>
+    <string name="mahjong_menu">Menu del tavolo</string>
+    <string name="mahjong_rematch">Gioca ancora</string>
+    <string name="mahjong_exit">Torna al circolo</string>
+    <string name="mahjong_turn">Gioca %1$s</string>
+    <string name="mahjong_final_win">Hai vinto la partita</string>
+    <string name="mahjong_final_tie">Hai chiuso a pari merito</string>
+    <string name="mahjong_final_loss">%1$s vince la partita</string>
+    <string name="mahjong_title">Mahjong</string>
+    <string name="mahjong_players">4 giocatori</string>
+    <string name="mahjong_description">Combina le tessere nel Mahjong cinese MCR o romagnolo.</string>
+    <string name="mahjong_chinese">Cinese · MCR</string>
+    <string name="mahjong_romagnolo">Romagnolo · Ravennate 200/400</string>
+    <string name="mahjong_chinese_setup">16 mani, con quattro venti di giro. Servono almeno 8 fan, esclusi fiori e stagioni.</string>
+    <string name="mahjong_romagnolo_setup">Due giri di Est. Riserva di 20 tessere, raddoppi e pagamento delle stecche.</string>
+    <string name="mahjong_numbered">%1$d di %2$s</string>
+    <string name="mahjong_tile_back">Tessera coperta</string>
+    <plurals name="mahjong_round">
+        <item quantity="one">Mano %1$d · %2$d tessera nella muraglia</item>
+        <item quantity="many">Mano %1$d · %2$d tessere nella muraglia</item>
+        <item quantity="other">Mano %1$d · %2$d tessere nella muraglia</item>
+    </plurals>
+    <string name="mahjong_wind">Vento di giro · %1$s</string>
+    <string name="mahjong_seat">%1$s · %2$s</string>
+    <string name="mahjong_points">%1$d pt</string>
+    <string name="mahjong_discard_prompt">Tocca una tessera per selezionarla, poi scartala.</string>
+    <string name="mahjong_call_prompt">Puoi chiamare questa tessera</string>
+    <string name="mahjong_last_discard">Ultimo scarto</string>
+    <string name="mahjong_discards">Scarti</string>
+    <string name="mahjong_table_tiles">Tessere e scarti</string>
+    <string name="mahjong_your_hand">La tua stecca</string>
+    <string name="mahjong_open_tiles">Combinazioni e tessere bonus</string>
+    <string name="mahjong_concealed_count">Tessere in stecca · %1$d</string>
+    <string name="mahjong_discard">Scarta</string>
+    <string name="mahjong_win">Mahjong!</string>
+    <string name="mahjong_pass">Passa</string>
+    <string name="mahjong_pung">Chiama tris</string>
+    <string name="mahjong_kong">Chiama quartone</string>
+    <string name="mahjong_chow">Scala %1$s</string>
+    <string name="mahjong_concealed_kong">Quartone coperto %1$s</string>
+    <string name="mahjong_added_kong">Completa quartone %1$s</string>
+    <string name="mahjong_continue">Prossima mano</string>
+    <string name="mahjong_winner">%1$s fa Mahjong</string>
+    <string name="mahjong_draw">Mano a monte</string>
+    <string name="mahjong_double_win">Doppia chiamata di Mahjong. La mano va a monte.</string>
+    <string name="mahjong_fan">Fan · %1$d</string>
+    <string name="mahjong_fan_line">%1$s · %2$d</string>
+    <string name="mahjong_change">%1$s · %2$+d</string>
+    <string name="mahjong_rules_goal_title">La mano</string>
+    <string name="mahjong_rules_goal">Quattro giocatori pescano e scartano a turno. Un Mahjong ordinario ha quattro gruppi e una coppia. Un gruppo può essere una scala di tre tessere consecutive dello stesso seme, un tris o un quartone di tessere uguali. Fiori e stagioni vengono esposti e sostituiti automaticamente. Anche il quartone dà diritto a una tessera di rimpiazzo.</string>
+    <string name="mahjong_rules_chinese">Solo il giocatore successivo può chiamare una scala. Tutti gli avversari possono chiamare tris o quartone, che hanno precedenza sulla scala. Il Mahjong ha priorità e, se più giocatori lo chiamano, vince il primo in ordine di turno. Si può chiudere rubando la tessera aggiunta a un tris scoperto. Sono ammesse anche sette coppie, tredici orfani e mani speciali con tessere intrecciate o onori. Per chiudere servono almeno 8 fan senza contare i fiori. Ogni avversario paga 8 punti. Chi scarta paga anche il valore della mano, che pagano tutti in caso di chiusura di pesca.</string>
+    <string name="mahjong_rules_romagnolo">Si può chiamare uno scarto per fare scala solo se si chiude. Due chiamate di Mahjong sullo stesso scarto mandano la mano a monte. Le ultime 20 tessere sono riservate ai rimpiazzi. Est resta alla prima mano a monte e gira dopo la seconda consecutiva. Sette coppie, tredici orfani, colore puro e quattro tris o quartoni con coppia di testa valgono il massimo di 200 punti. Le altre chiusure aggiungono 20 punti alla stecca, o partono da 30 se la stecca è a zero. Si applicano bonus e raddoppi. Tutti pagano chi chiude e regolano le differenze di stecca. I pagamenti che coinvolgono Est raddoppiano e si arrotondano alle decine.</string>
+    <string name="mahjong_rules_tiles_title">Grafica delle tessere</string>
+    <string name="mahjong_rules_tiles">Tessere di FluffyStuff e Lilia Chen May Wither, CC0 1.0.</string>
+    <string-array name="mahjong_suits">
+        <item>caratteri</item>
+        <item>canne</item>
+        <item>palle</item>
+    </string-array>
+    <string-array name="mahjong_specials">
+        <item>Est</item>
+        <item>Sud</item>
+        <item>Ovest</item>
+        <item>Nord</item>
+        <item>Drago rosso</item>
+        <item>Drago verde</item>
+        <item>Drago bianco</item>
+        <item>Pruno</item>
+        <item>Orchidea</item>
+        <item>Fiore di bambù</item>
+        <item>Crisantemo</item>
+        <item>Primavera</item>
+        <item>Estate</item>
+        <item>Autunno</item>
+        <item>Inverno</item>
+    </string-array>
+    <string-array name="mahjong_fans">
+        <item>—</item>
+        <item>Quattro grandi venti</item>
+        <item>Tre grandi draghi</item>
+        <item>Tutto verde</item>
+        <item>Nove porte</item>
+        <item>Quattro quartoni</item>
+        <item>Sette coppie consecutive</item>
+        <item>Tredici orfani</item>
+        <item>Tutti terminali</item>
+        <item>Quattro piccoli venti</item>
+        <item>Tre piccoli draghi</item>
+        <item>Tutti onori</item>
+        <item>Quattro tris coperti</item>
+        <item>Scale terminali pure</item>
+        <item>Scala quadrupla</item>
+        <item>Quattro tris puri consecutivi</item>
+        <item>Quattro scale pure sfalsate</item>
+        <item>Tre quartoni</item>
+        <item>Tutti terminali e onori</item>
+        <item>Sette coppie</item>
+        <item>Grandi onori e tessere intrecciate</item>
+        <item>Tutti tris pari</item>
+        <item>Colore puro</item>
+        <item>Tripla scala pura</item>
+        <item>Tris puri consecutivi</item>
+        <item>Tessere alte</item>
+        <item>Tessere medie</item>
+        <item>Tessere basse</item>
+        <item>Scala lunga pura</item>
+        <item>Scale terminali di tre semi</item>
+        <item>Scale pure sfalsate</item>
+        <item>Tutti gruppi con cinque</item>
+        <item>Triplo tris</item>
+        <item>Tre tris coperti</item>
+        <item>Piccoli onori e tessere intrecciate</item>
+        <item>Scala intrecciata</item>
+        <item>Sopra il cinque</item>
+        <item>Sotto il cinque</item>
+        <item>Tre grandi venti</item>
+        <item>Scala lunga mista</item>
+        <item>Tessere reversibili</item>
+        <item>Tripla scala mista</item>
+        <item>Tris misti consecutivi</item>
+        <item>Mano senza fan</item>
+        <item>Ultima pesca</item>
+        <item>Ultimo scarto</item>
+        <item>Chiusura di rimpiazzo</item>
+        <item>Furto del quartone</item>
+        <item>Tutti tris</item>
+        <item>Mezzo colore</item>
+        <item>Scale miste sfalsate</item>
+        <item>Tutti i tipi</item>
+        <item>Mano tutta scoperta</item>
+        <item>Due quartoni coperti</item>
+        <item>Due tris di draghi</item>
+        <item>Terminali o onori in ogni gruppo</item>
+        <item>Mano tutta coperta di pesca</item>
+        <item>Due quartoni scoperti</item>
+        <item>Ultimo esemplare</item>
+        <item>Tris di drago</item>
+        <item>Vento di giro</item>
+        <item>Vento del posto</item>
+        <item>Mano coperta</item>
+        <item>Tutte scale</item>
+        <item>Quattro uguali senza quartone</item>
+        <item>Doppio tris</item>
+        <item>Due tris coperti</item>
+        <item>Quartone coperto</item>
+        <item>Tutti semplici</item>
+        <item>Doppia scala pura</item>
+        <item>Doppia scala mista</item>
+        <item>Scala corta</item>
+        <item>Due scale terminali</item>
+        <item>Tris di terminali o onori</item>
+        <item>Quartone scoperto</item>
+        <item>Un seme assente</item>
+        <item>Senza onori</item>
+        <item>Attesa sul bordo</item>
+        <item>Attesa in mezzo</item>
+        <item>Attesa sulla coppia</item>
+        <item>Chiusura di pesca</item>
+        <item>Fiori e stagioni</item>
+        <item>Quartone coperto e scoperto</item>
+    </string-array>
+</resources>

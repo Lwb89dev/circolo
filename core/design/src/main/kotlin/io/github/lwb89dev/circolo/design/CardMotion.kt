@@ -119,7 +119,7 @@ internal class Flight(
 class CardMotion internal constructor(
     private val scope: CoroutineScope,
     /** Duration of a flight; 0 with reduced animations: only the sounds remain. */
-    private val millis: Int,
+    private val millis: () -> Int,
     private val feedback: () -> TableFeedback,
 ) {
     private class Record {
@@ -256,8 +256,9 @@ class CardMotion internal constructor(
             waveStart = now
             wave = 0
         }
-        val wait = minOf(wave++ * STAGGER, MAX_WAIT).toLong() * millis / BASE_MILLIS
-        if (millis == 0) {
+        val duration = millis()
+        val wait = minOf(wave++ * STAGGER, MAX_WAIT).toLong() * duration / BASE_MILLIS
+        if (duration == 0) {
             feedback().play(flight.sound ?: if (flight.leaving) Cue.GATHER else if (flight.own) Cue.OWN_PLACE else Cue.PLACE)
             return
         }
@@ -268,7 +269,7 @@ class CardMotion internal constructor(
             try {
                 delay(wait)
                 feedback().play(flight.sound ?: if (flight.leaving) Cue.GATHER else Cue.SLIDE)
-                flight.progress.animateTo(1f, tween(millis, easing = if (flight.slap) SLAP else THROW))
+                flight.progress.animateTo(1f, tween(duration, easing = if (flight.slap) SLAP else THROW))
                 if (!flight.leaving) feedback().play(if (flight.own || flight.slap) Cue.OWN_PLACE else Cue.PLACE)
             } finally {
                 flights.remove(flight)
@@ -302,10 +303,10 @@ val LocalCardMotion = staticCompositionLocalOf<CardMotion?> { null }
 @Composable
 fun CardMotionLayer(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val presentation = LocalPresentation.current
-    val millis = presentation.millis(CardMotion.BASE_MILLIS)
+    val millis by rememberUpdatedState(presentation.millis(CardMotion.BASE_MILLIS))
     val scope = rememberCoroutineScope()
     val feedback by rememberUpdatedState(LocalTableFeedback.current)
-    val motion = remember(scope, millis) { CardMotion(scope, millis) { feedback } }
+    val motion = remember(scope) { CardMotion(scope, { millis }) { feedback } }
     CompositionLocalProvider(LocalCardMotion provides motion) {
         Box(modifier.onGloballyPositioned { motion.origin = it.positionInRoot() }) {
             content()

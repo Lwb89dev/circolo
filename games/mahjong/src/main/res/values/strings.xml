@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mahjong_play">Start game</string>
+    <string name="mahjong_resume">Resume game</string>
+    <string name="mahjong_rules">Rules</string>
+    <string name="mahjong_menu">Table menu</string>
+    <string name="mahjong_rematch">Play again</string>
+    <string name="mahjong_exit">Back to the club</string>
+    <string name="mahjong_turn">%1$s is playing</string>
+    <string name="mahjong_final_win">You won the match</string>
+    <string name="mahjong_final_tie">You tied for first place</string>
+    <string name="mahjong_final_loss">%1$s wins the match</string>
+    <string name="mahjong_title">Mahjong</string>
+    <string name="mahjong_players">4 players</string>
+    <string name="mahjong_description">Build sets with tiles in Chinese MCR or Romagnolo Mahjong.</string>
+    <string name="mahjong_chinese">Chinese · MCR</string>
+    <string name="mahjong_romagnolo">Romagnolo · Ravenna 200/400</string>
+    <string name="mahjong_chinese_setup">16 hands, up to four prevailing winds. A win needs at least 8 fan before flowers.</string>
+    <string name="mahjong_romagnolo_setup">Two rotations of East. A reserve of 20 tiles, traditional doubling and rack payments.</string>
+    <string name="mahjong_numbered">%1$d of %2$s</string>
+    <string name="mahjong_tile_back">Concealed tile</string>
+    <plurals name="mahjong_round">
+        <item quantity="one">Hand %1$d · %2$d tile in the wall</item>
+        <item quantity="other">Hand %1$d · %2$d tiles in the wall</item>
+    </plurals>
+    <string name="mahjong_wind">Prevailing wind · %1$s</string>
+    <string name="mahjong_seat">%1$s · %2$s</string>
+    <string name="mahjong_points">%1$d pts</string>
+    <string name="mahjong_discard_prompt">Tap a tile to select it, then discard.</string>
+    <string name="mahjong_call_prompt">You can call this tile</string>
+    <string name="mahjong_last_discard">Last discard</string>
+    <string name="mahjong_discards">Discards</string>
+    <string name="mahjong_table_tiles">Tiles and discards</string>
+    <string name="mahjong_your_hand">Your rack</string>
+    <string name="mahjong_open_tiles">Sets and bonus tiles</string>
+    <string name="mahjong_concealed_count">Concealed tiles · %1$d</string>
+    <string name="mahjong_discard">Discard</string>
+    <string name="mahjong_win">Mahjong!</string>
+    <string name="mahjong_pass">Pass</string>
+    <string name="mahjong_pung">Call Pung</string>
+    <string name="mahjong_kong">Call Kong</string>
+    <string name="mahjong_chow">Chow %1$s</string>
+    <string name="mahjong_concealed_kong">Concealed Kong %1$s</string>
+    <string name="mahjong_added_kong">Extend Pung %1$s</string>
+    <string name="mahjong_continue">Next hand</string>
+    <string name="mahjong_winner">%1$s declares Mahjong</string>
+    <string name="mahjong_draw">Drawn hand</string>
+    <string name="mahjong_double_win">Two calls for Mahjong. The hand is drawn.</string>
+    <string name="mahjong_fan">Fan · %1$d</string>
+    <string name="mahjong_fan_line">%1$s · %2$d</string>
+    <string name="mahjong_change">%1$s · %2$+d</string>
+    <string name="mahjong_rules_goal_title">The hand</string>
+    <string name="mahjong_rules_goal">Four players take turns picking a tile and discarding one. A standard Mahjong has four sets and a pair. A set is a run of three consecutive tiles in a suit (Chow), three identical tiles (Pung) or four identical tiles (Kong). Flower and season tiles are displayed and replaced automatically. A Kong also draws a replacement.</string>
+    <string name="mahjong_rules_chinese">Only the next seat can call a Chow. Any opponent may call Pung or Kong, which take precedence over Chow. Mahjong has priority and ties go to the next caller in turn order. You may rob a tile added to an exposed Pung. Seven pairs, thirteen orphans and knitted or honor patterns may also win. A hand must score 8 fan before adding flowers. Every opponent pays 8. The discarder also pays the hand value, or everyone adds it on a self-draw.</string>
+    <string name="mahjong_rules_romagnolo">You can claim a discard for a run only to win. Two calls for Mahjong on the same discard draw the hand. The last 20 tiles are reserved for replacements. East keeps the seat on the first draw and rotates after a second consecutive draw. Seven pairs, thirteen orphans, a single pure suit, and four Pungs or Kongs with a terminal or honor pair score the 200-point limit. Other winning hands add 20 to the rack, or start from 30 when the rack has no points. Bonuses and doubles apply. All opponents pay the winner and settle their rack differences; every payment involving East doubles and payments are rounded to tens.</string>
+    <string name="mahjong_rules_tiles_title">Tile artwork</string>
+    <string name="mahjong_rules_tiles">Tile faces by FluffyStuff and Lilia Chen May Wither, CC0 1.0.</string>
+    <string-array name="mahjong_suits">
+        <item>characters</item>
+        <item>bamboo</item>
+        <item>dots</item>
+    </string-array>
+    <string-array name="mahjong_specials">
+        <item>East</item>
+        <item>South</item>
+        <item>West</item>
+        <item>North</item>
+        <item>Red Dragon</item>
+        <item>Green Dragon</item>
+        <item>White Dragon</item>
+        <item>Plum</item>
+        <item>Orchid</item>
+        <item>Bamboo flower</item>
+        <item>Chrysanthemum</item>
+        <item>Spring</item>
+        <item>Summer</item>
+        <item>Autumn</item>
+        <item>Winter</item>
+    </string-array>
+    <string-array name="mahjong_fans">
+        <item>—</item>
+        <item>Big Four Winds</item>
+        <item>Big Three Dragons</item>
+        <item>All Green</item>
+        <item>Nine Gates</item>
+        <item>Four Kongs</item>
+        <item>Seven Shifted Pairs</item>
+        <item>Thirteen Orphans</item>
+        <item>All Terminals</item>
+        <item>Little Four Winds</item>
+        <item>Little Three Dragons</item>
+        <item>All Honors</item>
+        <item>Four Concealed Pungs</item>
+        <item>Pure Terminal Chows</item>
+        <item>Quadruple Chow</item>
+        <item>Four Pure Shifted Pungs</item>
+        <item>Four Pure Shifted Chows</item>
+        <item>Three Kongs</item>
+        <item>All Terminals and Honors</item>
+        <item>Seven Pairs</item>
+        <item>Greater Honors and Knitted Tiles</item>
+        <item>All Even Pungs</item>
+        <item>Full Flush</item>
+        <item>Pure Triple Chow</item>
+        <item>Pure Shifted Pungs</item>
+        <item>Upper Tiles</item>
+        <item>Middle Tiles</item>
+        <item>Lower Tiles</item>
+        <item>Pure Straight</item>
+        <item>Three-Suited Terminal Chows</item>
+        <item>Pure Shifted Chows</item>
+        <item>All Fives</item>
+        <item>Triple Pung</item>
+        <item>Three Concealed Pungs</item>
+        <item>Lesser Honors and Knitted Tiles</item>
+        <item>Knitted Straight</item>
+        <item>Upper Four</item>
+        <item>Lower Four</item>
+        <item>Big Three Winds</item>
+        <item>Mixed Straight</item>
+        <item>Reversible Tiles</item>
+        <item>Mixed Triple Chow</item>
+        <item>Mixed Shifted Pungs</item>
+        <item>Chicken Hand</item>
+        <item>Last Tile Draw</item>
+        <item>Last Tile Claim</item>
+        <item>Out With Replacement Tile</item>
+        <item>Robbing the Kong</item>
+        <item>All Pungs</item>
+        <item>Half Flush</item>
+        <item>Mixed Shifted Chows</item>
+        <item>All Types</item>
+        <item>Melded Hand</item>
+        <item>Two Concealed Kongs</item>
+        <item>Two Dragons Pungs</item>
+        <item>Outside Hand</item>
+        <item>Fully Concealed Hand</item>
+        <item>Two Melded Kongs</item>
+        <item>Last Copy</item>
+        <item>Dragon Pung</item>
+        <item>Prevailing Wind</item>
+        <item>Seat Wind</item>
+        <item>Concealed Hand</item>
+        <item>All Chows</item>
+        <item>Tile Hog</item>
+        <item>Double Pung</item>
+        <item>Two Concealed Pungs</item>
+        <item>Concealed Kong</item>
+        <item>All Simples</item>
+        <item>Pure Double Chow</item>
+        <item>Mixed Double Chow</item>
+        <item>Short Straight</item>
+        <item>Two Terminal Chows</item>
+        <item>Pung of Terminals or Honors</item>
+        <item>Melded Kong</item>
+        <item>One Voided Suit</item>
+        <item>No Honors</item>
+        <item>Edge Wait</item>
+        <item>Closed Wait</item>
+        <item>Single Wait</item>
+        <item>Self-Draw</item>
+        <item>Flowers and Seasons</item>
+        <item>Concealed and Melded Kong</item>
+    </string-array>
+</resources>

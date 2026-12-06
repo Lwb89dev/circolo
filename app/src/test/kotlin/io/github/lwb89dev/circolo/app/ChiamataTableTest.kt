@@ -24,10 +24,12 @@ import io.github.lwb89dev.circolo.chiamata.ChiamataPhase
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataTableScreen
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataViewModel
+import io.github.lwb89dev.circolo.design.LocalPresentation
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
 import io.github.lwb89dev.circolo.table.NamedSeats
+import io.github.lwb89dev.circolo.table.ProvideTableSpeed
 import io.github.lwb89dev.circolo.table.TableSetup
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -75,9 +77,11 @@ abstract class ChiamataTableBase {
         // The main loop only runs with something on screen.
         val shown = mutableStateOf<ChiamataViewModel?>(null)
         compose.setContent {
-            shown.value?.let { model ->
-                val ui by model.table.collectAsState()
-                NamedSeats(ui.names) { ChiamataTableScreen(model, TableTheme.CIRCOLO, true, {}, {}) }
+            ProvideTableSpeed(initial = false, basePace = 800L) { _ ->
+                shown.value?.let { model ->
+                    val ui by model.table.collectAsState()
+                    NamedSeats(ui.names) { ChiamataTableScreen(model, TableTheme.CIRCOLO, true, {}, {}) }
+                }
             }
         }
         val model = ChiamataViewModel(GameStore(database), setup(hands), pace = { 0L }, seeds = { 17L })
@@ -109,6 +113,7 @@ abstract class ChiamataTableBase {
         compose.onNodeWithTag("bid").assertIsDisplayed()
         compose.onNodeWithTag("pass").assertIsDisplayed()
         compose.onNodeWithTag("score").assertIsDisplayed()
+        compose.onNodeWithTag("speed-toggle").assertIsDisplayed()
 
         // The panel can raise the bid, and all of it stays on screen.
         compose.onNodeWithTag("bid-more").performClick()
@@ -162,6 +167,38 @@ abstract class ChiamataTableBase {
         assertEquals(ChiamataPhase.MATCH_OVER, view.phase)
         assertEquals(0, view.scores.sum())
         assertTrue(model.table.value.finished)
+    }
+
+    @Test
+    fun `the corner 2x toggle halves pace and animation scale live and toggles back`() {
+        var paceProvider: (() -> Long)? = null
+        var observedScale = 1f
+        val shown = mutableStateOf<ChiamataViewModel?>(null)
+        compose.setContent {
+            ProvideTableSpeed(initial = false, basePace = 800L) { pace ->
+                paceProvider = pace
+                observedScale = LocalPresentation.current.motionScale
+                shown.value?.let { model ->
+                    val ui by model.table.collectAsState()
+                    NamedSeats(ui.names) { ChiamataTableScreen(model, TableTheme.CIRCOLO, true, {}, {}) }
+                }
+            }
+        }
+        val model = ChiamataViewModel(GameStore(database), setup(1), pace = { 0L }, seeds = { 17L })
+        shown.value = model
+        compose.waitUntil(30_000) { compose.onAllNodesWithTag("speed-toggle").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(800L, paceProvider!!.invoke())
+        assertEquals(1f, observedScale, 0.001f)
+
+        compose.onNodeWithTag("speed-toggle").performClick()
+        compose.waitForIdle()
+        assertEquals(400L, paceProvider.invoke())
+        assertEquals(0.5f, observedScale, 0.001f)
+
+        compose.onNodeWithTag("speed-toggle").performClick()
+        compose.waitForIdle()
+        assertEquals(800L, paceProvider.invoke())
+        assertEquals(1f, observedScale, 0.001f)
     }
 }
 

@@ -180,6 +180,12 @@ fun SettingsScreen(
             { speed -> update { it.copy(animationSpeed = speed) } },
         )
         SwitchRow(
+            stringResource(R.string.settings_double_speed),
+            settings.doubleSpeed,
+            { value -> update { it.copy(doubleSpeed = value) } },
+            detail = stringResource(R.string.settings_double_speed_detail),
+        )
+        SwitchRow(
             stringResource(R.string.settings_reduced_motion),
             settings.reducedMotion,
             { value -> update { it.copy(reducedMotion = value) } },

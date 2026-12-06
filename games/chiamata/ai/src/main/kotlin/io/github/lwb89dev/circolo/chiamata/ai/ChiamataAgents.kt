@@ -60,11 +60,12 @@ object ChiamataAgents {
 
     private fun beginnerPlay(observation: ChiamataObservation, random: Random): ChiamataAction {
         val hand = observation.hand
-        // Now and then it plays the sensible card, otherwise any.
+        // Now and then it plays the sensible card; otherwise any non-carico when available.
         return if (random.nextInt(100) < 30) {
             ChiamataAction.Play(observation.seat, heuristicPlay(observation).id)
         } else {
-            ChiamataAction.Play(observation.seat, hand[random.nextInt(hand.size)].id)
+            val quiet = hand.filterNot(BriscolaValues::isCarico).ifEmpty { hand }
+            ChiamataAction.Play(observation.seat, quiet[random.nextInt(quiet.size)].id)
         }
     }
 
@@ -76,19 +77,19 @@ object ChiamataAgents {
             observation.config.players, observation.unseen(),
         )
     }
+}
 
-    /** The seats this player knows to be on their side. */
-    private fun knownAllies(observation: ChiamataObservation): Set<Int> {
-        val caller = observation.caller
-        val partner = observation.revealedPartner
-        return when {
-            observation.isAlone -> emptySet()
-            observation.isCaller -> setOfNotNull(partner)
-            observation.isPartner -> setOfNotNull(caller)
-            // An opponent: sure of the caller as an enemy, and of the others once the partner is known.
-            partner != null -> (0 until observation.config.players).toSet() - setOfNotNull(caller, partner) - observation.seat
-            else -> emptySet()
-        }
+/** The seats this player knows to be on their side. */
+internal fun knownAllies(observation: ChiamataObservation): Set<Int> {
+    val caller = observation.caller
+    val partner = observation.revealedPartner
+    return when {
+        observation.isAlone -> emptySet()
+        observation.isCaller -> setOfNotNull(partner)
+        observation.isPartner -> setOfNotNull(caller)
+        // An opponent: sure of the caller as an enemy, and of the others once the partner is known.
+        partner != null -> (0 until observation.config.players).toSet() - setOfNotNull(caller, partner) - observation.seat
+        else -> emptySet()
     }
 }
 

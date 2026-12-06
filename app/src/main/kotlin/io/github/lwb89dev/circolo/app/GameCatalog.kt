@@ -109,7 +109,7 @@ data class DeckChoice(val id: String, val name: String, val compositionId: Strin
 /** What a table needs besides the game settings. */
 class TableDependencies(
     val store: GameStore,
-    val pace: Long,
+    val pace: () -> Long,
     val theme: TableTheme,
     val assistant: Boolean,
     val showLegalCaptures: Boolean = true,
@@ -118,7 +118,7 @@ class TableDependencies(
 /** A game on the shared table, described for home, navigation and statistics. */
 interface GameEntry {
     val id: String
-    val game: GameId
+    val game: GameId?
 
     @get:StringRes val title: Int
 
@@ -128,6 +128,7 @@ interface GameEntry {
 
     /** Three cards of the deck that illustrate the home card. */
     val fan: List<CardFace>
+    val customFan: (@Composable () -> Unit)? get() = null
 
     fun defaultSetup(deck: DeckChoice): TableSetup
 
@@ -212,7 +213,7 @@ object BriscolaEntry : GameEntry {
         val model: BriscolaViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    BriscolaViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    BriscolaViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -223,7 +224,7 @@ object BriscolaEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: BriscolaViewModel = sharedModel(session) {
-            BriscolaViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            BriscolaViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         BriscolaTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -290,7 +291,7 @@ object ChiamataEntry : GameEntry {
         val model: ChiamataViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    ChiamataViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    ChiamataViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -301,7 +302,7 @@ object ChiamataEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: ChiamataViewModel = sharedModel(session) {
-            ChiamataViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            ChiamataViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         ChiamataTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -367,7 +368,7 @@ object TressetteEntry : GameEntry {
         val model: TressetteViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    TressetteViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    TressetteViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -378,7 +379,7 @@ object TressetteEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: TressetteViewModel = sharedModel(session) {
-            TressetteViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            TressetteViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         TressetteTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -445,7 +446,7 @@ object SetteEntry : GameEntry {
         val model: SetteViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    SetteViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    SetteViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -456,7 +457,7 @@ object SetteEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: SetteViewModel = sharedModel(session) {
-            SetteViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            SetteViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         SetteTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -523,7 +524,7 @@ object ScalaEntry : GameEntry {
         val model: ScalaViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    ScalaViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    ScalaViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -534,7 +535,7 @@ object ScalaEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: ScalaViewModel = sharedModel(session) {
-            ScalaViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            ScalaViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         ScalaTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -600,7 +601,7 @@ object BurracoEntry : GameEntry {
         val model: BurracoViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    BurracoViewModel(dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    BurracoViewModel(dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -611,7 +612,7 @@ object BurracoEntry : GameEntry {
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: BurracoViewModel = sharedModel(session) {
-            BurracoViewModel(dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            BurracoViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         BurracoTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -670,7 +671,7 @@ sealed class PokerEntry(
         val model: PokerViewModel = viewModel(
             factory = viewModelFactory {
                 initializer {
-                    PokerViewModel(table, dependencies.store, resumeOr(launch), pace = { dependencies.pace })
+                    PokerViewModel(table, dependencies.store, resumeOr(launch), pace = dependencies.pace)
                 }
             },
         )
@@ -681,7 +682,7 @@ sealed class PokerEntry(
     @Composable
     override fun SharedScreen(session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit) {
         val model: PokerViewModel = sharedModel(session) {
-            PokerViewModel(table, dependencies.store, null, pace = { dependencies.pace }, shared = session.table())
+            PokerViewModel(table, dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
         PokerTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
     }
@@ -744,7 +745,7 @@ private inline fun <reified M : androidx.lifecycle.ViewModel> sharedModel(sessio
     viewModel(key = "online-${session.id}", factory = viewModelFactory { initializer { create() } })
 
 /** After the system has killed the process, a "new" game that was already created must be resumed, not restarted. */
-private fun androidx.lifecycle.viewmodel.CreationExtras.resumeOr(launch: TableSetup?): TableSetup? {
+internal fun androidx.lifecycle.viewmodel.CreationExtras.resumeOr(launch: TableSetup?): TableSetup? {
     val handle = createSavedStateHandle()
     val started = handle.get<Boolean>(STARTED) == true
     handle[STARTED] = true
@@ -761,6 +762,7 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 
 /** The games on the shared table, in home screen order. Scopa has its own screens. */
 val GAME_CATALOG: List<GameEntry> =
-    listOf(BriscolaEntry, ChiamataEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry)
+    listOf(BriscolaEntry, ChiamataEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry,
+        MahjongEntry, MercanteEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

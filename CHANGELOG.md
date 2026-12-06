@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0 — Mahjong and Mercante in Fiera (2026-12-06)
+
+### Added
+
+- Mahjong against three computer opponents, with Chinese Competition Rules (MCR) and the Romagnolo Ravennate 200/400 rules. Both variants have three difficulty levels, automatic scoring, and saved games.
+- Mercante in Fiera for three to eight players, with a digital auctioneer, two matching decks of 40 illustrated cards, player trades, and prize draws using play chips. Computer opponents have three difficulty levels.
+- A 2× speed option for faster turns and animations.
+
+### Changed
+
+- Briscola chiamata has a more compact phone layout. Computer opponents are more selective about spending trumps and give points to an ally who can safely win the trick.
+- The new games have written rules in Italian and English, with English as the fallback for other languages. Mahjong tile artwork is CC0 and the Mercante in Fiera deck uses Twemoji illustrations under CC BY 4.0.
+- Android version code is now 4.
+
 ## 0.3.0 — Guided games for every game, and cards thrown with a swipe (2026-12-03)
 
 ### New

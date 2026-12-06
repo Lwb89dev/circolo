@@ -21,6 +21,9 @@ The project's original code is under the MIT licence (see `LICENSE`). The materi
 | Bresciane card images by **ZZandro**, from Wikimedia Commons (<https://commons.wikimedia.org/wiki/File:02-Denari.svg> and linked files), converted to WebP | **CC BY-SA 4.0** (<https://creativecommons.org/licenses/by-sa/4.0/>) |
 | Bergamo card images (Pietro Masenghini, 19th century), from Wikimedia Commons; the 4 of swords from a later printing scanned by Luigi Chiesa | Public domain according to Commons; the British Museum claims CC BY-NC-SA 4.0 on its own reproductions |
 | French card images by Dmitry Fomin and Loren Osborn, from Wikimedia Commons | CC0 1.0 |
+| Mahjong tile faces by [FluffyStuff](https://github.com/FluffyStuff/riichi-mahjong-tiles/tree/26e127ba2117f45cdce5ea0225748cc0cfad3169/Regular) and bonus tile faces by [Lilia Chen May Wither](https://github.com/DrCMWither/mahjong-tiles/tree/41d189b9577c66f48e089c74f5be95fda717a8e1/tiles-tmp), rasterised from SVG | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| Mahjong fan and shanten calculator by [Jeff Wang](https://github.com/summerinsects/mahjong-algorithm/tree/44a178af08bf11f82a8993fddbe2fe8876ddd8f3) | [MIT](games/mahjong/src/main/assets/licenses/mahjong-algorithm-MIT.txt), included in the APK |
+| Mercante in Fiera illustrations from [Twemoji](https://github.com/jdecked/twemoji/tree/b6b55fef1e8636b540a6d016a4729ca8cdf2e60b), © Twitter, Inc. and other contributors, rasterised from SVG and set in Circolo's card frame | [CC BY 4.0](games/mercante/src/main/assets/licenses/Twemoji-CC-BY-4.0.txt), included in the APK |
 | Card and chip sounds: "Casino Audio" by Kenney (<https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips>), cut and re-encoded with `tools/audio/make_sounds.py`; the other sounds are synthesised by the same script | CC0 1.0 |
 
 No Google Play Services, Firebase, advertising or telemetry components.

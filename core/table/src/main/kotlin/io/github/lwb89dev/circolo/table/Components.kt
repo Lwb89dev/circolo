@@ -117,6 +117,7 @@ fun ScoreHeader(
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(end = 4.dp)) {
                 details.forEach { Text(it, style = MaterialTheme.typography.labelMedium) }
             }
+            SpeedToggleButton(theme)
         }
         below?.let { Text(it, Modifier.align(Alignment.CenterHorizontally), style = MaterialTheme.typography.labelMedium) }
         if (openCards) {

@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.chiamata.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
@@ -31,11 +33,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -55,17 +59,22 @@ import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.Spots
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.suitName
 import io.github.lwb89dev.circolo.design.thrownTilt
 import io.github.lwb89dev.circolo.table.ActionRow
 import io.github.lwb89dev.circolo.table.LocalTableSeats
+import io.github.lwb89dev.circolo.table.NameTag
 import io.github.lwb89dev.circolo.table.OpponentHand
 import io.github.lwb89dev.circolo.table.PlayerHand
+import io.github.lwb89dev.circolo.table.RoleBadge
+import io.github.lwb89dev.circolo.table.RoleBadges
 import io.github.lwb89dev.circolo.table.ScoreHeader
 import io.github.lwb89dev.circolo.table.SeatLabel
 import io.github.lwb89dev.circolo.table.SeatRole
@@ -129,12 +138,15 @@ fun ChiamataTableScreen(
         val callingNow = ui.myTurn && view.phase == ChiamataPhase.CALLING
 
         val ratio = deckStyle(deck).ratio
+        val tablet = isTablet()
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("chiamata-table")) {
             val landscape = maxWidth > maxHeight
-            val handHeight = if (landscape) {
-                min(maxHeight * 0.40f, (maxWidth * 0.40f / 3.4f) / ratio)
-            } else {
-                min(maxHeight * 0.20f, (maxWidth / 3.6f) / ratio)
+            // Standard phone (non-tablet / non-unfolded): compact 2x2 opponent tiles above a full-width trick area.
+            val phone = !tablet
+            val handHeight = when {
+                landscape -> min(maxHeight * 0.40f, (maxWidth * 0.40f / 3.4f) / ratio)
+                phone -> min(maxHeight * 0.175f, (maxWidth / 4.3f) / ratio)
+                else -> min(maxHeight * 0.20f, (maxWidth / 3.6f) / ratio)
             }
             val seatHeight = handHeight * if (landscape) 0.34f else 0.42f
 
@@ -179,6 +191,23 @@ fun ChiamataTableScreen(
             }
 
             @Composable
+            fun phoneOpponent(seat: Int, modifier: Modifier = Modifier) {
+                PhoneOpponentSeat(
+                    deck = deck,
+                    name = names[seat],
+                    active = ui.turn == seat || ui.thinking == seat,
+                    count = view.handSizes[seat],
+                    open = ui.openHands?.get(seat),
+                    detail = seatDetail(view, seat),
+                    roles = roles(view, seat),
+                    theme = theme,
+                    seat = seat,
+                    onZoom = zoom,
+                    modifier = modifier,
+                )
+            }
+
+            @Composable
             fun side(seat: Int) {
                 SideSeat(
                     deck, names[seat], ui.turn == seat || ui.thinking == seat, view.handSizes[seat],
@@ -189,28 +218,54 @@ fun ChiamataTableScreen(
 
             @Composable
             fun middle(modifier: Modifier) {
-                Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                    side(after(4))
+                if (phone) {
                     TrickArea(
-                        deck, trick, handHeight * 0.8f,
-                        Modifier.weight(1f).fillMaxHeight().testTag("trick"),
+                        deck, trick, handHeight * 0.90f,
+                        modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("trick"),
                         winner = taken?.winner,
                         onZoom = zoom,
                     )
-                    side(after(1))
+                } else {
+                    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        side(after(4))
+                        TrickArea(
+                            deck, trick, handHeight * 0.85f,
+                            Modifier.weight(1f).fillMaxHeight().testTag("trick"),
+                            winner = taken?.winner,
+                            onZoom = zoom,
+                        )
+                        side(after(1))
+                    }
                 }
             }
 
             @Composable
             fun opponents() {
-                Row(Modifier.fillMaxWidth()) {
-                    opponent(after(3), Modifier.weight(1f))
-                    opponent(after(2), Modifier.weight(1f))
+                if (phone) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(top = 2.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            phoneOpponent(after(3), Modifier.weight(1f))
+                            phoneOpponent(after(2), Modifier.weight(1f))
+                        }
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            phoneOpponent(after(4), Modifier.weight(1f))
+                            phoneOpponent(after(1), Modifier.weight(1f))
+                        }
+                    }
+                } else {
+                    Row(Modifier.fillMaxWidth()) {
+                        opponent(after(3), Modifier.weight(1f))
+                        opponent(after(2), Modifier.weight(1f))
+                    }
                 }
             }
 
             @Composable
             fun bottom() {
+                val showAdvice = (assistant || ui.setup?.openCards == true) && selected == null
                 StatusLine(statusText(ui, view, names), theme, large = taken != null, mine = ui.myTurn)
                 SeatLabel(
                     names[me], ui.myTurn, theme, seatDetail(view, me),
@@ -231,24 +286,27 @@ fun ChiamataTableScreen(
                         onBid = viewModel::placeBid,
                         onPass = viewModel::pass,
                         advice = ui.advice,
+                        onAdvise = if (showAdvice) viewModel::advise else null,
+                        canAdvise = ui.myTurn && !ui.advising,
                     )
-                }
-                ActionRow {
-                    if (selected != null) TableOutlinedButton(stringResource(TableR.string.table_button_cancel), theme, viewModel::cancel)
-                    if (view.phase == ChiamataPhase.PLAYING) {
-                        TableButton(
-                            stringResource(if (selected == null) TableR.string.table_button_pick_card else TableR.string.table_button_play),
-                            theme,
-                            viewModel::confirm,
-                            Modifier.testTag("confirm"),
-                            enabled = ui.myTurn && selected != null,
-                        )
-                    }
-                    if ((assistant || ui.setup?.openCards == true) && selected == null) {
-                        TableOutlinedButton(
-                            stringResource(TableR.string.table_button_advice), theme, viewModel::advise,
-                            Modifier.testTag("advice"), enabled = ui.myTurn && !ui.advising,
-                        )
+                } else {
+                    ActionRow {
+                        if (selected != null) TableOutlinedButton(stringResource(TableR.string.table_button_cancel), theme, viewModel::cancel)
+                        if (view.phase == ChiamataPhase.PLAYING) {
+                            TableButton(
+                                stringResource(if (selected == null) TableR.string.table_button_pick_card else TableR.string.table_button_play),
+                                theme,
+                                viewModel::confirm,
+                                Modifier.testTag("confirm"),
+                                enabled = ui.myTurn && selected != null,
+                            )
+                        }
+                        if (showAdvice) {
+                            TableOutlinedButton(
+                                stringResource(TableR.string.table_button_advice), theme, viewModel::advise,
+                                Modifier.testTag("advice"), enabled = ui.myTurn && !ui.advising,
+                            )
+                        }
                     }
                 }
             }
@@ -365,8 +423,118 @@ private fun seatDetail(view: ChiamataObservation, seat: Int): String {
 }
 
 /**
- * The cards of the trick, each in front of whoever played it: one's own at the bottom, then round to the right, the two
- * across and the left.
+ * Compact opponent tile for standard phones: name, dealer/partner tags, bid/score detail and a tidy mini-fan of card
+ * backs on two clean lines so four opponents stay ordered and leave full width for the trick area.
+ */
+@Composable
+private fun PhoneOpponentSeat(
+    deck: String,
+    name: String,
+    active: Boolean,
+    count: Int,
+    open: List<Card>?,
+    detail: String,
+    roles: List<SeatRole>,
+    theme: TableTheme,
+    seat: Int,
+    onZoom: (Card) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val description = stringResource(TableR.string.table_hand_count, name, count)
+    val dealer = roles.filter { it == SeatRole.DEALER }
+    val partner = SeatRole.PARTNER in roles
+    Column(
+        modifier
+            .motionAnchor(Spots.pile(seat))
+            .background(Color.Black.copy(alpha = 0.14f), RoundedCornerShape(10.dp))
+            .turnHighlight(active, theme, corner = 10.dp)
+            .padding(horizontal = 8.dp, vertical = 5.dp)
+            .semantics { if (open == null) contentDescription = description }
+            .testTag("seat-$seat"),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                NameTag(
+                    name, active, theme,
+                    modifier = Modifier.weight(1f, fill = false),
+                    style = MaterialTheme.typography.labelMedium,
+                )
+                RoleBadges(dealer, short = true)
+            }
+            if (open == null) {
+                MiniHandBacks(deck, count, seat, cardHeight = 30.dp)
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            if (partner) RoleBadge(SeatRole.PARTNER)
+            Text(
+                detail,
+                style = MaterialTheme.typography.labelSmall,
+                color = theme.onTable.copy(alpha = 0.85f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        if (open != null) {
+            OpponentHand(
+                deck, name, count, open,
+                cardHeight = 38.dp,
+                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                onZoom = onZoom,
+                seat = seat,
+            )
+        }
+    }
+}
+
+/** Compact horizontal overlap of face-down cards for phone opponent tiles, keeping seat anchors intact. */
+@Composable
+private fun MiniHandBacks(deck: String, count: Int, seat: Int, cardHeight: Dp) {
+    val width = cardHeight * deckStyle(deck).ratio
+    val maxTotal = 46.dp
+    val step = if (count <= 1) 0.dp else min(width * 0.45f, (maxTotal - width) / (count - 1))
+    val total = if (count == 0) 0.dp else width + step * (count - 1)
+    Box(
+        Modifier
+            .motionAnchor(Spots.seat(seat))
+            .width(maxTotal)
+            .height(cardHeight),
+        contentAlignment = Alignment.CenterEnd,
+    ) {
+        Box(Modifier.width(total).height(cardHeight)) {
+            repeat(count) { index ->
+                androidx.compose.runtime.key(CardId(-1 - index)) {
+                    PlayingCard(
+                        deck,
+                        null,
+                        Modifier
+                            .offset(x = step * index)
+                            .cardSlot(backKey(seat, index), deck, null, from = Spots.STOCK)
+                            .height(cardHeight),
+                        describe = false,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The cards of the trick, each in front of whoever played it: two across the top (seats +3, +2) and three below
+ * (left +4, own 0, right +1) so all five stay cleanly separated with no overlap.
  */
 @Composable
 private fun TrickArea(
@@ -380,17 +548,17 @@ private fun TrickArea(
     val ratio = deckStyle(deck).ratio
     val seats = LocalTableSeats.current
     BoxWithConstraints(modifier, contentAlignment = Alignment.Center) {
-        // About three cards and a third in width and two and a bit in height must fit.
-        val height = minOf(maxCardHeight, maxHeight / 2.3f, maxWidth / (3.4f * ratio))
+        // Three cards plus gaps across and two rows plus gaps vertically.
+        val height = minOf(maxCardHeight, maxHeight / 2.28f, maxWidth / (3.45f * ratio))
         val width = height * ratio
         plays.forEach { (seat, card) ->
             androidx.compose.runtime.key(card.id) {
                 val (dx, dy) = when (seats.placeOf(seat, PLAYERS)) {
-                    0 -> 0.dp to height * 0.60f
-                    1 -> width * 1.15f to height * 0.20f
-                    2 -> width * 0.60f to -height * 0.55f
-                    3 -> -width * 0.60f to -height * 0.55f
-                    else -> -width * 1.15f to height * 0.20f
+                    0 -> 0.dp to height * 0.58f
+                    1 -> width * 1.16f to height * 0.48f
+                    2 -> width * 0.62f to -height * 0.56f
+                    3 -> -width * 0.62f to -height * 0.56f
+                    else -> -width * 1.16f to height * 0.48f
                 }
                 val name = stringResource(TableR.string.table_played_by, cardName(card.face), seatName(seat, PLAYERS, partnership = false))
                 Box(Modifier.offset(dx, dy)) {
@@ -478,6 +646,8 @@ private fun BidPanel(
     onBid: () -> Unit,
     onPass: () -> Unit,
     advice: ChiamataAction?,
+    onAdvise: (() -> Unit)? = null,
+    canAdvise: Boolean = false,
 ) {
     val lowest = view.lowestBid
     val points = chosen.coerceIn(lowest, ChiamataConfig.MAX_BID)
@@ -504,7 +674,7 @@ private fun BidPanel(
             }
         }
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().padding(vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -513,6 +683,12 @@ private fun BidPanel(
                 stringResource(R.string.chiamata_pass_button), theme, onPass, Modifier.testTag("pass"),
                 enabled = !view.mustBid,
             )
+            if (onAdvise != null) {
+                TableOutlinedButton(
+                    stringResource(TableR.string.table_button_advice), theme, onAdvise,
+                    Modifier.testTag("advice"), enabled = canAdvise,
+                )
+            }
         }
     }
     // The adviser's bid becomes the one being set.

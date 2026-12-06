@@ -12,6 +12,8 @@
     <string name="speed_fast">Quick</string>
     <string name="speed_normal">Normal</string>
     <string name="speed_relaxed">Relaxed</string>
+    <string name="settings_double_speed">2× speed</string>
+    <string name="settings_double_speed_detail">Doubles the pace of the game and animations; can also be toggled during a match</string>
     <string name="settings_reduced_motion">Reduce motion</string>
     <string name="settings_accessibility">Readability</string>
     <string name="settings_high_contrast">High contrast</string>

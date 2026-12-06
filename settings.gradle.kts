@@ -54,6 +54,8 @@ include(":games:chiamata:ui")
 include(":games:poker:engine")
 include(":games:poker:ai")
 include(":games:poker:ui")
+include(":games:mahjong")
+include(":games:mercante")
 
 include(":features:home")
 include(":features:onboarding")

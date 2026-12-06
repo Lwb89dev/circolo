@@ -180,14 +180,22 @@ internal fun searchedPlay(
     val candidates: List<ChiamataAction> = observation.legalPlays()
     if (candidates.size == 1) return candidates[0]
     val determinizer = Determinizer(observation)
+    val trump = requireNotNull(observation.trumpSuit)
+    val allies = knownAllies(observation)
+    val unseen = observation.unseen()
+    val byId = observation.hand.associateBy { it.id }
     return MonteCarlo.choose(
-        model = ChiamataWorld(noise = 0.05),
+        model = ChiamataWorld(noise = 0.0),
         seat = observation.seat,
         candidates = candidates,
         worlds = budget.iterations(worlds),
         sample = determinizer::sample,
         clock = budget.clock(),
         random = random,
+        prior = { action ->
+            val card = byId.getValue((action as ChiamataAction.Play).card)
+            playPrior(card, observation.current, trump, allies, observation.config.players, unseen)
+        },
     )
 }
 

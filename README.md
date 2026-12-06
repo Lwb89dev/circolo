@@ -1,8 +1,8 @@
 # Circolo 40
 
-Traditional Italian card games for Android: native, playable offline without any account, no ads and no money at stake (poker is played with play chips only). Working title.
+Traditional tabletop games for Android. Play offline without an account or ads. Poker and Mercante in Fiera use play chips.
 
-Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker and Texas Hold'em, against the computer. The other eight games can also be played with people you know over Nostr, an open network with no game server ([protocol](docs/protocol/card-game-protocol.md)). Site: <https://lwb89dev.github.io/circolo/>.
+Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Mahjong and Mercante in Fiera against the computer. The app also offers shared tables for its regional card games and poker over Nostr, an open network with no game server. [Table protocol](docs/protocol/card-game-protocol.md) · [Project site](https://lwb89dev.github.io/circolo/).
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -13,28 +13,30 @@ Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Sca
 
 ## Status
 
-Latest release: [**0.3.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.3.0) (the first one was [0.1.0](https://github.com/Lwb89dev/circolo/releases/tag/v0.1.0)). The full picture, including known limits, is in [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md).
+The latest release is [**0.4.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.4.0). See [project status](docs/PROJECT_STATUS.md) for details.
 
 | | |
 |---|---|
-| Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em |
+| Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Chinese and Romagnolo Mahjong, Mercante in Fiera |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
 | Playing with others | over Nostr in eight games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
-| Guided games | one for each of the nine games |
-| Distribution | signed APK on GitHub releases and on Zapstore (`app.circolo40.apk`, version code 3) |
+| Guided games | nine interactive lessons, plus rule pages for Mahjong and Mercante in Fiera |
+| Distribution | signed APK for `app.circolo40.apk` on [GitHub](https://github.com/Lwb89dev/circolo/releases) and [Zapstore](https://zapstore.dev/apps/app.circolo40.apk) |
 
 ## What is there
 
 - A deterministic engine, independent of Android, with replay and saving after every move.
 - Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
 - Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
-- Open-card practice games, advice, local statistics, data export; a guided game for every game, with the cards face up and exercises to try.
+- Open-card practice games, advice, local statistics, data export and guided card games with face-up cards and exercises to try.
+- Mahjong is played offline against three computer opponents. Choose 16 hands under the Chinese competition rules or two dealer rotations under Ravenna's 200/400 rules. [Mahjong Competition Rules](https://www.mindmahjong.com/adobe/MCR2021.pdf) · [Ravennate 200/400](https://www.aimj.altervista.org/extraregolamenti/regolamentoravennate.pdf)
+- In Mercante in Fiera, a digital auctioneer runs a table of three to eight players. The two decks share 40 illustrations. The auctioneer draws the prize cards from the figures held by players after the auction. [Dal Negro's rules](https://shop.dalnegro.com/blog/mercante-in-fiera-gioco-di-societa/)
 - In Scopa, Briscola and Briscola chiamata a card is played by swiping it upwards, by tapping it twice, or with the button.
 - At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the screen stays awake during play, and folded Poker hands can be sped up.
 - Regional and Poker card backs, plus animated deals, captures, melds and poker chips; optional sound and vibration.
 - A collection of the 16 regional decks plus the French one, with records based on sources.
-- Twenty-five languages: Italian and English, plus the other languages of the European Union (all but Maltese and Irish), Chinese, Japanese and Russian. **The 23 added translations are machine-made and no native speaker has read them yet**; every new text has to be added in all of them.
+- Twenty-five languages: Italian and English, plus the other languages of the European Union (all but Maltese and Irish), Chinese, Japanese and Russian. **The 23 added translations are machine-made and no native speaker has read them yet**. New texts need translations in every supported language. Mahjong and Mercante in Fiera currently have Italian and English text, with English as the fallback for the other languages.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
 - Tables with others: one phone opens the table and sends an invite link, the others join; the computer takes the empty seats, stands in for whoever drops out, and a closed app can take its table up again. **The phone that opens the table deals and could see every card**: it is a game among people who trust each other.
 - Internet access is used only for a Nostr account signed in through a remote signer and for tables with others. Whoever opens a table also needs it to stay reachable while using other apps: a foreground service with a visible notification (which Android asks permission to show) and a wake lock while the table moves. No other permission, no telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
@@ -42,7 +44,7 @@ Latest release: [**0.3.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.
 
 ## Building
 
-You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, pointed to by `ANDROID_HOME` or by `sdk.dir` in `local.properties`.
+You need JDK 17 or newer (21 is used) and the Android SDK with platform 37.0, pointed to by `ANDROID_HOME` or by `sdk.dir` in `local.properties`. The Mahjong calculator also uses Android NDK 28.2.13676358 and CMake 3.22.1 from the SDK Manager.
 
 ```bash
 ./gradlew :app:assembleDebug      # APK in app/build/outputs/apk/debug/

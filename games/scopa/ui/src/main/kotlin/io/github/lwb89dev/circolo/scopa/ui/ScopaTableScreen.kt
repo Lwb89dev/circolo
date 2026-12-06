@@ -85,6 +85,7 @@ import io.github.lwb89dev.circolo.scopa.ScopaObservation
 import io.github.lwb89dev.circolo.table.NameTag
 import io.github.lwb89dev.circolo.table.RoleBadge
 import io.github.lwb89dev.circolo.table.SeatRole
+import io.github.lwb89dev.circolo.table.SpeedToggleButton
 import io.github.lwb89dev.circolo.table.onAccent
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.teamName
@@ -272,6 +273,7 @@ private fun ScoreBar(view: ScopaObservation, openCards: Boolean, theme: TableThe
                 Text(stringResource(R.string.score_target, view.config.targetScore), style = MaterialTheme.typography.labelMedium)
                 Text(stringResource(R.string.stock_count, view.stockSize), style = MaterialTheme.typography.labelSmall)
             }
+            SpeedToggleButton(theme)
         }
         // In pairs the opponents sit at the sides: their pile is read there.
         if (players == 4) {

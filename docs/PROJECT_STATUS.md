@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-03. Version 0.3.0 (version code 3).
+Updated 2026-12-06. Version 0.4.0 (version code 4).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
@@ -17,6 +17,8 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 | Burraco (2, or 4 in pairs) | ✅ | ◐ 4 levels | ✅ | ✅ |
 | Italian poker (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✅ |
 | Texas Hold'em no-limit (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✅ |
+| Mahjong (Chinese MCR and Ravennate 200/400) | ✅ | ✅ 3 levels | ✅ offline | Written rules |
+| Mercante in Fiera (3–8, play chips) | ✅ | ✅ 3 levels | ✅ offline | Written rules |
 
 Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are small (around 52–55%): it says so there.
 
@@ -24,7 +26,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 
 | Feature | Status | Notes |
 |---|---|---|
-| Universal engine, replay, invariants | ✅ | proven with nine games |
+| Universal engine, replay, invariants | ✅ | tested across eleven games |
 | Save and restore | ✅ | one game in progress per title |
 | Statistics | ✅ | per game, against the computer only: games with others are not counted |
 | JSON export/import | ✅ | tried in tests, not by hand on a device |
@@ -47,7 +49,7 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
 | Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again, a hosting phone that stays reachable in the background. Tested with relays in memory and, on 2026-12-01, between an emulator and a computer over the default public relays; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
-| Distribution (signing, reproducibility, SBOM, Zapstore) | ◐ | Signed GitHub release v0.3.0, also published on Zapstore (version code 3); reproducible builds and SBOM remain |
+| Distribution (signing, reproducibility, SBOM, Zapstore) | ◐ | Signed releases on GitHub and Zapstore. Reproducible builds and SBOM remain. |
 
 ## Cards
 

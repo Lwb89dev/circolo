@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mercante_play">Start game</string>
+    <string name="mercante_resume">Resume game</string>
+    <string name="mercante_rules">Rules</string>
+    <string name="mercante_menu">Table menu</string>
+    <string name="mercante_rematch">Play again</string>
+    <string name="mercante_exit">Back to the club</string>
+    <string name="mercante_turn">%1$s is playing</string>
+    <string name="mercante_final_win">You won the match</string>
+    <string name="mercante_final_tie">You tied for first place</string>
+    <string name="mercante_final_loss">%1$s wins the match</string>
+    <string name="mercante_title">Mercante in Fiera</string>
+    <string name="mercante_players">3–8 players</string>
+    <string name="mercante_description">Bid for illustrated cards, trade them and wait for the winning draw.</string>
+    <string name="mercante_choose_players">Players</string>
+    <string name="mercante_player_count">Players · %1$d</string>
+    <string name="mercante_setup">The game runs the auction. Start with 60 chips, pay 10 into the prize pool and get three cards.</string>
+    <string name="mercante_pot">Prize pool · %1$d</string>
+    <plurals name="mercante_chips">
+        <item quantity="one">%1$d chip</item>
+        <item quantity="other">%1$d chips</item>
+    </plurals>
+    <string name="mercante_lot">Auction · lot %1$d of %2$d</string>
+    <string name="mercante_unknown_lot">Blind lot · unknown quantity</string>
+    <plurals name="mercante_blind_lot">
+        <item quantity="one">Blind lot · %1$d card</item>
+        <item quantity="other">Blind lot · %1$d cards</item>
+    </plurals>
+    <string name="mercante_bid_status">%1$s leads with %2$d</string>
+    <string name="mercante_no_bid">Opening bid · 1 chip</string>
+    <string name="mercante_sold">Previous lot · %1$s, %2$s</string>
+    <string name="mercante_unsold">Previous lot unsold</string>
+    <string name="mercante_bid">Bid %1$d</string>
+    <string name="mercante_pass">Pass</string>
+    <string name="mercante_less">Lower offer</string>
+    <string name="mercante_more">Raise offer</string>
+    <string name="mercante_your_cards">Your live cards</string>
+    <string name="mercante_reveal">Turn a card</string>
+    <string name="mercante_reveal_prize">Reveal the next prize</string>
+    <string name="mercante_last_eliminated">Last elimination</string>
+    <plurals name="mercante_elimination">
+        <item quantity="one">Draw · %1$d card still to eliminate</item>
+        <item quantity="other">Draw · %1$d cards still to eliminate</item>
+    </plurals>
+    <string name="mercante_no_elimination">Turn the red cards to eliminate their blue matches.</string>
+    <string name="mercante_eliminated">Eliminated cards</string>
+    <string name="mercante_prizes">Prizes</string>
+    <string name="mercante_prize_winner">%1$s · %2$d</string>
+    <string name="mercante_trade">Make a deal</string>
+    <string name="mercante_trade_person">Trade with</string>
+    <string name="mercante_trade_give">Your card</string>
+    <string name="mercante_trade_receive">Their card</string>
+    <string name="mercante_trade_buy">Buy</string>
+    <string name="mercante_trade_sell">Sell</string>
+    <string name="mercante_trade_swap">Swap</string>
+    <string name="mercante_trade_propose">Propose</string>
+    <string name="mercante_trade_cancel">Cancel</string>
+    <string name="mercante_trade_accepted">Deal accepted</string>
+    <string name="mercante_trade_declined">Deal declined</string>
+    <string name="mercante_table_cards">Players’ cards</string>
+    <string name="mercante_card_back">Face-down card</string>
+    <string name="mercante_rules_auction_title">The auction</string>
+    <string name="mercante_rules_auction">The game uses two decks with the same 40 illustrations. Each player puts 10 chips into the pool and starts with three cards. The banditore auctions the remaining blue cards in lots. Some lots show the pictures, some are covered, and some hide the quantity. The highest bidder pays into the pool. Passing withdraws you from that lot.</string>
+    <string name="mercante_rules_draw_title">The draw</string>
+    <string name="mercante_rules_draw">The banditore reserves three to six red cards as prizes. Every other red card eliminates its blue match. You can offer to buy, sell or swap live cards during the draw. Prizes are revealed last, from smallest to largest, and go to whoever holds the matching blue card. The match goes to whoever finishes with the most chips.</string>
+    <string name="mercante_rules_deck_title">The illustrated deck</string>
+    <string name="mercante_rules_deck">Illustrations from Twemoji © Twitter, Inc. and other contributors, CC BY 4.0. The digital banditore draws prize cards from figures owned by players, so unsold lots cannot win a prize.</string>
+    <string-array name="mercante_faces">
+        <item>Owl</item>
+        <item>Rabbit</item>
+        <item>Fox</item>
+        <item>Rooster</item>
+        <item>Horse</item>
+        <item>Dog</item>
+        <item>Cat</item>
+        <item>Sheep</item>
+        <item>Boar</item>
+        <item>Fish</item>
+        <item>Grapes</item>
+        <item>Apple</item>
+        <item>Pear</item>
+        <item>Cherries</item>
+        <item>Carrot</item>
+        <item>Mushroom</item>
+        <item>Corn</item>
+        <item>Sunflower</item>
+        <item>Rose</item>
+        <item>Wheat</item>
+        <item>Amphora</item>
+        <item>Goblet</item>
+        <item>Key</item>
+        <item>Clock</item>
+        <item>Shoe</item>
+        <item>Hat</item>
+        <item>Basket</item>
+        <item>Candle</item>
+        <item>Books</item>
+        <item>Violin</item>
+        <item>Guitar</item>
+        <item>Trumpet</item>
+        <item>Drum</item>
+        <item>Bicycle</item>
+        <item>Sailboat</item>
+        <item>Castle</item>
+        <item>Anchor</item>
+        <item>Moon</item>
+        <item>Sun</item>
+        <item>Star</item>
+    </string-array>
+</resources>

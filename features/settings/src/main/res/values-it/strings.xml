@@ -12,6 +12,8 @@
     <string name="speed_fast">Rapide</string>
     <string name="speed_normal">Normali</string>
     <string name="speed_relaxed">Rilassate</string>
+    <string name="settings_double_speed">Velocità 2×</string>
+    <string name="settings_double_speed_detail">Raddoppia la velocità del gioco e delle animazioni; si può anche attivare o disattivare in partita</string>
     <string name="settings_reduced_motion">Riduci le animazioni</string>
     <string name="settings_accessibility">Leggibilità</string>
     <string name="settings_high_contrast">Contrasto elevato</string>

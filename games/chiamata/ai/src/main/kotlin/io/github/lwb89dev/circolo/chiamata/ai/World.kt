@@ -49,7 +49,11 @@ internal class ChiamataWorld(private val noise: Double) : WorldModel<ChiamataSta
         val hand = state.hands[seat]
         val card = when {
             hand.size > 1 && random.nextDouble() < noise -> hand[random.nextInt(hand.size)]
-            else -> choose(hand, state.current, requireNotNull(state.called).suit!!, alliesOf(state, seat), state.config.players)
+            else -> {
+                val unseen = ArrayList<Card>()
+                state.hands.forEachIndexed { other, cards -> if (other != seat) unseen.addAll(cards) }
+                choose(hand, state.current, requireNotNull(state.called).suit!!, alliesOf(state, seat), state.config.players, unseen)
+            }
         }
         return ChiamataAction.Play(seat, card.id)
     }

@@ -26,6 +26,7 @@ data class UserSettings(
     val favoriteDeck: String = "napoletane",
     val tableTheme: String = "circolo",
     val animationSpeed: AnimationSpeed = AnimationSpeed.NORMAL,
+    val doubleSpeed: Boolean = false,
     val reducedMotion: Boolean = false,
     val highContrast: Boolean = false,
     val cardLabels: Boolean = false,
@@ -65,6 +66,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             favoriteDeck = p[DECK] ?: d.favoriteDeck,
             tableTheme = p[THEME] ?: d.tableTheme,
             animationSpeed = AnimationSpeed.entries.firstOrNull { it.name == p[SPEED] } ?: d.animationSpeed,
+            doubleSpeed = p[DOUBLE_SPEED] ?: d.doubleSpeed,
             reducedMotion = p[REDUCED] ?: d.reducedMotion,
             highContrast = p[CONTRAST] ?: d.highContrast,
             cardLabels = p[LABELS] ?: d.cardLabels,
@@ -87,6 +89,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[DECK] = s.favoriteDeck
         p[THEME] = s.tableTheme
         p[SPEED] = s.animationSpeed.name
+        p[DOUBLE_SPEED] = s.doubleSpeed
         p[REDUCED] = s.reducedMotion
         p[CONTRAST] = s.highContrast
         p[LABELS] = s.cardLabels
@@ -107,6 +110,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val DECK = stringPreferencesKey("favorite_deck")
         val THEME = stringPreferencesKey("table_theme")
         val SPEED = stringPreferencesKey("animation_speed")
+        val DOUBLE_SPEED = booleanPreferencesKey("double_speed")
         val REDUCED = booleanPreferencesKey("reduced_motion")
         val CONTRAST = booleanPreferencesKey("high_contrast")
         val LABELS = booleanPreferencesKey("card_labels")

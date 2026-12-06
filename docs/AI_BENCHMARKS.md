@@ -86,6 +86,23 @@ Zero illegal moves. **Master and Champion are not yet distinguishable from the E
 ./gradlew :tools:ai-benchmark:run --args="--game=chiamata --players=5 --games=400 --seed=100 --pairs=2:1,3:2,4:3,5:4,5:3"
 ```
 
+## Mahjong and Mercante in Fiera
+
+Measured on 2026-12-06 with the same agents and rules as the app. Both levels alternate seats, then swap for a second game with the same starting seed. The higher level scores a win when its seats finish with the higher average score or chip count. Ties count as half a win. Tuning used seed 40, and these results use seed 8040. The agents made zero illegal moves.
+
+| Game | Players | Games per comparison | Casual vs Beginner | Expert vs Casual |
+|---|---:|---:|---:|---:|
+| Mahjong MCR | 4 | 320 | 89.38% | 64.06% |
+| Mahjong Ravennate | 4 | 320 | 86.56% | 58.75% |
+| Mercante in Fiera | 3 | 10,000 | 53.19% | 59.27% |
+| Mercante in Fiera | 4 | 10,000 | 54.22% | 56.47% |
+| Mercante in Fiera | 5 | 10,000 | 53.79% | 53.29% |
+| Mercante in Fiera | 6 | 10,000 | 53.89% | 53.12% |
+| Mercante in Fiera | 7 | 10,000 | 54.22% | 53.64% |
+| Mercante in Fiera | 8 | 10,000 | 54.09% | 52.89% |
+
+In Mahjong, Casual prioritises fewer draws to a winning shape. Expert also counts how many tiles can improve the hand, using the tiles it can see and the tiles it holds. In Mercante in Fiera, Expert prices lots using their known size, the observed auction prices and its share of the remaining prizes. The change at larger tables is smaller because the prize draw still accounts for much of the result.
+
 ## Tressette
 
 Measured on 2026-11-30, one hand (on a tie play goes on), seed 40. Raw output: [`tressette-4-players.txt`](benchmarks/tressette-4-players.txt), [`tressette-2-players.txt`](benchmarks/tressette-2-players.txt).

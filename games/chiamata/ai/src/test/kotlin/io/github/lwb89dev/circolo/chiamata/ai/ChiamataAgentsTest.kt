@@ -3,8 +3,15 @@ package io.github.lwb89dev.circolo.chiamata.ai
 import io.github.lwb89dev.circolo.ai.Difficulty
 import io.github.lwb89dev.circolo.ai.SearchCancelled
 import io.github.lwb89dev.circolo.ai.ThinkingBudget
+import io.github.lwb89dev.circolo.briscola.PlayedCard
+import io.github.lwb89dev.circolo.briscola.Trick
+import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.cards.CardFace
+import io.github.lwb89dev.circolo.cards.Rank
+import io.github.lwb89dev.circolo.cards.Suit
 import io.github.lwb89dev.circolo.chiamata.ChiamataAction
 import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
+import io.github.lwb89dev.circolo.chiamata.ChiamataObservation
 import io.github.lwb89dev.circolo.chiamata.ChiamataPhase
 import io.github.lwb89dev.circolo.chiamata.ChiamataRules
 import io.github.lwb89dev.circolo.chiamata.ChiamataState
@@ -134,5 +141,95 @@ class ChiamataAgentsTest {
         }
         assertTrue("never bids", bids > 0)
         assertNotEquals("always bids", 60, bids)
+    }
+
+    @Test
+    fun `revealed partner still knows caller as ally`() {
+        val config = ChiamataConfig()
+        val deck = ChiamataRules.deck(config)
+        fun card(suit: Suit, rank: Rank) = deck.first { it.face == CardFace.Suited(suit, rank) }
+        val called = card(Suit.COINS, Rank.ACE)
+        val obs = ChiamataObservation(
+            config = config,
+            seat = 2,
+            phase = ChiamataPhase.PLAYING,
+            handIndex = 0,
+            dealer = 0,
+            turn = 2,
+            hand = listOf(card(Suit.CUPS, Rank.ACE), card(Suit.SWORDS, Rank.FOUR)),
+            handSizes = listOf(2, 2, 2, 2, 2),
+            passed = listOf(false, true, true, true, true),
+            highBid = 65,
+            highBidder = 0,
+            caller = 0,
+            called = called,
+            revealedPartner = 2,
+            current = listOf(PlayedCard(0, card(Suit.COINS, Rank.THREE))),
+            tricks = emptyList(),
+            scores = List(5) { 0 },
+            lastHand = null,
+            winner = null,
+        )
+        assertTrue(obs.isPartner)
+        assertEquals(setOf(0), knownAllies(obs))
+    }
+
+    @Test
+    fun `defender does not feed a carico to the caller late in the hand when holding a liscio`() {
+        val config = ChiamataConfig()
+        val deck = ChiamataRules.deck(config)
+        fun card(suit: Suit, rank: Rank) = deck.first { it.face == CardFace.Suited(suit, rank) }
+        val trump = Suit.COINS
+        val called = card(trump, Rank.ACE)
+        // Seat 0 is caller, seat 1 is revealed partner; seats 2, 3, 4 are the three defenders.
+        // Trick 7 of 8: caller leads 3 of trumps (beating everything left); defender seat 2 holds Ace of Cups (first!)
+        // and 4 of Swords (second!). Remaining unseen cards are 6 cards held by the other seats (including last trumps
+        // so caller may even take trick 8 too).
+        val aceOfCups = card(Suit.CUPS, Rank.ACE)
+        val fourOfSwords = card(Suit.SWORDS, Rank.FOUR)
+        val callerTrump = card(trump, Rank.THREE)
+        val partnerCard = card(Suit.CLUBS, Rank.FIVE)
+        val unseen = listOf(
+            card(trump, Rank.KING),
+            card(trump, Rank.KNIGHT),
+            card(trump, Rank.JACK),
+            card(Suit.SWORDS, Rank.TWO),
+            card(Suit.CUPS, Rank.TWO),
+            card(Suit.CLUBS, Rank.TWO),
+        )
+        val usedNow = setOf(aceOfCups, fourOfSwords, callerTrump, partnerCard) + unseen
+        val previous = deck.filterNot { it in usedNow }
+        assertEquals(30, previous.size)
+        val tricks = (0 until 6).map { i ->
+            val group = previous.subList(i * 5, i * 5 + 5)
+            Trick(group.mapIndexed { s, c -> PlayedCard(s, c) }, winner = if (i < 4) 0 else 3, points = group.sumOf(::worth))
+        }
+        val obs = ChiamataObservation(
+            config = config,
+            seat = 2,
+            phase = ChiamataPhase.PLAYING,
+            handIndex = 0,
+            dealer = 4,
+            turn = 2,
+            // Carico deliberately placed FIRST in hand to catch tie-breaking bugs!
+            hand = listOf(aceOfCups, fourOfSwords),
+            handSizes = listOf(1, 1, 2, 2, 2),
+            passed = listOf(false, true, true, true, true),
+            highBid = 65,
+            highBidder = 0,
+            caller = 0,
+            called = called,
+            revealedPartner = 1,
+            current = listOf(PlayedCard(0, callerTrump), PlayedCard(1, partnerCard)),
+            tricks = tricks,
+            scores = List(5) { 0 },
+            lastHand = null,
+            winner = null,
+        )
+        val budget = ThinkingBudget(effort = 1.0, maxTimeMillis = 10_000)
+        for (level in Difficulty.entries) {
+            val action = ChiamataAgents.of(level).decide(obs, budget, SplitMix64(42)) as ChiamataAction.Play
+            assertEquals("$level should throw the liscio, not the Ace", fourOfSwords.id, action.card)
+        }
     }
 }

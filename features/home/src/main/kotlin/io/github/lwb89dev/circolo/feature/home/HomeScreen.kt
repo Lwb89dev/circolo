@@ -86,6 +86,7 @@ data class HomeGame(
     /** Deck it would be played with, and three cards to show. */
     val deck: String,
     val fan: List<CardFace>,
+    val customFan: (@Composable () -> Unit)? = null,
 )
 
 data class HomeActions(
@@ -253,7 +254,8 @@ private fun GameCard(game: HomeGame, actions: HomeActions, delayMillis: Int, mod
         },
     ) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            CardFan(game.deck, game.fan, delayMillis = delayMillis + 180)
+            val customFan = game.customFan
+            if (customFan != null) customFan() else CardFan(game.deck, game.fan, delayMillis = delayMillis + 180)
             Column(Modifier.weight(1f)) {
                 Text(game.title, style = MaterialTheme.typography.headlineMedium)
                 Text(game.players, style = MaterialTheme.typography.labelMedium)

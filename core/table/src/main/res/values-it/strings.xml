@@ -34,6 +34,9 @@
     <string name="table_button_pick_card">Scegli una carta</string>
     <string name="table_button_cancel">Annulla</string>
     <string name="table_button_advice">Consiglio</string>
+    <string name="table_speed_2x">Velocità 2×</string>
+    <string name="table_speed_on">attiva</string>
+    <string name="table_speed_off">disattiva</string>
 
     <string name="table_menu_title">Partita in pausa</string>
     <string name="table_menu_resume">Continua a giocare</string>

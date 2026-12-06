@@ -41,10 +41,10 @@ data class ChiamataObservation(
     val holdsCalled: Boolean get() = called != null && hand.any { it.id == called.id }
 
     /** Partner of the caller (not the caller), as far as this player knows. */
-    val isPartner: Boolean get() = holdsCalled && !isCaller
+    val isPartner: Boolean get() = !isCaller && (holdsCalled || revealedPartner == seat)
 
     /** The player is alone against four: the caller holding the called card. */
-    val isAlone: Boolean get() = isCaller && holdsCalled
+    val isAlone: Boolean get() = isCaller && (holdsCalled || revealedPartner == seat)
 
     /** The lowest bid the player to move may make. */
     val lowestBid: Int get() = (highBid ?: (ChiamataConfig.MIN_BID - 1)) + 1

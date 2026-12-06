@@ -99,6 +99,7 @@ import io.github.lwb89dev.circolo.table.LessonScreen
 import io.github.lwb89dev.circolo.table.LocalTutorialLink
 import io.github.lwb89dev.circolo.scopa.ui.TableOptions
 import io.github.lwb89dev.circolo.table.NamedSeats
+import io.github.lwb89dev.circolo.table.ProvideTableSpeed
 import io.github.lwb89dev.circolo.table.SavedTable
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.NAMED_LEVELS
@@ -170,6 +171,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             .first { it.assets != null && Compatibility.of(game, it).isPlayable }
         return DeckChoice(usable.id, usable.name, Compatibility.of(game, usable).playComposition!!.id)
     }
+    fun deckFor(entry: GameEntry): DeckChoice = entry.game?.let(::deckFor) ?: DeckChoice(entry.id, "", "")
     val deck = library.manifest(deckFor(GameId.SCOPA).id)!!
     val composition = deckFor(GameId.SCOPA).compositionId
     val theme = TableTheme.ofKey(settings.tableTheme)
@@ -177,7 +179,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 
     // The deck to draw a shared game with: one's own favourite, among those showing the cards the table uses.
     fun deckForTable(gameId: String, config: JsonElement): String {
-        val game = if (gameId == SCOPA_GAME_ID) GameId.SCOPA else requireNotNull(gameEntry(gameId)).game
+        val game = if (gameId == SCOPA_GAME_ID) GameId.SCOPA else requireNotNull(gameEntry(gameId)?.game)
         val composition = compositionOf(config)
         val preferred = listOf(settings.favoriteDeck, DEFAULT_DECK, DEFAULT_FRENCH_DECK).mapNotNull(library::manifest)
         return (preferred + library.manifests).firstOrNull { manifest ->
@@ -252,8 +254,9 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     title = stringResource(entry.title),
                     players = stringResource(entry.players),
                     description = stringResource(entry.description),
-                    deck = deckFor(entry.game).id,
+                    deck = deckFor(entry).id,
                     fan = entry.fan,
+                    customFan = entry.customFan,
                 )
             }
             HomeScreen(
@@ -309,9 +312,9 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         }
         composable<GameSetupRoute> { stack ->
             val entry = gameEntry(stack.toRoute<GameSetupRoute>().gameId) ?: return@composable
-            val choice = deckFor(entry.game)
+            val choice = deckFor(entry)
             // The deck loads while the settings are being chosen.
-            Preload(library, choice.id)
+            if (entry.game != null) Preload(library, choice.id)
             val canResume by produceState(false, entry) { value = container.store.load(entry.id) != null }
             // The last choices made, with the current deck and composition.
             val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
@@ -334,15 +337,17 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         composable<GameTableRoute> { stack ->
             val route = stack.toRoute<GameTableRoute>()
             val entry = gameEntry(route.gameId) ?: return@composable
-            Preload(library, deckFor(entry.game).id)
-            entry.TableScreen(
-                launch = route.setup.takeIf { it.isNotEmpty() }?.let(::decodeSetup),
-                dependencies = TableDependencies(container.store, pace, theme, settings.assistant),
-                onExit = { navigation.backToHome() },
-                onRematch = { setup ->
-                    navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup))) { popUpTo(HomeRoute) }
-                },
-            )
+            entry.game?.let { Preload(library, deckFor(it).id) }
+            ProvideTableSpeed(settings.doubleSpeed, pace) { tablePace ->
+                entry.TableScreen(
+                    launch = route.setup.takeIf { it.isNotEmpty() }?.let(::decodeSetup),
+                    dependencies = TableDependencies(container.store, tablePace, theme, settings.assistant),
+                    onExit = { navigation.backToHome() },
+                    onRematch = { setup ->
+                        navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup))) { popUpTo(HomeRoute) }
+                    },
+                )
+            }
         }
         composable<GameRulesRoute> { stack ->
             val entry = gameEntry(stack.toRoute<GameRulesRoute>().gameId) ?: return@composable
@@ -353,33 +358,35 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         }
         composable<TableRoute> { entry ->
             val route = entry.toRoute<TableRoute>()
-            val table: ScopaTableViewModel = viewModel(
-                factory = viewModelFactory {
-                    initializer {
-                        // After the system has killed the process, a "new" game that was already created must be
-                        // resumed, not restarted.
-                        val handle = createSavedStateHandle()
-                        val resume = route.resume || handle.get<Boolean>(STARTED) == true
-                        handle[STARTED] = true
-                        ScopaTableViewModel(
-                            store = container.store,
-                            launch = if (resume) null else route.setup(),
-                            pace = { pace },
-                        )
-                    }
-                },
-            )
-            val ui by table.ui.collectAsStateWithLifecycle()
-            Preload(library, ui.setup.deckId)
-            NamedSeats(ui.names) {
-                ScopaTableScreen(
-                    viewModel = table,
-                    options = TableOptions(theme, settings.showLegalCaptures, settings.assistant || ui.setup.openCards),
-                    onExit = { navigation.backToHome() },
-                    onRematch = { setup ->
-                        navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
+            ProvideTableSpeed(settings.doubleSpeed, pace) { tablePace ->
+                val table: ScopaTableViewModel = viewModel(
+                    factory = viewModelFactory {
+                        initializer {
+                            // After the system has killed the process, a "new" game that was already created must be
+                            // resumed, not restarted.
+                            val handle = createSavedStateHandle()
+                            val resume = route.resume || handle.get<Boolean>(STARTED) == true
+                            handle[STARTED] = true
+                            ScopaTableViewModel(
+                                store = container.store,
+                                launch = if (resume) null else route.setup(),
+                                pace = tablePace,
+                            )
+                        }
                     },
                 )
+                val ui by table.ui.collectAsStateWithLifecycle()
+                Preload(library, ui.setup.deckId)
+                NamedSeats(ui.names) {
+                    ScopaTableScreen(
+                        viewModel = table,
+                        options = TableOptions(theme, settings.showLegalCaptures, settings.assistant || ui.setup.openCards),
+                        onExit = { navigation.backToHome() },
+                        onRematch = { setup ->
+                            navigation.navigate(TableRoute.of(setup)) { popUpTo(HomeRoute) }
+                        },
+                    )
+                }
             }
         }
         composable<LearnRoute> {
@@ -395,13 +402,19 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             }
             LearnScreen(
                 listOf(scopa) + others,
-                onOpen = { id -> navigation.navigate(if (id == SCOPA_GAME_ID) TutorialRoute else GameTutorialRoute(id)) },
+                onOpen = { id ->
+                    when {
+                        id == SCOPA_GAME_ID -> navigation.navigate(TutorialRoute)
+                        gameEntry(id)?.game == null -> navigation.navigate(GameRulesRoute(id))
+                        else -> navigation.navigate(GameTutorialRoute(id))
+                    }
+                },
                 onBack = { navigation.popBackStack() },
             )
         }
         composable<GameTutorialRoute> { stack ->
             val entry = gameEntry(stack.toRoute<GameTutorialRoute>().gameId) ?: return@composable
-            val choice = deckFor(entry.game)
+            val choice = deckFor(entry.game ?: return@composable)
             Preload(library, choice.id)
             val saved by produceState(false, entry) { value = container.store.load(entry.id) != null }
             LessonScreen(
@@ -499,6 +512,8 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         }
         composable<OnlineSetupRoute> { stack ->
             val gameId = stack.toRoute<OnlineSetupRoute>().gameId
+            val entry = gameEntry(gameId)
+            if (gameId != SCOPA_GAME_ID && entry?.game == null) return@composable
             // The online page's own model, so that what goes wrong here is said there.
             val online = remember(stack) { navigation.getBackStackEntry<OnlineRoute>() }
             val model = onlineViewModel(container.tables, online)
@@ -510,7 +525,6 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             val page by model.page.collectAsStateWithLifecycle()
             // A table that could not be opened is explained on the online page.
             LaunchedEffect(page.error) { if (page.error != null) navigation.popBackStack<OnlineRoute>(inclusive = false) }
-            val entry = gameEntry(gameId)
             SettingUpShared {
                 if (entry == null) {
                     Preload(library, deck.id)
@@ -530,7 +544,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                         onTutorial = {},
                     )
                 } else {
-                    val choice = deckFor(entry.game)
+                    val choice = deckFor(entry)
                     Preload(library, choice.id)
                     val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
                         ?: entry.defaultSetup(choice)
@@ -560,22 +574,24 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             session?.let { table ->
                 if (table.state.collectAsStateWithLifecycle().value.started) Preload(library, table.setup.deckId)
             }
-            OnlineTableScreen(
-                tables = container.tables,
-                dependencies = TableDependencies(container.store, pace, theme, assistant = false, settings.showLegalCaptures),
-                onGone = {
-                    // Leaving from the menu already leads elsewhere; popping then would empty the whole stack.
-                    if (navigation.currentDestination?.hasRoute<OnlineTableRoute>() == true) {
-                        // A table that did not start any more is explained in the waiting room.
-                        if (container.tables.current.value == null) {
-                            navigation.popBackStack()
-                        } else {
-                            navigation.navigate(LobbyRoute) { popUpTo<OnlineTableRoute> { inclusive = true } }
+            ProvideTableSpeed(settings.doubleSpeed, pace) { tablePace ->
+                OnlineTableScreen(
+                    tables = container.tables,
+                    dependencies = TableDependencies(container.store, tablePace, theme, assistant = false, settings.showLegalCaptures),
+                    onGone = {
+                        // Leaving from the menu already leads elsewhere; popping then would empty the whole stack.
+                        if (navigation.currentDestination?.hasRoute<OnlineTableRoute>() == true) {
+                            // A table that did not start any more is explained in the waiting room.
+                            if (container.tables.current.value == null) {
+                                navigation.popBackStack()
+                            } else {
+                                navigation.navigate(LobbyRoute) { popUpTo<OnlineTableRoute> { inclusive = true } }
+                            }
                         }
-                    }
-                },
-                onExit = { navigation.backToHome() },
-            )
+                    },
+                    onExit = { navigation.backToHome() },
+                )
+            }
         }
         composable<AccountRoute> {
             AccountRouteScreen(container.account, onBack = { navigation.popBackStack() })
