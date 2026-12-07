@@ -59,7 +59,9 @@ import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.design.TitleFont
+import io.github.lwb89dev.circolo.table.LocalTableSeats
 import io.github.lwb89dev.circolo.table.NamedSeats
+import io.github.lwb89dev.circolo.table.SharedRole
 import io.github.lwb89dev.circolo.table.RulesSections
 import io.github.lwb89dev.circolo.table.TableButton
 import io.github.lwb89dev.circolo.table.TableFrame
@@ -181,7 +183,7 @@ fun MercanteTableScreen(
     model: MercanteViewModel, theme: TableTheme, onExit: () -> Unit, onRematch: (TableSetup) -> Unit,
 ) {
     val ui by model.table.collectAsStateWithLifecycle()
-    NamedSeats(ui.names) {
+    val table: @Composable () -> Unit = {
         TableFrame(
             theme, ui, MERCANTE_GAME_ID, stringResource(R.string.mercante_rules), { MercanteRulesText() },
             onExit, { model.abandon(onExit) },
@@ -192,7 +194,7 @@ fun MercanteTableScreen(
             var showEliminated by rememberSaveable { mutableStateOf(false) }
             val lot = view.lot
             val players = view.hands.size
-            val wallet = view.chips[0]
+            val wallet = view.chips[view.me]
             var bid by remember(lot?.number, view.minimumBid) { mutableIntStateOf(view.minimumBid) }
             Column(Modifier.fillMaxSize().safeDrawingPadding().padding(horizontal = 12.dp)) {
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -232,6 +234,9 @@ fun MercanteTableScreen(
                         }
                     } else {
                         if (!ui.finished) {
+                            if (view.turn >= 0 && view.turn != view.me) {
+                                Text(stringResource(R.string.mercante_turn, seatName(view.turn, players, false)))
+                            }
                             Text(pluralStringResource(R.plurals.mercante_elimination, view.toEliminate, view.toEliminate),
                                 style = MaterialTheme.typography.titleLarge)
                             if (view.eliminated.isEmpty()) {
@@ -269,8 +274,9 @@ fun MercanteTableScreen(
                         val winner = view.chips.indices.maxBy { view.chips[it] }
                         Text(
                             when {
-                                winner != 0 -> stringResource(R.string.mercante_final_loss, seatName(winner, players, false))
-                                view.chips.drop(1).contains(wallet) -> stringResource(R.string.mercante_final_tie)
+                                wallet < view.chips[winner] ->
+                                    stringResource(R.string.mercante_final_loss, seatName(winner, players, false))
+                                view.chips.count { it == wallet } > 1 -> stringResource(R.string.mercante_final_tie)
                                 else -> stringResource(R.string.mercante_final_win)
                             },
                             style = MaterialTheme.typography.titleLarge,
@@ -284,14 +290,14 @@ fun MercanteTableScreen(
                         )
                     }
                     Text(stringResource(R.string.mercante_your_cards), style = MaterialTheme.typography.titleMedium)
-                    Figures(view.hands[0], 54.dp)
+                    Figures(view.hands[view.me], 54.dp)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         TableOutlinedButton(stringResource(R.string.mercante_table_cards), theme, { showHands = !showHands })
                         if (view.eliminated.isNotEmpty()) {
                             TableOutlinedButton(stringResource(R.string.mercante_eliminated), theme, { showEliminated = !showEliminated })
                         }
                     }
-                    if (showHands || ui.finished) for (seat in 1 until players) {
+                    if (showHands || ui.finished) for (seat in view.hands.indices.filter { it != view.me }) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(seatName(seat, players, false), style = MaterialTheme.typography.titleSmall)
                             Text(chipCount(view.chips[seat]), style = MaterialTheme.typography.bodySmall)
@@ -307,10 +313,12 @@ fun MercanteTableScreen(
                 ) {
                     when {
                         ui.finished -> {
-                            TableButton(stringResource(R.string.mercante_rematch), theme, { ui.setup?.let(onRematch) })
+                            if (LocalTableSeats.current.role != SharedRole.GUEST) {
+                                TableButton(stringResource(R.string.mercante_rematch), theme, { ui.setup?.let(onRematch) })
+                            }
                             TableOutlinedButton(stringResource(R.string.mercante_exit), theme, onExit)
                         }
-                        lot != null && view.turn == 0 -> {
+                        lot != null && view.turn == view.me -> {
                             if (view.minimumBid <= wallet) {
                                 CounterButton("−", R.string.mercante_less, ui.myTurn && bid > view.minimumBid, theme) { bid-- }
                                 TableButton(stringResource(R.string.mercante_bid, bid), theme, { model.play(MercanteAction.Bid(bid)) },
@@ -320,12 +328,12 @@ fun MercanteTableScreen(
                             TableOutlinedButton(stringResource(R.string.mercante_pass), theme,
                                 { model.play(MercanteAction.Pass) }, enabled = ui.myTurn)
                         }
-                        lot == null -> {
+                        lot == null && view.turn == view.me -> {
                             TableButton(
                                 stringResource(if (view.toEliminate > 0) R.string.mercante_reveal else R.string.mercante_reveal_prize),
                                 theme, { model.play(MercanteAction.Reveal) }, enabled = ui.myTurn,
                             )
-                            if (view.hands.drop(1).any { it.isNotEmpty() } || view.hands[0].isNotEmpty()) {
+                            if (view.allowBotTrades && view.hands.any { it.isNotEmpty() }) {
                                 TableOutlinedButton(stringResource(R.string.mercante_trade), theme, { showTrade = true }, enabled = ui.myTurn)
                             }
                         }
@@ -337,12 +345,13 @@ fun MercanteTableScreen(
                     else -> Unit
                 }
             }
-            if (showTrade && !ui.finished) TradeDialog(view, { showTrade = false }) { action ->
+            if (showTrade && view.allowBotTrades && !ui.finished) TradeDialog(view, { showTrade = false }) { action ->
                 showTrade = false
                 model.play(action)
             }
         }
     }
+    if (LocalTableSeats.current.role == null) NamedSeats(ui.names, table) else table()
 }
 
 @Composable

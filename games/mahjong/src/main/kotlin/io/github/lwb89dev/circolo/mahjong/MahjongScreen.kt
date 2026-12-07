@@ -49,7 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.PageScaffold
+import io.github.lwb89dev.circolo.table.LocalTableSeats
 import io.github.lwb89dev.circolo.table.NamedSeats
+import io.github.lwb89dev.circolo.table.SharedRole
 import io.github.lwb89dev.circolo.table.RulesSections
 import io.github.lwb89dev.circolo.table.StatusLine
 import io.github.lwb89dev.circolo.table.TableButton
@@ -167,7 +169,7 @@ fun MahjongTableScreen(
     model: MahjongViewModel, theme: TableTheme, onExit: () -> Unit, onRematch: (TableSetup) -> Unit,
 ) {
     val ui by model.table.collectAsStateWithLifecycle()
-    NamedSeats(ui.names) {
+    val table: @Composable () -> Unit = {
         TableFrame(
             theme, ui, MAHJONG_GAME_ID, stringResource(R.string.mahjong_rules), { MahjongRulesText() },
             onExit, { model.abandon(onExit) },
@@ -249,8 +251,9 @@ fun MahjongTableScreen(
                             val winner = view.scores.indices.maxBy { view.scores[it] }
                             Text(
                                 when {
-                                    winner != 0 -> stringResource(R.string.mahjong_final_loss, seatName(winner, 4, false))
-                                    view.scores.drop(1).contains(view.scores[0]) -> stringResource(R.string.mahjong_final_tie)
+                                    view.scores[view.me] < view.scores[winner] ->
+                                        stringResource(R.string.mahjong_final_loss, seatName(winner, 4, false))
+                                    view.scores.count { it == view.scores[winner] } > 1 -> stringResource(R.string.mahjong_final_tie)
                                     else -> stringResource(R.string.mahjong_final_win)
                                 },
                                 style = MaterialTheme.typography.titleLarge,
@@ -277,7 +280,7 @@ fun MahjongTableScreen(
                             }
                         }
                     } else {
-                        val mine = view.seats[0]
+                        val mine = view.seats[view.me]
                         if (mine.melds.isNotEmpty() || mine.flowers.isNotEmpty()) {
                             Text(stringResource(R.string.mahjong_open_tiles), style = MaterialTheme.typography.labelMedium)
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -305,7 +308,7 @@ fun MahjongTableScreen(
                         horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
-                        if (discarding && view.turn == 0) {
+                        if (discarding && view.turn == view.me) {
                             val tile = selected?.let(sorted::getOrNull)
                             TableButton(stringResource(R.string.mahjong_discard), theme,
                                 { tile?.let { model.play(MahjongAction.Discard(it)) } }, enabled = tile != null && ui.myTurn)
@@ -316,7 +319,9 @@ fun MahjongTableScreen(
                     }
                 } else if (ui.finished) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TableButton(stringResource(R.string.mahjong_rematch), theme, { ui.setup?.let(onRematch) })
+                        if (LocalTableSeats.current.role != SharedRole.GUEST) {
+                            TableButton(stringResource(R.string.mahjong_rematch), theme, { ui.setup?.let(onRematch) })
+                        }
                         TableOutlinedButton(stringResource(R.string.mahjong_exit), theme, onExit)
                     }
                 } else if (ui.pause != null) {
@@ -325,6 +330,7 @@ fun MahjongTableScreen(
             }
         }
     }
+    if (LocalTableSeats.current.role == null) NamedSeats(ui.names, table) else table()
 }
 
 

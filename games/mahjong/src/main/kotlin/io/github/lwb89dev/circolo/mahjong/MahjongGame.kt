@@ -3,6 +3,7 @@ package io.github.lwb89dev.circolo.mahjong
 import io.github.lwb89dev.circolo.ai.Difficulty
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.persistence.GameStore
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -43,7 +44,11 @@ object MahjongGame : TableGame<MahjongState, MahjongAction, MahjongEvent, Mahjon
     }
 }
 
-class MahjongViewModel(store: GameStore, setup: TableSetup?, pace: () -> Long) :
-    TableViewModel<MahjongState, MahjongAction, MahjongEvent, MahjongView>(MahjongGame, store, setup, pace) {
+class MahjongViewModel(
+    store: GameStore,
+    setup: TableSetup?,
+    pace: () -> Long,
+    shared: SharedTable<MahjongAction, MahjongEvent, MahjongView>? = null,
+) : TableViewModel<MahjongState, MahjongAction, MahjongEvent, MahjongView>(MahjongGame, store, setup, pace, shared = shared) {
     init { start() }
 }

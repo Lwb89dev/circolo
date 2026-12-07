@@ -1,5 +1,6 @@
 package io.github.lwb89dev.circolo.app
 
+import android.Manifest
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -7,6 +8,7 @@ import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
@@ -53,12 +55,21 @@ class TableService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // The notification first, whatever happens next.
+        // Match the foreground service type to the connection being kept alive.
+        val session = (application as CircoloApp).container.tables.current.value
+        val canConnect = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+            ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+        val type = when {
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.Q -> 0
+            session?.nearby == true && canConnect -> ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+            else -> 0
+        }
         ServiceCompat.startForeground(
             this,
             NOTIFICATION_ID,
             notification(),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0,
+            type,
         )
         if (!watching) {
             watching = true
@@ -82,9 +93,16 @@ class TableService : Service() {
         }
     }
 
-    /** Swiping the app away is closing it. The table stays saved, to be taken up again. */
     override fun onTaskRemoved(rootIntent: Intent?) {
-        stopSelf()
+        val tables = (application as CircoloApp).container.tables
+        if (tables.current.value?.nearby != true) {
+            stopSelf()
+            return
+        }
+        scope.launch {
+            tables.leave()
+            stopSelf()
+        }
     }
 
     override fun onDestroy() {

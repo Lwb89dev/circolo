@@ -81,6 +81,7 @@ private fun seatViews(players: List<String?>, names: List<String?>, bots: List<B
 sealed class TableSession<S : Any, A : Any, E : Any, O : Any>(
     val spec: OnlineSpec<S, A, E, O>,
     val role: SharedRole,
+    val nearby: Boolean,
 ) : SharedTable<A, E, O> {
     /** Different for every session: what screens key their state on. */
     val id: Long = SecureRandom().nextLong()
@@ -116,7 +117,7 @@ private val complete = Json { encodeDefaults = true }
 
 /** The configuration the game itself reports, to set up a guest's table. */
 private fun <O : Any> configOf(spec: OnlineSpec<*, *, *, O>, observation: O): JsonElement =
-    (complete.encodeToJsonElement(spec.game.observationSerializer, observation) as JsonObject).getValue("config")
+    spec.publicConfig?.invoke(observation) ?: (complete.encodeToJsonElement(spec.game.observationSerializer, observation) as JsonObject).getValue("config")
 
 class HostSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
     spec: OnlineSpec<S, A, E, O>,
@@ -127,8 +128,9 @@ class HostSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
     private val relays: List<String>,
     private val scope: CoroutineScope,
     private val thinking: CoroutineDispatcher,
+    nearby: Boolean,
     private val keep: (KeptTable?) -> Unit,
-) : TableSession<S, A, E, O>(spec, SharedRole.HOST) {
+) : TableSession<S, A, E, O>(spec, SharedRole.HOST, nearby) {
 
     override var setup: TableSetup = initialSetup
         private set
@@ -152,7 +154,7 @@ class HostSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
             }
         }
         scope.launch { table.steps.collect { steps.emit(it) } }
-        scope.launch {
+        if (!nearby) scope.launch {
             table.remember.collect { memory ->
                 if (memory != null && !gone) keep(KeptTable.Hosting(spec.gameId, setup, initialConfig, relays, memory))
             }
@@ -213,7 +215,7 @@ class HostSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
     override suspend fun leave() {
         gone = true
         table.close()
-        keep(null)
+        if (!nearby) keep(null)
         onLeft()
     }
 
@@ -229,8 +231,9 @@ class GuestSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
     private val link: String,
     private val deckFor: (config: JsonElement) -> String,
     private val scope: CoroutineScope,
+    nearby: Boolean,
     private val keep: (KeptTable?) -> Unit,
-) : TableSession<S, A, E, O>(spec, SharedRole.GUEST) {
+) : TableSession<S, A, E, O>(spec, SharedRole.GUEST, nearby) {
 
     /**
      * This table is the one kept. Only once seated: an invite that leads nowhere must not erase the table kept
@@ -255,7 +258,7 @@ class GuestSession<S : Any, A : Any, E : Any, O : Any> internal constructor(
     init {
         scope.launch {
             table.status.collect { status ->
-                when (status.phase) {
+                if (!nearby) when (status.phase) {
                     GuestPhase.LOBBY, GuestPhase.PLAYING -> if (!kept) remember(KeptTable.Joined(spec.gameId, link))
                     GuestPhase.CLOSED, GuestPhase.REFUSED -> remember(null)
                     GuestPhase.JOINING -> Unit

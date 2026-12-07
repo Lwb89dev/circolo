@@ -179,7 +179,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
 
     // The deck to draw a shared game with: one's own favourite, among those showing the cards the table uses.
     fun deckForTable(gameId: String, config: JsonElement): String {
-        val game = if (gameId == SCOPA_GAME_ID) GameId.SCOPA else requireNotNull(gameEntry(gameId)?.game)
+        val game = if (gameId == SCOPA_GAME_ID) GameId.SCOPA else gameEntry(gameId)?.game ?: return gameId
         val composition = compositionOf(config)
         val preferred = listOf(settings.favoriteDeck, DEFAULT_DECK, DEFAULT_FRENCH_DECK).mapNotNull(library::manifest)
         return (preferred + library.manifests).firstOrNull { manifest ->
@@ -283,6 +283,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     onStatistics = { navigation.navigate(StatisticsRoute) },
                     onSettings = { navigation.navigate(SettingsRoute) },
                     onOnline = { navigation.navigate(OnlineRoute()) },
+                    onNearby = { navigation.navigate(NearbyRoute) },
                 ),
             )
         }
@@ -510,21 +511,43 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                 onBack = { navigation.popBackStack() },
             )
         }
+        composable<NearbyRoute> {
+            NearbyRouteScreen(
+                tables = container.tables,
+                bluetooth = container.bluetooth,
+                deckFor = ::deckForTable,
+                onCreate = { navigation.navigate(OnlineSetupRoute(it, nearby = true)) },
+                onTable = { navigation.navigate(LobbyRoute) },
+                onBack = { navigation.popBackStack() },
+            )
+        }
         composable<OnlineSetupRoute> { stack ->
-            val gameId = stack.toRoute<OnlineSetupRoute>().gameId
+            val (gameId, nearby) = stack.toRoute<OnlineSetupRoute>()
             val entry = gameEntry(gameId)
-            if (gameId != SCOPA_GAME_ID && entry?.game == null) return@composable
+            if (gameId != SCOPA_GAME_ID && (entry == null || (!nearby && entry.game == null))) return@composable
             // The online page's own model, so that what goes wrong here is said there.
-            val online = remember(stack) { navigation.getBackStackEntry<OnlineRoute>() }
-            val model = onlineViewModel(container.tables, online)
-            val open: (TableSetup) -> Unit = { setup ->
-                model.create(gameId, setup.copy(openCards = false)) {
-                    navigation.navigate(LobbyRoute) { popUpTo<OnlineRoute>() }
+            val entryOwner = remember(stack) {
+                if (nearby) navigation.getBackStackEntry<NearbyRoute>() else navigation.getBackStackEntry<OnlineRoute>()
+            }
+            val model = onlineViewModel(container.tables, entryOwner)
+            val enterLobby = {
+                navigation.navigate(LobbyRoute) {
+                    if (nearby) popUpTo<NearbyRoute>() else popUpTo<OnlineRoute>()
                 }
+            }
+            val open: (TableSetup) -> Unit = { setup ->
+                val shared = setup.copy(openCards = false)
+                if (nearby) model.createNearby(gameId, shared, container.bluetooth.host(), enterLobby)
+                else model.create(gameId, shared, enterLobby)
             }
             val page by model.page.collectAsStateWithLifecycle()
             // A table that could not be opened is explained on the online page.
-            LaunchedEffect(page.error) { if (page.error != null) navigation.popBackStack<OnlineRoute>(inclusive = false) }
+            LaunchedEffect(page.error) {
+                if (page.error != null) {
+                    if (nearby) navigation.popBackStack<NearbyRoute>(inclusive = false)
+                    else navigation.popBackStack<OnlineRoute>(inclusive = false)
+                }
+            }
             SettingUpShared {
                 if (entry == null) {
                     Preload(library, deck.id)
@@ -563,6 +586,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
         composable<LobbyRoute> {
             LobbyRouteScreen(
                 tables = container.tables,
+                bluetooth = container.bluetooth,
                 onTable = { navigation.navigate(OnlineTableRoute) { popUpTo<LobbyRoute> { inclusive = true } } },
                 // Only from the waiting room itself: a table can go away while another screen is already coming.
                 onGone = { if (navigation.currentDestination?.hasRoute<LobbyRoute>() == true) navigation.popBackStack() },

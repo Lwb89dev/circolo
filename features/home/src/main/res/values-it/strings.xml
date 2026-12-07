@@ -13,4 +13,5 @@
     <string name="home_settings">Impostazioni</string>
     <string name="home_with_friends">Con altre persone</string>
     <string name="home_online">Gioca online</string>
+    <string name="home_nearby">Gioca via Bluetooth</string>
 </resources>

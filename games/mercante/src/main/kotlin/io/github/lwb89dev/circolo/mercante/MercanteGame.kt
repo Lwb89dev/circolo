@@ -4,6 +4,7 @@ import io.github.lwb89dev.circolo.ai.Agent
 import io.github.lwb89dev.circolo.ai.Difficulty
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.persistence.GameStore
+import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableGame
 import io.github.lwb89dev.circolo.table.TableOutcome
 import io.github.lwb89dev.circolo.table.TableSetup
@@ -72,7 +73,11 @@ internal fun mercanteAgent(difficulty: Difficulty): Agent<MercanteView, Mercante
     if (view.minimumBid > ceiling) MercanteAction.Pass else MercanteAction.Bid(view.minimumBid)
 }
 
-class MercanteViewModel(store: GameStore, setup: TableSetup?, pace: () -> Long) :
-    TableViewModel<MercanteState, MercanteAction, MercanteEvent, MercanteView>(MercanteGame, store, setup, pace) {
+class MercanteViewModel(
+    store: GameStore,
+    setup: TableSetup?,
+    pace: () -> Long,
+    shared: SharedTable<MercanteAction, MercanteEvent, MercanteView>? = null,
+) : TableViewModel<MercanteState, MercanteAction, MercanteEvent, MercanteView>(MercanteGame, store, setup, pace, shared = shared) {
     init { start() }
 }

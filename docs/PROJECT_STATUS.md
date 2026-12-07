@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-07. Version 0.4.1 (version code 5).
+Updated 2026-12-07. Version 0.5.0 (version code 6).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
@@ -48,7 +48,8 @@ Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are s
 | Hand: sorting, reordering, drag and drop | ✅ in Scala Quaranta and Burraco | by suit or rank, drag or arrows |
 | Sounds and vibration | ✅ | cards leaving and landing, tricks, deck, chips, celebration, rejected move; vibration only for your own actions; can be turned off. **Not heard on a phone** |
 | Nostr account | ◐ | signer app (NIP-55), bunker (NIP-46) and private key. The private key sign-in was tried on an emulator; the other two **only with stand-ins in tests**, not with Amber or a real bunker |
-| Playing with others over Nostr | ◐ | all eight games: tables, invites, waiting room, computers in empty seats and for who drops out, rematch, taking a table up again, a hosting phone that stays reachable in the background. Tested with relays in memory and, on 2026-12-01, between an emulator and a computer over the default public relays; **not yet between two phones on mobile networks, nor with Amber or a bunker** (see PROTOCOL.md) |
+| Playing with others over Bluetooth | ✅ | all eleven games. Tested seating, starting and exchanging moves with three Android phones in each game. The Briscola chiamata test also ran with Wi-Fi and mobile data off on two phones |
+| Playing with others over Nostr | ◐ | nine games. Includes invites, waiting room, computers in empty seats, rematches and saved online tables. Tested with relays in memory and between an emulator and a computer over public relays (see PROTOCOL.md) |
 | Distribution (signing, reproducibility, SBOM, Zapstore) | ◐ | Signed releases on GitHub and Zapstore. Reproducible builds and SBOM remain. |
 
 ## Cards
@@ -66,7 +67,7 @@ Resolutions are those of the sources (164 px wide for the Trevisane, up to 520),
 - Games other than Scopa **have not been played by hand** from start to finish on a device or emulator: they are covered by tests and some screens generated in tests.
 - Compose BOM held at 2026.09.00 (the next one needs Android platform 37.1).
 - The name is provisional; `applicationId` is `app.circolo40.apk`.
-- Scopa does not use the shared table yet.
+- Bluetooth tables are kept for the lifetime of the session. A guest can reconnect while the host's table is open.
 - Performance is measured in an emulator on a PC and only for Scopa.
 - No automated screenshot tests.
 - Rotation keeps the game; an open card zoom closes.

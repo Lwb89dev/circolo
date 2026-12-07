@@ -53,6 +53,7 @@ fun LobbyScreen(
     computerLevel: String,
     actions: LobbyActions,
     onBack: () -> Unit,
+    nearbyInvite: (@Composable () -> Unit)? = null,
 ) {
     var leaving by remember { mutableStateOf(false) }
 
@@ -62,7 +63,9 @@ fun LobbyScreen(
             Text(it, Modifier.testTag("lobby-problem"), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.error)
         }
 
-        if (role == SharedRole.HOST) {
+        if (role == SharedRole.HOST && nearbyInvite != null) {
+            nearbyInvite()
+        } else if (role == SharedRole.HOST) {
             SectionTitle(stringResource(R.string.online_invite_title))
             Text(stringResource(R.string.online_invite_detail), style = MaterialTheme.typography.bodyMedium)
             SelectionContainer {

@@ -183,5 +183,6 @@ fun errorText(error: TableError): String = stringResource(
         TableError.BAD_INVITE -> R.string.online_error_invite
         TableError.UNKNOWN_GAME -> R.string.online_error_game
         TableError.OLD_TABLE -> R.string.online_error_old_table
+        TableError.NEARBY_CONNECTION -> R.string.online_error_nearby
     },
 )

@@ -27,6 +27,7 @@ class AppContainer(context: Context) {
     val decks: DeckLibrary by lazy { DeckLibrary(context) }
     val sounds: SoundBoard by lazy { SoundBoard(context) }
     val amber = ActivityAmberBridge()
+    internal val bluetooth: BluetoothTables by lazy { BluetoothTables(context) }
 
     // No socket exists until something needs a relay.
     private val relays = lazy { OkHttpRelayConnector() }

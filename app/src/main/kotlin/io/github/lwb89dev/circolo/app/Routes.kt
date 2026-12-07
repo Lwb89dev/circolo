@@ -34,7 +34,9 @@ import kotlinx.serialization.Serializable
 @Serializable data class OnlineRoute(val link: String = "")
 
 /** The settings of a game, to open a table with. */
-@Serializable data class OnlineSetupRoute(val gameId: String)
+@Serializable data class OnlineSetupRoute(val gameId: String, val nearby: Boolean = false)
+
+@Serializable data object NearbyRoute
 
 @Serializable data object LobbyRoute
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.5.0 — Offline Bluetooth multiplayer (2026-12-07)
+
+### Added
+
+- Bluetooth tables for all eleven games, with up to eight seats depending on the game. Pair phones in Android settings, then create or join a table in the app. The host approves guests and can fill empty seats with computer players.
+- Bluetooth games work without internet or an account. Game messages are encrypted and signed between the host and each guest. A guest can reconnect while the table is still open.
+- Mahjong and Mercante in Fiera can be played with friends on the same Bluetooth table.
+- The Bluetooth screens are available in Italian and English, with English as the fallback for other languages.
+
+### Changed
+
+- The Briscola chiamata layout gives the current trick more space and uses two rows for the player's hand when a phone has enough room.
+- Android version code is now 6.
+
+### Verified
+
+- Started a match and exchanged moves from all three phones in each of the eleven games on a Pixel 10, a Mi 10T Lite and a Galaxy S24.
+
 ## 0.4.1 — A new Mercante in Fiera deck (2026-12-07)
 
 ### Changed

@@ -21,6 +21,8 @@ class OnlineGame<S : Any, A : Any, E : Any, O : Any>(
     val actionSerializer: KSerializer<A>,
     val eventSerializer: KSerializer<E>,
     val observationSerializer: KSerializer<O>,
+    /** Games with implicit turns authorize the action using the authenticated seat and the current actor. */
+    val actionsNameSeat: Boolean = true,
 )
 
 /** A state as a table shows it, with what led there. */

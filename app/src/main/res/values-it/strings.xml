@@ -44,4 +44,22 @@
     <string name="table_service_text">La partita gira su questo dispositivo. Tocca per tornarci.</string>
     <string name="players_five">5 giocatori, ognuno per sé fino alla chiamata</string>
     <string name="chiamata_description">In cinque al tavolo: vinci l\'asta, chiama una carta e scova il tuo socio segreto prima che gli altri lo scoprano.</string>
+    <string name="nearby_title">Bluetooth</string>
+    <string name="nearby_intro">Gioca con chi è vicino a te, senza Internet e senza account.</string>
+    <string name="nearby_back_to_table">Torna al tavolo in corso</string>
+    <string name="nearby_unavailable">Questo dispositivo non dispone di Bluetooth.</string>
+    <string name="nearby_permission_detail">Consenti l’accesso ai dispositivi nelle vicinanze per connetterti ai telefoni associati.</string>
+    <string name="nearby_permission">Consenti accesso Bluetooth</string>
+    <string name="nearby_app_settings">Impostazioni dell’app</string>
+    <string name="nearby_enable">Attiva Bluetooth</string>
+    <string name="nearby_name">Il tuo nome al tavolo</string>
+    <string name="nearby_join">Unisciti a un tavolo</string>
+    <string name="nearby_pair_detail">Associa il telefono di chi ospita nelle impostazioni Android, poi selezionalo qui.</string>
+    <string name="nearby_pair">Impostazioni Bluetooth</string>
+    <string name="nearby_waiting">Connessione in corso. Chi ospita deve accettare la richiesta.</string>
+    <string name="nearby_device">%1$s · %2$s</string>
+    <string name="nearby_create">Crea un tavolo Bluetooth</string>
+    <string name="nearby_host_detail">Chiedi agli amici di selezionare questo telefono in Circolo 40. Accetta le richieste dei dispositivi che aspetti.</string>
+    <string name="nearby_allow">Accetta</string>
+    <string name="nearby_deny">Rifiuta</string>
 </resources>

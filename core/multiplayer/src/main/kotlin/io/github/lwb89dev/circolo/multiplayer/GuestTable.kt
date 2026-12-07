@@ -4,11 +4,12 @@ import io.github.lwb89dev.circolo.nostr.Filter
 import io.github.lwb89dev.circolo.nostr.NostrEvent
 import io.github.lwb89dev.circolo.nostr.NostrSigner
 import io.github.lwb89dev.circolo.nostr.RelayConnector
-import io.github.lwb89dev.circolo.nostr.RelayPool
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ClosedSendChannelException
 import kotlinx.coroutines.completeWith
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -65,18 +66,19 @@ class GuestTable<A : Any, E : Any, O : Any>(
     private val game: OnlineGame<*, A, E, O>,
     private val invite: TableInvite,
     private val account: NostrSigner,
-    private val connector: RelayConnector,
+    private val connector: RelayConnector?,
     private val scope: CoroutineScope,
     private val session: SessionKey = SessionKey(),
     private val now: () -> Long = ::unixNow,
     name: String? = null,
+    private val nearby: NearbyTransportFactory? = null,
 ) {
     private val name = cleanName(name)
-    private val inbox = Channel<() -> Unit>(Channel.UNLIMITED)
+    private val inbox = Channel<() -> Unit>(if (nearby == null) Channel.UNLIMITED else 64)
     private var claim = ""
     private var pending: TableMessage.Action? = null
     private var quiet = 0
-    private var pool: RelayPool? = null
+    private var transport: TableTransport? = null
     private var worker: Job? = null
     private var clock: Job? = null
 
@@ -102,15 +104,12 @@ class GuestTable<A : Any, E : Any, O : Any>(
         if (SeatClaim.verify(signed, invite.table, invite.host, session.publicKey, now()) != account.publicKey) return false
         claim = signed
         worker = scope.launch { for (task in inbox) task() }
-        pool = RelayPool(
-            connector,
-            invite.relays,
-            Filter(kinds = listOf(TableProtocol.MESSAGE_KIND), authors = listOf(invite.host), to = listOf(session.publicKey)),
-            scope,
-            onRefused = { _, reason ->
+        transport = nearby?.open(invite, session, scope, ::enqueue)
+            ?: relayTransport(requireNotNull(connector), invite.relays, Filter(
+                kinds = listOf(TableProtocol.MESSAGE_KIND), authors = listOf(invite.host), to = listOf(session.publicKey),
+            ), scope, { reason ->
                 if (refusedForItsTime(reason)) inbox.trySend { state.update { it.copy(clockWrong = true) } }
-            },
-        ) { event -> inbox.trySend { receive(event) } }.also { it.start() }
+            }) { enqueue(it) }
         sendJoin()
         clock = scope.launch {
             while (isActive) {
@@ -139,29 +138,40 @@ class GuestTable<A : Any, E : Any, O : Any>(
     /** For an app coming back to the screen: connections that died while it slept are made again. */
     fun refresh() {
         inbox.trySend {
-            pool?.reconnect()
+            transport?.reconnect()
             if (state.value.phase == GuestPhase.JOINING) sendJoin() else send(TableMessage.Sync)
         }
     }
 
     suspend fun leave() {
         command(Unit) { send(TableMessage.Leave) }
+        transport?.flush()
         close()
     }
 
     /** Leaves the relays without telling anyone. */
     fun close() {
         clock?.cancel()
-        pool?.close()
+        transport?.close()
         inbox.close()
         changes.close()
         refusals.close()
     }
 
     private suspend fun <T> command(whenClosed: T, block: () -> T): T {
-        val result = CompletableDeferred<T>()
-        // A failure goes to whoever asked, and the table keeps listening.
-        if (worker == null || !inbox.trySend { result.completeWith(runCatching(block)) }.isSuccess) return whenClosed
+        val running = worker ?: return whenClosed
+        if (!running.isActive) return whenClosed
+        val result = CompletableDeferred<T>(running)
+        // A command waits for mailbox space. Remote traffic can be dropped and recovered by sync.
+        try {
+            inbox.send { result.completeWith(runCatching(block)) }
+        } catch (_: ClosedSendChannelException) {
+            result.cancel()
+            return whenClosed
+        } catch (cancelled: CancellationException) {
+            result.cancel()
+            throw cancelled
+        }
         return result.await()
     }
 
@@ -184,6 +194,8 @@ class GuestTable<A : Any, E : Any, O : Any>(
             GuestPhase.REFUSED, GuestPhase.CLOSED -> close()
         }
     }
+
+    private fun enqueue(event: NostrEvent): Boolean = inbox.trySend { receive(event) }.isSuccess
 
     private fun receive(event: NostrEvent) {
         if (event.pubkey != invite.host) return
@@ -217,7 +229,10 @@ class GuestTable<A : Any, E : Any, O : Any>(
     private fun names(raw: List<String?>) = raw.map(::cleanName)
 
     private fun lobby(message: TableMessage.Lobby) {
-        if (state.value.phase == GuestPhase.PLAYING || message.rules != game.rules.rulesId) return
+        if (state.value.phase == GuestPhase.PLAYING || message.rules != game.rules.rulesId ||
+            message.seats !in 2..MAX_SEATS || message.players.size != message.seats ||
+            message.seat !in 1 until message.seats
+        ) return
         val host = hostAccount(message.host) ?: return
         state.update {
             it.copy(
@@ -290,12 +305,12 @@ class GuestTable<A : Any, E : Any, O : Any>(
     }
 
     private fun send(message: TableMessage) {
-        pool?.publish(session.seal(invite.table, message, invite.host, now()))
+        transport?.publish(session.seal(invite.table, message, invite.host, now()))
     }
 
     companion object {
-        /** No game of the app seats more. */
-        private const val MAX_SEATS = 7
+        /** Largest supported table, including Mercante in Fiera. */
+        private const val MAX_SEATS = 8
 
         const val TICK_MILLIS = 4_000L
 

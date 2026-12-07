@@ -8,12 +8,18 @@
     -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <!-- Some Android 12 builds still check the legacy permission when opening an RFCOMM socket. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
     <!--
         Only for whoever opens a table: the game runs on their phone, which has to keep answering the others while
         they use something else. A service with a visible notification, awake while the table moves.
     -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
@@ -52,7 +58,7 @@
         <service
             android:name=".app.TableService"
             android:exported="false"
-            android:foregroundServiceType="specialUse">
+            android:foregroundServiceType="specialUse|connectedDevice">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Keeps a card table hosted on this phone reachable by the other players while the app is in the background" />

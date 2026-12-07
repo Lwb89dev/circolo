@@ -2,13 +2,18 @@ package io.github.lwb89dev.circolo.feature.online
 
 import io.github.lwb89dev.circolo.engine.ReplayException
 import io.github.lwb89dev.circolo.multiplayer.GuestTable
+import io.github.lwb89dev.circolo.multiplayer.NearbyTransportFactory
 import io.github.lwb89dev.circolo.multiplayer.HostTable
 import io.github.lwb89dev.circolo.multiplayer.TableInvite
+import io.github.lwb89dev.circolo.multiplayer.SessionKey
 import io.github.lwb89dev.circolo.multiplayer.cleanName
 import io.github.lwb89dev.circolo.nostr.DEFAULT_RELAYS
+import io.github.lwb89dev.circolo.nostr.LocalKeySigner
 import io.github.lwb89dev.circolo.nostr.NostrSigner
+import io.github.lwb89dev.circolo.nostr.newSecretKey
 import io.github.lwb89dev.circolo.nostr.RelayConnector
 import io.github.lwb89dev.circolo.table.TableSetup
+import java.io.IOException
 import java.security.SecureRandom
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -39,7 +44,10 @@ enum class TableError {
 
     /** The saved table does not fit the rules of this version. */
     OLD_TABLE,
+    NEARBY_CONNECTION,
 }
+
+data class NearbyInvitation(val invite: TableInvite, val transport: NearbyTransportFactory, val session: SessionKey)
 
 sealed interface OpenResult {
     data class Opened(val session: TableSession<*, *, *, *>) : OpenResult
@@ -88,7 +96,7 @@ class TableSessions(
 
     /** Opens a new table for the game [gameId] with the choices of [setup]. */
     suspend fun host(gameId: String, setup: TableSetup): OpenResult = gate.withLock {
-        val spec = spec(gameId) ?: return@withLock OpenResult.Failed(TableError.UNKNOWN_GAME)
+        val spec = spec(gameId)?.takeUnless { it.nearbyOnly } ?: return@withLock OpenResult.Failed(TableError.UNKNOWN_GAME)
         close()
         val account = signer() ?: return@withLock OpenResult.Failed(TableError.NOT_SIGNED_IN)
         host(spec, setup, spec.prepare(setup.config, random.nextLong()), relays, account, memory = null)
@@ -101,6 +109,7 @@ class TableSessions(
         relays: List<String>,
         account: NostrSigner,
         memory: KeptTable.Hosting?,
+        nearby: NearbyTransportFactory? = null,
     ): OpenResult {
         val own = ownScope()
         val table = HostTable(
@@ -109,22 +118,64 @@ class TableSessions(
             setup.players,
             relays,
             account,
-            connector.value,
+            if (nearby == null) connector.value else null,
             own,
             name = cleanName(kept.name),
             memory = memory?.memory,
             botPaceMillis = botPaceMillis,
             now = now,
+            nearby = nearby,
         )
         val invite = table.open()
         if (invite == null) {
             own.cancel()
             return OpenResult.Failed(TableError.NOT_SIGNED)
         }
-        val session = HostSession(spec, table, invite.toLink(), setup, config, relays, own, thinking) { kept.write(it) }
+        val session = HostSession(
+            spec, table, if (nearby == null) invite.toLink() else "", setup, config, relays, own, thinking,
+            nearby = nearby != null,
+        ) { kept.write(it) }
         if (memory != null) session.restoreComputers(memory.memory.bots)
         show(session)
         return OpenResult.Opened(session)
+    }
+
+    /** Starts an offline table with a throwaway identity created on this device. */
+    suspend fun hostNearby(gameId: String, setup: TableSetup, transport: NearbyTransportFactory): OpenResult = gate.withLock {
+        if (active.value != null) return@withLock OpenResult.Failed(TableError.NEARBY_CONNECTION)
+        val spec = spec(gameId) ?: return@withLock OpenResult.Failed(TableError.UNKNOWN_GAME)
+        nearbyAttempt {
+            host(
+                spec, setup, spec.prepare(setup.config, random.nextLong()), emptyList(),
+                LocalKeySigner(newSecretKey()), memory = null, nearby = transport,
+            )
+        }
+    }
+
+    suspend fun joinNearby(
+        connect: suspend (CoroutineScope) -> NearbyInvitation,
+        deckFor: (gameId: String, config: JsonElement) -> String,
+    ): OpenResult = gate.withLock {
+        if (active.value != null) return@withLock OpenResult.Failed(TableError.NEARBY_CONNECTION)
+        nearbyAttempt {
+            val own = ownScope()
+            val (invite, transport, session) = connect(own)
+            val spec = specs.firstOrNull { it.rulesId == invite.rules }
+                ?: return@nearbyAttempt OpenResult.Failed(TableError.UNKNOWN_GAME)
+            join(spec, invite, "", LocalKeySigner(newSecretKey()), own, transport, session) { deckFor(spec.gameId, it) }
+        }
+    }
+
+    private suspend fun nearbyAttempt(open: suspend () -> OpenResult): OpenResult {
+        try {
+            return open()
+        } catch (_: IOException) {
+            return OpenResult.Failed(TableError.NEARBY_CONNECTION)
+        } catch (_: SecurityException) {
+            return OpenResult.Failed(TableError.NEARBY_CONNECTION)
+        } finally {
+            if (active.value == null) close()
+        }
     }
 
     /**
@@ -135,11 +186,11 @@ class TableSessions(
     suspend fun join(link: String, deckFor: (gameId: String, config: JsonElement) -> String): OpenResult = gate.withLock {
         val found = TableInvite.find(link)
         val invite = TableInvite.parse(found) ?: return@withLock OpenResult.Failed(TableError.BAD_INVITE)
-        val spec = specs.firstOrNull { it.rulesId == invite.rules }
+        val spec = specs.firstOrNull { it.rulesId == invite.rules && !it.nearbyOnly }
             ?: return@withLock OpenResult.Failed(TableError.UNKNOWN_GAME)
         close()
         val account = signer() ?: return@withLock OpenResult.Failed(TableError.NOT_SIGNED_IN)
-        join(spec, invite, found, account) { deckFor(spec.gameId, it) }
+        join(spec, invite, found, account, ownScope()) { deckFor(spec.gameId, it) }
     }
 
     private suspend fun <S : Any, A : Any, E : Any, O : Any> join(
@@ -147,12 +198,17 @@ class TableSessions(
         invite: TableInvite,
         link: String,
         account: NostrSigner,
+        own: CoroutineScope,
+        nearby: NearbyTransportFactory? = null,
+        sessionKey: SessionKey = SessionKey(),
         deckFor: (JsonElement) -> String,
     ): OpenResult {
-        val own = ownScope()
-        val table = GuestTable(spec.game, invite, account, connector.value, own, name = cleanName(kept.name), now = now)
+        val table = GuestTable(
+            spec.game, invite, account, if (nearby == null) connector.value else null, own,
+            session = sessionKey, name = cleanName(kept.name), now = now, nearby = nearby,
+        )
         // Listening before asking: the answer may be quick.
-        val session = GuestSession(spec, table, link, deckFor, own) { kept.write(it) }
+        val session = GuestSession(spec, table, link, deckFor, own, nearby = nearby != null) { kept.write(it) }
         if (!table.join()) {
             own.cancel()
             return OpenResult.Failed(TableError.NOT_SIGNED)

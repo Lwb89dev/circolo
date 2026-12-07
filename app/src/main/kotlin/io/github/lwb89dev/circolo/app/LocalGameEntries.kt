@@ -31,16 +31,11 @@ import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.mahjong.R as MahjongR
 import io.github.lwb89dev.circolo.mercante.R as MercanteR
 
-/** Games with their own playing pieces and a local table. */
+/** Games with their own playing pieces. */
 internal abstract class LocalGameEntry : GameEntry {
     final override val game = null
     final override val fan = emptyList<CardFace>()
     final override fun lesson(compositionId: String) = emptyList<LessonStep>()
-
-    @Composable
-    final override fun SharedScreen(
-        session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit,
-    ) = error("Local table only")
 
     @Composable
     final override fun statistics(results: List<ResultEntity>) = emptyList<Pair<String, String>>()
@@ -70,6 +65,16 @@ internal object MahjongEntry : LocalGameEntry() {
             initializer { MahjongViewModel(dependencies.store, resumeOr(launch), dependencies.pace) }
         })
         MahjongTableScreen(model, dependencies.theme, onExit, onRematch)
+    }
+
+    @Composable
+    override fun SharedScreen(
+        session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit,
+    ) {
+        val model: MahjongViewModel = viewModel(key = "nearby-${session.id}", factory = viewModelFactory {
+            initializer { MahjongViewModel(dependencies.store, null, dependencies.pace, session.table()) }
+        })
+        MahjongTableScreen(model, dependencies.theme, onExit) { onRematch() }
     }
 
     @Composable
@@ -103,6 +108,16 @@ internal object MercanteEntry : LocalGameEntry() {
             initializer { MercanteViewModel(dependencies.store, resumeOr(launch), dependencies.pace) }
         })
         MercanteTableScreen(model, dependencies.theme, onExit, onRematch)
+    }
+
+    @Composable
+    override fun SharedScreen(
+        session: TableSession<*, *, *, *>, dependencies: TableDependencies, onExit: () -> Unit, onRematch: () -> Unit,
+    ) {
+        val model: MercanteViewModel = viewModel(key = "nearby-${session.id}", factory = viewModelFactory {
+            initializer { MercanteViewModel(dependencies.store, null, dependencies.pace, session.table()) }
+        })
+        MercanteTableScreen(model, dependencies.theme, onExit) { onRematch() }
     }
 
     @Composable

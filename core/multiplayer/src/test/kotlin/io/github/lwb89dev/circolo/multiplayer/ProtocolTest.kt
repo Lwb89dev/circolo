@@ -7,6 +7,7 @@ import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class ProtocolTest {
@@ -23,6 +24,16 @@ class ProtocolTest {
 
     private val draft = SeatClaim.draft(account, table, host, guest, at)
     private val claim = draft.signed(Schnorr.signHashWithAux(accountKey, draft.id(), zero))
+
+    @Test
+    fun nearbyProofIsBoundToTheKeyAndChallenge() {
+        val seat = SessionKey()
+        val challenge = "a".repeat(64)
+        val proof = seat.proveNearby(challenge)
+        assertTrue(SessionKey.verifyNearby(seat.publicKey, challenge, proof))
+        assertFalse(SessionKey.verifyNearby(SessionKey().publicKey, challenge, proof))
+        assertFalse(SessionKey.verifyNearby(seat.publicKey, "b".repeat(64), proof))
+    }
 
     @Test
     fun `the vectors of the specification are what the code produces, and what the document says`() {

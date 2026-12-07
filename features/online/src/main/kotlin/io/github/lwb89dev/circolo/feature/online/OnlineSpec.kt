@@ -13,6 +13,9 @@ class OnlineSpec<S : Any, A : Any, E : Any, O : Any>(
     val initialState: (config: JsonElement) -> S,
     /** The computer of a level, for the seats nobody takes. */
     val computer: (level: Int) -> Agent<O, A>,
+    /** If the observation has no config field, builds the public setup from what the guest sees. */
+    val publicConfig: ((O) -> JsonElement)? = null,
+    val nearbyOnly: Boolean = false,
 ) {
     /** What the invite names. */
     val rulesId: String get() = game.rules.rulesId

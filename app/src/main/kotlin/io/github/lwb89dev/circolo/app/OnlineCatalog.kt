@@ -14,6 +14,14 @@ import io.github.lwb89dev.circolo.chiamata.ChiamataObservation
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
 import io.github.lwb89dev.circolo.feature.online.OnlineSpec
 import io.github.lwb89dev.circolo.feature.online.TableVault
+import io.github.lwb89dev.circolo.mahjong.MahjongConfig
+import io.github.lwb89dev.circolo.mahjong.MahjongEvent
+import io.github.lwb89dev.circolo.mahjong.MahjongGame
+import io.github.lwb89dev.circolo.mahjong.MahjongView
+import io.github.lwb89dev.circolo.mercante.MercanteConfig
+import io.github.lwb89dev.circolo.mercante.MercanteEvent
+import io.github.lwb89dev.circolo.mercante.MercanteGame
+import io.github.lwb89dev.circolo.mercante.MercanteView
 import io.github.lwb89dev.circolo.multiplayer.OnlineGame
 import io.github.lwb89dev.circolo.poker.PokerEvent
 import io.github.lwb89dev.circolo.poker.PokerObservation
@@ -79,6 +87,32 @@ val ONLINE_GAMES: List<OnlineSpec<*, *, *, *>> = listOf(
     online(ChiamataGame, ChiamataEvent.serializer(), ChiamataObservation.serializer()),
     online(ItalianGame, PokerEvent.serializer(), PokerObservation.serializer()),
     online(TexasGame, PokerEvent.serializer(), PokerObservation.serializer()),
+    OnlineSpec(
+        gameId = MahjongGame.gameId,
+        game = OnlineGame(
+            MahjongGame.rules, MahjongGame.actionSerializer, MahjongEvent.serializer(), MahjongView.serializer(),
+            actionsNameSeat = false,
+        ),
+        prepare = MahjongGame::prepareConfig,
+        initialState = MahjongGame::initialState,
+        computer = MahjongGame::opponent,
+        publicConfig = { MahjongGame.encode(MahjongConfig(variant = it.variant)) },
+        nearbyOnly = true,
+    ),
+    OnlineSpec(
+        gameId = MercanteGame.gameId,
+        game = OnlineGame(
+            MercanteGame.rules, MercanteGame.actionSerializer, MercanteEvent.serializer(), MercanteView.serializer(),
+            actionsNameSeat = false,
+        ),
+        prepare = { config, random ->
+            MercanteGame.encode(MercanteGame.decode(config).copy(seed = random, allowBotTrades = false))
+        },
+        initialState = MercanteGame::initialState,
+        computer = MercanteGame::opponent,
+        publicConfig = { MercanteGame.encode(MercanteConfig(players = it.hands.size, allowBotTrades = false)) },
+        nearbyOnly = true,
+    ),
 )
 
 /** The kept table, which holds the deck, is encrypted with a key of its own. */

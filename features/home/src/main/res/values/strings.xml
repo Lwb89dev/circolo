@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="home_tagline">A table, a deck, and an unhurried game.</string>
     <string name="home_resume">Game in progress</string>
     <string name="home_resume_button">Resume game</string>
@@ -13,4 +13,5 @@
     <string name="home_settings">Settings</string>
     <string name="home_with_friends">With other people</string>
     <string name="home_online">Play online</string>
+    <string name="home_nearby" tools:ignore="MissingTranslation">Play via Bluetooth</string>
 </resources>

@@ -98,6 +98,7 @@ data class HomeActions(
     val onStatistics: () -> Unit,
     val onSettings: () -> Unit,
     val onOnline: () -> Unit,
+    val onNearby: (() -> Unit)? = null,
 )
 
 @Composable
@@ -139,6 +140,13 @@ fun HomeScreen(
                         actions.onOnline,
                         Modifier.fillMaxWidth().testTag("home-online"),
                     )
+                    actions.onNearby?.let { open ->
+                        CircoloOutlinedButton(
+                            stringResource(R.string.home_nearby),
+                            open,
+                            Modifier.fillMaxWidth().padding(top = 8.dp).testTag("home-nearby"),
+                        )
+                    }
                     SectionTitle(stringResource(R.string.home_play))
                     // On entry the games arrive one after the other and open their fan.
                     games.chunked(columns).forEachIndexed { row, cards ->

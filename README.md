@@ -2,7 +2,7 @@
 
 Traditional tabletop games for Android. Play offline without an account or ads. Poker and Mercante in Fiera use play chips.
 
-Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Mahjong and Mercante in Fiera against the computer. The app also offers shared tables for its regional card games and poker over Nostr, an open network with no game server. [Table protocol](docs/protocol/card-game-protocol.md) · [Project site](https://lwb89dev.github.io/circolo/).
+Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Mahjong and Mercante in Fiera against the computer or with nearby friends over Bluetooth. The regional card games and poker also offer online tables over Nostr, an open network with no game server. [Table protocol](docs/protocol/card-game-protocol.md) · [Project site](https://lwb89dev.github.io/circolo/).
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -13,14 +13,14 @@ Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo
 
 ## Status
 
-The latest release is [**0.4.1**](https://github.com/Lwb89dev/circolo/releases/tag/v0.4.1). See [project status](docs/PROJECT_STATUS.md) for details.
+The latest release is [**0.5.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.5.0). See [project status](docs/PROJECT_STATUS.md) for details.
 
 | | |
 |---|---|
 | Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Chinese and Romagnolo Mahjong, Mercante in Fiera |
 | Opponents | 3 to 7 levels depending on the game; they cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
 | Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
-| Playing with others | over Nostr in eight games, with the computer in empty seats; Scopa is local-only; not yet tried between two phones on mobile networks |
+| Playing with others | Bluetooth in all eleven games, verified with three phones. Online tables for nine games over Nostr. Computers can fill empty seats |
 | Guided games | nine interactive lessons, plus rule pages for Mahjong and Mercante in Fiera |
 | Distribution | signed APK for `app.circolo40.apk` on [GitHub](https://github.com/Lwb89dev/circolo/releases) and [Zapstore](https://zapstore.dev/apps/app.circolo40.apk) |
 
@@ -30,7 +30,7 @@ The latest release is [**0.4.1**](https://github.com/Lwb89dev/circolo/releases/t
 - Rules written down with their sources ([`docs/rules/`](docs/rules/)) and checked by tests, also over hundreds or thousands of random games.
 - Opponent levels measured with simulated games ([`docs/AI_BENCHMARKS.md`](docs/AI_BENCHMARKS.md)).
 - Open-card practice games, advice, local statistics, data export and guided card games with face-up cards and exercises to try.
-- Mahjong is played offline against three computer opponents. Choose 16 hands under the Chinese competition rules or two dealer rotations under Ravenna's 200/400 rules. [Mahjong Competition Rules](https://www.mindmahjong.com/adobe/MCR2021.pdf) · [Ravennate 200/400](https://www.aimj.altervista.org/extraregolamenti/regolamentoravennate.pdf)
+- Mahjong seats four players. Choose 16 hands under the Chinese competition rules or two dealer rotations under Ravenna's 200/400 rules. [Mahjong Competition Rules](https://www.mindmahjong.com/adobe/MCR2021.pdf) · [Ravennate 200/400](https://www.aimj.altervista.org/extraregolamenti/regolamentoravennate.pdf)
 - In Mercante in Fiera, a digital auctioneer runs a table of three to eight players. The two decks share 40 illustrations. The auctioneer draws the prize cards from the figures held by players after the auction. [Dal Negro's rules](https://shop.dalnegro.com/blog/mercante-in-fiera-gioco-di-societa/)
 - In Scopa, Briscola and Briscola chiamata a card is played by swiping it upwards, by tapping it twice, or with the button.
 - At the table, whose turn it is and each seat's part (dealer, blinds, bank, partner) are lit and tagged; the screen stays awake during play, and folded Poker hands can be sped up.
@@ -38,8 +38,9 @@ The latest release is [**0.4.1**](https://github.com/Lwb89dev/circolo/releases/t
 - A collection of the 16 regional decks plus the French one, with records based on sources.
 - Twenty-five languages: Italian and English, plus the other languages of the European Union (all but Maltese and Irish), Chinese, Japanese and Russian. **The 23 added translations are machine-made and no native speaker has read them yet**. New texts need translations in every supported language. Mahjong and Mercante in Fiera currently have Italian and English text, with English as the fallback for the other languages.
 - Optional Nostr account: through a signer app such as Amber (NIP-55), a remote signer (bunker, NIP-46) or, if there is no other way, a private key kept encrypted by the Android Keystore. Signing in publishes nothing.
-- Tables with others: one phone opens the table and sends an invite link, the others join; the computer takes the empty seats, stands in for whoever drops out, and a closed app can take its table up again. **The phone that opens the table deals and could see every card**: it is a game among people who trust each other.
-- Internet access is used only for a Nostr account signed in through a remote signer and for tables with others. Whoever opens a table also needs it to stay reachable while using other apps: a foreground service with a visible notification (which Android asks permission to show) and a wake lock while the table moves. No other permission, no telemetry, no money, purchases or prizes. Poker chips are play chips and cannot be bought.
+- For Bluetooth tables, pair each guest's phone with the host in Android settings. Guests select the host in the app and the host approves each request. Messages are encrypted and signed between the host and each guest. Guests can reconnect while the table is open. Mercante in Fiera's automatic trades with computer opponents are available in solo play.
+- For online tables, the host shares an invitation link. An online table can be resumed after closing the app. **The host's phone deals and could see every card** in either mode.
+- Internet access is used for remote Nostr signers and online tables. Android asks for nearby-device access when using Bluetooth and notification access for hosted tables. The host uses a foreground service and a wake lock while the table moves. The app has no telemetry, purchases or real-money play.
 - A donation button in the settings opens a Lightning wallet on the author's address. It unlocks nothing.
 
 ## Building

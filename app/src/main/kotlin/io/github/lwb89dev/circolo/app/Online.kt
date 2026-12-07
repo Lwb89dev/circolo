@@ -34,6 +34,7 @@ import io.github.lwb89dev.circolo.R
 import io.github.lwb89dev.circolo.account.AccountRepository
 import io.github.lwb89dev.circolo.feature.online.KeptTable
 import io.github.lwb89dev.circolo.feature.online.LobbyActions
+import io.github.lwb89dev.circolo.feature.online.NearbyInvitation
 import io.github.lwb89dev.circolo.feature.online.LobbyScreen
 import io.github.lwb89dev.circolo.feature.online.HostSession
 import io.github.lwb89dev.circolo.feature.online.OnlineActions
@@ -45,6 +46,7 @@ import io.github.lwb89dev.circolo.feature.online.SharedTableFrame
 import io.github.lwb89dev.circolo.feature.online.TableError
 import io.github.lwb89dev.circolo.feature.online.TableSession
 import io.github.lwb89dev.circolo.feature.online.TableSessions
+import io.github.lwb89dev.circolo.multiplayer.NearbyTransportFactory
 import io.github.lwb89dev.circolo.scopa.ScopaConfig
 import io.github.lwb89dev.circolo.scopa.ui.SCOPA_GAME_ID
 import io.github.lwb89dev.circolo.scopa.ui.ScopaSetup
@@ -57,6 +59,8 @@ import io.github.lwb89dev.circolo.table.SharedTable
 import io.github.lwb89dev.circolo.table.TableSeats
 import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.difficultyName
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -80,6 +84,7 @@ data class OnlinePage(
 class OnlineViewModel(private val tables: TableSessions) : ViewModel() {
     private val mutable = MutableStateFlow(OnlinePage(name = tables.name))
     val page: StateFlow<OnlinePage> = mutable.asStateFlow()
+    private var opening: Job? = null
 
     fun refresh() {
         viewModelScope.launch {
@@ -98,6 +103,22 @@ class OnlineViewModel(private val tables: TableSessions) : ViewModel() {
 
     fun create(gameId: String, setup: TableSetup, then: () -> Unit) = open(then) { tables.host(gameId, setup) }
 
+    internal fun createNearby(gameId: String, setup: TableSetup, transport: NearbyTransportFactory, then: () -> Unit) =
+        open(then) { tables.hostNearby(gameId, setup, transport) }
+
+    internal fun joinNearby(
+        connect: suspend (CoroutineScope) -> NearbyInvitation,
+        deckFor: (String, JsonElement) -> String,
+        then: () -> Unit,
+    ) = open(then) { tables.joinNearby(connect, deckFor) }
+
+    internal fun clearError() = mutable.update { it.copy(error = null) }
+
+    internal fun cancelOpening() {
+        opening?.cancel()
+        mutable.update { it.copy(busy = false, error = null) }
+    }
+
     fun join(deckFor: (String, JsonElement) -> String, then: () -> Unit) = open(then) { tables.join(mutable.value.link, deckFor) }
 
     fun resume(deckFor: (String, JsonElement) -> String, then: () -> Unit) = open(then) { tables.resume(deckFor) }
@@ -112,7 +133,7 @@ class OnlineViewModel(private val tables: TableSessions) : ViewModel() {
     private fun open(then: () -> Unit, attempt: suspend () -> OpenResult) {
         if (mutable.value.busy) return
         mutable.update { it.copy(busy = true, error = null) }
-        viewModelScope.launch {
+        opening = viewModelScope.launch {
             when (val result = attempt()) {
                 is OpenResult.Opened -> {
                     mutable.update { it.copy(busy = false, link = "") }
@@ -243,7 +264,13 @@ private fun AskToNotify() {
 }
 
 @Composable
-fun LobbyRouteScreen(tables: TableSessions, onTable: () -> Unit, onGone: () -> Unit, onBack: () -> Unit) {
+internal fun LobbyRouteScreen(
+    tables: TableSessions,
+    bluetooth: BluetoothTables,
+    onTable: () -> Unit,
+    onGone: () -> Unit,
+    onBack: () -> Unit,
+) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -275,6 +302,7 @@ fun LobbyRouteScreen(tables: TableSessions, onTable: () -> Unit, onGone: () -> U
             leave = { scope.launch { tables.leave() } },
         ),
         onBack = onBack,
+        nearbyInvite = if (session.nearby) ({ BluetoothAdmissions(bluetooth) }) else null,
     )
 }
 

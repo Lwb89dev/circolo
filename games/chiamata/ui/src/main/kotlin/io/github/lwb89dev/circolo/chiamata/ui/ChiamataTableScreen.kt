@@ -1,6 +1,7 @@
 package io.github.lwb89dev.circolo.chiamata.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -141,11 +143,14 @@ fun ChiamataTableScreen(
         val tablet = isTablet()
         BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding().testTag("chiamata-table")) {
             val landscape = maxWidth > maxHeight
-            // Standard phone (non-tablet / non-unfolded): compact 2x2 opponent tiles above a full-width trick area.
             val phone = !tablet
+            val portraitPhone = phone && !landscape
+            val splitHand = portraitPhone && maxHeight >= 580.dp &&
+                LocalDensity.current.fontScale <= 1.25f && !(biddingNow && ui.openHands != null)
             val handHeight = when {
                 landscape -> min(maxHeight * 0.40f, (maxWidth * 0.40f / 3.4f) / ratio)
-                phone -> min(maxHeight * 0.175f, (maxWidth / 4.3f) / ratio)
+                splitHand -> minOf(maxHeight * 0.18f, maxWidth / (4.6f * ratio), 116.dp)
+                phone -> min(maxHeight * 0.17f, maxWidth / (5f * ratio))
                 else -> min(maxHeight * 0.20f, (maxWidth / 3.6f) / ratio)
             }
             val seatHeight = handHeight * if (landscape) 0.34f else 0.42f
@@ -218,7 +223,27 @@ fun ChiamataTableScreen(
 
             @Composable
             fun middle(modifier: Modifier) {
-                if (phone) {
+                if (portraitPhone) {
+                    val shape = RoundedCornerShape(24.dp)
+                    Column(
+                        modifier.fillMaxWidth().padding(top = 5.dp, bottom = 4.dp)
+                            .border(1.dp, theme.onTable.copy(alpha = 0.16f), shape)
+                            .background(Color.Black.copy(alpha = 0.10f), shape)
+                            .padding(horizontal = 7.dp, vertical = 6.dp),
+                    ) {
+                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                            val sideWidth = (this@BoxWithConstraints.maxWidth - 30.dp) * 0.45f
+                            phoneOpponent(after(4), Modifier.width(sideWidth))
+                            phoneOpponent(after(1), Modifier.width(sideWidth))
+                        }
+                        TrickArea(
+                            deck, trick, this@BoxWithConstraints.maxWidth / (4.2f * ratio),
+                            Modifier.weight(1f).fillMaxWidth().padding(horizontal = 7.dp).testTag("trick"),
+                            winner = taken?.winner,
+                            onZoom = zoom,
+                        )
+                    }
+                } else if (phone) {
                     TrickArea(
                         deck, trick, handHeight * 0.90f,
                         modifier.fillMaxWidth().padding(vertical = 4.dp).testTag("trick"),
@@ -246,13 +271,18 @@ fun ChiamataTableScreen(
                         Modifier.fillMaxWidth().padding(top = 2.dp),
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = if (portraitPhone) 7.dp else 0.dp),
+                            horizontalArrangement = Arrangement.spacedBy(if (portraitPhone) 18.dp else 8.dp),
+                        ) {
                             phoneOpponent(after(3), Modifier.weight(1f))
                             phoneOpponent(after(2), Modifier.weight(1f))
                         }
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            phoneOpponent(after(4), Modifier.weight(1f))
-                            phoneOpponent(after(1), Modifier.weight(1f))
+                        if (!portraitPhone) {
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                phoneOpponent(after(4), Modifier.weight(1f))
+                                phoneOpponent(after(1), Modifier.weight(1f))
+                            }
                         }
                     }
                 } else {
@@ -277,6 +307,7 @@ fun ChiamataTableScreen(
                     onZoom = zoom,
                     selected = setOfNotNull(selected),
                     suggested = setOfNotNull((ui.advice as? ChiamataAction.Play)?.card),
+                    perRow = if (splitHand) 4 else 8,
                     throwing = Throwing(ui.myTurn && view.phase == ChiamataPhase.PLAYING, ui.busy, viewModel::throwCard),
                 )
                 if (biddingNow) {
@@ -423,8 +454,7 @@ private fun seatDetail(view: ChiamataObservation, seat: Int): String {
 }
 
 /**
- * Compact opponent tile for standard phones: name, dealer/partner tags, bid/score detail and a tidy mini-fan of card
- * backs on two clean lines so four opponents stay ordered and leave full width for the trick area.
+ * Keeps the seat name, role, bid and score alongside its cards in the compact layout.
  */
 @Composable
 private fun PhoneOpponentSeat(
@@ -484,7 +514,7 @@ private fun PhoneOpponentSeat(
                 detail,
                 style = MaterialTheme.typography.labelSmall,
                 color = theme.onTable.copy(alpha = 0.85f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

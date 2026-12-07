@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="online_title">Play online</string>
     <string name="online_intro">A table with people you know, over Nostr relays. One of you opens it and sends the invite; the empty seats can be taken by the computer.</string>
     <string name="online_trust">The device that opens the table deals and could see every card: play with people you trust. Relays carry only encrypted messages.</string>
@@ -58,4 +58,5 @@
     <string name="online_error_old_table">That table cannot be taken up with this version of the app.</string>
     <string name="online_one_at_a_time">Leave the table in progress before opening or joining another.</string>
     <string name="online_refused_removed">The host took your seat away.</string>
+    <string name="online_error_nearby" tools:ignore="MissingTranslation">Bluetooth connection failed. Check that both devices are paired, Bluetooth is on and the host has accepted the request.</string>
 </resources>

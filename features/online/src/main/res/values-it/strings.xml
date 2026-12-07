@@ -58,4 +58,5 @@
     <string name="online_error_old_table">Quel tavolo non si può riprendere con questa versione dell’app.</string>
     <string name="online_one_at_a_time">Lascia il tavolo in corso prima di aprirne o raggiungerne un altro.</string>
     <string name="online_refused_removed">L’host ti ha tolto il posto.</string>
+    <string name="online_error_nearby">Connessione Bluetooth non riuscita. Controlla che i dispositivi siano associati, che il Bluetooth sia attivo e che chi ospita abbia accettato la richiesta.</string>
 </resources>

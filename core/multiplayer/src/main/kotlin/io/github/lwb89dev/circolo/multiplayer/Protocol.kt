@@ -5,6 +5,7 @@ import io.github.lwb89dev.circolo.nostr.Nip44
 import io.github.lwb89dev.circolo.nostr.NostrEvent
 import io.github.lwb89dev.circolo.nostr.Schnorr
 import io.github.lwb89dev.circolo.nostr.newSecretKey
+import java.security.MessageDigest
 import java.security.SecureRandom
 import kotlin.math.abs
 import kotlinx.serialization.SerialName
@@ -147,6 +148,9 @@ class SessionKey(private val secret: String = newSecretKey()) {
         return envelope.body.takeIf { envelope.v == TableProtocol.VERSION && envelope.table == table }
     }
 
+    /** Binds a Bluetooth socket to the session key using a fresh challenge on each connection. */
+    fun proveNearby(challenge: String): String = Schnorr.signHash(secret, nearbyChallengeHash(challenge))
+
     override fun toString(): String = "SessionKey($publicKey)"
 
     companion object {
@@ -154,6 +158,13 @@ class SessionKey(private val secret: String = newSecretKey()) {
             classDiscriminator = "type"
             ignoreUnknownKeys = true
         }
+
+        fun verifyNearby(publicKey: String, challenge: String, proof: String): Boolean =
+            Schnorr.verifyHash(publicKey, nearbyChallengeHash(challenge), proof)
+
+        private fun nearbyChallengeHash(challenge: String): String =
+            MessageDigest.getInstance("SHA-256").digest("Circolo40 nearby v1:$challenge".toByteArray())
+                .joinToString("") { "%02x".format(it) }
 
         /** The clear text a message is encrypted from. */
         fun envelope(table: String, message: TableMessage): String =

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Bluetooth screens ship in English and Italian. Other locales use these English strings. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="nearby_title">Bluetooth</string>
+    <string name="nearby_intro">Play with nearby friends without internet or an account.</string>
+    <string name="nearby_back_to_table">Back to the current table</string>
+    <string name="nearby_unavailable">This device has no Bluetooth adapter.</string>
+    <string name="nearby_permission_detail">Allow Nearby devices access to connect to paired phones.</string>
+    <string name="nearby_permission">Allow Bluetooth access</string>
+    <string name="nearby_app_settings">App settings</string>
+    <string name="nearby_enable">Turn on Bluetooth</string>
+    <string name="nearby_name">Your name at the table</string>
+    <string name="nearby_join">Join a table</string>
+    <string name="nearby_pair_detail">Pair with the host phone in Android settings, then select it here.</string>
+    <string name="nearby_pair">Bluetooth settings</string>
+    <string name="nearby_waiting">Connecting. The host must accept your request.</string>
+    <string name="nearby_device">%1$s · %2$s</string>
+    <string name="nearby_create">Create a Bluetooth table</string>
+    <string name="nearby_host_detail">Ask your friends to select this phone in Circolo 40. Accept the requests from the devices you expect.</string>
+    <string name="nearby_allow">Accept</string>
+    <string name="nearby_deny">Decline</string>
+</resources>

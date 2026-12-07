@@ -18,13 +18,27 @@ import io.github.lwb89dev.circolo.engine.SplitMix64
 import io.github.lwb89dev.circolo.feature.online.HostSession
 import io.github.lwb89dev.circolo.feature.online.KeptTable
 import io.github.lwb89dev.circolo.feature.online.KeptTables
+import io.github.lwb89dev.circolo.feature.online.NearbyInvitation
 import io.github.lwb89dev.circolo.feature.online.OnlineSpec
 import io.github.lwb89dev.circolo.feature.online.OpenResult
 import io.github.lwb89dev.circolo.feature.online.TableError
 import io.github.lwb89dev.circolo.feature.online.TableSession
 import io.github.lwb89dev.circolo.feature.online.TableSessions
 import io.github.lwb89dev.circolo.feature.online.TableVault
+import io.github.lwb89dev.circolo.mahjong.MahjongConfig
+import io.github.lwb89dev.circolo.mahjong.MahjongGame
+import io.github.lwb89dev.circolo.mahjong.MahjongVariant
+import io.github.lwb89dev.circolo.mahjong.MahjongView
+import io.github.lwb89dev.circolo.mercante.MercanteAction
+import io.github.lwb89dev.circolo.mercante.MercanteConfig
+import io.github.lwb89dev.circolo.mercante.MercanteGame
+import io.github.lwb89dev.circolo.mercante.MercanteView
+import io.github.lwb89dev.circolo.multiplayer.NearbyTransportFactory
+import io.github.lwb89dev.circolo.multiplayer.SessionKey
+import io.github.lwb89dev.circolo.multiplayer.TableInvite
+import io.github.lwb89dev.circolo.multiplayer.TableTransport
 import io.github.lwb89dev.circolo.nostr.LocalKeySigner
+import io.github.lwb89dev.circolo.nostr.NostrEvent
 import io.github.lwb89dev.circolo.nostr.testing.InMemoryRelay
 import io.github.lwb89dev.circolo.poker.PokerConfig
 import io.github.lwb89dev.circolo.poker.PokerVariant
@@ -51,6 +65,7 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.JsonElement
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -101,14 +116,20 @@ class OnlinePlayTest {
         assertEquals("napoletane", joined.session.setup.deckId)
     }
 
-    private fun TestScope.phone(account: Int, name: String): TableSessions {
+    private fun TestScope.phone(account: Int, name: String, offline: Boolean = false): TableSessions {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val kept = KeptTables(context.getSharedPreferences("phone-$account", Context.MODE_PRIVATE), PlainVault)
         kept.write(null)
         return TableSessions(
             specs = ONLINE_GAMES,
-            signer = { LocalKeySigner("%064x".format(account)) },
-            connector = lazy { relay },
+            signer = {
+                check(!offline) { "Bluetooth must not access an account" }
+                LocalKeySigner("%064x".format(account))
+            },
+            connector = lazy {
+                check(!offline) { "Bluetooth must not open a relay" }
+                relay
+            },
             kept = kept,
             relays = listOf("wss://one.test"),
             parent = backgroundScope,
@@ -191,9 +212,8 @@ class OnlinePlayTest {
             pass(20)
         }
         assertTrue(joined.state.value.over)
-        assertEquals("$gameId: no move of a person was refused", listOf(null, null), players.map { it.refused })
-        // Both phones ended on the same state of the same game.
-        assertEquals(players[0].seen!!.seq, players[1].seen!!.seq)
+        assertEquals("$gameId: no move of a person was refused", List(players.size) { null }, players.map { it.refused })
+        assertEquals(1, players.map { it.seen!!.seq }.distinct().size)
     }
 
     private suspend fun TestScope.wholeGame(gameId: String, setup: TableSetup, rematch: Boolean = false) {
@@ -218,6 +238,144 @@ class OnlinePlayTest {
         assertNull(guest.current.value)
         assertNull(host.saved())
         assertNull(guest.saved())
+    }
+
+    /** Routes the actual signed events by public key, in place of the Android sockets. */
+    private class NearbyBus {
+        private val endpoints = mutableMapOf<String, (NostrEvent) -> Boolean>()
+        var dropFor: String? = null
+        var admitting = true
+        lateinit var invite: TableInvite
+        val closed: Boolean get() = endpoints.isEmpty()
+
+        private fun endpoint(key: SessionKey, receive: (NostrEvent) -> Boolean): TableTransport {
+            endpoints[key.publicKey] = receive
+            return object : TableTransport {
+                override fun publish(event: NostrEvent) {
+                    val to = event.tag("p")
+                    if (key.publicKey != dropFor && to != dropFor) endpoints[to]?.invoke(event)
+                }
+
+                override fun stopAdmissions() {
+                    admitting = false
+                }
+
+                override fun close() {
+                    endpoints.remove(key.publicKey)
+                }
+            }
+        }
+
+        val host = NearbyTransportFactory { invite, key, _, receive ->
+            // The same invitation codec is used on the Bluetooth connection.
+            assertNull(TableInvite.parse(invite.toNearbyLink()))
+            this.invite = checkNotNull(TableInvite.parseNearby(invite.toNearbyLink()))
+            endpoint(key, receive)
+        }
+
+        fun guest(key: SessionKey) = NearbyInvitation(invite, NearbyTransportFactory { _, session, _, receive ->
+            assertEquals(key.publicKey, session.publicKey)
+            endpoint(key, receive)
+        }, key)
+    }
+
+    @Test
+    fun chiamataViaNearbyWithFivePlayersAndAReconnection() = runTest {
+        val bus = NearbyBus()
+        val hostPhone = phone(5, "Anna", offline = true)
+        val setup = game(ChiamataGame.gameId, 5, ChiamataGame.encode(ChiamataConfig(hands = 1)))
+        val host = (hostPhone.hostNearby(ChiamataGame.gameId, setup, bus.host) as OpenResult.Opened)
+            .session as HostSession<*, *, *, *>
+        val keys = List(4) { SessionKey() }
+        val guests = keys.mapIndexed { index, key ->
+            val phone = phone(11 + index, "Guest ${index + 1}", offline = true)
+            val result = phone.joinNearby({ bus.guest(key) }, deck) as OpenResult.Opened
+            pass()
+            assertNull(phone.saved())
+            result.session
+        }
+        assertEquals(listOf(1, 2, 3, 4), guests.map { it.me })
+        assertEquals(5, host.state.value.seats.count { it.taken && !it.computer })
+        assertTrue(host.start())
+        pass()
+        assertFalse(bus.admitting)
+
+        val players = (listOf(host) + guests).map { playerFor<Any, Any, Any>(it) }
+        runCurrent()
+        bus.dropFor = keys.last().publicKey
+        pass(52_000)
+        assertTrue(guests.last().state.value.hostSilent)
+        assertTrue(host.state.value.seats.last().away)
+        bus.dropFor = null
+        guests.last().refresh()
+        pass()
+        assertFalse(guests.last().state.value.hostSilent)
+        assertFalse(host.state.value.seats.last().away)
+
+        toTheEnd(ChiamataGame.gameId, host, guests.last(), players)
+        host.leave()
+        pass()
+        guests.forEach {
+            assertTrue(it.state.value.closed)
+            it.leave()
+        }
+        assertTrue(bus.closed)
+        assertNull(hostPhone.saved())
+    }
+
+    @Test
+    fun mahjongAndMercanteStartViaNearbyWithTheirOwnGuestViews() = runTest {
+        // The Romagnolo scoring path can run on the JVM without the Android JNI library.
+        val mahjong = game(MahjongGame.gameId, 4, MahjongGame.encode(MahjongConfig(MahjongVariant.ROMAGNOLO)))
+        val mercante = game(MercanteGame.gameId, 8, MercanteGame.encode(MercanteConfig(players = 8)))
+        for ((id, setup) in listOf(MahjongGame.gameId to mahjong, MercanteGame.gameId to mercante)) {
+            val bus = NearbyBus()
+            val hostPhone = phone(30, "Host", offline = true)
+            val host = (hostPhone.hostNearby(id, setup, bus.host) as OpenResult.Opened).session as HostSession<*, *, *, *>
+            val guests = (1 until setup.players).map { seat ->
+                val phone = phone(40 + seat, "Guest $seat", offline = true)
+                val result = phone.joinNearby({ bus.guest(SessionKey()) }) { game, _ -> game } as OpenResult.Opened
+                pass()
+                result.session
+            }
+            assertTrue(host.start())
+            val players = (listOf(host) + guests).map { playerFor<Any, Any, Any>(it) }
+            pass()
+            val guest = guests.first()
+            assertEquals(1, guest.me)
+            assertEquals(setup.players, guest.setup.players)
+            assertEquals(id, guest.setup.deckId)
+            val seen = checkNotNull(players[1].seen)
+            when (val view = seen.observation) {
+                is MahjongView -> {
+                    assertEquals(1, view.me)
+                    assertTrue(view.hand.isNotEmpty())
+                    assertTrue(view.seats.all { it.hand == null })
+                    assertEquals(MahjongVariant.ROMAGNOLO, MahjongGame.decode(guest.setup.config).variant)
+                    assertEquals(0L, MahjongGame.decode(guest.setup.config).seed)
+                }
+                is MercanteView -> {
+                    assertEquals(1, view.me)
+                    assertEquals(8, view.hands.size)
+                    assertFalse(view.allowBotTrades)
+                    assertEquals(0L, MercanteGame.decode(guest.setup.config).seed)
+                }
+                else -> error("Wrong observation for $id")
+            }
+            val turn = checkNotNull(seen.turn)
+            val actor = (listOf(host) + guests)[turn].table<Any, Any, Any>()
+            val observation = checkNotNull(players[turn].seen).observation
+            val action = if (observation is MahjongView) observation.legal.first() else MercanteAction.Pass
+            val otherSeat = if (turn == 1) 2 else 1
+            assertNull(guests[otherSeat - 1].table<Any, Any, Any>().submit(action))
+            pass()
+            assertEquals("not-your-turn", players[otherSeat].refused)
+            assertNull(actor.submit(action))
+            pass()
+            assertTrue(checkNotNull(players[1].seen).seq > seen.seq)
+            host.leave()
+            guests.forEach { it.leave() }
+        }
     }
 
     private fun game(gameId: String, players: Int, config: JsonElement, level: Int = 1) =

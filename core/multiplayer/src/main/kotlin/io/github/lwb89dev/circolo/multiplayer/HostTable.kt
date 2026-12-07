@@ -9,13 +9,13 @@ import io.github.lwb89dev.circolo.nostr.Filter
 import io.github.lwb89dev.circolo.nostr.NostrEvent
 import io.github.lwb89dev.circolo.nostr.NostrSigner
 import io.github.lwb89dev.circolo.nostr.RelayConnector
-import io.github.lwb89dev.circolo.nostr.RelayPool
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.random.Random
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.ClosedSendChannelException
 import kotlinx.coroutines.completeWith
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -102,7 +102,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     private val seats: Int,
     private val relays: List<String>,
     private val account: NostrSigner,
-    private val connector: RelayConnector,
+    private val connector: RelayConnector?,
     private val scope: CoroutineScope,
     private val deck: DeckAuthority = SecureDeckAuthority(),
     session: SessionKey? = null,
@@ -110,11 +110,12 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     name: String? = null,
     private val memory: HostMemory? = null,
     private val botPaceMillis: Long = BOT_PACE_MILLIS,
+    private val nearby: NearbyTransportFactory? = null,
 ) {
     private val session = session ?: memory?.let { SessionKey(it.sessionSecret) } ?: SessionKey()
     private val tableId = memory?.table ?: randomHex(16)
     private val secret = memory?.secret ?: randomHex(16)
-    private val inbox = Channel<() -> Unit>(Channel.UNLIMITED)
+    private val inbox = Channel<() -> Unit>(if (nearby == null) Channel.UNLIMITED else 64)
     private val players = MutableList<String?>(seats) { memory?.players?.getOrNull(it) }
     private val names = MutableList(seats) { memory?.names?.getOrNull(it) }
 
@@ -142,7 +143,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     private var lastBy: Int? = null
     private var lastEvents: JsonElement? = null
     private var claim = memory?.claim.orEmpty()
-    private var pool: RelayPool? = null
+    private var transport: TableTransport? = null
     private var worker: Job? = null
     private var clock: Job? = null
     private var clockWrong = false
@@ -191,13 +192,13 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
         }
         publish()
         worker = scope.launch { for (task in inbox) task() }
-        pool = RelayPool(
-            connector,
-            relays,
-            Filter(kinds = listOf(TableProtocol.MESSAGE_KIND), to = listOf(session.publicKey)),
-            scope,
-            onRefused = { _, reason -> if (refusedForItsTime(reason)) inbox.trySend { refusedClock() } },
-        ) { event -> inbox.trySend { receive(event) } }.also { it.start() }
+        val invite = TableInvite(session.publicKey, tableId, secret, relays, game.rules.rulesId)
+        transport = nearby?.open(invite, session, scope, ::enqueue)
+            ?: relayTransport(requireNotNull(connector), relays, Filter(
+                kinds = listOf(TableProtocol.MESSAGE_KIND), to = listOf(session.publicKey),
+            ), scope, { reason ->
+                if (refusedForItsTime(reason)) inbox.trySend { refusedClock() }
+            }) { enqueue(it) }
         clock = scope.launch {
             while (isActive) {
                 delay(TICK_MILLIS)
@@ -206,7 +207,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
         }
         // Guests of a table that was open are told where things stand without having to ask.
         if (memory != null) inbox.trySend { broadcast() }
-        return TableInvite(session.publicKey, tableId, secret, relays, game.rules.rulesId)
+        return invite
     }
 
     private fun restore(log: List<JsonElement>) {
@@ -267,6 +268,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
         if (match != null || !(0 until seats).all { players[it] != null || bots[it] != null }) {
             false
         } else {
+            transport?.stopAdmissions()
             deal(Match(game.rules, initialState))
             true
         }
@@ -308,7 +310,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     /** For an app coming back to the screen: connections that died while it slept are made again. */
     fun refresh() {
         inbox.trySend {
-            pool?.reconnect()
+            transport?.reconnect()
             broadcast()
         }
     }
@@ -316,6 +318,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     /** Tells the guests and leaves the relays: the table is over. */
     suspend fun close() {
         command(Unit) { guests.filterNotNull().forEach { send(it, TableMessage.Closed) } }
+        transport?.flush()
         suspend()
     }
 
@@ -323,15 +326,25 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     fun suspend() {
         closed = true
         clock?.cancel()
-        pool?.close()
+        transport?.close()
         inbox.close()
         changes.close()
     }
 
     private suspend fun <T> command(whenClosed: T, block: () -> T): T {
-        val result = CompletableDeferred<T>()
-        // A failure goes to whoever asked, and the table keeps listening.
-        if (worker == null || !inbox.trySend { result.completeWith(runCatching(block)) }.isSuccess) return whenClosed
+        val running = worker ?: return whenClosed
+        if (!running.isActive) return whenClosed
+        val result = CompletableDeferred<T>(running)
+        // A command waits for mailbox space. Remote traffic can be dropped and recovered by sync.
+        try {
+            inbox.send { result.completeWith(runCatching(block)) }
+        } catch (_: ClosedSendChannelException) {
+            result.cancel()
+            return whenClosed
+        } catch (cancelled: CancellationException) {
+            result.cancel()
+            throw cancelled
+        }
         return result.await()
     }
 
@@ -341,6 +354,8 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
             publish()
         }
     }
+
+    private fun enqueue(event: NostrEvent): Boolean = inbox.trySend { receive(event) }.isSuccess
 
     private fun receive(event: NostrEvent) {
         val message = session.open(tableId, event) ?: return
@@ -378,7 +393,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
         if (request.secret != secret) return refuse(Refusal.SECRET)
         val held = guests.indexOf(from)
         // A key that already sits may repeat its claim for as long as the game lasts; a new one must be fresh.
-        val age = if (held >= 0) null else now()
+        val age = if (nearby != null || held >= 0) null else now()
         val who = SeatClaim.verify(request.claim, tableId, session.publicKey, from, age) ?: return refuse(Refusal.CLAIM)
         // One key speaks for one account, and the host's seat is not to be taken.
         if (who == account.publicKey || (held >= 0 && players[held] != who)) return refuse(Refusal.CLAIM)
@@ -459,7 +474,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
 
     private fun perform(seat: Int, action: A, encoded: JsonElement): RuleViolation? {
         val match = match ?: return RuleViolation("not-started")
-        if (seatOf(encoded) != seat || match.actor != Actor.Player(seat)) return RuleViolation(ActionRejection.NOT_YOUR_TURN)
+        if (match.actor != Actor.Player(seat) || (game.actionsNameSeat && seatOf(encoded) != seat)) return RuleViolation(ActionRejection.NOT_YOUR_TURN)
         return when (val outcome = match.submit(action)) {
             is Outcome.Rejected -> outcome.violation
             is Outcome.Accepted -> {
@@ -509,7 +524,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
             } catch (_: RuntimeException) {
                 null
             }
-            inbox.trySend { botMoved(seat, bot, action, of, at) }
+            inbox.send { botMoved(seat, bot, action, of, at) }
         }
     }
 
@@ -593,7 +608,7 @@ class HostTable<S : Any, A : Any, E : Any, O : Any>(
     }
 
     private fun send(to: String, message: TableMessage) {
-        if (!closed) pool?.publish(session.seal(tableId, message, to, now()))
+        if (!closed) transport?.publish(session.seal(tableId, message, to, now()))
     }
 
     private fun publish() {

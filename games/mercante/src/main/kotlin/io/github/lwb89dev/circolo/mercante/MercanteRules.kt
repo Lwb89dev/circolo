@@ -7,13 +7,18 @@ import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 import io.github.lwb89dev.circolo.engine.SplitMix64
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 const val MERCANTE_INITIAL_CHIPS = 60
 const val MERCANTE_ANTE = 10
 
 @Serializable
-data class MercanteConfig(val players: Int = 4, val seed: Long = 0) {
+data class MercanteConfig(
+    val players: Int = 4,
+    val seed: Long = 0,
+    val allowBotTrades: Boolean = true,
+) {
     init { require(players in 3..8) }
 }
 
@@ -31,7 +36,9 @@ sealed interface MercanteAction {
 
 enum class LotVisibility { OPEN, FACE_DOWN, SECRET }
 data class MercanteLot(val cards: List<Int>, val visibility: LotVisibility)
+@Serializable
 data class MercantePrize(val card: Int, val amount: Int, val seat: Int)
+@Serializable
 data class AuctionResult(val seat: Int?, val price: Int, val cards: List<Int>)
 data class Auction(
     val lot: Int = 0,
@@ -63,9 +70,11 @@ data class MercanteState(
     }
 }
 
+@Serializable
 data class PublicLot(val number: Int, val total: Int, val count: Int?, val shown: List<Int>)
+@Serializable
 data class MercanteView(
-    val me: Int,
+    @SerialName("seat") val me: Int,
     val hands: List<List<Int>>,
     val chips: List<Int>,
     val pot: Int,
@@ -78,8 +87,10 @@ data class MercanteView(
     val eliminated: List<Int>,
     val toEliminate: Int,
     val turn: Int,
+    val allowBotTrades: Boolean = true,
 )
 
+@Serializable
 enum class MercanteEvent { DEALT, BID, PASS, SOLD, REVEALED, PRIZE, TRADED, DECLINED }
 
 object MercanteRules : GameRules<MercanteState, MercanteAction, MercanteEvent, MercanteView> {
@@ -102,7 +113,7 @@ object MercanteRules : GameRules<MercanteState, MercanteAction, MercanteEvent, M
         return if (auction != null) {
             (auction.bid + 1..state.chips[actor.seat]).map(MercanteAction::Bid) + MercanteAction.Pass
         } else {
-            listOf(MercanteAction.Reveal) + tradeActions(state)
+            listOf(MercanteAction.Reveal) + if (state.config.allowBotTrades) tradeActions(state) else emptyList()
         }
     }
 
@@ -119,7 +130,7 @@ object MercanteRules : GameRules<MercanteState, MercanteAction, MercanteEvent, M
 
     override fun apply(state: MercanteState, action: MercanteAction): Outcome<MercanteState, MercanteEvent> {
         if (action is MercanteAction.Trade) {
-            if (actor(state) != Actor.Player(0) || state.auction != null || !validTrade(state, action)) {
+            if (!state.config.allowBotTrades || actor(state) != Actor.Player(0) || state.auction != null || !validTrade(state, action)) {
                 return Outcome.Rejected(RuleViolation("illegal-mercante-action"))
             }
             return trade(state, action)
@@ -157,7 +168,7 @@ object MercanteRules : GameRules<MercanteState, MercanteAction, MercanteEvent, M
         return MercanteView(
             seat, liveHands(state), state.chips, state.pot, lot, (current?.bid ?: 0) + 1, current?.leader,
             state.lastAuction, state.prizes, state.amounts, state.eliminated, state.drawPile.size,
-            (actor(state) as? Actor.Player)?.seat ?: -1,
+            (actor(state) as? Actor.Player)?.seat ?: -1, state.config.allowBotTrades,
         )
     }
 

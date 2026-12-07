@@ -7,6 +7,7 @@ import io.github.lwb89dev.circolo.engine.GameRules
 import io.github.lwb89dev.circolo.engine.Outcome
 import io.github.lwb89dev.circolo.engine.RuleViolation
 import io.github.lwb89dev.circolo.engine.SplitMix64
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -43,7 +44,9 @@ sealed interface MahjongAction {
     @Serializable data object Pass : MahjongAction
 }
 
+@Serializable
 data class MahjongValue(val total: Int, val patterns: List<Pair<Int, Int>> = emptyList())
+@Serializable
 data class MahjongEnd(val winner: Int?, val value: MahjongValue?, val changes: List<Int>, val doubleWin: Boolean)
 data class MahjongSeat(
     val hand: List<Int> = emptyList(),
@@ -85,6 +88,7 @@ data class MahjongState(
     }
 }
 
+@Serializable
 data class MahjongSeatView(
     val tileCount: Int,
     val melds: List<List<Int?>>,
@@ -93,9 +97,10 @@ data class MahjongSeatView(
     val hand: List<Int>? = null,
 )
 
+@Serializable
 data class MahjongView(
     val variant: MahjongVariant,
-    val me: Int,
+    @SerialName("seat") val me: Int,
     val hand: List<Int>,
     val drawn: Int?,
     val seats: List<MahjongSeatView>,
@@ -111,6 +116,7 @@ data class MahjongView(
     val end: MahjongEnd?,
 )
 
+@Serializable
 enum class MahjongEvent { DEALT, MOVE, CLAIM_REPLY, ENDED }
 
 object MahjongRules : GameRules<MahjongState, MahjongAction, MahjongEvent, MahjongView> {
