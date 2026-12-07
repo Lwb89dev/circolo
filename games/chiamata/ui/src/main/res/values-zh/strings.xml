@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">发牌者的下一位先出牌，每一墩的赢家先出下一墩。不必跟花色。最大的王牌获胜；没有王牌时，领出花色中最大的牌获胜。A为11分，3为10分，K为4分，骑士（Q）为3分，J为2分。</string>
     <string name="chiamata_rules_score_title">计分</string>
     <string name="chiamata_rules_score">如果叫牌者一方至少拿到所叫分数，叫牌者赢2个单位，搭档赢1个，其余三人各输1个；否则相反。独自一人时，叫牌者赢或输4个，其余每人1个。叫分到70为止单位为1，之后每多十分加1。赢下所有墩，或一墩也没赢，则加倍。</string>
+    <string name="chiamata_setup_sort">手牌排序</string>
+    <string name="chiamata_sort_suit">按花色</string>
+    <string name="chiamata_sort_points">按分值</string>
+    <string name="chiamata_sort_points_full">按分值大小</string>
+    <string name="chiamata_sort_dealt">按发牌顺序</string>
+    <string name="chiamata_sort_dealt_full">按发牌顺序</string>
 </resources>

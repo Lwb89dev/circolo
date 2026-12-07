@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Žaidėjas po dalytojo eina pirmas, o kiekvieno ėjimo laimėtojas eina kitą. Rūšies sekti nebūtina. Laimi aukščiausias kozirius; jei jų nėra, aukščiausia ėjimo rūšies korta. Tūzas 11, trejetas 10, karalius 4, raitelis (dama) 3, valetas 2.</string>
     <string name="chiamata_rules_score_title">Taškų skaičiavimas</string>
     <string name="chiamata_rules_score">Jei kviečiančiojo pusė paima bent siūlymą, kviečiantysis laimi 2 vienetus, partneris 1, o kiti trys praranda po 1; kitaip atvirkščiai. Vienas kviečiantysis laimi arba praranda 4, o kiekvienas kitas 1. Vienetas yra 1 iki 70 siūlymo, paskui vienu daugiau už kiekvieną dešimtį. Paėmus visus ėjimus arba nė vieno, viskas padvigubėja.</string>
+    <string name="chiamata_setup_sort">Kortos rankoje</string>
+    <string name="chiamata_sort_suit">Pagal rūšį</string>
+    <string name="chiamata_sort_points">Pagal taškus</string>
+    <string name="chiamata_sort_points_full">Pagal taškų vertę</string>
+    <string name="chiamata_sort_dealt">Išdalytos</string>
+    <string name="chiamata_sort_dealt_full">Kaip išdalytos</string>
 </resources>

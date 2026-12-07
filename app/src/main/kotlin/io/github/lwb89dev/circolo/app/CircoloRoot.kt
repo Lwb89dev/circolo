@@ -58,6 +58,9 @@ import io.github.lwb89dev.circolo.cards.Compatibility
 import io.github.lwb89dev.circolo.cards.GameId
 import io.github.lwb89dev.circolo.cards.Rank
 import io.github.lwb89dev.circolo.cards.Suit
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataHandSort
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataHandSortState
+import io.github.lwb89dev.circolo.chiamata.ui.LocalChiamataHandSort
 import io.github.lwb89dev.circolo.design.CircoloTheme
 import io.github.lwb89dev.circolo.design.DeckLibrary
 import io.github.lwb89dev.circolo.design.LocalDeckLibrary
@@ -320,7 +323,13 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             // The last choices made, with the current deck and composition.
             val initial = settings.lastSetups[entry.id]?.let(::decodeSetup)?.copy(deckId = choice.id, openCards = false)
                 ?: entry.defaultSetup(choice)
-            CompositionLocalProvider(LocalTutorialLink provides { navigation.navigate(GameTutorialRoute(entry.id)) }) {
+            val handSortState = ChiamataHandSortState(ChiamataHandSort.ofKey(settings.chiamataHandSort)) { mode ->
+                update { it.copy(chiamataHandSort = mode.name) }
+            }
+            CompositionLocalProvider(
+                LocalTutorialLink provides { navigation.navigate(GameTutorialRoute(entry.id)) },
+                LocalChiamataHandSort provides handSortState,
+            ) {
                 entry.SetupScreen(
                     initial = initial,
                     deck = choice,
@@ -342,7 +351,14 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             ProvideTableSpeed(settings.doubleSpeed, pace) { tablePace ->
                 entry.TableScreen(
                     launch = route.setup.takeIf { it.isNotEmpty() }?.let(::decodeSetup),
-                    dependencies = TableDependencies(container.store, tablePace, theme, settings.assistant),
+                    dependencies = TableDependencies(
+                        container.store,
+                        tablePace,
+                        theme,
+                        settings.assistant,
+                        chiamataHandSort = settings.chiamataHandSort,
+                        onChiamataHandSort = { sort -> update { it.copy(chiamataHandSort = sort) } },
+                    ),
                     onExit = { navigation.backToHome() },
                     onRematch = { setup ->
                         navigation.navigate(GameTableRoute(entry.id, encodeSetup(setup))) { popUpTo(HomeRoute) }
@@ -548,6 +564,10 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     else navigation.popBackStack<OnlineRoute>(inclusive = false)
                 }
             }
+            val handSortState = ChiamataHandSortState(ChiamataHandSort.ofKey(settings.chiamataHandSort)) { mode ->
+                update { it.copy(chiamataHandSort = mode.name) }
+            }
+            CompositionLocalProvider(LocalChiamataHandSort provides handSortState) {
             SettingUpShared {
                 if (entry == null) {
                     Preload(library, deck.id)
@@ -582,6 +602,7 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
                     )
                 }
             }
+            }
         }
         composable<LobbyRoute> {
             LobbyRouteScreen(
@@ -601,7 +622,15 @@ private fun CircoloNavigation(container: AppContainer, settings: UserSettings) {
             ProvideTableSpeed(settings.doubleSpeed, pace) { tablePace ->
                 OnlineTableScreen(
                     tables = container.tables,
-                    dependencies = TableDependencies(container.store, tablePace, theme, assistant = false, settings.showLegalCaptures),
+                    dependencies = TableDependencies(
+                        container.store,
+                        tablePace,
+                        theme,
+                        assistant = false,
+                        showLegalCaptures = settings.showLegalCaptures,
+                        chiamataHandSort = settings.chiamataHandSort,
+                        onChiamataHandSort = { sort -> update { it.copy(chiamataHandSort = sort) } },
+                    ),
                     onGone = {
                         // Leaving from the menu already leads elsewhere; popping then would empty the whole stack.
                         if (navigation.currentDestination?.hasRoute<OnlineTableRoute>() == true) {

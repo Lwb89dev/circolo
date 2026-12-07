@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Jucătorul de după cel care împarte deschide, iar câștigătorul fiecărei levate deschide următoarea. Nu e obligatoriu să răspunzi la culoare. Câștigă cel mai mare atu; dacă nu e niciunul, cea mai mare carte din culoarea jucată. As 11, trei 10, rege 4, cal (damă) 3, valet 2.</string>
     <string name="chiamata_rules_score_title">Punctajul</string>
     <string name="chiamata_rules_score">Dacă tabăra chemătorului ia cel puțin oferta, chemătorul câștigă 2 unități, partenerul 1, iar ceilalți trei pierd câte 1; altfel, invers. Singur, chemătorul câștigă sau pierde 4, iar fiecare dintre ceilalți 1. Unitatea este 1 până la o ofertă de 70, apoi cu una mai mult la fiecare zece. A lua toate levatele, sau niciuna, dublează.</string>
+    <string name="chiamata_setup_sort">Ordinea cărților în mână</string>
+    <string name="chiamata_sort_suit">După culoare</string>
+    <string name="chiamata_sort_points">După puncte</string>
+    <string name="chiamata_sort_points_full">După valoarea punctelor</string>
+    <string name="chiamata_sort_dealt">Împărțite</string>
+    <string name="chiamata_sort_dealt_full">În ordinea împărțirii</string>
 </resources>

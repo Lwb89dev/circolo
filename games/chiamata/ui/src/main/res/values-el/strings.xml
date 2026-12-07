@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Ο παίκτης μετά τον μοιραστή παίζει πρώτος και ο νικητής κάθε λήψης παίζει στην επόμενη. Δεν είναι υποχρεωτικό να απαντάς στο χρώμα. Κερδίζει το υψηλότερο ατού· αν δεν υπάρχει, το υψηλότερο φύλλο του χρώματος εκκίνησης. Άσος 11, τρία 10, ρήγας 4, ιππότης (ντάμα) 3, βαλές 2.</string>
     <string name="chiamata_rules_score_title">Η βαθμολογία</string>
     <string name="chiamata_rules_score">Αν η πλευρά του καλούντος πάρει τουλάχιστον την προσφορά, ο καλών κερδίζει 2 μονάδες και ο συμπαίκτης 1, ενώ οι άλλοι τρεις χάνουν από 1· διαφορετικά το αντίθετο. Μόνος, ο καλών κερδίζει ή χάνει 4 και καθένας από τους άλλους 1. Η μονάδα είναι 1 μέχρι προσφορά 70, μετά μία παραπάνω για κάθε δέκα. Αν πάρει όλες τις λήψεις ή καμία, διπλασιάζονται.</string>
+    <string name="chiamata_setup_sort">Σειρά φύλλων</string>
+    <string name="chiamata_sort_suit">Ανά χρώμα</string>
+    <string name="chiamata_sort_points">Ανά πόντους</string>
+    <string name="chiamata_sort_points_full">Ανά αξία πόντων</string>
+    <string name="chiamata_sort_dealt">Μοιρασμένα</string>
+    <string name="chiamata_sort_dealt_full">Όπως μοιράστηκαν</string>
 </resources>

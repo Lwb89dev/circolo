@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Gracz po rozdającym wychodzi, a zwycięzca każdej lewy wychodzi do następnej. Nie ma obowiązku dokładania do koloru. Wygrywa najwyższy atut; jeśli ich nie ma, najwyższa karta w kolorze wyjścia. As 11, trójka 10, król 4, jeździec (dama) 3, walet 2.</string>
     <string name="chiamata_rules_score_title">Punktacja</string>
     <string name="chiamata_rules_score">Jeśli strona przywołującego weźmie co najmniej tyle, ile zalicytowano, przywołujący wygrywa 2 jednostki, partner 1, a pozostała trójka traci po 1; w przeciwnym razie odwrotnie. Samotnie przywołujący wygrywa lub traci 4, a każdy z pozostałych 1. Jednostka to 1 do licytacji 70, potem o jeden więcej za każde dziesięć. Wzięcie wszystkich lew albo żadnej podwaja wynik.</string>
+    <string name="chiamata_setup_sort">Karty na ręce</string>
+    <string name="chiamata_sort_suit">Według koloru</string>
+    <string name="chiamata_sort_points">Według punktów</string>
+    <string name="chiamata_sort_points_full">Według wartości punktowej</string>
+    <string name="chiamata_sort_dealt">Rozdane</string>
+    <string name="chiamata_sort_dealt_full">W kolejności rozdania</string>
 </resources>

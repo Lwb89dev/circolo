@@ -40,6 +40,8 @@ data class UserSettings(
     val scopaPlayers: Int = 2,
     val scopaDifficulty: Int = 1,
     val scopaTarget: Int = 11,
+    /** Hand ordering chosen by the player in Briscola chiamata (BY_SUIT, BY_POINTS, AS_DEALT). */
+    val chiamataHandSort: String = "BY_SUIT",
     /** Last settings chosen for each shared-table game, in JSON. */
     val lastSetups: Map<String, String> = emptyMap(),
 )
@@ -78,6 +80,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             scopaPlayers = p[SCOPA_PLAYERS] ?: d.scopaPlayers,
             scopaDifficulty = p[SCOPA_DIFFICULTY] ?: d.scopaDifficulty,
             scopaTarget = p[SCOPA_TARGET] ?: d.scopaTarget,
+            chiamataHandSort = p[CHIAMATA_HAND_SORT] ?: d.chiamataHandSort,
             lastSetups = p.asMap().entries
                 .filter { it.key.name.startsWith(SETUP_PREFIX) }
                 .associate { it.key.name.removePrefix(SETUP_PREFIX) to it.value.toString() },
@@ -101,6 +104,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         p[SCOPA_PLAYERS] = s.scopaPlayers
         p[SCOPA_DIFFICULTY] = s.scopaDifficulty
         p[SCOPA_TARGET] = s.scopaTarget
+        p[CHIAMATA_HAND_SORT] = s.chiamataHandSort
         s.lastSetups.forEach { (game, setup) -> p[stringPreferencesKey(SETUP_PREFIX + game)] = setup }
     }
 
@@ -122,5 +126,6 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val SCOPA_PLAYERS = intPreferencesKey("scopa_players")
         val SCOPA_DIFFICULTY = intPreferencesKey("scopa_difficulty")
         val SCOPA_TARGET = intPreferencesKey("scopa_target")
+        val CHIAMATA_HAND_SORT = stringPreferencesKey("chiamata_hand_sort")
     }
 }

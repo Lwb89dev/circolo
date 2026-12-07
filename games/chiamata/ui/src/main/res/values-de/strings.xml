@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Der Spieler nach dem Geber spielt aus, und wer einen Stich gewinnt, spielt den nächsten aus. Es besteht kein Bedienzwang. Der höchste Trumpf gewinnt; ohne Trumpf die höchste Karte der angespielten Farbe. Ass 11, Drei 10, König 4, Reiter (Dame) 3, Bube 2.</string>
     <string name="chiamata_rules_score_title">Die Wertung</string>
     <string name="chiamata_rules_score">Holt die Seite des Ansagers mindestens das Gebot, gewinnt der Ansager 2 Einheiten und der Partner 1, die anderen drei verlieren je 1; sonst umgekehrt. Allein gewinnt oder verliert der Ansager 4 und jeder andere 1. Eine Einheit ist bis zu einem Gebot von 70 gleich 1, danach eins mehr pro zehn. Alle Stiche oder keinen zu holen verdoppelt.</string>
+    <string name="chiamata_setup_sort">Karten in der Hand</string>
+    <string name="chiamata_sort_suit">Nach Farbe</string>
+    <string name="chiamata_sort_points">Nach Punkten</string>
+    <string name="chiamata_sort_points_full">Nach Punktwert</string>
+    <string name="chiamata_sort_dealt">Ausgeteilt</string>
+    <string name="chiamata_sort_dealt_full">Wie ausgeteilt</string>
 </resources>

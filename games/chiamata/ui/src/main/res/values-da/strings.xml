@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Spilleren efter giveren spiller ud, og vinderen af hvert stik spiller ud til det næste. Man behøver ikke bekende kulør. Det højeste trumf vinder; uden trumf det højeste kort i den udspillede kulør. Es 11, treer 10, konge 4, ridder (dame) 3, knægt 2.</string>
     <string name="chiamata_rules_score_title">Pointgivning</string>
     <string name="chiamata_rules_score">Tager kalderens side mindst budet, vinder kalderen 2 enheder og makkeren 1, og de tre andre mister 1 hver; ellers omvendt. Alene vinder eller taber kalderen 4 og hver af de andre 1. Enheden er 1 op til et bud på 70, derefter én mere for hver ti. At tage alle stik, eller ingen, fordobler.</string>
+    <string name="chiamata_setup_sort">Kort på hånden</string>
+    <string name="chiamata_sort_suit">Efter farve</string>
+    <string name="chiamata_sort_points">Efter point</string>
+    <string name="chiamata_sort_points_full">Efter pointværdi</string>
+    <string name="chiamata_sort_dealt">Uddelt</string>
+    <string name="chiamata_sort_dealt_full">Som de blev uddelt</string>
 </resources>

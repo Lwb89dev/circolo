@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Igralec za delivcem izide, zmagovalec vsakega štiha pa izide v naslednjem. Barve ni treba priznati. Zmaga najvišji adut; če ga ni, najvišja karta izigrane barve. As 11, trojka 10, kralj 4, konj (dama) 3, fant 2.</string>
     <string name="chiamata_rules_score_title">Točkovanje</string>
     <string name="chiamata_rules_score">Če klicateljeva stran osvoji vsaj licitacijo, klicatelj dobi 2 enoti in partner 1, ostali trije pa izgubijo po 1; sicer obratno. Sam klicatelj dobi ali izgubi 4, vsak od ostalih 1. Enota je 1 do licitacije 70, nato ena več za vsakih deset. Če vzameš vse štihe ali nobenega, se vse podvoji.</string>
+    <string name="chiamata_setup_sort">Karte v roki</string>
+    <string name="chiamata_sort_suit">Po barvi</string>
+    <string name="chiamata_sort_points">Po točkah</string>
+    <string name="chiamata_sort_points_full">Po vrednosti točk</string>
+    <string name="chiamata_sort_dealt">Razdeljene</string>
+    <string name="chiamata_sort_dealt_full">Kot so razdeljene</string>
 </resources>

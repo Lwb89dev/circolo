@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -158,6 +159,31 @@ private val CircoloShapes = Shapes(
     extraLarge = RoundedCornerShape(14.dp),
 )
 
+private fun TextStyle.scaled(factor: Float): TextStyle =
+    if (factor == 1f) this else copy(fontSize = fontSize * factor, lineHeight = lineHeight * factor)
+
+internal fun Typography.scaled(factor: Float): Typography = if (factor == 1f) {
+    this
+} else {
+    Typography(
+        displayLarge = displayLarge.scaled(factor),
+        displayMedium = displayMedium.scaled(factor),
+        displaySmall = displaySmall.scaled(factor),
+        headlineLarge = headlineLarge.scaled(factor),
+        headlineMedium = headlineMedium.scaled(factor),
+        headlineSmall = headlineSmall.scaled(factor),
+        titleLarge = titleLarge.scaled(factor),
+        titleMedium = titleMedium.scaled(factor),
+        titleSmall = titleSmall.scaled(factor),
+        bodyLarge = bodyLarge.scaled(factor),
+        bodyMedium = bodyMedium.scaled(factor),
+        bodySmall = bodySmall.scaled(factor),
+        labelLarge = labelLarge.scaled(factor),
+        labelMedium = labelMedium.scaled(factor),
+        labelSmall = labelSmall.scaled(factor),
+    )
+}
+
 @Composable
 fun CircoloTheme(
     presentation: Presentation = Presentation(),
@@ -166,7 +192,8 @@ fun CircoloTheme(
 ) {
     val base = if (dark) DarkScheme else LightScheme
     val scheme = if (presentation.highContrast) base.contrasted(dark) else base
+    val typography = CircoloTypography.scaled(adaptiveTextScale(LocalConfiguration.current.smallestScreenWidthDp))
     CompositionLocalProvider(LocalPresentation provides presentation) {
-        MaterialTheme(colorScheme = scheme, typography = CircoloTypography, shapes = CircoloShapes, content = content)
+        MaterialTheme(colorScheme = scheme, typography = typography, shapes = CircoloShapes, content = content)
     }
 }

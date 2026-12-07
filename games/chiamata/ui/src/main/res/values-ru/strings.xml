@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Игрок после сдающего ходит первым, а победитель каждой взятки ходит следующим. Отвечать в масть не обязательно. Побеждает старший козырь; если козырей нет, старшая карта масти захода. Туз 11, тройка 10, король 4, всадник (дама) 3, валет 2.</string>
     <string name="chiamata_rules_score_title">Подсчёт</string>
     <string name="chiamata_rules_score">Если сторона заказчика берёт не меньше ставки, заказчик выигрывает 2 единицы, партнёр 1, а остальные трое теряют по 1; иначе наоборот. В одиночку заказчик выигрывает или теряет 4, а каждый из остальных 1. Единица равна 1 до ставки 70, затем на одну больше за каждые десять. Если взять все взятки или ни одной, результат удваивается.</string>
+    <string name="chiamata_setup_sort">Порядок карт на руке</string>
+    <string name="chiamata_sort_suit">По масти</string>
+    <string name="chiamata_sort_points">По очкам</string>
+    <string name="chiamata_sort_points_full">По стоимости в очках</string>
+    <string name="chiamata_sort_dealt">Как сданы</string>
+    <string name="chiamata_sort_dealt_full">В порядке сдачи</string>
 </resources>

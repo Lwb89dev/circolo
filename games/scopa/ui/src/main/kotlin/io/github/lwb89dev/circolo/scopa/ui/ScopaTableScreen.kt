@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -62,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.design.CARD_RATIO
+import io.github.lwb89dev.circolo.design.AdaptiveText
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CardMotionLayer
 import io.github.lwb89dev.circolo.design.Celebration
@@ -78,6 +81,7 @@ import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
@@ -733,10 +737,13 @@ private fun Actions(
     // With capture highlighting off the button stays enabled: the choice is checked on confirmation and any mistake
     // is explained.
     val enabled = if (options.showLegalCaptures) ui.canConfirm else ui.myTurn && ui.selected != null
-    Row(
+    val horizontal = if (isTablet()) 20.dp else 14.dp
+    val padding = PaddingValues(horizontal = horizontal, vertical = 8.dp)
+    FlowRow(
         Modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) {
         AnimatedVisibility(ui.selected != null, enter = fadeIn(), exit = fadeOut()) {
             OutlinedButton(
@@ -745,7 +752,8 @@ private fun Actions(
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = onTable),
                 border = BorderStroke(1.dp, onTable.copy(alpha = 0.7f)),
                 shape = MaterialTheme.shapes.small,
-            ) { Text(stringResource(R.string.button_cancel)) }
+                contentPadding = padding,
+            ) { AdaptiveText(stringResource(R.string.button_cancel), style = MaterialTheme.typography.labelLarge, maxLines = 1) }
         }
         Button(
             onConfirm,
@@ -753,9 +761,9 @@ private fun Actions(
             enabled = enabled,
             colors = colors,
             shape = MaterialTheme.shapes.small,
-        ) { Text(stringResource(label), style = MaterialTheme.typography.labelLarge) }
+            contentPadding = padding,
+        ) { AdaptiveText(stringResource(label), style = MaterialTheme.typography.labelLarge, maxLines = 1) }
         if (options.assistant && ui.selected == null) {
-            Spacer(Modifier.width(4.dp))
             OutlinedButton(
                 onAdvice,
                 Modifier.heightIn(min = 48.dp).testTag("advice"),
@@ -763,7 +771,8 @@ private fun Actions(
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = onTable),
                 border = BorderStroke(1.dp, onTable.copy(alpha = if (ui.myTurn) 0.7f else 0.25f)),
                 shape = MaterialTheme.shapes.small,
-            ) { Text(stringResource(R.string.button_advice)) }
+                contentPadding = padding,
+            ) { AdaptiveText(stringResource(R.string.button_advice), style = MaterialTheme.typography.labelLarge, maxLines = 1) }
         }
     }
 }

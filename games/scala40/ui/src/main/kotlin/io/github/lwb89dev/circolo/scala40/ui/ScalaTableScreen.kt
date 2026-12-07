@@ -309,10 +309,11 @@ fun ScalaTableScreen(
                         }
                     }
                 }
-                Row(
+                FlowRow(
                     Modifier.fillMaxWidth().padding(vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (selected.size >= 3) {
                         TableOutlinedButton(stringResource(R.string.scala_prepare), theme, viewModel::prepare, Modifier.testTag("prepare"))

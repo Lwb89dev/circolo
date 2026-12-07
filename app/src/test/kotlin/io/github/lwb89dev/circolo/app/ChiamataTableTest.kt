@@ -4,8 +4,10 @@ import android.os.Looper
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -22,9 +24,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
 import io.github.lwb89dev.circolo.chiamata.ChiamataPhase
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataHandSort
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataTableScreen
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataViewModel
+import io.github.lwb89dev.circolo.chiamata.ui.sortChiamataHand
+import io.github.lwb89dev.circolo.design.CircoloTheme
 import io.github.lwb89dev.circolo.design.LocalPresentation
+import io.github.lwb89dev.circolo.design.Presentation
+import io.github.lwb89dev.circolo.design.ScaleToScreen
 import io.github.lwb89dev.circolo.design.TableTheme
 import io.github.lwb89dev.circolo.persistence.CircoloDatabase
 import io.github.lwb89dev.circolo.persistence.GameStore
@@ -73,14 +80,26 @@ abstract class ChiamataTableBase {
         }
     }
 
-    private fun mount(hands: Int = 1): ChiamataViewModel {
+    private fun mount(
+        hands: Int = 1,
+        onHandSort: (ChiamataHandSort) -> Unit = {},
+    ): ChiamataViewModel {
         // The main loop only runs with something on screen.
         val shown = mutableStateOf<ChiamataViewModel?>(null)
         compose.setContent {
-            ProvideTableSpeed(initial = false, basePace = 800L) { _ ->
-                shown.value?.let { model ->
-                    val ui by model.table.collectAsState()
-                    NamedSeats(ui.names) { ChiamataTableScreen(model, TableTheme.CIRCOLO, true, {}, {}) }
+            CircoloTheme(Presentation(reducedMotion = true)) {
+                ScaleToScreen {
+                    ProvideTableSpeed(initial = false, basePace = 800L) { _ ->
+                        shown.value?.let { model ->
+                            val ui by model.table.collectAsState()
+                            NamedSeats(ui.names) {
+                                ChiamataTableScreen(
+                                    model, TableTheme.CIRCOLO, true, {}, {},
+                                    onHandSort = onHandSort,
+                                )
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -105,7 +124,10 @@ abstract class ChiamataTableBase {
         compose.waitForIdle()
 
         // Eight cards in hand, the panel with its buttons, the trick area in the middle.
-        val inHand = hasContentDescription("in your hand", substring = true)
+        val inHand = SemanticsMatcher("a card in hand") { node ->
+            val tag = node.config.getOrNull(SemanticsProperties.TestTag)
+            tag != null && tag.startsWith("hand-") && tag != "hand-sort-bar"
+        }
         assertEquals(8, compose.onAllNodes(inHand).fetchSemanticsNodes().size)
         compose.onNodeWithTag("hand").assertIsDisplayed()
         compose.onNodeWithTag("trick").assertIsDisplayed()
@@ -200,7 +222,56 @@ abstract class ChiamataTableBase {
         assertEquals(800L, paceProvider.invoke())
         assertEquals(1f, observedScale, 0.001f)
     }
+
+    @Test
+    fun `hand sort controls switch between suit, points and dealt order, and advice stays single line`() {
+        val chosen = mutableListOf<ChiamataHandSort>()
+        val model = mount(onHandSort = chosen::add)
+        myTurn(model, ChiamataPhase.BIDDING)
+        compose.waitForIdle()
+
+        compose.onNodeWithTag("hand-sort-bar").assertIsDisplayed()
+        compose.onNodeWithTag("sort-by_suit").assertIsDisplayed()
+        compose.onNodeWithTag("sort-by_points").assertIsDisplayed()
+        compose.onNodeWithTag("sort-as_dealt").assertIsDisplayed()
+        compose.onNodeWithTag("advice").assertIsDisplayed()
+
+        // The advice button label must stay on a single line without wrapping the trailing letter.
+        val adviceNode = compose.onNodeWithTag("advice").fetchSemanticsNode()
+        val layouts = mutableListOf<TextLayoutResult>()
+        adviceNode.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
+        assertTrue("Expected text layout for advice button", layouts.isNotEmpty())
+        assertEquals(1, layouts.first().lineCount)
+
+        // Switching sort modes notifies the callback and updates the visual left-to-right card order.
+        val view = model.table.value.view!!
+        compose.onNodeWithTag("sort-by_points").performClick()
+        compose.waitForIdle()
+        assertEquals(ChiamataHandSort.BY_POINTS, chosen.last())
+        val expectedByPoints = sortChiamataHand(view.hand, ChiamataHandSort.BY_POINTS)
+        val firstPointsBounds = compose.onNodeWithTag("hand-${expectedByPoints.first().face.key}").fetchSemanticsNode().boundsInRoot
+        val lastPointsBounds = compose.onNodeWithTag("hand-${expectedByPoints.last().face.key}").fetchSemanticsNode().boundsInRoot
+        assertTrue(firstPointsBounds.top <= lastPointsBounds.top)
+
+        compose.onNodeWithTag("sort-as_dealt").performClick()
+        compose.waitForIdle()
+        assertEquals(ChiamataHandSort.AS_DEALT, chosen.last())
+
+        compose.onNodeWithTag("sort-by_suit").performClick()
+        compose.waitForIdle()
+        assertEquals(ChiamataHandSort.BY_SUIT, chosen.last())
+    }
 }
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], qualifiers = "it-w360dp-h640dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ChiamataTableItalianSmallPhoneTest : ChiamataTableBase()
+
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], qualifiers = "it-w320dp-h568dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class ChiamataTableItalianCompactPhoneTest : ChiamataTableBase()
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], qualifiers = "w411dp-h891dp-xhdpi")

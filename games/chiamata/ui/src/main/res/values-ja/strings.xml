@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">ディーラーの次の人が最初に出し、トリックに勝った人が次のトリックを先に出します。スートに従う義務はありません。最も高い切り札が勝ち、切り札がなければ最初に出たスートで最も高いカードが勝ちます。エース11、3が10、キング4、騎士（クイーン）3、ジャック2。</string>
     <string name="chiamata_rules_score_title">得点</string>
     <string name="chiamata_rules_score">指名者側が宣言以上を取れば、指名者が2単位、パートナーが1単位を得て、他の3人は各1単位を失います。取れなければ逆になります。単独の場合、指名者は4単位を得るか失い、他の各自は1単位です。単位は宣言70までは1で、それ以降は10ごとに1ずつ増えます。全トリックを取る、または1つも取れない場合は2倍になります。</string>
+    <string name="chiamata_setup_sort">手札の並び順</string>
+    <string name="chiamata_sort_suit">スート順</string>
+    <string name="chiamata_sort_points">点数順</string>
+    <string name="chiamata_sort_points_full">点数（価値）順</string>
+    <string name="chiamata_sort_dealt">配られた順</string>
+    <string name="chiamata_sort_dealt_full">配られた順</string>
 </resources>

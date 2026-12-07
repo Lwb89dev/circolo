@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Le joueur qui suit le donneur entame, et le gagnant de chaque pli entame le suivant. Il n\'est pas obligatoire de fournir la couleur. Le plus fort atout l\'emporte ; sans atout, la plus forte carte de la couleur demandée. As 11, trois 10, roi 4, cavalier (dame) 3, valet 2.</string>
     <string name="chiamata_rules_score_title">Le décompte</string>
     <string name="chiamata_rules_score">Si le camp du preneur prend au moins l\'enchère, le preneur gagne 2 unités et le partenaire 1, et les trois autres en perdent 1 chacun ; sinon, l\'inverse. Seul, le preneur gagne ou perd 4, et chacun des autres 1. L\'unité vaut 1 jusqu\'à une enchère de 70, puis un de plus par dizaine. Prendre tous les plis, ou aucun, double le tout.</string>
+    <string name="chiamata_setup_sort">Ordre des cartes en main</string>
+    <string name="chiamata_sort_suit">Par couleur</string>
+    <string name="chiamata_sort_points">Par points</string>
+    <string name="chiamata_sort_points_full">Par valeur en points</string>
+    <string name="chiamata_sort_dealt">Distribuées</string>
+    <string name="chiamata_sort_dealt_full">Selon la distribution</string>
 </resources>

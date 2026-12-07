@@ -27,6 +27,8 @@ fun ChiamataSetupScreen(
     onResume: () -> Unit,
     onRules: () -> Unit,
     onStart: (TableSetup) -> Unit,
+    handSort: ChiamataHandSort = LocalChiamataHandSort.current.sort,
+    onHandSort: (ChiamataHandSort) -> Unit = LocalChiamataHandSort.current.onChange,
 ) {
     var difficulty by rememberSaveable { mutableIntStateOf(initial.difficulty) }
     var hands by rememberSaveable { mutableIntStateOf(ChiamataGame.decode(initial.config).hands) }
@@ -63,6 +65,21 @@ fun ChiamataSetupScreen(
             hands,
             { stringResource(listOf(R.string.chiamata_length_1, R.string.chiamata_length_3, R.string.chiamata_length_5)[LENGTHS.indexOf(it)]) },
             { hands = it },
+        )
+        SectionTitle(stringResource(R.string.chiamata_setup_sort))
+        ChoiceGroup(
+            ChiamataHandSort.entries,
+            handSort,
+            {
+                stringResource(
+                    when (it) {
+                        ChiamataHandSort.BY_SUIT -> R.string.chiamata_sort_suit
+                        ChiamataHandSort.BY_POINTS -> R.string.chiamata_sort_points_full
+                        ChiamataHandSort.AS_DEALT -> R.string.chiamata_sort_dealt_full
+                    },
+                )
+            },
+            onHandSort,
         )
     }
 }

@@ -6,6 +6,12 @@
     <string name="chiamata_length_1">Una sola mano</string>
     <string name="chiamata_length_3">Tre mani</string>
     <string name="chiamata_length_5">Cinque mani: ognuno dà una volta</string>
+    <string name="chiamata_setup_sort">Ordine carte in mano</string>
+    <string name="chiamata_sort_suit">Per seme</string>
+    <string name="chiamata_sort_points">Per punti</string>
+    <string name="chiamata_sort_points_full">Per valore del punto</string>
+    <string name="chiamata_sort_dealt">Pescate</string>
+    <string name="chiamata_sort_dealt_full">Come vengono pescate</string>
     <string name="chiamata_level_1_detail">Punta di rado e gioca a caso</string>
     <string name="chiamata_level_2_detail">Punta in base alla forza della mano, gioca con regole semplici</string>
     <string name="chiamata_level_3_detail">Valuta puntata e chiamata simulando la mano</string>

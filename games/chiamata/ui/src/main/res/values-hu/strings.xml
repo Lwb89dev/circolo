@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Az osztó utáni játékos jön ki, és minden ütés nyertese jön ki a következőnél. Színt nem kötelező vallani. A legmagasabb adu nyer; ha nincs, a kihívott szín legmagasabb lapja. Ász 11, hármas 10, király 4, lovas (dáma) 3, alsó 2.</string>
     <string name="chiamata_rules_score_title">Pontozás</string>
     <string name="chiamata_rules_score">Ha a hívó oldala legalább a licitet megszerzi, a hívó 2 egységet nyer, a társ 1-et, a másik három pedig fejenként 1-et veszít; különben fordítva. Egyedül a hívó 4-et nyer vagy veszít, a többiek fejenként 1-et. Az egység 70-es licitig 1, utána tízenként eggyel több. Az összes ütés vagy egyik sem megszerzése duplázza.</string>
+    <string name="chiamata_setup_sort">Kártyák a kézben</string>
+    <string name="chiamata_sort_suit">Szín szerint</string>
+    <string name="chiamata_sort_points">Pont szerint</string>
+    <string name="chiamata_sort_points_full">Pontérték szerint</string>
+    <string name="chiamata_sort_dealt">Osztva</string>
+    <string name="chiamata_sort_dealt_full">Az osztás sorrendjében</string>
 </resources>

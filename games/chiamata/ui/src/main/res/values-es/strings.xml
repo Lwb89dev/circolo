@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">El jugador siguiente al repartidor sale, y quien gana cada baza sale en la siguiente. No hay obligación de seguir el palo. Gana el triunfo más alto; si no hay, la carta más alta del palo de salida. As 11, tres 10, rey 4, caballo (reina) 3, sota 2.</string>
     <string name="chiamata_rules_score_title">La puntuación</string>
     <string name="chiamata_rules_score">Si el bando del llamador logra al menos la puja, el llamador gana 2 unidades y el socio 1, y los otros tres pierden 1 cada uno; si no, al revés. Solo, el llamador gana o pierde 4 y cada uno de los demás 1. La unidad vale 1 hasta una puja de 70, y luego uno más por cada diez. Ganar todas las bazas, o ninguna, lo duplica.</string>
+    <string name="chiamata_setup_sort">Orden de las cartas</string>
+    <string name="chiamata_sort_suit">Por palo</string>
+    <string name="chiamata_sort_points">Por puntos</string>
+    <string name="chiamata_sort_points_full">Por valor de puntos</string>
+    <string name="chiamata_sort_dealt">Repartidas</string>
+    <string name="chiamata_sort_dealt_full">Según se reparten</string>
 </resources>

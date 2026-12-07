@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Jakajan jälkeinen pelaaja aloittaa, ja kunkin tikin voittaja aloittaa seuraavan. Maata ei tarvitse tunnustaa. Korkein valtti voittaa; jos valttia ei ole, aloitusmaan korkein kortti. Ässä 11, kolmonen 10, kuningas 4, ratsumies (rouva) 3, sotamies 2.</string>
     <string name="chiamata_rules_score_title">Pisteytys</string>
     <string name="chiamata_rules_score">Jos kutsujan puoli ottaa vähintään huudon, kutsuja voittaa 2 yksikköä ja kumppani 1, ja kolme muuta menettää 1 kukin; muuten päinvastoin. Yksin kutsuja voittaa tai menettää 4 ja jokainen muu 1. Yksikkö on 1 huutoon 70 asti, sen jälkeen yksi lisää jokaista kymmentä kohti. Kaikkien tikkien tai ei yhdenkään ottaminen kaksinkertaistaa.</string>
+    <string name="chiamata_setup_sort">Korttien järjestys</string>
+    <string name="chiamata_sort_suit">Maittain</string>
+    <string name="chiamata_sort_points">Pisteittäin</string>
+    <string name="chiamata_sort_points_full">Pistearvon mukaan</string>
+    <string name="chiamata_sort_dealt">Jaettuna</string>
+    <string name="chiamata_sort_dealt_full">Jakojärjestyksessä</string>
 </resources>

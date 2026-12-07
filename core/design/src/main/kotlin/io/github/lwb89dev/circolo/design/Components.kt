@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -23,6 +26,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
@@ -34,15 +39,24 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.takeOrElse
 
 private fun icon(name: String, block: ImageVector.Builder.() -> Unit): ImageVector =
     ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply(block).build()
@@ -125,23 +139,81 @@ fun SectionTitle(text: String, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Text that shrinks smoothly when constrained by narrow screens or compact controls instead of splitting words across
+ * lines.
+ */
+@Composable
+fun AdaptiveText(
+    text: String,
+    modifier: Modifier = Modifier,
+    style: TextStyle = LocalTextStyle.current,
+    color: Color = Color.Unspecified,
+    fontWeight: FontWeight? = null,
+    textAlign: TextAlign? = null,
+    maxLines: Int = 1,
+    minFontSize: TextUnit = TextUnit.Unspecified,
+    softWrap: Boolean = maxLines > 1,
+    overflow: TextOverflow = TextOverflow.Ellipsis,
+) {
+    val textColor = color.takeOrElse { style.color.takeOrElse { LocalContentColor.current } }
+    val maxSize = style.fontSize.takeOrElse { LocalTextStyle.current.fontSize.takeOrElse { 14.sp } }
+    val floor = minFontSize.takeOrElse { (maxSize.value * 0.65f).coerceAtLeast(10f).sp }
+    val minSize = if (floor.value > maxSize.value) maxSize else floor
+    val merged = style.merge(
+        color = textColor,
+        fontSize = maxSize,
+        lineHeight = TextUnit.Unspecified,
+        fontWeight = fontWeight,
+        textAlign = textAlign ?: TextAlign.Unspecified,
+    )
+    BasicText(
+        text = text,
+        modifier = modifier,
+        style = merged,
+        softWrap = if (maxLines == 1) false else softWrap,
+        overflow = overflow,
+        maxLines = maxLines,
+        autoSize = TextAutoSize.StepBased(minFontSize = minSize, maxFontSize = maxSize, stepSize = 0.5.sp),
+    )
+}
+
 @Composable
 fun CircoloButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Button(onClick, modifier.heightIn(min = 52.dp), enabled = enabled, shape = MaterialTheme.shapes.small) {
-        Text(text, style = MaterialTheme.typography.labelLarge)
+    val horizontal = if (isTablet()) 24.dp else 16.dp
+    Button(
+        onClick,
+        modifier.heightIn(min = 52.dp),
+        enabled = enabled,
+        shape = MaterialTheme.shapes.small,
+        contentPadding = PaddingValues(horizontal = horizontal, vertical = 8.dp),
+    ) {
+        AdaptiveText(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            maxLines = if (' ' in text) 2 else 1,
+        )
     }
 }
 
 @Composable
 fun CircoloOutlinedButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    val horizontal = if (isTablet()) 24.dp else 16.dp
     OutlinedButton(
         onClick,
         modifier.heightIn(min = 52.dp),
         enabled = enabled,
         shape = MaterialTheme.shapes.small,
+        contentPadding = PaddingValues(horizontal = horizontal, vertical = 8.dp),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface),
     ) {
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        AdaptiveText(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            maxLines = if (' ' in text) 2 else 1,
+        )
     }
 }
 

@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">De speler na de gever komt uit, en wie een slag wint, komt uit voor de volgende. Kleur bekennen hoeft niet. De hoogste troef wint; zonder troef de hoogste kaart van de uitgekomen kleur. Aas 11, drie 10, heer 4, ruiter (dame) 3, boer 2.</string>
     <string name="chiamata_rules_score_title">De score</string>
     <string name="chiamata_rules_score">Haalt de kant van de roeper minstens het bod, dan wint de roeper 2 eenheden en de partner 1, en verliezen de andere drie er elk 1; anders omgekeerd. Alleen wint of verliest de roeper 4 en ieder ander 1. De eenheid is 1 tot een bod van 70, daarna één meer per tien. Alle slagen halen, of geen, verdubbelt.</string>
+    <string name="chiamata_setup_sort">Kaarten in de hand</string>
+    <string name="chiamata_sort_suit">Op kleur</string>
+    <string name="chiamata_sort_points">Op punten</string>
+    <string name="chiamata_sort_points_full">Op puntenwaarde</string>
+    <string name="chiamata_sort_dealt">Gedeeld</string>
+    <string name="chiamata_sort_dealt_full">Zoals gedeeld</string>
 </resources>

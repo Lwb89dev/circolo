@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">O jogador a seguir ao dador sai, e quem ganha cada vaza sai na seguinte. Não é obrigatório assistir ao naipe. Ganha o trunfo mais alto; se não houver, a carta mais alta do naipe de saída. Ás 11, três 10, rei 4, cavalo (dama) 3, valete 2.</string>
     <string name="chiamata_rules_score_title">A pontuação</string>
     <string name="chiamata_rules_score">Se o lado do chamador fizer pelo menos a licitação, o chamador ganha 2 unidades e o parceiro 1, e os outros três perdem 1 cada; caso contrário, o inverso. Sozinho, o chamador ganha ou perde 4 e cada um dos outros 1. A unidade vale 1 até uma licitação de 70 e depois mais um por cada dez. Ganhar todas as vazas, ou nenhuma, duplica.</string>
+    <string name="chiamata_setup_sort">Cartas na mão</string>
+    <string name="chiamata_sort_suit">Por naipe</string>
+    <string name="chiamata_sort_points">Por pontos</string>
+    <string name="chiamata_sort_points_full">Por valor de pontos</string>
+    <string name="chiamata_sort_dealt">Distribuídas</string>
+    <string name="chiamata_sort_dealt_full">Como são distribuídas</string>
 </resources>

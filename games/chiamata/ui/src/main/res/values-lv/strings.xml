@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Spēlētājs pēc dalītāja iziet, un katra stiķa uzvarētājs iziet nākamajā. Mastu nav obligāti atzīt. Uzvar augstākais trumpis; ja tā nav, augstākā iziešanas masta kārts. Dūzis 11, trijnieks 10, karalis 4, jātnieks (dāma) 3, kalps 2.</string>
     <string name="chiamata_rules_score_title">Punktu skaitīšana</string>
     <string name="chiamata_rules_score">Ja izsaucēja puse iegūst vismaz solījumu, izsaucējs uzvar 2 vienības un partneris 1, bet pārējie trīs zaudē pa 1; citādi otrādi. Viens izsaucējs uzvar vai zaudē 4, un katrs no pārējiem 1. Vienība ir 1 līdz solījumam 70, tad par vienu vairāk par katriem desmit. Visu stiķu vai neviena stiķa ņemšana dubulto.</string>
+    <string name="chiamata_setup_sort">Kārtis rokā</string>
+    <string name="chiamata_sort_suit">Pēc masta</string>
+    <string name="chiamata_sort_points">Pēc punktiem</string>
+    <string name="chiamata_sort_points_full">Pēc punktu vērtības</string>
+    <string name="chiamata_sort_dealt">Izdalītas</string>
+    <string name="chiamata_sort_dealt_full">Izdales secībā</string>
 </resources>

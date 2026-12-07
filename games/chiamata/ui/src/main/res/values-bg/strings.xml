@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Играчът след раздаващия излиза първи, а победителят във всяка ръка излиза следващия. Не е задължително да се отговаря на боя. Печели най-високият коз; ако няма, най-високата карта от боя на излизането. Асо 11, тройка 10, поп 4, конник (дама) 3, вале 2.</string>
     <string name="chiamata_rules_score_title">Точкуване</string>
     <string name="chiamata_rules_score">Ако страната на повикващия вземе поне заявката, повикващият печели 2 единици, партньорът 1, а останалите трима губят по 1; иначе обратното. Сам повикващият печели или губи 4, а всеки от останалите 1. Единицата е 1 до заявка 70, после с една повече на всеки десет. Вземането на всички ръце или на нито една удвоява.</string>
+    <string name="chiamata_setup_sort">Карти в ръка</string>
+    <string name="chiamata_sort_suit">По боя</string>
+    <string name="chiamata_sort_points">По точки</string>
+    <string name="chiamata_sort_points_full">По стойност на точките</string>
+    <string name="chiamata_sort_dealt">Раздадени</string>
+    <string name="chiamata_sort_dealt_full">По реда на раздаване</string>
 </resources>

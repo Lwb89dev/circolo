@@ -8,6 +8,13 @@
     <string name="chiamata_length_3">Three hands</string>
     <string name="chiamata_length_5">Five hands: everyone deals once</string>
 
+    <string name="chiamata_setup_sort">Cards in hand</string>
+    <string name="chiamata_sort_suit">By suit</string>
+    <string name="chiamata_sort_points">By points</string>
+    <string name="chiamata_sort_points_full">By point value</string>
+    <string name="chiamata_sort_dealt">As dealt</string>
+    <string name="chiamata_sort_dealt_full">In dealt order</string>
+
     <string name="chiamata_level_1_detail">Rarely bids and plays at random</string>
     <string name="chiamata_level_2_detail">Bids on the strength of its hand, plays simple rules</string>
     <string name="chiamata_level_3_detail">Sizes up its bid and its call by simulating the hand</string>

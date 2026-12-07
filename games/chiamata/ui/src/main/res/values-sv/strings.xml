@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Spelaren efter given spelar ut, och vinnaren av varje stick spelar ut nästa. Man behöver inte följa färg. Högsta trumf vinner; finns ingen, högsta kortet i utspelad färg. Ess 11, trea 10, kung 4, ryttare (dam) 3, knekt 2.</string>
     <string name="chiamata_rules_score_title">Poängräkning</string>
     <string name="chiamata_rules_score">Tar kallarens sida minst budet vinner kallaren 2 enheter och partnern 1, och de tre andra förlorar 1 var; annars tvärtom. Ensam vinner eller förlorar kallaren 4 och var och en av de andra 1. Enheten är 1 upp till ett bud på 70, sedan en mer för var tionde. Att ta alla stick, eller inga, dubblar.</string>
+    <string name="chiamata_setup_sort">Kort på hand</string>
+    <string name="chiamata_sort_suit">Efter färg</string>
+    <string name="chiamata_sort_points">Efter poäng</string>
+    <string name="chiamata_sort_points_full">Efter poängvärde</string>
+    <string name="chiamata_sort_dealt">Utdelade</string>
+    <string name="chiamata_sort_dealt_full">Som de delades ut</string>
 </resources>

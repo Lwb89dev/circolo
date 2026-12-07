@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.cards.Card
+import io.github.lwb89dev.circolo.design.AdaptiveText
 import io.github.lwb89dev.circolo.design.CardBackStyle
 import io.github.lwb89dev.circolo.design.Celebration
 import io.github.lwb89dev.circolo.design.Chip
@@ -581,7 +582,11 @@ private fun Actions(
             }
             if (advice && ui.pause == null) {
                 TextButton(viewModel::advise, Modifier.testTag("advice"), enabled = mine && !ui.advising) {
-                    Text(stringResource(R.string.poker_advice), color = theme.accent.copy(alpha = if (mine) 1f else 0.4f))
+                    AdaptiveText(
+                        stringResource(R.string.poker_advice),
+                        color = theme.accent.copy(alpha = if (mine) 1f else 0.4f),
+                        maxLines = 1,
+                    )
                 }
             }
         }

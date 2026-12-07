@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.5.1 — Briscola chiamata hand sorting and adaptive text (2026-12-07)
+
+### Added
+
+- Hand sorting option in Briscola chiamata (five players): choose whether cards in hand are arranged by suit (with trumps grouped first once called), by point value (from Ace and Three down to court cards and non-scoring cards), or in dealt order. The choice can be changed in setup or live at the table, is persisted across games, and is available in all 25 languages.
+
+### Changed
+
+- Typography scales adaptively across compact phones, standard phones, and tablets.
+- Table and dialog buttons use adaptive single-line text sizing, tighter horizontal padding on phones, and wrapping action rows so labels such as "Advice" / "Consiglio" stay cleanly on one line without mid-word wrapping on narrow screens.
+- Android version code is now 7.
+
 ## 0.5.0 — Offline Bluetooth multiplayer (2026-12-07)
 
 ### Added

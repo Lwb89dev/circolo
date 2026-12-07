@@ -167,14 +167,15 @@ private fun ScoreRow(label: String, values: List<String>, bold: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val weight = if (bold) FontWeight.Bold else FontWeight.Normal
-        Text(label, Modifier.weight(1.3f), fontWeight = weight)
+        AdaptiveText(label, Modifier.weight(1.3f), fontWeight = weight, maxLines = 2)
         values.forEach {
-            Text(
+            AdaptiveText(
                 it,
                 Modifier.weight(1f),
                 textAlign = TextAlign.Center,
                 fontWeight = weight,
                 style = if (bold) MaterialTheme.typography.titleMedium else MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
             )
         }
     }

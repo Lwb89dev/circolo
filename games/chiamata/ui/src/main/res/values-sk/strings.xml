@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Hráč po rozdávajúcom vynáša a víťaz každého štichu vynáša do ďalšieho. Farbu nie je nutné priznávať. Vyhráva najvyšší tromf; ak žiadny nie je, najvyššia karta vynesenej farby. Eso 11, trojka 10, kráľ 4, jazdec (dáma) 3, spodok 2.</string>
     <string name="chiamata_rules_score_title">Bodovanie</string>
     <string name="chiamata_rules_score">Ak strana vyvolávajúceho získa aspoň vydraženú hodnotu, vyvolávajúci vyhráva 2 jednotky a partner 1, ostatní traja strácajú po 1; inak naopak. Sám vyvolávajúci vyhráva alebo stráca 4 a každý z ostatných 1. Jednotka je 1 do dražby 70, potom o jednu viac za každých desať. Vziať všetky štichy, alebo žiadny, bodovanie zdvojnásobí.</string>
+    <string name="chiamata_setup_sort">Karty v ruke</string>
+    <string name="chiamata_sort_suit">Podľa farby</string>
+    <string name="chiamata_sort_points">Podľa bodov</string>
+    <string name="chiamata_sort_points_full">Podľa bodovej hodnoty</string>
+    <string name="chiamata_sort_dealt">Rozdané</string>
+    <string name="chiamata_sort_dealt_full">V poradí rozdania</string>
 </resources>

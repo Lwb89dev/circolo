@@ -375,10 +375,11 @@ fun BurracoTableScreen(
                         }
                     }
                 }
-                Row(
+                FlowRow(
                     Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     TableButton(
                         stringResource(R.string.burraco_lay), theme, viewModel::lay,

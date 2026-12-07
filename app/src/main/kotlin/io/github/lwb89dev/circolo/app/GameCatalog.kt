@@ -20,6 +20,7 @@ import io.github.lwb89dev.circolo.briscola.ui.BriscolaViewModel
 import io.github.lwb89dev.circolo.chiamata.ChiamataConfig
 import io.github.lwb89dev.circolo.chiamata.ui.CHIAMATA_GAME_ID
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataGame
+import io.github.lwb89dev.circolo.chiamata.ui.ChiamataHandSort
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataRulesText
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataSetupScreen
 import io.github.lwb89dev.circolo.chiamata.ui.ChiamataSummary
@@ -113,6 +114,8 @@ class TableDependencies(
     val theme: TableTheme,
     val assistant: Boolean,
     val showLegalCaptures: Boolean = true,
+    val chiamataHandSort: String = ChiamataHandSort.BY_SUIT.name,
+    val onChiamataHandSort: (String) -> Unit = {},
 )
 
 /** A game on the shared table, described for home, navigation and statistics. */
@@ -296,7 +299,17 @@ object ChiamataEntry : GameEntry {
             },
         )
         val ui by model.table.collectAsStateWithLifecycle()
-        NamedSeats(ui.names) { ChiamataTableScreen(model, dependencies.theme, dependencies.assistant, onExit, onRematch) }
+        NamedSeats(ui.names) {
+            ChiamataTableScreen(
+                model,
+                dependencies.theme,
+                dependencies.assistant,
+                onExit,
+                onRematch,
+                handSort = ChiamataHandSort.ofKey(dependencies.chiamataHandSort),
+                onHandSort = { dependencies.onChiamataHandSort(it.name) },
+            )
+        }
     }
 
     @Composable
@@ -304,7 +317,15 @@ object ChiamataEntry : GameEntry {
         val model: ChiamataViewModel = sharedModel(session) {
             ChiamataViewModel(dependencies.store, null, pace = dependencies.pace, shared = session.table())
         }
-        ChiamataTableScreen(model, dependencies.theme, false, onExit, { onRematch() })
+        ChiamataTableScreen(
+            model,
+            dependencies.theme,
+            false,
+            onExit,
+            { onRematch() },
+            handSort = ChiamataHandSort.ofKey(dependencies.chiamataHandSort),
+            onHandSort = { dependencies.onChiamataHandSort(it.name) },
+        )
     }
 
     @Composable

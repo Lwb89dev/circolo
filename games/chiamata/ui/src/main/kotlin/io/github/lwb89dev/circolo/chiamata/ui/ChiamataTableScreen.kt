@@ -7,17 +7,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -30,16 +34,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -57,6 +65,7 @@ import io.github.lwb89dev.circolo.chiamata.ChiamataRules
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
 import io.github.lwb89dev.circolo.cards.Suit
+import io.github.lwb89dev.circolo.design.AdaptiveText
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.PlayingCard
 import io.github.lwb89dev.circolo.design.Spots
@@ -91,6 +100,7 @@ import io.github.lwb89dev.circolo.table.TableSetup
 import io.github.lwb89dev.circolo.table.TableUi
 import io.github.lwb89dev.circolo.table.Throwing
 import io.github.lwb89dev.circolo.table.matchTitle
+import io.github.lwb89dev.circolo.table.onAccent
 import io.github.lwb89dev.circolo.table.seatName
 import io.github.lwb89dev.circolo.table.tappable
 import io.github.lwb89dev.circolo.table.turnHighlight
@@ -110,10 +120,13 @@ fun ChiamataTableScreen(
     assistant: Boolean,
     onExit: () -> Unit,
     onRematch: (TableSetup) -> Unit,
+    handSort: ChiamataHandSort = ChiamataHandSort.BY_SUIT,
+    onHandSort: (ChiamataHandSort) -> Unit = {},
 ) {
     val ui by viewModel.table.collectAsStateWithLifecycle()
     val selected by viewModel.selected.collectAsStateWithLifecycle()
     val bid by viewModel.bid.collectAsStateWithLifecycle()
+    var currentSort by rememberSaveable(handSort) { mutableStateOf(handSort) }
     val deck = ui.setup?.deckId ?: "napoletane"
 
     TableFrame(
@@ -135,7 +148,8 @@ fun ChiamataTableScreen(
         val shownPlay = shownEvents.filterIsInstance<ChiamataEvent.Played>().singleOrNull()?.play
         val taken = shownEvents.filterIsInstance<ChiamataEvent.TrickTaken>().singleOrNull()?.trick
         val trick = (taken?.plays ?: (view.current + listOfNotNull(shownPlay))).map { it.seat to it.card }
-        val hand = if (shownPlay?.seat == me) view.hand - shownPlay.card else view.hand
+        val rawHand = if (shownPlay?.seat == me) view.hand - shownPlay.card else view.hand
+        val hand = sortChiamataHand(rawHand, currentSort, view.trumpSuit)
         val biddingNow = ui.myTurn && view.phase == ChiamataPhase.BIDDING
         val callingNow = ui.myTurn && view.phase == ChiamataPhase.CALLING
 
@@ -149,7 +163,7 @@ fun ChiamataTableScreen(
                 LocalDensity.current.fontScale <= 1.25f && !(biddingNow && ui.openHands != null)
             val handHeight = when {
                 landscape -> min(maxHeight * 0.40f, (maxWidth * 0.40f / 3.4f) / ratio)
-                splitHand -> minOf(maxHeight * 0.18f, maxWidth / (4.6f * ratio), 116.dp)
+                splitHand -> minOf(maxHeight * (if (maxHeight < 700.dp) 0.16f else 0.18f), maxWidth / (4.6f * ratio), 116.dp)
                 phone -> min(maxHeight * 0.17f, maxWidth / (5f * ratio))
                 else -> min(maxHeight * 0.20f, (maxWidth / 3.6f) / ratio)
             }
@@ -310,6 +324,14 @@ fun ChiamataTableScreen(
                     perRow = if (splitHand) 4 else 8,
                     throwing = Throwing(ui.myTurn && view.phase == ChiamataPhase.PLAYING, ui.busy, viewModel::throwCard),
                 )
+                HandSortBar(
+                    selected = currentSort,
+                    theme = theme,
+                    onSelect = { mode ->
+                        currentSort = mode
+                        onHandSort(mode)
+                    },
+                )
                 if (biddingNow) {
                     BidPanel(
                         view, theme, bid,
@@ -366,7 +388,12 @@ fun ChiamataTableScreen(
         }
 
         if (callingNow) {
-            CallDialog(view, deck, theme, advice = (ui.advice as? ChiamataAction.Call)?.card, onCall = viewModel::call)
+            CallDialog(
+                view, deck, theme,
+                hand = sortChiamataHand(view.hand, currentSort, view.trumpSuit),
+                advice = (ui.advice as? ChiamataAction.Call)?.card,
+                onCall = viewModel::call,
+            )
         }
     }
 
@@ -703,10 +730,11 @@ private fun BidPanel(
                 )
             }
         }
-        Row(
+        FlowRow(
             Modifier.fillMaxWidth().padding(vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+            itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             TableButton(stringResource(R.string.chiamata_bid_button, points), theme, onBid, Modifier.testTag("bid"))
             TableOutlinedButton(
@@ -725,6 +753,60 @@ private fun BidPanel(
     LaunchedEffect(advice) { if (advice is ChiamataAction.Bid) onChange(advice.points) }
 }
 
+/** Compact segmented bar letting the player switch hand ordering live at the table. */
+@Composable
+private fun HandSortBar(
+    selected: ChiamataHandSort,
+    theme: TableTheme,
+    onSelect: (ChiamataHandSort) -> Unit,
+) {
+    val barShape = RoundedCornerShape(50)
+    Row(
+        Modifier
+            .padding(top = 4.dp)
+            .widthIn(max = 360.dp)
+            .fillMaxWidth()
+            .selectableGroup()
+            .background(Color.Black.copy(alpha = 0.18f), barShape)
+            .border(1.dp, theme.onTable.copy(alpha = 0.22f), barShape)
+            .padding(2.dp)
+            .testTag("hand-sort-bar"),
+        horizontalArrangement = Arrangement.spacedBy(2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ChiamataHandSort.entries.forEach { mode ->
+            val active = mode == selected
+            val label = stringResource(
+                when (mode) {
+                    ChiamataHandSort.BY_SUIT -> R.string.chiamata_sort_suit
+                    ChiamataHandSort.BY_POINTS -> R.string.chiamata_sort_points
+                    ChiamataHandSort.AS_DEALT -> R.string.chiamata_sort_dealt
+                },
+            )
+            Box(
+                Modifier
+                    .weight(1f)
+                    .heightIn(min = 32.dp)
+                    .clip(barShape)
+                    .background(if (active) theme.accent else Color.Transparent)
+                    .selectable(active, role = Role.RadioButton) { onSelect(mode) }
+                    .padding(horizontal = 6.dp, vertical = 4.dp)
+                    .testTag("sort-${mode.name.lowercase()}"),
+                contentAlignment = Alignment.Center,
+            ) {
+                AdaptiveText(
+                    label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+                    color = if (active) theme.onAccent else theme.onTable.copy(alpha = 0.88f),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
 /**
  * The call, after winning the auction: its suit will be trumps and whoever holds it is the partner. One's own card
  * is allowed, and means playing alone.
@@ -734,6 +816,7 @@ private fun CallDialog(
     view: ChiamataObservation,
     deck: String,
     theme: TableTheme,
+    hand: List<Card>,
     advice: CardId?,
     onCall: (CardId) -> Unit,
 ) {
@@ -759,7 +842,7 @@ private fun CallDialog(
                 BoxWithConstraints(Modifier.fillMaxWidth()) {
                     val width = min(maxWidth / 8.5f, 44.dp)
                     Row(Modifier.align(Alignment.Center), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        view.hand.forEach { card ->
+                        hand.forEach { card ->
                             PlayingCard(deck, card.face, Modifier.height(width / ratio), thumbnail = true, describe = false)
                         }
                     }
@@ -770,7 +853,7 @@ private fun CallDialog(
                             FilterChip(
                                 selected = s == suit,
                                 onClick = { suitIndex = bySuit.indexOf(s); chosen = -1 },
-                                label = { Text(suitName(s), maxLines = 1) },
+                                label = { AdaptiveText(suitName(s), maxLines = 1) },
                                 modifier = Modifier.weight(1f).testTag("call-suit-${s.name.lowercase()}"),
                             )
                         }

@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -67,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.lwb89dev.circolo.cards.Card
 import io.github.lwb89dev.circolo.cards.CardId
+import io.github.lwb89dev.circolo.design.AdaptiveText
 import io.github.lwb89dev.circolo.design.CardEmphasis
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.Cue
@@ -79,6 +82,7 @@ import io.github.lwb89dev.circolo.design.backKey
 import io.github.lwb89dev.circolo.design.cardName
 import io.github.lwb89dev.circolo.design.cardSlot
 import io.github.lwb89dev.circolo.design.deckStyle
+import io.github.lwb89dev.circolo.design.isTablet
 import io.github.lwb89dev.circolo.design.motionAnchor
 import io.github.lwb89dev.circolo.design.motionKey
 import io.github.lwb89dev.circolo.design.thrownTilt
@@ -108,11 +112,12 @@ fun ScoreHeader(
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onMenu) { Icon(CircoloIcons.Menu, stringResource(R.string.table_button_menu)) }
-            Text(
+            AdaptiveText(
                 line,
                 Modifier.weight(1f).testTag("score"),
                 style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
+                maxLines = 1,
             )
             Column(horizontalAlignment = Alignment.End, modifier = Modifier.padding(end = 4.dp)) {
                 details.forEach { Text(it, style = MaterialTheme.typography.labelMedium) }
@@ -558,6 +563,7 @@ fun StatusLine(message: String, theme: TableTheme, framed: Boolean = false, larg
 @Composable
 fun TableButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
     val light = theme == TableTheme.TERRAZZA
+    val horizontal = if (isTablet()) 20.dp else 14.dp
     Button(
         onClick,
         modifier.heightIn(min = 48.dp),
@@ -569,12 +575,21 @@ fun TableButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: 
             disabledContentColor = theme.onTable.copy(alpha = 0.75f),
         ),
         shape = MaterialTheme.shapes.small,
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+        contentPadding = PaddingValues(horizontal = horizontal, vertical = 8.dp),
+    ) {
+        AdaptiveText(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
+    }
 }
 
 /** Outlined button, for secondary actions on the table. */
 @Composable
 fun TableOutlinedButton(text: String, theme: TableTheme, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    val horizontal = if (isTablet()) 20.dp else 14.dp
     OutlinedButton(
         onClick,
         modifier.heightIn(min = 48.dp),
@@ -582,15 +597,24 @@ fun TableOutlinedButton(text: String, theme: TableTheme, onClick: () -> Unit, mo
         colors = ButtonDefaults.outlinedButtonColors(contentColor = theme.onTable),
         border = BorderStroke(1.dp, theme.onTable.copy(alpha = if (enabled) 0.7f else 0.25f)),
         shape = MaterialTheme.shapes.small,
-    ) { Text(text, style = MaterialTheme.typography.labelLarge) }
+        contentPadding = PaddingValues(horizontal = horizontal, vertical = 8.dp),
+    ) {
+        AdaptiveText(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+        )
+    }
 }
 
-/** Row of buttons below the hand. */
+/** Row of buttons below the hand; wraps whole buttons onto a new line rather than squeezing a label. */
 @Composable
 fun ActionRow(content: @Composable () -> Unit) {
-    Row(
+    FlowRow(
         Modifier.fillMaxWidth().padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
     ) { content() }
 }

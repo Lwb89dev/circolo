@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Jagajale järgnev mängija käib välja ja iga käigu võitja käib välja järgmise. Masti ei pea tunnistama. Kõrgeim trump võidab; kui trumpe pole, väljakäidud masti kõrgeim kaart. Äss 11, kolm 10, kuningas 4, ratsanik (emand) 3, soldat 2.</string>
     <string name="chiamata_rules_score_title">Punktiarvestus</string>
     <string name="chiamata_rules_score">Kui kutsuja pool võtab vähemalt pakkumise, võidab kutsuja 2 ühikut ja partner 1, ülejäänud kolm kaotavad igaüks 1; muidu vastupidi. Üksi võidab või kaotab kutsuja 4 ja iga teine 1. Ühik on 1 kuni pakkumiseni 70, seejärel üks rohkem iga kümne kohta. Kõigi käikude või mitte ühegi võtmine kahekordistab.</string>
+    <string name="chiamata_setup_sort">Kaardid käes</string>
+    <string name="chiamata_sort_suit">Masti järgi</string>
+    <string name="chiamata_sort_points">Punktide järgi</string>
+    <string name="chiamata_sort_points_full">Punktiväärtuse järgi</string>
+    <string name="chiamata_sort_dealt">Jagatud</string>
+    <string name="chiamata_sort_dealt_full">Jagamise järjekorras</string>
 </resources>

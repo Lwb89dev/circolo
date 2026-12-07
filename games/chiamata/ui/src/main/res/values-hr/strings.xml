@@ -64,4 +64,10 @@
     <string name="chiamata_rules_play">Igrač nakon djelitelja izlazi, a pobjednik svakog štiha izlazi u sljedećem. Boju nije obvezno pratiti. Pobjeđuje najviši adut; ako ga nema, najviša karta tražene boje. As 11, trica 10, kralj 4, konj (dama) 3, dečko 2.</string>
     <string name="chiamata_rules_score_title">Bodovanje</string>
     <string name="chiamata_rules_score">Ako strana onoga koji proziva osvoji barem licitaciju, on dobiva 2 jedinice, partner 1, a ostala trojica gube po 1; inače obrnuto. Sam, onaj koji proziva dobiva ili gubi 4, a svaki od ostalih 1. Jedinica je 1 do licitacije 70, zatim jedna više za svakih deset. Uzeti sve štihove ili nijedan udvostručuje rezultat.</string>
+    <string name="chiamata_setup_sort">Karte u ruci</string>
+    <string name="chiamata_sort_suit">Po boji</string>
+    <string name="chiamata_sort_points">Po bodovima</string>
+    <string name="chiamata_sort_points_full">Po vrijednosti bodova</string>
+    <string name="chiamata_sort_dealt">Podijeljene</string>
+    <string name="chiamata_sort_dealt_full">Kako su podijeljene</string>
 </resources>
