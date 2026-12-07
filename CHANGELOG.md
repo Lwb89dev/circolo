@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — A new Mercante in Fiera deck (2026-12-07)
+
+### Changed
+
+- Mercante in Fiera has 40 new realistic illustrations inspired by Italian vintage lithographs, from Struzzo to Caravella. The numbered cards have names in Italian and English.
+- Android version code is now 5.
+
 ## 0.4.0 — Mahjong and Mercante in Fiera (2026-12-06)
 
 ### Added

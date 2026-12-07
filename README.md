@@ -13,7 +13,7 @@ Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo
 
 ## Status
 
-The latest release is [**0.4.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.4.0). See [project status](docs/PROJECT_STATUS.md) for details.
+The latest release is [**0.4.1**](https://github.com/Lwb89dev/circolo/releases/tag/v0.4.1). See [project status](docs/PROJECT_STATUS.md) for details.
 
 | | |
 |---|---|

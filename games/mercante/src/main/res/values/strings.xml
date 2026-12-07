@@ -65,47 +65,47 @@
     <string name="mercante_rules_draw_title">The draw</string>
     <string name="mercante_rules_draw">The banditore reserves three to six red cards as prizes. Every other red card eliminates its blue match. You can offer to buy, sell or swap live cards during the draw. Prizes are revealed last, from smallest to largest, and go to whoever holds the matching blue card. The match goes to whoever finishes with the most chips.</string>
     <string name="mercante_rules_deck_title">The illustrated deck</string>
-    <string name="mercante_rules_deck">Illustrations from Twemoji © Twitter, Inc. and other contributors, CC BY 4.0. The digital banditore draws prize cards from figures owned by players, so unsold lots cannot win a prize.</string>
+    <string name="mercante_rules_deck">The 40 illustrations are inspired by vintage lithographs. The digital banditore draws prize cards from figures owned by players, so unsold lots cannot win a prize.</string>
     <string-array name="mercante_faces">
-        <item>Owl</item>
-        <item>Rabbit</item>
-        <item>Fox</item>
-        <item>Rooster</item>
-        <item>Horse</item>
+        <item>Ostrich</item>
+        <item>Flamingo</item>
+        <item>Swan</item>
+        <item>Peacock</item>
+        <item>Bird of paradise</item>
+        <item>Cockatoo</item>
+        <item>Pheasant</item>
+        <item>Butterfly</item>
         <item>Dog</item>
         <item>Cat</item>
-        <item>Sheep</item>
-        <item>Boar</item>
-        <item>Fish</item>
-        <item>Grapes</item>
-        <item>Apple</item>
-        <item>Pear</item>
-        <item>Cherries</item>
-        <item>Carrot</item>
-        <item>Mushroom</item>
-        <item>Corn</item>
-        <item>Sunflower</item>
+        <item>Tiger</item>
+        <item>Zebra</item>
+        <item>Giraffe</item>
+        <item>Stag</item>
+        <item>Ibex</item>
+        <item>Rhinoceros</item>
+        <item>Seal</item>
+        <item>Whale</item>
+        <item>Kangaroo</item>
+        <item>Flowers</item>
         <item>Rose</item>
-        <item>Wheat</item>
-        <item>Amphora</item>
-        <item>Goblet</item>
-        <item>Key</item>
-        <item>Clock</item>
-        <item>Shoe</item>
-        <item>Hat</item>
-        <item>Basket</item>
-        <item>Candle</item>
-        <item>Books</item>
-        <item>Violin</item>
-        <item>Guitar</item>
-        <item>Trumpet</item>
-        <item>Drum</item>
-        <item>Bicycle</item>
-        <item>Sailboat</item>
+        <item>Mushrooms and carrots</item>
+        <item>Grapes</item>
+        <item>Apples</item>
+        <item>Pineapple</item>
+        <item>Lady of the castle</item>
+        <item>Japanese woman</item>
+        <item>Harvester</item>
+        <item>Attendant</item>
+        <item>Painter</item>
+        <item>Musketeer</item>
+        <item>Warrior</item>
+        <item>Bersagliere</item>
+        <item>Bedouin</item>
+        <item>Infant</item>
+        <item>Pyramids</item>
+        <item>Pagoda</item>
         <item>Castle</item>
-        <item>Anchor</item>
-        <item>Moon</item>
-        <item>Sun</item>
-        <item>Star</item>
+        <item>Gondola</item>
+        <item>Caravel</item>
     </string-array>
 </resources>

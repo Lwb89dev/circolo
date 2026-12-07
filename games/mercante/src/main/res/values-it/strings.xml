@@ -68,47 +68,47 @@
     <string name="mercante_rules_draw_title">L’estrazione</string>
     <string name="mercante_rules_draw">Il banditore riserva da tre a sei carte rosse per i premi. Ogni altra carta rossa scoperta elimina la figura blu corrispondente. Durante l’estrazione puoi proporre di comprare, vendere o barattare carte ancora in gioco. I premi si scoprono per ultimi, dal più piccolo al più grande, e vanno a chi ha la figura blu corrispondente. Vince la partita chi termina con più gettoni.</string>
     <string name="mercante_rules_deck_title">Il mazzo illustrato</string>
-    <string name="mercante_rules_deck">Illustrazioni Twemoji © Twitter, Inc. e altri contributori, CC BY 4.0. Il banditore digitale estrae le carte premio tra le figure possedute dai giocatori, così i lotti invenduti non possono vincere.</string>
+    <string name="mercante_rules_deck">Le 40 illustrazioni si ispirano alle litografie d’epoca. Il banditore digitale estrae le carte premio tra le figure possedute dai giocatori, così i lotti invenduti non possono vincere.</string>
     <string-array name="mercante_faces">
-        <item>Civetta</item>
-        <item>Coniglio</item>
-        <item>Volpe</item>
-        <item>Gallo</item>
-        <item>Cavallo</item>
+        <item>Struzzo</item>
+        <item>Fenicottero</item>
+        <item>Cigno</item>
+        <item>Pavone</item>
+        <item>Paradisea</item>
+        <item>Pappagallo</item>
+        <item>Fagiano</item>
+        <item>Farfalla</item>
         <item>Cane</item>
         <item>Gatto</item>
-        <item>Pecora</item>
-        <item>Cinghiale</item>
-        <item>Pesce</item>
-        <item>Uva</item>
-        <item>Mela</item>
-        <item>Pera</item>
-        <item>Ciliegie</item>
-        <item>Carota</item>
-        <item>Fungo</item>
-        <item>Mais</item>
-        <item>Girasole</item>
+        <item>Tigre</item>
+        <item>Zebra</item>
+        <item>Giraffa</item>
+        <item>Cervo</item>
+        <item>Stambecco</item>
+        <item>Rinoceronte</item>
+        <item>Foca</item>
+        <item>Balena</item>
+        <item>Canguro</item>
+        <item>Fiori</item>
         <item>Rosa</item>
-        <item>Grano</item>
-        <item>Anfora</item>
-        <item>Calice</item>
-        <item>Chiave</item>
-        <item>Sveglia</item>
-        <item>Scarpa</item>
-        <item>Cappello</item>
-        <item>Cesto</item>
-        <item>Candela</item>
-        <item>Libri</item>
-        <item>Violino</item>
-        <item>Chitarra</item>
-        <item>Tromba</item>
-        <item>Tamburo</item>
-        <item>Bicicletta</item>
-        <item>Barca a vela</item>
+        <item>Funghi e carote</item>
+        <item>Uva</item>
+        <item>Mele</item>
+        <item>Ananasso</item>
+        <item>Castellana</item>
+        <item>Giapponesina</item>
+        <item>Mietitrice</item>
+        <item>Ancella</item>
+        <item>Artista</item>
+        <item>Moschettiere</item>
+        <item>Guerriero</item>
+        <item>Bersagliere</item>
+        <item>Beduino</item>
+        <item>Lattante</item>
+        <item>Piramidi</item>
+        <item>Pagoda</item>
         <item>Castello</item>
-        <item>Ancora</item>
-        <item>Luna</item>
-        <item>Sole</item>
-        <item>Stella</item>
+        <item>Gondola</item>
+        <item>Caravella</item>
     </string-array>
 </resources>

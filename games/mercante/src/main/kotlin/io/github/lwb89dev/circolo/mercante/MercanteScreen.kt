@@ -39,11 +39,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -51,10 +53,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.lwb89dev.circolo.design.CircoloIcons
 import io.github.lwb89dev.circolo.design.PageScaffold
 import io.github.lwb89dev.circolo.design.TableTheme
+import io.github.lwb89dev.circolo.design.TitleFont
 import io.github.lwb89dev.circolo.table.NamedSeats
 import io.github.lwb89dev.circolo.table.RulesSections
 import io.github.lwb89dev.circolo.table.TableButton
@@ -85,22 +89,38 @@ private fun Figure(
 ) {
     val shape = RoundedCornerShape(width / 10)
     val ink = if (red) Color(0xFF893830) else Color(0xFF294E68)
+    val paper = Color(0xFFFAEFD7)
     val label = if (card != null) stringArrayResource(R.array.mercante_faces)[card] else stringResource(R.string.mercante_card_back)
     Column(
-        Modifier.size(width, width * 1.37f).clip(shape)
-            .background(if (card != null) Color(0xFFFAEFD7) else ink)
+        Modifier.size(width, width * 1.5f).clip(shape)
+            .background(if (card != null) paper else ink)
             .border(if (selected) 3.dp else 1.dp, if (selected) Color(0xFFB88024) else ink, shape)
             .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
             .then(if (withName && card != null) Modifier else Modifier.semantics { contentDescription = label })
-            .padding(4.dp),
+            .padding((width / 15).coerceIn(2.dp, 4.dp)),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         if (card != null) {
-            Image(painterResource(faces[card]), null, Modifier.size(width * 0.60f))
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+                Image(painterResource(faces[card]), null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit)
+                if (withName) {
+                    Box(
+                        Modifier.padding(bottom = 2.dp).size((width / 4).coerceIn(11.dp, 15.dp))
+                            .background(paper, RoundedCornerShape(50)).clearAndSetSemantics {},
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            (card + 1).toString(), color = ink, fontFamily = TitleFont,
+                            fontSize = 9.sp, lineHeight = 9.sp, fontWeight = FontWeight.Bold,
+                        )
+                    }
+                }
+            }
             if (withName) Text(
                 label, color = ink, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.labelSmall, fontFamily = TitleFont, fontWeight = FontWeight.Bold,
+                fontSize = (width.value / 5).coerceIn(9f, 12f).sp, lineHeight = 11.sp,
             )
         } else {
             Box(

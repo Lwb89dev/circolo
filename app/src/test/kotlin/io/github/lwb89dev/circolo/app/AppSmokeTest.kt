@@ -100,6 +100,21 @@ class AppSmokeTest {
     fun `tressette opens and can be played`() = openAndPlay("tressette", "tressette-table")
 
     @Test
+    fun `mercante shows the illustrated deck and opens the auction`() {
+        enterHome()
+        compose.onNodeWithTag("home-play-mercante-in-fiera").performScrollTo().performClick()
+        compose.waitUntilAtLeastOneExists(hasText("Ostrich"), timeoutMillis = 20_000)
+        for (figure in listOf("Ostrich", "Grapes", "Painter")) {
+            compose.onNodeWithText(figure).assertIsDisplayed()
+        }
+
+        compose.onNodeWithText("Start game").performScrollTo().performClick()
+        val auction = hasText("Auction · lot", substring = true)
+        compose.waitUntilAtLeastOneExists(auction, timeoutMillis = 30_000)
+        compose.onNode(auction).assertIsDisplayed()
+    }
+
+    @Test
     fun `sette e mezzo opens and can be played`() {
         enterHome()
         compose.onNodeWithTag("home-play-setteemezzo").performScrollTo().performClick()
