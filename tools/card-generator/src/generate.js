@@ -11,6 +11,7 @@ import {
   REPO_DIR, TOOL_DIR, argument, digest, image, loadRecipe, loadSheet, readJson, removeStamp, renderSvg, repairBand,
   restoreBySymmetry, svgSize, tint, warp, whiteCorners,
 } from "./lib.js";
+import { renderTexasCard } from "./texas-deck.js";
 import sharp from "sharp";
 
 const deck = argument("deck", "napoletane");
@@ -78,7 +79,14 @@ async function fromScan(spec) {
 }
 
 async function emit(name, spec) {
-  const pixels = recipe.kind === "svg" ? await fromSvg(spec) : await fromScan(spec);
+  let pixels;
+  if (recipe.layout === "texas-framed") {
+    const needsSource = name.endsWith("_jack") || name.endsWith("_queen") || name.endsWith("_king") || name.startsWith("joker_");
+    const sourcePixels = needsSource ? await fromSvg(spec) : null;
+    pixels = await renderTexasCard(name, sourcePixels);
+  } else {
+    pixels = recipe.kind === "svg" ? await fromSvg(spec) : await fromScan(spec);
+  }
 
   await image(pixels, width, height).png({ compressionLevel: 9 }).toFile(join(masterDir, `${name}.png`));
   const outputs = {

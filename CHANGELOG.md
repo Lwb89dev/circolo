@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.2 — In-app Bluetooth discovery, simplified pairing and framed Texas Hold'em deck (2026-12-20)
+
+### Fixed
+
+- Bluetooth local multiplayer now discovers nearby phones directly inside the app instead of listing only previously paired devices.
+- Added the missing `BLUETOOTH_SCAN` (`neverForLocation` on Android 12+) and `BLUETOOTH_ADVERTISE` permissions (plus legacy discovery permissions for Android 8–11), live broadcast updates for radio state, discovery, name resolution, and bonding, and automatic host discoverability prompts when opening a Bluetooth table.
+- Fixed host-side reconnection lockouts when a bonded guest reconnects before an older half-open RFCOMM socket times out.
+
+### Changed
+
+- Simplified the Bluetooth pairing UX with dedicated Join and Create Table tabs, automatic nearby scan on entry, one-tap in-app pairing and connection, clearer pairing/waiting status, phone-first device filtering (hiding audio/wearable accessories behind an optional toggle), and a live host visibility status card in the lobby.
+- Redesigned the French / Texas Hold'em deck in the classic Dal Negro Jumbo Index style, with large serif corner indices, pips and court artwork framed inside an inner rectangular border, an ornate Ace of Spades, and a crimson geometric lattice card back.
+- Android version code is now 8.
+
 ## 0.5.1 — Briscola chiamata hand sorting and adaptive text (2026-12-07)
 
 ### Added

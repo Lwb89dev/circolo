@@ -2,6 +2,7 @@
  "deck": "francesi",
  "source": "commons-fomin-english-cc0",
  "kind": "svg",
+ "layout": "texas-framed",
  "size": {
   "width": 520,
   "height": 781

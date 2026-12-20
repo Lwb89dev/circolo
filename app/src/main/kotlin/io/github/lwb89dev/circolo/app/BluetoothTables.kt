@@ -1,11 +1,21 @@
 package io.github.lwb89dev.circolo.app
 
+import android.Manifest
 import android.annotation.SuppressLint
+import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothClass
 import android.bluetooth.BluetoothDevice
 import android.bluetooth.BluetoothManager
 import android.bluetooth.BluetoothServerSocket
 import android.bluetooth.BluetoothSocket
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
+import androidx.core.content.IntentCompat
 import io.github.lwb89dev.circolo.feature.online.NearbyInvitation
 import io.github.lwb89dev.circolo.multiplayer.NearbyTransportFactory
 import io.github.lwb89dev.circolo.multiplayer.SessionKey
@@ -28,9 +38,13 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -44,10 +58,37 @@ private const val MAX_CONNECTIONS = 10
 private const val FRAME_BYTES = 96 * 1024
 private const val CONTROL_BYTES = 2048
 private const val APPROVAL_MILLIS = 45_000L
+private const val PAIRING_MILLIS = 60_000L
 private const val CONNECT_MILLIS = 15_000L
 private const val FRAME_MILLIS = 70_000L
+private const val POST_BOND_SETTLE_MILLIS = 500L
+private const val POST_BOND_RETRY_MILLIS = 800L
+internal const val DISCOVERABLE_SECONDS = 300
 private val publicKeyFormat = Regex("[0-9a-f]{64}")
 private val random = SecureRandom()
+
+internal enum class BluetoothConnectPhase {
+    PAIRING,
+    CONNECTING,
+}
+
+internal data class NearbyDevice(
+    val device: BluetoothDevice,
+    val address: String,
+    val name: String?,
+    val paired: Boolean,
+    val discovered: Boolean,
+    val likelyHost: Boolean,
+) {
+    val addressSuffix: String get() = address.takeLast(5)
+}
+
+internal data class BluetoothScanState(
+    val enabled: Boolean = false,
+    val discoverable: Boolean = false,
+    val scanning: Boolean = false,
+    val devices: List<NearbyDevice> = emptyList(),
+)
 
 internal class BluetoothJoinRequest internal constructor(
     val name: String?,
@@ -59,17 +100,218 @@ internal class BluetoothJoinRequest internal constructor(
     }
 }
 
-/** A table uses Android's authenticated RFCOMM sockets between already bonded devices. */
-@SuppressLint("MissingPermission") // The Bluetooth screen requests BLUETOOTH_CONNECT before calling these methods.
+internal fun isLikelyHostClass(majorClass: Int?): Boolean = when (majorClass) {
+    null,
+    BluetoothClass.Device.Major.PHONE,
+    BluetoothClass.Device.Major.COMPUTER,
+    BluetoothClass.Device.Major.UNCATEGORIZED,
+    BluetoothClass.Device.Major.MISC,
+    -> true
+    else -> false
+}
+
+internal fun sortNearbyDevices(devices: Collection<NearbyDevice>): List<NearbyDevice> =
+    devices.sortedWith(
+        compareByDescending<NearbyDevice> { it.discovered }
+            .thenByDescending { it.likelyHost }
+            .thenByDescending { it.paired }
+            .thenBy { (it.name ?: it.address).lowercase() }
+            .thenBy { it.address },
+    )
+
+/** A table uses Android's authenticated RFCOMM sockets between bonded devices, with in-app discovery and pairing. */
+@SuppressLint("MissingPermission") // Access is guarded by the permission checks below.
 internal class BluetoothTables(context: Context) {
-    private val adapter = context.getSystemService(BluetoothManager::class.java)?.adapter
+    private val appContext = context.applicationContext
+    private val adapter = appContext.getSystemService(BluetoothManager::class.java)?.adapter
     private val pending = MutableStateFlow<List<BluetoothJoinRequest>>(emptyList())
     val requests = pending.asStateFlow()
 
     val available: Boolean get() = adapter != null
     val enabled: Boolean get() = adapter?.isEnabled == true
 
-    fun pairedDevices(): List<BluetoothDevice> = adapter?.bondedDevices.orEmpty().sortedBy { it.name ?: it.address }
+    fun requiredPermissions(): Array<String> = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(
+            Manifest.permission.BLUETOOTH_CONNECT,
+            Manifest.permission.BLUETOOTH_SCAN,
+            Manifest.permission.BLUETOOTH_ADVERTISE,
+        )
+    } else {
+        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
+    }
+
+    fun canConnect(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+        ContextCompat.checkSelfPermission(appContext, Manifest.permission.BLUETOOTH_CONNECT) == PackageManager.PERMISSION_GRANTED
+
+    fun canScan(): Boolean = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        ContextCompat.checkSelfPermission(appContext, Manifest.permission.BLUETOOTH_SCAN) == PackageManager.PERMISSION_GRANTED
+    } else {
+        ContextCompat.checkSelfPermission(appContext, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+    }
+
+    fun canAdvertise(): Boolean = Build.VERSION.SDK_INT < Build.VERSION_CODES.S ||
+        ContextCompat.checkSelfPermission(appContext, Manifest.permission.BLUETOOTH_ADVERTISE) == PackageManager.PERMISSION_GRANTED
+
+    val discoverable: Boolean
+        get() = try {
+            (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || canScan()) &&
+                adapter?.scanMode == BluetoothAdapter.SCAN_MODE_CONNECTABLE_DISCOVERABLE
+        } catch (_: SecurityException) {
+            false
+        }
+
+    fun discoverableIntent(durationSeconds: Int = DISCOVERABLE_SECONDS): Intent =
+        Intent(BluetoothAdapter.ACTION_REQUEST_DISCOVERABLE)
+            .putExtra(BluetoothAdapter.EXTRA_DISCOVERABLE_DURATION, durationSeconds)
+
+    fun pairedDevices(): List<BluetoothDevice> = try {
+        if (!canConnect() || !enabled) emptyList()
+        else adapter?.bondedDevices.orEmpty().sortedBy { safeDeviceName(it) ?: it.address }
+    } catch (_: SecurityException) {
+        emptyList()
+    }
+
+    fun startDiscovery(): Boolean {
+        val bluetooth = adapter ?: return false
+        if (!enabled || !canScan()) return false
+        return try {
+            if (bluetooth.isDiscovering) bluetooth.cancelDiscovery()
+            bluetooth.startDiscovery()
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
+    fun stopDiscovery() {
+        val bluetooth = adapter ?: return
+        if (!canScan()) return
+        try {
+            if (bluetooth.isDiscovering) bluetooth.cancelDiscovery()
+        } catch (_: SecurityException) {
+            // Permission may have been revoked while leaving the screen.
+        }
+    }
+
+    /** Live Bluetooth radio, discovery and paired/nearby device list for the Nearby screen. */
+    fun observeDevices(): Flow<BluetoothScanState> = callbackFlow {
+        val discovered = LinkedHashMap<String, NearbyDevice>()
+        var isScanning = safeIsDiscovering()
+
+        fun emitState() {
+            val isOn = enabled
+            if (!isOn) {
+                discovered.clear()
+                isScanning = false
+            }
+            val merged = LinkedHashMap<String, NearbyDevice>()
+            if (isOn && canConnect()) {
+                for (device in pairedDevices()) {
+                    val address = device.address ?: continue
+                    val seen = discovered[address]
+                    val name = cleanName(safeDeviceName(device)) ?: seen?.name
+                    merged[address] = NearbyDevice(
+                        device = device,
+                        address = address,
+                        name = name,
+                        paired = true,
+                        discovered = seen != null,
+                        likelyHost = isLikelyHostClass(safeMajorClass(device)),
+                    )
+                }
+            }
+            if (isOn) {
+                for ((address, found) in discovered) {
+                    if (address !in merged) {
+                        val isPhone = safeMajorClass(found.device) == BluetoothClass.Device.Major.PHONE
+                        if (found.name != null || isPhone) merged[address] = found
+                    }
+                }
+            }
+            trySend(
+                BluetoothScanState(
+                    enabled = isOn,
+                    discoverable = isOn && discoverable,
+                    scanning = isOn && isScanning,
+                    devices = sortNearbyDevices(merged.values),
+                ),
+            )
+        }
+
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                when (intent.action) {
+                    BluetoothAdapter.ACTION_STATE_CHANGED -> emitState()
+                    BluetoothAdapter.ACTION_SCAN_MODE_CHANGED -> emitState()
+                    BluetoothAdapter.ACTION_DISCOVERY_STARTED -> {
+                        isScanning = true
+                        emitState()
+                    }
+                    BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> {
+                        isScanning = false
+                        emitState()
+                    }
+                    BluetoothDevice.ACTION_BOND_STATE_CHANGED -> emitState()
+                    BluetoothDevice.ACTION_FOUND, BluetoothDevice.ACTION_NAME_CHANGED -> {
+                        val device = IntentCompat.getParcelableExtra(
+                            intent,
+                            BluetoothDevice.EXTRA_DEVICE,
+                            BluetoothDevice::class.java,
+                        ) ?: return
+                        if (safeDeviceType(device) == BluetoothDevice.DEVICE_TYPE_LE) return
+                        val address = device.address ?: return
+                        val previous = discovered[address]
+                        val intentName = cleanName(intent.getStringExtra(BluetoothDevice.EXTRA_NAME))
+                        val deviceName = cleanName(safeDeviceName(device))
+                        val name = intentName ?: deviceName ?: previous?.name
+                        val paired = safeBondState(device) == BluetoothDevice.BOND_BONDED
+                        discovered[address] = NearbyDevice(
+                            device = device,
+                            address = address,
+                            name = name,
+                            paired = paired,
+                            discovered = true,
+                            likelyHost = isLikelyHostClass(safeMajorClass(device)),
+                        )
+                        emitState()
+                    }
+                }
+            }
+        }
+
+        val filter = IntentFilter().apply {
+            addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+            addAction(BluetoothAdapter.ACTION_SCAN_MODE_CHANGED)
+            addAction(BluetoothAdapter.ACTION_DISCOVERY_STARTED)
+            addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)
+            addAction(BluetoothDevice.ACTION_FOUND)
+            addAction(BluetoothDevice.ACTION_NAME_CHANGED)
+            addAction(BluetoothDevice.ACTION_BOND_STATE_CHANGED)
+        }
+        ContextCompat.registerReceiver(appContext, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        emitState()
+
+        awaitClose {
+            stopDiscovery()
+            runCatching { appContext.unregisterReceiver(receiver) }
+        }
+    }
+
+    /** Live discoverability state for the host lobby. */
+    fun observeDiscoverable(): Flow<Boolean> = callbackFlow {
+        fun emit() {
+            trySend(enabled && discoverable)
+        }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) = emit()
+        }
+        val filter = IntentFilter().apply {
+            addAction(BluetoothAdapter.ACTION_SCAN_MODE_CHANGED)
+            addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
+        }
+        ContextCompat.registerReceiver(appContext, receiver, filter, ContextCompat.RECEIVER_EXPORTED)
+        emit()
+        awaitClose { runCatching { appContext.unregisterReceiver(receiver) } }
+    }.distinctUntilChanged()
 
     fun host(): NearbyTransportFactory = NearbyTransportFactory { invite, key, scope, receive ->
         val bluetooth = adapter ?: throw IOException("Bluetooth unavailable")
@@ -82,15 +324,103 @@ internal class BluetoothTables(context: Context) {
         }
     }
 
-    suspend fun connect(device: BluetoothDevice, scope: CoroutineScope): NearbyInvitation {
+    suspend fun connect(
+        device: BluetoothDevice,
+        scope: CoroutineScope,
+        onPhase: (BluetoothConnectPhase) -> Unit = {},
+    ): NearbyInvitation {
+        stopDiscovery()
+        val newlyBonded = if (safeBondState(device) != BluetoothDevice.BOND_BONDED) {
+            onPhase(BluetoothConnectPhase.PAIRING)
+            ensureBonded(device)
+            // Give the Android Bluetooth stack and SDP cache a moment after bonding finishes.
+            delay(POST_BOND_SETTLE_MILLIS)
+            true
+        } else {
+            false
+        }
+        onPhase(BluetoothConnectPhase.CONNECTING)
         // The same session key proves ownership when this guest reconnects.
         val key = SessionKey()
-        val (invite, first) = dial(device, scope, key)
+        val (invite, first) = try {
+            dial(device, scope, key, ::stopDiscovery)
+        } catch (error: IOException) {
+            if (!newlyBonded) throw error
+            delay(POST_BOND_RETRY_MILLIS)
+            dial(device, scope, key, ::stopDiscovery)
+        }
         scope.closeOnCancel(first::close)
         return NearbyInvitation(invite, NearbyTransportFactory { expected, session, tableScope, receive ->
             check(expected == invite && session === key)
-            GuestBluetooth(device, first, invite, key, tableScope, receive).also { it.start() }
+            GuestBluetooth(device, first, invite, key, tableScope, receive, ::stopDiscovery).also { it.start() }
         }, key)
+    }
+
+    private suspend fun ensureBonded(device: BluetoothDevice) {
+        if (safeBondState(device) == BluetoothDevice.BOND_BONDED) return
+        val address = device.address ?: throw IOException("Bluetooth device address unavailable")
+        val result = CompletableDeferred<Boolean>()
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                if (intent.action != BluetoothDevice.ACTION_BOND_STATE_CHANGED) return
+                val changed = IntentCompat.getParcelableExtra(
+                    intent,
+                    BluetoothDevice.EXTRA_DEVICE,
+                    BluetoothDevice::class.java,
+                ) ?: return
+                if (changed.address != address) return
+                when (intent.getIntExtra(BluetoothDevice.EXTRA_BOND_STATE, BluetoothDevice.BOND_NONE)) {
+                    BluetoothDevice.BOND_BONDED -> result.complete(true)
+                    BluetoothDevice.BOND_NONE -> result.complete(false)
+                }
+            }
+        }
+        ContextCompat.registerReceiver(
+            appContext,
+            receiver,
+            IntentFilter(BluetoothDevice.ACTION_BOND_STATE_CHANGED),
+            ContextCompat.RECEIVER_EXPORTED,
+        )
+        try {
+            if (safeBondState(device) == BluetoothDevice.BOND_BONDED) return
+            if (safeBondState(device) == BluetoothDevice.BOND_NONE && !device.createBond()) {
+                throw IOException("Could not start Bluetooth pairing")
+            }
+            val bonded = withTimeoutOrNull(PAIRING_MILLIS) { result.await() }
+            if (bonded != true) throw IOException("Bluetooth pairing was not completed")
+        } finally {
+            runCatching { appContext.unregisterReceiver(receiver) }
+        }
+    }
+
+    private fun safeIsDiscovering(): Boolean = try {
+        canScan() && adapter?.isDiscovering == true
+    } catch (_: SecurityException) {
+        false
+    }
+
+    private fun safeDeviceName(device: BluetoothDevice): String? = try {
+        if (canConnect()) device.name else null
+    } catch (_: SecurityException) {
+        null
+    }
+
+    private fun safeBondState(device: BluetoothDevice): Int = try {
+        if (canConnect()) device.bondState else BluetoothDevice.BOND_NONE
+    } catch (_: SecurityException) {
+        BluetoothDevice.BOND_NONE
+    }
+
+    private fun safeMajorClass(device: BluetoothDevice): Int? = try {
+        if (canConnect()) device.bluetoothClass?.majorDeviceClass else null
+    } catch (_: SecurityException) {
+        null
+    }
+
+    private fun safeDeviceType(device: BluetoothDevice): Int = try {
+        if (canConnect()) device.type else BluetoothDevice.DEVICE_TYPE_UNKNOWN
+    } catch (_: SecurityException) {
+        BluetoothDevice.DEVICE_TYPE_UNKNOWN
     }
 }
 
@@ -151,14 +481,18 @@ private class HostBluetooth(
         val device = socket.remoteDevice
         val address = device.address
         val wire = Wire(socket)
+        var replacedWire: Wire? = null
         val accepted = synchronized(lock) {
+            val replacing = address in connections
             if (closed || device.bondState != BluetoothDevice.BOND_BONDED ||
-                connections.size >= MAX_CONNECTIONS || address in connections
+                (!replacing && connections.size >= MAX_CONNECTIONS)
             ) false else {
-                connections[address] = wire
+                // If the same bonded phone reconnects before a half-open socket times out, replace the stale one.
+                replacedWire = connections.put(address, wire)
                 true
             }
         }
+        replacedWire?.close()
         if (!accepted) {
             wire.close()
             return
@@ -171,10 +505,17 @@ private class HostBluetooth(
                 if (!known && !admit(device, guest)) return@launch
                 val connected = Peer(wire, guest, hostKey)
                 peer = connected
-                synchronized(lock) {
-                    if (closed || guest in peers) return@launch
-                    peers[guest] = connected
+                var replacedPeer: Peer? = null
+                val registered = synchronized(lock) {
+                    if (closed) false
+                    else if (guest in peers && !known) false
+                    else {
+                        replacedPeer = peers.put(guest, connected)
+                        true
+                    }
                 }
+                replacedPeer?.close()
+                if (!registered) return@launch
                 wire.timed(scope, CONNECT_MILLIS) { write(invite.toNearbyLink(), CONTROL_BYTES) }
                 connected.run(scope, receive)
             } catch (_: IOException) {
@@ -256,6 +597,7 @@ private class GuestBluetooth(
     private val session: SessionKey,
     private val scope: CoroutineScope,
     private val receive: (NostrEvent) -> Boolean,
+    private val stopDiscovery: () -> Unit,
 ) : TableTransport {
     @Volatile private var current: Peer? = Peer(first, invite.host, session.publicKey)
     private val worker = scope.launch(start = CoroutineStart.LAZY) {
@@ -263,7 +605,7 @@ private class GuestBluetooth(
         while (isActive) {
             try {
                 if (wire == null) {
-                    val (offered, connected) = dial(device, scope, session)
+                    val (offered, connected) = dial(device, scope, session, stopDiscovery)
                     wire = connected
                     // Never follow a different table when reconnecting.
                     if (offered != invite) return@launch
@@ -359,8 +701,14 @@ private suspend fun flushPeers(peers: List<Peer>) {
 }
 
 @SuppressLint("MissingPermission")
-private suspend fun dial(device: BluetoothDevice, scope: CoroutineScope, key: SessionKey): Pair<TableInvite, Wire> {
+private suspend fun dial(
+    device: BluetoothDevice,
+    scope: CoroutineScope,
+    key: SessionKey,
+    stopDiscovery: () -> Unit,
+): Pair<TableInvite, Wire> {
     if (device.bondState != BluetoothDevice.BOND_BONDED) throw IOException("Bluetooth device is not paired")
+    stopDiscovery()
     val wire = Wire(device.createRfcommSocketToServiceRecord(SERVICE_ID))
     try {
         wire.timed(scope, CONNECT_MILLIS) {

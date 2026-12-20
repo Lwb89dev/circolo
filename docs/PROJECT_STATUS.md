@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-07. Version 0.5.1 (version code 7).
+Updated 2026-12-20. Version 0.5.2 (version code 8).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
