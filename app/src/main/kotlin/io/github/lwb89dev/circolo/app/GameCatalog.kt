@@ -784,6 +784,6 @@ private fun <T> decodeOrNull(serializer: kotlinx.serialization.KSerializer<T>, t
 /** The games on the shared table, in home screen order. Scopa has its own screens. */
 val GAME_CATALOG: List<GameEntry> =
     listOf(BriscolaEntry, ChiamataEntry, TressetteEntry, SetteEntry, ScalaEntry, BurracoEntry, ItalianPokerEntry, TexasEntry,
-        MahjongEntry, MercanteEntry)
+        MahjongEntry, MercanteEntry, DamaEntry, ScacchiEntry, BackgammonEntry)
 
 fun gameEntry(id: String): GameEntry? = GAME_CATALOG.firstOrNull { it.id == id }

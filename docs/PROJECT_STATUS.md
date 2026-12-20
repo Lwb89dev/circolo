@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-20. Version 0.5.2 (version code 8).
+Updated 2026-12-20. Version 0.6.0 (version code 9).
 
 Legend: ✅ done and verified · ◐ partial · ✗ not started.
 
@@ -19,6 +19,9 @@ Legend: ✅ done and verified · ◐ partial · ✗ not started.
 | Texas Hold'em no-limit (2–7, play chips) | ✅ | ✅ 7 levels; level 7 trained for every size of table | ✅ | ✅ |
 | Mahjong (Chinese MCR and Ravennate 200/400) | ✅ | ✅ 3 levels | ✅ offline | Written rules |
 | Mercante in Fiera (3–8, play chips) | ✅ | ✅ 3 levels | ✅ offline | Written rules |
+| Italian Checkers / Dama Italiana (2) | ✅ | ✅ 7 levels (up to Extreme) | ✅ 3D pieces · 7 realistic boards | Written rules |
+| Chess / Scacchi (2) | ✅ | ✅ 7 levels (up to Extreme) | ✅ 3D Staunton pieces · 7 realistic boards | Written rules |
+| Backgammon (2) | ✅ | ✅ 7 levels (up to Extreme) | ✅ 3D checkers & dice · 7 realistic boards | Written rules |
 
 Level measurements are in [AI_BENCHMARKS.md](AI_BENCHMARKS.md). Some steps are small (around 52–55%): it says so there.
 

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backgammon_title">Backgammon</string>
+    <string name="backgammon_players">2 players</string>
+    <string name="backgammon_description">Classic backgammon with 3D concave checkers, 3D dice, seven realistic boards, and an extreme AI.</string>
+    <string name="backgammon_tagline">Traditional backgammon with 3D turned checkers, 3D dice, seven handcrafted boards, and seven difficulty levels.</string>
+    <string name="backgammon_rules_title">Rules of Backgammon</string>
+
+    <string name="backgammon_match_length">Match length</string>
+    <string name="backgammon_single_game">Single game (1 pt)</string>
+    <string name="backgammon_match_to">Match to %1$d points</string>
+    <string name="backgammon_pips">Pips: %1$d</string>
+    <string name="backgammon_pass">Pass turn</string>
+    <string name="backgammon_status_move">Your turn · dice %1$s</string>
+    <string name="backgammon_status_blocked">No legal moves · pass turn</string>
+
+    <string name="backgammon_game_won">Game won</string>
+    <string name="backgammon_game_lost">Game lost</string>
+    <string name="backgammon_win_single">Single game (+1 pt)</string>
+    <string name="backgammon_win_gammon">Gammon! (+2 pts)</string>
+    <string name="backgammon_win_backgammon">Backgammon! (+3 pts)</string>
+
+    <string name="backgammon_level_1">Plays simple moves with frequent oversights</string>
+    <string name="backgammon_level_2">Avoids obvious blots and counts basic pips</string>
+    <string name="backgammon_level_3">Solid positional sense with light variance</string>
+    <string name="backgammon_level_4">Calculates exact shot probabilities, primes, anchors, and races</string>
+    <string name="backgammon_level_5">2-ply expectiminimax averaging all 21 opponent dice replies</string>
+    <string name="backgammon_level_6">Broad 2-ply expectiminimax with strong priming and bear-off play</string>
+    <string name="backgammon_level_7">Extreme engine: full 2-ply expectiminimax over all 21 rolls plus selective 3-ply rollout refinement</string>
+
+    <string name="backgammon_rules_goal_title">Objective</string>
+    <string name="backgammon_rules_goal">Each player starts with 15 checkers and races them around the 24 points into their home board, then bears them all off. Bearing off all 15 checkers first wins the game (2 points for a Gammon if the opponent has borne off none; 3 points for a Backgammon if they also remain on the bar or in your home board).</string>
+    <string name="backgammon_rules_move_title">Dice and movement</string>
+    <string name="backgammon_rules_move">Roll two dice each turn; doubles grant four moves of that value. Checkers land on empty points, your own points, or a single opponent checker. You must use both dice if possible; if only one of two distinct dice can be played, you must play the higher one.</string>
+    <string name="backgammon_rules_hit_title">Blots and the bar</string>
+    <string name="backgammon_rules_hit">A single checker on a point is a blot and can be hit and sent to the central bar. Checkers on the bar must re-enter into the opponent\'s home board before any other checker can move.</string>
+    <string name="backgammon_rules_bearoff_title">Bearing off</string>
+    <string name="backgammon_rules_bearoff">Once all remaining checkers are inside your home board, you may bear them off with exact rolls, or use a higher die to bear off from your highest occupied point when no checkers stand behind it.</string>
+</resources>

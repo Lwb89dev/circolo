@@ -3,7 +3,19 @@ package io.github.lwb89dev.circolo.app
 import io.github.lwb89dev.circolo.account.KeystoreSecretBox
 import io.github.lwb89dev.circolo.ai.Agent
 import io.github.lwb89dev.circolo.ai.Difficulty
+import io.github.lwb89dev.circolo.backgammon.BackgammonConfig
+import io.github.lwb89dev.circolo.backgammon.BackgammonEvent
+import io.github.lwb89dev.circolo.backgammon.BackgammonGame
+import io.github.lwb89dev.circolo.backgammon.BackgammonView
 import io.github.lwb89dev.circolo.briscola.BriscolaEvent
+import io.github.lwb89dev.circolo.dama.DamaConfig
+import io.github.lwb89dev.circolo.dama.DamaEvent
+import io.github.lwb89dev.circolo.dama.DamaGame
+import io.github.lwb89dev.circolo.dama.DamaView
+import io.github.lwb89dev.circolo.scacchi.ScacchiConfig
+import io.github.lwb89dev.circolo.scacchi.ScacchiEvent
+import io.github.lwb89dev.circolo.scacchi.ScacchiGame
+import io.github.lwb89dev.circolo.scacchi.ScacchiView
 import io.github.lwb89dev.circolo.briscola.BriscolaObservation
 import io.github.lwb89dev.circolo.briscola.ui.BriscolaGame
 import io.github.lwb89dev.circolo.burraco.BurracoEvent
@@ -111,6 +123,42 @@ val ONLINE_GAMES: List<OnlineSpec<*, *, *, *>> = listOf(
         initialState = MercanteGame::initialState,
         computer = MercanteGame::opponent,
         publicConfig = { MercanteGame.encode(MercanteConfig(players = it.hands.size, allowBotTrades = false)) },
+        nearbyOnly = true,
+    ),
+    OnlineSpec(
+        gameId = DamaGame.gameId,
+        game = OnlineGame(
+            DamaGame.rules, DamaGame.actionSerializer, DamaEvent.serializer(), DamaView.serializer(),
+            actionsNameSeat = false,
+        ),
+        prepare = DamaGame::prepareSharedConfig,
+        initialState = DamaGame::initialState,
+        computer = DamaGame::opponent,
+        publicConfig = { DamaGame.encode(DamaConfig(boardStyle = it.boardStyle, humanWhite = it.humanWhite)) },
+        nearbyOnly = true,
+    ),
+    OnlineSpec(
+        gameId = ScacchiGame.gameId,
+        game = OnlineGame(
+            ScacchiGame.rules, ScacchiGame.actionSerializer, ScacchiEvent.serializer(), ScacchiView.serializer(),
+            actionsNameSeat = false,
+        ),
+        prepare = ScacchiGame::prepareSharedConfig,
+        initialState = ScacchiGame::initialState,
+        computer = ScacchiGame::opponent,
+        publicConfig = { ScacchiGame.encode(ScacchiConfig(boardStyle = it.boardStyle, humanWhite = it.humanWhite)) },
+        nearbyOnly = true,
+    ),
+    OnlineSpec(
+        gameId = BackgammonGame.gameId,
+        game = OnlineGame(
+            BackgammonGame.rules, BackgammonGame.actionSerializer, BackgammonEvent.serializer(), BackgammonView.serializer(),
+            actionsNameSeat = false,
+        ),
+        prepare = BackgammonGame::prepareConfig,
+        initialState = BackgammonGame::initialState,
+        computer = BackgammonGame::opponent,
+        publicConfig = { BackgammonGame.encode(BackgammonConfig(boardStyle = it.boardStyle, targetPoints = it.targetPoints)) },
         nearbyOnly = true,
     ),
 )

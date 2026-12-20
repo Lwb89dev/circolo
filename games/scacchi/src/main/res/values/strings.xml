@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scacchi_title">Chess</string>
+    <string name="scacchi_players">2 players</string>
+    <string name="scacchi_description">Complete FIDE chess with 3D Staunton pieces, seven realistic boards, and an extreme seventh level.</string>
+    <string name="scacchi_tagline">Classic chess with 3D turned Staunton pieces, seven handcrafted boards, and a seven-level engine.</string>
+    <string name="scacchi_rules_title">Rules of Chess</string>
+
+    <string name="scacchi_level_1">Makes frequent oversights; great for getting started</string>
+    <string name="scacchi_level_2">Spots immediate captures and simple checks</string>
+    <string name="scacchi_level_3">Resolves tactical exchanges with quiescence search</string>
+    <string name="scacchi_level_4">Plays classical openings and calculates four plies ahead</string>
+    <string name="scacchi_level_5">Five-ply iterative search with tapered positional evaluation</string>
+    <string name="scacchi_level_6">Deep tactical engine with null-move pruning and check extensions</string>
+    <string name="scacchi_level_7">Extreme engine: full PeSTO evaluation, opening book, aspiration windows, and deep tactical search</string>
+
+    <string name="scacchi_status_check_yours">Check! Your turn</string>
+    <string name="scacchi_status_check_other">Check · %1$s to play</string>
+    <string name="scacchi_promote_title">Promote pawn to</string>
+
+    <string name="scacchi_end_checkmate">Checkmate</string>
+    <string name="scacchi_end_stalemate">Draw by stalemate</string>
+    <string name="scacchi_end_fifty">Draw by the 50-move rule</string>
+    <string name="scacchi_end_repetition">Draw by threefold repetition</string>
+    <string name="scacchi_end_insufficient">Draw by insufficient material</string>
+
+    <string name="scacchi_rules_goal_title">Objective</string>
+    <string name="scacchi_rules_goal">White moves first. Checkmate the opponent\'s King so it is under attack and has no legal escape.</string>
+    <string name="scacchi_rules_pieces_title">The pieces</string>
+    <string name="scacchi_rules_pieces">Pawns advance one square (or two from their starting rank) and capture diagonally. Knights jump in an L-shape. Bishops slide diagonally, Rooks orthogonally, and the Queen in all eight directions. The King moves one square in any direction without stepping into check.</string>
+    <string name="scacchi_rules_special_title">Special moves</string>
+    <string name="scacchi_rules_special">Castling moves the King two squares toward an unmoved Rook when the path is clear and unattacked. En passant lets a pawn capture an enemy pawn that just advanced two squares beside it. Reaching the last rank promotes a pawn to Queen, Rook, Bishop, or Knight.</string>
+    <string name="scacchi_rules_draws_title">Draws</string>
+    <string name="scacchi_rules_draws">A game is drawn on stalemate, insufficient checkmating material, threefold repetition of the same position, or 50 consecutive moves without a pawn move or capture.</string>
+</resources>

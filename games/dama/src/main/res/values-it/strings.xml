@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dama_title">Dama Italiana</string>
+    <string name="dama_players">2 giocatori</string>
+    <string name="dama_description">Dama italiana 8×8 con pedine 3D, prese obbligatorie con precedenze FID e sette livelli.</string>
+    <string name="dama_tagline">Dama italiana secondo il regolamento FID, con pedine tornite 3D e sette tavole realistiche.</string>
+    <string name="dama_rules_title">Regole della Dama Italiana</string>
+
+    <string name="dama_level_1">Commette distrazioni frequenti, ideale per iniziare</string>
+    <string name="dama_level_2">Vede le prese immediate e le minacce più semplici</string>
+    <string name="dama_level_3">Gioco solido con calcolo a quattro semimosse</string>
+    <string name="dama_level_4">Calcola sei semimosse avanti con sequenze di presa</string>
+    <string name="dama_level_5">Ricerca tattica profonda e controllo del centro</string>
+    <string name="dama_level_6">Combinazioni avanzate e tecnica precisa nei finali</string>
+    <string name="dama_level_7">Motore estremo: ricerca fino a 18 semimosse, tabella di trasposizione e finali implacabili</string>
+
+    <string name="dama_status_must_capture">Tocca a te · presa obbligatoria</string>
+    <string name="dama_end_no_pieces">Tutti i pezzi avversari catturati</string>
+    <string name="dama_end_no_moves">L\'avversario non ha più mosse legali</string>
+    <string name="dama_end_repetition">Patta per tripla ripetizione</string>
+    <string name="dama_end_forty_moves">Patta per la regola delle 40 mosse</string>
+
+    <string name="dama_rules_board_title">La damiera</string>
+    <string name="dama_rules_board">Si gioca su damiera 8×8 disposta con la casella scura in basso a destra. Ogni giocatore dispone di 12 pedine sulle caselle scure delle prime tre righe. Muove per primo il Bianco.</string>
+    <string name="dama_rules_moves_title">Movimento e promozione a Dama</string>
+    <string name="dama_rules_moves">La pedina muove in diagonale in avanti di una casella. Raggiunta l\'ultima riga avversaria viene promossa a Dama, che può muovere e prendere in diagonale in tutte e quattro le direzioni.</string>
+    <string name="dama_rules_capture_title">Presa obbligatoria e precedenze italiane</string>
+    <string name="dama_rules_capture">La presa è obbligatoria e prosegue in catena. Nella dama italiana la pedina non può mai mangiare una Dama. Tra più prese si deve scegliere: (1) quella che cattura più pezzi, (2) quella effettuata da una Dama rispetto a una pedina, (3) quella che cattura più Dame, (4) quella che cattura una Dama prima.</string>
+    <string name="dama_rules_end_title">Vittoria e patta</string>
+    <string name="dama_rules_end">Vince chi cattura tutti i pezzi avversari o blocca ogni mossa legale. La partita è patta dopo 40 mosse senza catture né mosse di pedina, oppure alla terza ripetizione della stessa posizione.</string>
+</resources>

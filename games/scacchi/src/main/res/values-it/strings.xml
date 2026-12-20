@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scacchi_title">Scacchi</string>
+    <string name="scacchi_players">2 giocatori</string>
+    <string name="scacchi_description">Scacchi completi FIDE con pezzi Staunton 3D, sette scacchiere realistiche e livello Estremo.</string>
+    <string name="scacchi_tagline">Scacchi classici con pezzi Staunton 3D, sette scacchiere artigianali e motore a sette livelli.</string>
+    <string name="scacchi_rules_title">Regole degli Scacchi</string>
+
+    <string name="scacchi_level_1">Commette errori frequenti, perfetto per cominciare</string>
+    <string name="scacchi_level_2">Individua catture immediate e scacchi semplici</string>
+    <string name="scacchi_level_3">Calcola gli scambi tattici con ricerca di quiescenza</string>
+    <string name="scacchi_level_4">Gioca aperture classiche e calcola quattro semimosse</string>
+    <string name="scacchi_level_5">Ricerca iterativa a cinque semimosse e valutazione posizionale</string>
+    <string name="scacchi_level_6">Motore tattico profondo con potatura null-move ed estensioni di scacco</string>
+    <string name="scacchi_level_7">Motore estremo: valutazione PeSTO completa, libro di aperture, aspiration window e calcolo profondo</string>
+
+    <string name="scacchi_status_check_yours">Scacco! Tocca a te</string>
+    <string name="scacchi_status_check_other">Scacco · tocca a %1$s</string>
+    <string name="scacchi_promote_title">Promuovi il pedone a</string>
+
+    <string name="scacchi_end_checkmate">Scacco matto</string>
+    <string name="scacchi_end_stalemate">Patta per stallo</string>
+    <string name="scacchi_end_fifty">Patta per la regola delle 50 mosse</string>
+    <string name="scacchi_end_repetition">Patta per tripla ripetizione</string>
+    <string name="scacchi_end_insufficient">Patta per materiale insufficiente</string>
+
+    <string name="scacchi_rules_goal_title">Scopo del gioco</string>
+    <string name="scacchi_rules_goal">Muove per primo il Bianco. Lo scopo è dare scacco matto al Re avversario, attaccandolo senza che possa difendersi o fuggire.</string>
+    <string name="scacchi_rules_pieces_title">I pezzi</string>
+    <string name="scacchi_rules_pieces">Il Pedone avanza di una casella (o due dalla casa iniziale) e cattura in diagonale. Il Cavallo salta a L. L\'Alfiere muove in diagonale, la Torre in orizzontale e verticale, la Donna in tutte le direzioni. Il Re muove di una casella senza mai restare sotto scacco.</string>
+    <string name="scacchi_rules_special_title">Mosse speciali</string>
+    <string name="scacchi_rules_special">L\'arrocco sposta il Re di due caselle verso una Torre non ancora mossa, se il percorso è libero e non attaccato. La presa en passant cattura un pedone appena avanzato di due caselle accanto. Raggiungendo l\'ultima traversa il pedone si promuove a Donna, Torre, Alfiere o Cavallo.</string>
+    <string name="scacchi_rules_draws_title">Patta</string>
+    <string name="scacchi_rules_draws">La partita è patta per stallo, materiale insufficiente per il matto, tripla ripetizione della stessa posizione oppure 50 mosse consecutive senza mosse di pedone né catture.</string>
+</resources>

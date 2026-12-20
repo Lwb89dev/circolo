@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dama_title">Italian Checkers</string>
+    <string name="dama_players">2 players</string>
+    <string name="dama_description">Classic Italian checkers on 8×8 with 3D pieces, forced priority captures, and seven levels.</string>
+    <string name="dama_tagline">Traditional Italian checkers (FID rules) with 3D turned pieces and seven handcrafted boards.</string>
+    <string name="dama_rules_title">Rules of Italian Checkers</string>
+
+    <string name="dama_level_1">Makes frequent oversights; ideal for learning the rules</string>
+    <string name="dama_level_2">Sees simple captures and basic threats</string>
+    <string name="dama_level_3">Plays solidly four plies ahead</string>
+    <string name="dama_level_4">Calculates six plies ahead with capture sequences</string>
+    <string name="dama_level_5">Deep tactical search with positional control</string>
+    <string name="dama_level_6">Master-level multi-move combinations and endgame technique</string>
+    <string name="dama_level_7">Extreme engine: up to 18-ply deep search, transposition table, and ruthless endgame cornering</string>
+
+    <string name="dama_status_must_capture">Your turn · mandatory capture</string>
+    <string name="dama_end_no_pieces">All opposing pieces captured</string>
+    <string name="dama_end_no_moves">Opponent has no legal moves left</string>
+    <string name="dama_end_repetition">Draw by threefold repetition</string>
+    <string name="dama_end_forty_moves">Draw by the 40-move rule</string>
+
+    <string name="dama_rules_board_title">The board</string>
+    <string name="dama_rules_board">Played on an 8×8 board placed with a dark square on the bottom-right. Each player starts with 12 men on the dark squares of their first three rows. White moves first.</string>
+    <string name="dama_rules_moves_title">Movement and crowning</string>
+    <string name="dama_rules_moves">Men move one dark square diagonally forward. Upon reaching the opponent\'s last row, a man is crowned a King (Dama), which can move and capture diagonally in all four directions.</string>
+    <string name="dama_rules_capture_title">Mandatory captures (Italian priority)</string>
+    <string name="dama_rules_capture">Capturing is mandatory and chains automatically across multiple jumps. In Italian checkers a man cannot capture a King. When multiple capture lines exist, you must take: (1) the most pieces, (2) with a King rather than a man, (3) the most Kings, (4) capturing a King earliest.</string>
+    <string name="dama_rules_end_title">Winning and draws</string>
+    <string name="dama_rules_end">You win by capturing all opponent pieces or leaving them with no legal moves. The game is drawn after 40 consecutive moves without a man move or capture, or on threefold repetition.</string>
+</resources>

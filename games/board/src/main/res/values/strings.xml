@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="board_choose_style">Board style</string>
+    <string name="board_style_button">Board</string>
+    <string name="board_choose_side">Your pieces</string>
+    <string name="board_side_white">White</string>
+    <string name="board_side_black">Black</string>
+    <string name="board_close">Close</string>
+
+    <string name="board_style_endgrain_title">Maple &amp; Walnut Endgrain</string>
+    <string name="board_style_endgrain_sub">American black walnut and hard maple end-grain butcher block</string>
+    <string name="board_style_carrara_title">Carrara &amp; Nero Marquina</string>
+    <string name="board_style_carrara_sub">Polished Italian white Carrara and black veined marble</string>
+    <string name="board_style_verde_title">Verde Alpi &amp; Travertine</string>
+    <string name="board_style_verde_sub">Alpine emerald serpentine marble and Roman travertine</string>
+    <string name="board_style_mahogany_title">Mahogany &amp; Boxwood</string>
+    <string name="board_style_mahogany_sub">Classic club lacquered mahogany and golden boxwood</string>
+    <string name="board_style_slate_title">Slate &amp; Alabaster</string>
+    <string name="board_style_slate_sub">Honed Ligurian blue-grey slate and milky alabaster</string>
+    <string name="board_style_ebony_title">Ebony &amp; Olivewood</string>
+    <string name="board_style_ebony_sub">Silky Macassar ebony and wild Mediterranean olivewood</string>
+    <string name="board_style_leather_title">Cognac Leather &amp; Brass</string>
+    <string name="board_style_leather_sub">Stitched Florentine pebbled leather with gold tooling</string>
+</resources>

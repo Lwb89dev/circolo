@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backgammon_title">Backgammon</string>
+    <string name="backgammon_players">2 giocatori</string>
+    <string name="backgammon_description">Backgammon classico con pedine concave 3D, dadi 3D, sette tavole realistiche e livello Estremo.</string>
+    <string name="backgammon_tagline">Backgammon tradizionale con pedine 3D, dadi 3D, sette tavole artigianali e sette livelli di difficoltà.</string>
+    <string name="backgammon_rules_title">Regole del Backgammon</string>
+
+    <string name="backgammon_match_length">Durata dell\'incontro</string>
+    <string name="backgammon_single_game">Partita secca (1 pt)</string>
+    <string name="backgammon_match_to">Incontro a %1$d punti</string>
+    <string name="backgammon_pips">Pips: %1$d</string>
+    <string name="backgammon_pass">Passa il turno</string>
+    <string name="backgammon_status_move">Tocca a te · dadi %1$s</string>
+    <string name="backgammon_status_blocked">Nessuna mossa legale · passa</string>
+
+    <string name="backgammon_game_won">Manche vinta</string>
+    <string name="backgammon_game_lost">Manche persa</string>
+    <string name="backgammon_win_single">Vittoria semplice (+1 pt)</string>
+    <string name="backgammon_win_gammon">Gammon! (+2 pt)</string>
+    <string name="backgammon_win_backgammon">Backgammon! (+3 pt)</string>
+
+    <string name="backgammon_level_1">Gioca mosse semplici con distrazioni frequenti</string>
+    <string name="backgammon_level_2">Evita le pedine scoperte più ovvie e conta i pips</string>
+    <string name="backgammon_level_3">Buona valutazione posizionale con leggera varianza</string>
+    <string name="backgammon_level_4">Calcola probabilità esatte di tiro, prime, ancore e corsa</string>
+    <string name="backgammon_level_5">Expectiminimax a 2 livelli su tutte le 21 risposte di dadi avversarie</string>
+    <string name="backgammon_level_6">Expectiminimax esteso con gioco avanzato di blocco e uscita</string>
+    <string name="backgammon_level_7">Motore estremo: expectiminimax completo su tutte le 21 combinazioni più raffinamento rollout a 3 livelli</string>
+
+    <string name="backgammon_rules_goal_title">Scopo del gioco</string>
+    <string name="backgammon_rules_goal">Ogni giocatore parte con 15 pedine e le porta lungo le 24 punte nella propria casa per poi farle uscire. Chi fa uscire tutte le 15 pedine per primo vince (2 punti per Gammon se l\'avversario non ha ancora tolto alcuna pedina; 3 punti per Backgammon se ha ancora pedine sul bar o nella tua casa).</string>
+    <string name="backgammon_rules_move_title">Dadi e movimento</string>
+    <string name="backgammon_rules_move">Si lanciano due dadi a turno; un doppio vale quattro mosse di quel valore. Una pedina può atterrare su punte libere, proprie o occupate da una sola pedina avversaria. Si devono usare entrambi i dadi se possibile; se se ne può usare uno solo, è obbligatorio giocare il più alto.</string>
+    <string name="backgammon_rules_hit_title">Pedine scoperte e bar</string>
+    <string name="backgammon_rules_hit">Una pedina singola (blot) può essere mangiata e mandata sul bar centrale. Le pedine sul bar devono rientrare nella casa avversaria prima di muovere qualsiasi altra pedina.</string>
+    <string name="backgammon_rules_bearoff_title">Uscita (Bear off)</string>
+    <string name="backgammon_rules_bearoff">Quando tutte le pedine rimaste sono nella propria casa si possono far uscire con il dado esatto, oppure con un dado più alto dalla punta occupata più lontana se non ci sono pedine dietro.</string>
+</resources>

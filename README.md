@@ -2,7 +2,7 @@
 
 Traditional tabletop games for Android. Play offline without an account or ads. Poker and Mercante in Fiera use play chips.
 
-Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Mahjong and Mercante in Fiera against the computer or with nearby friends over Bluetooth. The regional card games and poker also offer online tables over Nostr, an open network with no game server. [Table protocol](docs/protocol/card-game-protocol.md) · [Project site](https://lwb89dev.github.io/circolo/).
+Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Mahjong, Mercante in Fiera, Italian Checkers (Dama), Chess and Backgammon against the computer or with nearby friends over Bluetooth. The regional card games and poker also offer online tables over Nostr, an open network with no game server. [Table protocol](docs/protocol/card-game-protocol.md) · [Project site](https://lwb89dev.github.io/circolo/).
 
 <p>
   <img src="docs/screenshots/home.jpg" width="200" alt="Home screen">
@@ -13,15 +13,15 @@ Play Scopa, Briscola, Briscola chiamata (five players), Tressette, Sette e Mezzo
 
 ## Status
 
-The latest release is [**0.5.2**](https://github.com/Lwb89dev/circolo/releases/tag/v0.5.2). See [project status](docs/PROJECT_STATUS.md) for details.
+The latest release is [**0.6.0**](https://github.com/Lwb89dev/circolo/releases/tag/v0.6.0). See [project status](docs/PROJECT_STATUS.md) for details.
 
 | | |
 |---|---|
-| Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Chinese and Romagnolo Mahjong, Mercante in Fiera |
-| Opponents | 3 to 7 levels depending on the game; they cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
-| Decks with artwork | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval |
-| Playing with others | Bluetooth in all eleven games, verified with three phones. Online tables for nine games over Nostr. Computers can fill empty seats |
-| Guided games | nine interactive lessons, plus rule pages for Mahjong and Mercante in Fiera |
+| Playable | Scopa, Briscola, Briscola chiamata, Tressette, Sette e Mezzo, Scala Quaranta, Burraco, Italian poker, Texas Hold'em, Chinese and Romagnolo Mahjong, Mercante in Fiera, Italian Checkers (Dama), Chess, Backgammon |
+| Opponents | 3 to 7 levels depending on the game (7 levels including Extreme for Poker, Checkers, Chess and Backgammon); card opponents cannot see your cards. In Briscola chiamata Master and Champion are not yet distinguishable from Expert ([benchmarks](docs/AI_BENCHMARKS.md)) |
+| Decks & boards | Trevisane and Siciliane, approved; Napoletane, Piacentine, Romagnole, Bergamasche, Bresciane and French, awaiting approval; 7 procedurally rendered realistic boards (including American Walnut & Maple Endgrain) and 3D pieces for Checkers, Chess and Backgammon |
+| Playing with others | Bluetooth in all fourteen games, verified with three phones on the eleven card/tile titles. Online tables for nine games over Nostr. Computers can fill empty seats |
+| Guided games | nine interactive lessons, plus rule pages for Mahjong, Mercante in Fiera, Checkers, Chess and Backgammon |
 | Distribution | signed APK for `app.circolo40.apk` on [GitHub](https://github.com/Lwb89dev/circolo/releases) and [Zapstore](https://zapstore.dev/apps/app.circolo40.apk) |
 
 ## What is there

@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.6.0 — Italian Checkers, Chess and Backgammon with 3D pieces and 7 realistic boards (2026-12-20)
+
+### Added
+
+- **Italian Checkers (Dama Italiana)**: complete FID rules on an 8×8 board (dark bottom-right square, men cannot capture kings, full four-tier mandatory capture priority, crowning, 40-move rule, and threefold repetition), 3D turned checkers and gold-crowned double-tier kings, advice, saved games, and nearby Bluetooth multiplayer.
+- **Chess (Scacchi)**: complete FIDE rules (castling, en passant with horizontal pin detection, interactive 3D pawn promotion, check, checkmate, stalemate, 50-move rule, threefold repetition, and insufficient material), 3D turned Staunton pieces, captured-piece material advantage counter, advice, saved games, and nearby Bluetooth multiplayer.
+- **Backgammon**: complete standard rules (24 points, 15 checkers per side, bar re-entry, hitting blots, mandatory maximum-dice and higher-die rules, doubles with four moves, bearing off, Gammon and Backgammon scoring, single game or 3/5-point matches), 3D concave checkers, 3D rounded-cube dice, live pip counters, advice, saved games, and nearby Bluetooth multiplayer.
+- **Seven realistic board styles** shared across Checkers, Chess, and Backgammon (selectable in setup and switchable live at the table):
+  - **American Walnut & Hard Maple Endgrain** (end-grain butcher-block growth rings, medullary rays, porous walnut texture, and brass corner splines)
+  - **Carrara & Nero Marquina Marble**
+  - **Verde Alpi & Roman Travertine**
+  - **Tournament Mahogany & Boxwood**
+  - **Ligurian Slate & Alabaster**
+  - **Macassar Ebony & Mediterranean Olivewood**
+  - **Florentine Cognac Leather & Brass** (stitched pebbled full-grain leather with gold tooling)
+- **Seven difficulty levels (Beginner through Extreme)** for all three board games:
+  - Italian Checkers Level 7 (Extreme): up to 18-ply iterative deepening with 64K Zobrist transposition table, PVS, LMR, capture quiescence, and endgame cornering.
+  - Chess Level 7 (Extreme): zero-allocation search with PeSTO tapered midgame/endgame evaluation, pawn structure, king safety, endgame mop-up, classical opening book, aspiration windows, PVS, null-move pruning, LMR, futility pruning, check extensions, and MVV-LVA quiescence search.
+  - Backgammon Level 7 (Extreme): multi-phase contact/race evaluator with 36-roll blot shot geometry, primes, anchors, and full 2-ply expectiminimax over all 21 weighted dice outcomes plus selective 3-ply rollout refinement.
+- Pure JavaScript procedural generator (`tools/board-generator`) that raymarches every 3D piece and synthesizes all 14 board textures without image generation models.
+
+### Changed
+
+- Android version code is now 9.
+
 ## 0.5.2 — In-app Bluetooth discovery, simplified pairing and framed Texas Hold'em deck (2026-12-20)
 
 ### Fixed

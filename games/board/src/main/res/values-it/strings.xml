@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="board_choose_style">Stile della scacchiera</string>
+    <string name="board_style_button">Tavola</string>
+    <string name="board_choose_side">I tuoi pezzi</string>
+    <string name="board_side_white">Bianchi</string>
+    <string name="board_side_black">Neri</string>
+    <string name="board_close">Chiudi</string>
+
+    <string name="board_style_endgrain_title">Acero e Noce Americano Endgrain</string>
+    <string name="board_style_endgrain_sub">Noce nero americano e acero duro tagliati di testa</string>
+    <string name="board_style_carrara_title">Marmo Carrara e Nero Marquina</string>
+    <string name="board_style_carrara_sub">Marmo bianco di Carrara e nero venato lucido</string>
+    <string name="board_style_verde_title">Verde Alpi e Travertino</string>
+    <string name="board_style_verde_sub">Marmo verde smeraldo alpino e travertino romano</string>
+    <string name="board_style_mahogany_title">Mogano e Bosso Classico</string>
+    <string name="board_style_mahogany_sub">Mogano laccato da circolo e bosso dorato satinato</string>
+    <string name="board_style_slate_title">Ardesia e Alabastro</string>
+    <string name="board_style_slate_sub">Ardesia ligure grigio-blu e alabastro perlato</string>
+    <string name="board_style_ebony_title">Ebano e Ulivo Mediterraneo</string>
+    <string name="board_style_ebony_sub">Ebano Macassar setoso e ulivo italiano fiammato</string>
+    <string name="board_style_leather_title">Cuoio Cognac e Ottone</string>
+    <string name="board_style_leather_sub">Cuoio fiorentino martellato cucito a mano e ottone</string>
+</resources>
